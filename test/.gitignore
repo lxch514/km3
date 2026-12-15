@@ -1,0 +1,45 @@
+﻿
+# Rust build artifacts
+target/
+*.rs.bk
+
+# C/C++ build artifacts
+build/
+build-debug/
+build-release/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+*.o
+*.obj
+
+# Runtime logs
+logs/
+log/
+*.log
+*.log.*
+
+# Cache and temporary files
+__pycache__/
+.pytest_cache/
+.cache/
+*.pyc
+*.tmp
+*.swp
+
+# Local environment
+.env
+.env.local
+.cargo/credentials
+.cargo/credentials.toml
+
+# System files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+var/
