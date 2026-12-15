@@ -1,0 +1,306 @@
+{
+  "schema_version": 2,
+  "device": {
+    "id": "km3-test-047",
+    "name": "km3 实机 047（风机 + 毛刷 + 爬绳器）",
+    "model": "km3"
+  },
+  "network": {
+    "server_url": "wss://api.km3.robot.klnzz.com/api/v1/device/ws",
+    "iface_uplink": "eth0",
+    "iface_g30": "eth1",
+    "heartbeat_interval_ms": 5000,
+    "heartbeat_timeout_ms": 30000,
+    "direct_takeover_idle_ms": 10000,
+    "sync_period_us": 4000,
+    "sync_cob_id": 128,
+    "sync_enabled": false,
+    "watchdog_direct_us": 2000000,
+    "watchdog_relay_us": 3000000,
+    "listen_address": "192.168.144.10",
+    "listen_port": 8888,
+    "direct_allowed_peers": [
+      "192.168.0.105",
+      "192.168.0.199",
+      "192.168.144.101",
+      "192.168.144.66",
+      "192.168.144.180",
+      "192.168.144.11",
+      "192.168.0.211",
+      "192.168.144.10",
+      "192.168.1.47",
+      "192.168.1.49",
+      "192.168.1.50"
+    ],
+    "server_ca_file": "",
+    "status_interval_ms": 1000
+  },
+  "command": {
+    "timeout_max_ms": 300000,
+    "future_skew_ms": 30000
+  },
+  "storage": {
+    "data_root": "/data",
+    "log_retention_days": 30,
+    "log_max_bytes": 1048576,
+    "log_archive_max_bytes": 67108864,
+    "sensor_data_retention_days": 30,
+    "recording_enabled": false,
+    "recording_root": "/data/recordings"
+  },
+  "bus": {
+    "rs485": [
+      {
+        "logical": "rs485-lift",
+        "device": "/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FTBEPGKW-if00-port0",
+        "baudrate": 9600,
+        "protocol": "modbus",
+        "data_bits": 8,
+        "stop_bits": 1,
+        "parity": "N",
+        "read_timeout_ms": 100,
+        "direction_delay_us": 200,
+        "direction_mode": "transceiver_auto"
+      },
+      {
+        "logical": "rs485-relay",
+        "device": "/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FTBEPGKW-if01-port0",
+        "baudrate": 9600,
+        "protocol": "modbus",
+        "data_bits": 8,
+        "stop_bits": 1,
+        "parity": "N",
+        "read_timeout_ms": 100,
+        "direction_delay_us": 200,
+        "direction_mode": "transceiver_auto"
+      }
+    ],
+    "rs485_usb": [
+      {
+        "logical": "imu.attitude.port",
+        "device": "/dev/ttyS3",
+        "direction_mode": "kernel",
+        "protocol": "modbus",
+        "baudrate": 9600,
+        "data_bits": 8,
+        "stop_bits": 1,
+        "parity": "N",
+        "read_timeout_ms": 100,
+        "direction_delay_us": 0,
+        "rts_active_low": true
+      }
+    ],
+    "can": [
+      {
+        "logical": "can-1",
+        "iface": "can0",
+        "bitrate": 1000000,
+        "protocol": "raw"
+      }
+    ],
+    "usb_can": [],
+    "mock": []
+  },
+  "video": {
+    "stream": {
+      "rtsp_port": 8554,
+      "listen_port": 8096,
+      "bind_address": "",
+      "max_total_sessions": 6,
+      "max_sessions_per_camera": 1,
+      "session_ttl_ms": 1800000,
+      "first_frame_timeout_ms": 5000,
+      "queue_capacity": 8,
+      "queue_max_bytes": 524288,
+      "frame_max_age_ms": 250,
+      "rtsp_send_timeout_ms": 120,
+      "rtsp_send_buffer_bytes": 131072,
+      "catalog_valid_for_ms": 5000,
+      "uvc_payload": 1024
+    },
+    "cameras": [
+      {
+        "id": "camera1",
+        "label": "camera1",
+        "usb_port_path": "fc400000.usb:2:1.1.1",
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15,
+        "uvc_payload": 1536
+      },
+      {
+        "id": "camera2",
+        "label": "camera2",
+        "usb_port_path": "fc400000.usb:2:1.1.2",
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15,
+        "uvc_payload": 1536
+      },
+      {
+        "id": "camera3",
+        "label": "camera3",
+        "usb_port_path": "fc400000.usb:2:1.1.3",
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15,
+        "uvc_payload": 1536
+      },
+      {
+        "id": "camera4",
+        "label": "camera4",
+        "usb_port_path": "fc000000.usb:2:1.1",
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15,
+        "uvc_payload": 1536
+      },
+      {
+        "id": "camera5",
+        "label": "camera5",
+        "usb_port_path": "fc000000.usb:2:1.2",
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15,
+        "uvc_payload": 1536
+      },
+      {
+        "id": "camera6",
+        "label": "camera6",
+        "usb_port_path": "fc000000.usb:2:1.3",
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15,
+        "uvc_payload": 1536
+      }
+    ]
+  },
+  "time": {
+    "ntp_servers": [
+      "ntp.aliyun.com"
+    ],
+    "require_sync_before_signed_ops": true
+  },
+  "ipc": {
+    "command_endpoint": "ipc:///data/km3/ipc/cmd.sock",
+    "state_endpoint": "ipc:///data/km3/ipc/state.sock",
+    "video_endpoint": "ipc:///data/km3/ipc/video.sock"
+  },
+  "security": {
+    "authorized_users_file": "/etc/km3/authorized_users.json",
+    "device_key_file": "/etc/km3/keys/device.ed25519",
+    "replay_state_file": "/data/km3/state/replay.state",
+    "estop_latch_file": "/data/km3/state/estop.latch",
+    "replay_max_records": 1024,
+    "replay_max_bytes": 1048576,
+    "replay_expiry_skew_ms": 30000
+  },
+  "runtime": {
+    "rt_priority": 90,
+    "rt_cpus": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "boundary_cpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "require_realtime": true
+  },
+  "drivers": {
+    "queue_capacity": 32,
+    "max_pending": 128
+  },
+  "instances": [
+    {
+      "instance_id": 30,
+      "runtime_id": "brush.main",
+      "inventory_id": "km3.brush.main",
+      "model": "zs_di0_r_10a_10_r_485",
+      "bus": "rs485-relay",
+      "address": 18,
+      "max_age_ms": 500,
+      "limits": {
+        "max_percent": 0,
+        "max_climb_speed_mps": 0
+      },
+      "completion_basis": "feedback_reached",
+      "stop_policy_approved": true,
+      "model_options": {
+        "relay": {
+          "channels": [
+            3,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "instance_id": 2,
+      "runtime_id": "climb.main",
+      "inventory_id": "km3.climb.main",
+      "model": "l7p",
+      "bus": "rs485-lift",
+      "address": 2,
+      "limits": {
+        "max_percent": 0,
+        "max_climb_speed_mps": 30
+      },
+      "stop_policy_approved": true,
+      "max_age_ms": 500,
+      "completion_basis": "feedback_reached"
+    },
+    {
+      "instance_id": 3,
+      "runtime_id": "thruster.left",
+      "inventory_id": "km3.thruster.left",
+      "model": "x6_plus",
+      "bus": "can-1",
+      "address": 257,
+      "limits": {
+        "max_percent": 100,
+        "max_climb_speed_mps": 0
+      },
+      "stop_policy_approved": true,
+      "max_age_ms": 500,
+      "completion_basis": "write_ack"
+    },
+    {
+      "instance_id": 4,
+      "runtime_id": "thruster.right",
+      "inventory_id": "km3.thruster.right",
+      "model": "x6_plus",
+      "bus": "can-1",
+      "address": 514,
+      "limits": {
+        "max_percent": 100,
+        "max_climb_speed_mps": 0
+      },
+      "stop_policy_approved": true,
+      "max_age_ms": 500,
+      "completion_basis": "write_ack"
+    }
+  ]
+}

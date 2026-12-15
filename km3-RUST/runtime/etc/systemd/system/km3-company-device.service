@@ -1,0 +1,17 @@
+[Unit]
+Description=KM3 公司实机待接管网关启动器
+After=network.target
+RequiresMountsFor=/data/km3-preview
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/local/libexec/km3-company-device/km3-company-device-board prepare-boot 0
+ExecStart=/data/km3-preview/bin/km3-remote --start-company-live
+RemainAfterExit=yes
+TimeoutStartSec=90
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

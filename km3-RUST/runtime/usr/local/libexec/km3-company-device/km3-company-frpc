@@ -1,0 +1,289 @@
+#!/usr/bin/env bash
+set +x
+set -euo pipefail
+umask 077
+
+host=km3-fleet.robot.klnzz.com
+origin=https://$host:31888
+artifact=$origin/downloads/km3/frp/0.52.3/linux-arm64/frpc
+sha256=7b128aadb98ad5638ee2e280267e6cfb9a9996e7e81f5b49464c0e1380b50929
+ca_file=/etc/ssl/certs/ca-certificates.crt
+binary=/usr/local/libexec/km3-company-frpc/frpc
+config=/etc/km3/company-frpc/frpc.toml
+service=km3-company-frpc.service
+unit=/etc/systemd/system/$service
+state=/data/km3-preview/fleet-registration.json
+lock=/run/km3-company-frpc-install.lock
+cached_binaries=(/usr/local/bin/frpc /opt/frp/frpc /usr/bin/frpc)
+
+fail() {
+    printf '%s\n' "$1" >&2
+    exit "${2:-1}"
+}
+
+render_config() {
+    perl -MJSON::PP -MEncode=encode -MFile::Basename=fileparse -MFcntl=:DEFAULT,:mode -MErrno=ENOENT -e '
+        use strict;
+        use warnings;
+        use utf8;
+        binmode STDERR, ":encoding(UTF-8)";
+        my ($path, $origin, $host, $ca_file) = @ARGV;
+        sub invalid { print STDERR "设备登记状态无效或权限不符。\n"; exit 65; }
+        sub pending { print STDERR "设备尚未完成登记，请稍后重试。\n"; exit 75; }
+
+        my ($name, $directory) = fileparse($path);
+        $directory =~ s{/$}{} unless $directory eq "/";
+        sysopen(my $dir, $directory, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_NONBLOCK)
+            or ($! == ENOENT ? pending() : invalid());
+        my @dir_info = stat($dir);
+        invalid() unless @dir_info && $dir_info[4] == $> && ($dir_info[2] & 0022) == 0;
+        sysopen(my $file, "/proc/self/fd/" . fileno($dir) . "/$name", O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
+            or ($! == ENOENT ? pending() : invalid());
+        my @info = stat($file);
+        invalid() unless @info && S_ISREG($info[2]) &&
+            $info[4] == $> && ($info[2] & 07777) == 0600;
+        my $length = read($file, my $data, 4097);
+        invalid() unless defined($length) && $length <= 4096;
+        my $state = eval { decode_json($data) };
+        invalid() unless ref($state) eq "HASH" && ref($state->{identity}) eq "HASH";
+        my $identity = $state->{identity};
+        my ($serial, $url, $token) = ($identity->{serial}, $identity->{serverUrl}, $state->{deviceToken});
+        invalid() unless defined($url) && !ref($url) && $url eq $origin &&
+            defined($serial) && !ref($serial) && $serial =~ /\A[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}\z/ &&
+            defined($token) && !ref($token) && $token =~ /\Adevice_[A-Za-z0-9_-]{43}\z/;
+        my $registration = $state->{registration};
+        pending() unless defined($registration);
+        invalid() unless ref($registration) eq "HASH";
+        my ($id, $number, $port) = @{$registration}{qw(id number frpPort)};
+        my $remote_code = $registration->{remoteCode};
+        invalid() unless defined($id) && !ref($id) &&
+            $id =~ /\A[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\z/i &&
+            defined($number) && !ref($number) && $number =~ /\A[^\p{Cc}]+\z/ &&
+            $number !~ /\A\s|\s\z/ && length(encode("UTF-16LE", $number)) <= 64 &&
+            (!defined($identity->{requestedNumber}) || $identity->{requestedNumber} eq $number) &&
+            defined($remote_code) && !ref($remote_code) && $remote_code =~ /\A[^\p{Cc}]+\z/ &&
+            $remote_code !~ /\A\s|\s\z/ && length(encode("UTF-16LE", $remote_code)) <= 256 &&
+            (!defined($identity->{requestedRemoteCode}) || $identity->{requestedRemoteCode} eq $remote_code) &&
+            defined($port) && encode_json([$port]) =~ /\A\[[1-9][0-9]{0,4}\]\z/ && $port <= 65535;
+
+        print <<"CONFIG";
+serverAddr = "$host"
+serverPort = 31888
+user = "$serial"
+loginFailExit = true
+transport.protocol = "wss"
+transport.tls.enable = true
+transport.tls.trustedCaFile = "$ca_file"
+transport.tls.serverName = "$host"
+metadatas.device_token = "$token"
+
+[[proxies]]
+name = "ssh-$port"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 22
+remotePort = $port
+CONFIG
+    ' -- "$1" "$origin" "$host" "$ca_file"
+}
+
+render_unit() {
+    cat <<UNIT
+[Unit]
+Description=KM3 公司 SSH 隧道
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+ExecStart=$binary -c $config
+Restart=always
+RestartSec=15s
+TimeoutStopSec=10s
+LimitCORE=0
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+}
+
+has_mode() {
+    [[ ! -L $1 && -f $1 && $(stat -c '%u:%a' -- "$1") == "$EUID:$2" ]]
+}
+
+has_digest() {
+    [[ ! -L $1 && -f $1 ]] &&
+        printf '%s  %s\n' "$sha256" "$1" | sha256sum -c --status -
+}
+
+verify_config() {
+    "$1" verify -c "$2" >/dev/null 2>&1 || fail 'FRPC 配置验证失败。'
+}
+
+prepare_binary() {
+    local candidate=$1 source status
+    for source in "$binary" "${cached_binaries[@]}"; do
+        if has_digest "$source"; then
+            install -m 755 -- "$source" "$candidate"
+            has_digest "$candidate" || fail 'FRPC 本地制品摘要不符。'
+            return
+        fi
+    done
+    status=$(curl --disable --silent --show-error --fail --noproxy '*' \
+        --proto '=https' --max-redirs 0 --cacert "$ca_file" --connect-timeout 10 \
+        --max-time 120 --max-filesize 67108864 --output "$candidate" \
+        --write-out '%{http_code}' -- "$artifact") || fail '无法下载公司 FRPC 制品。'
+    [[ $status == 200 ]] || fail '公司 FRPC 制品响应不是 HTTP 200。'
+    has_digest "$candidate" || fail '公司 FRPC 制品摘要不符。'
+    chmod 755 -- "$candidate"
+}
+
+install_frpc() (
+    [[ $(uname -m) == aarch64 ]] || fail '当前 FRPC 制品仅支持 Linux ARM64。'
+    local directory permissions lock_fd enabled active=0 service_touched=0 enable_touched=0
+    local reload_touched=0 idx target rc rollback_failed=0 configuration verify_config_using
+    local -a targets=("$binary" "$config" "$unit") modes=(755 600 644)
+    local -a temporary=() backup=() changed=()
+    [[ ! -L $lock ]] || fail '安装锁不能是符号链接。'
+    exec {lock_fd}>"$lock"
+    flock -w 30 "$lock_fd" || fail '已有 FRPC 安装操作进行中。'
+    # 持锁后再读登记状态，避免并发安装覆盖较新的登记结果。
+    configuration=$(render_config "$state")
+    [[ -r $ca_file ]] || fail '设备系统 CA 证书包不可读。'
+
+    for directory in "${config%/*}" "${binary%/*}" "${unit%/*}"; do
+        [[ ! -L $directory ]] || fail '安装目录不能是符号链接。'
+        mkdir -p -- "$directory"
+        permissions=$(stat -c '%a' -- "$directory")
+        [[ $(stat -c '%u' -- "$directory") == "$EUID" ]] && (( (8#$permissions & 0022) == 0 )) ||
+            fail '安装目录所有者或权限不符。'
+    done
+    cleanup() {
+        rc=$?
+        trap - EXIT
+        set +e
+        if (( rc != 0 )); then
+            if (( service_touched && ! active )); then
+                systemctl stop "$service" || rollback_failed=1
+            fi
+            if (( enable_touched )); then
+                systemctl disable "$service" || rollback_failed=1
+            fi
+            for idx in "${changed[@]}"; do
+                target=${targets[idx]}
+                if [[ -n ${backup[idx]:-} ]]; then
+                    mv -fT -- "${backup[idx]}" "$target" || rollback_failed=1
+                else
+                    rm -f -- "$target" || rollback_failed=1
+                fi
+            done
+            if (( reload_touched )); then
+                systemctl daemon-reload || rollback_failed=1
+            fi
+            if (( service_touched && active )); then
+                systemctl restart "$service" || rollback_failed=1
+            fi
+        fi
+        if (( rollback_failed )); then
+            printf '%s\n' 'FRPC 安装回滚未完成，已保留备份。' >&2
+        else
+            rm -f -- "${backup[@]}"
+        fi
+        rm -f -- "${temporary[@]}"
+        exit "$rc"
+    }
+    trap cleanup EXIT
+    trap 'exit 1' HUP INT TERM
+
+    enabled=$(systemctl is-enabled "$service" 2>/dev/null || true)
+    [[ $enabled == '' || $enabled == not-found || $enabled == disabled || $enabled == enabled ]] ||
+        fail '已有同名 FRPC unit 的启用状态不支持自动安装。'
+    if systemctl is-active --quiet "$service"; then
+        active=1
+    fi
+    for idx in "${!targets[@]}"; do
+        target=${targets[idx]}
+        [[ ! -L $target && ( ! -e $target || -f $target ) ]] || fail "安装目标类型不符 $target"
+        temporary[idx]=$(mktemp -- "${target}.new.XXXXXXXX")
+    done
+    if has_mode "$binary" 755 && has_digest "$binary"; then
+        verify_config_using=$binary
+    else
+        prepare_binary "${temporary[0]}"
+        verify_config_using=${temporary[0]}
+    fi
+    builtin printf '%s\n' "$configuration" >"${temporary[1]}"
+    render_unit >"${temporary[2]}"
+    verify_config "$verify_config_using" "${temporary[1]}"
+    for idx in "${!targets[@]}"; do
+        target=${targets[idx]}
+        if [[ $idx == 0 && $verify_config_using == "$binary" ]]; then
+            continue
+        fi
+        if has_mode "$target" "${modes[idx]}" && cmp -s -- "${temporary[idx]}" "$target"; then
+            continue
+        fi
+        if [[ -f $target ]]; then
+            backup[idx]=$(mktemp -- "${target}.previous.XXXXXXXX")
+            cp --preserve=mode,ownership -- "$target" "${backup[idx]}"
+        fi
+        chmod "${modes[idx]}" -- "${temporary[idx]}"
+        changed+=("$idx")
+        mv -fT -- "${temporary[idx]}" "$target"
+    done
+    if (( ${#changed[@]} > 0 )); then
+        reload_touched=1
+        systemctl daemon-reload || fail '无法重新加载 FRPC unit。'
+    fi
+    if [[ $enabled != enabled ]]; then
+        enable_touched=1
+        systemctl enable "$service" || fail '无法持久启用 FRPC 服务。'
+    fi
+    if (( ! active || ${#changed[@]} > 0 )); then
+        service_touched=1
+        systemctl restart "$service" || fail '无法启动 FRPC 服务。'
+    fi
+    printf '%s\n' '已安装并启用 KM3 公司 FRPC。隧道连通性需从公司侧验证。'
+)
+
+check_frpc() {
+    local configuration
+    configuration=$(render_config "$state")
+    [[ -r $ca_file ]] || fail '设备系统 CA 证书包不可读。'
+    has_mode "$binary" 755 && has_digest "$binary" || fail 'FRPC 文件权限或摘要不符。'
+    has_mode "$config" 600 && cmp -s -- "$config" <(builtin printf '%s\n' "$configuration") ||
+        fail 'FRPC 配置权限不符或与登记状态不一致。'
+    has_mode "$unit" 644 && cmp -s -- "$unit" <(render_unit) || fail 'FRPC unit 文件不符。'
+    verify_config "$binary" "$config"
+    [[ $(systemctl is-enabled "$service") == enabled &&
+       $(systemctl show --property=FragmentPath --value "$service") == "$unit" &&
+       $(systemctl show --property=NeedDaemonReload --value "$service") == no ]] &&
+        systemctl is-active --quiet "$service" ||
+        fail 'FRPC 未持久启用或本地进程未运行。'
+    printf '%s\n' 'FRPC 本地配置与进程核验通过。隧道连通性需从公司侧验证。'
+}
+
+main() {
+    if [[ ${1:-} == --help || $# == 0 ]]; then
+        printf '%s\n' '用法：km3-company-frpc {install|check} [--state 绝对路径]'
+        return
+    fi
+    local action=$1
+    shift
+    if (( $# != 0 )); then
+        [[ $# == 2 && $1 == --state && $2 == /* ]] || fail '请通过 --state 指定登记状态的绝对路径。'
+        state=$2
+    fi
+    [[ $EUID == 0 ]] || fail '请以 root 运行。'
+    case "$action" in
+        install) install_frpc ;;
+        check) check_frpc ;;
+        *) fail '命令应为 install 或 check。' ;;
+    esac
+}
+
+if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
+    main "$@"
+fi

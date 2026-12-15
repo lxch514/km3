@@ -1,0 +1,16 @@
+[Unit]
+Description=KM3 公司专网手动恢复
+After=network.target
+RequiresMountsFor=/data/km3-preview
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+ExecStart=/data/km3-preview/bin/km3-remote --serve-recovery
+KillMode=mixed
+TimeoutStopSec=50s
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

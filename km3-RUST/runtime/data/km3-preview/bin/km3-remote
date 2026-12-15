@@ -1,0 +1,896 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+root=/data/km3-preview
+program=$root/bin/km3
+company_version=0.9.3
+company_sha=8f38ffb9ac3fafba5c23927050b5bf0512c50fe7af00328e234ae9f7886e153b
+company_program=$root/bin/km3-company/$company_version/km3
+field_diagnostics_sha=8f38ffb9ac3fafba5c23927050b5bf0512c50fe7af00328e234ae9f7886e153b
+# 保留旧发布路径与摘要，以核对升级前运行的公司进程。
+previous_092_program=$root/bin/km3-company/0.9.2/km3
+previous_092_sha=0419c0fbe345efc9bc0788caa2b2d7084232846d8785bec1b861f2bd45edd8d9
+previous_091_program=$root/bin/km3-company/0.9.1/km3
+previous_091_sha=114826faf55b10bbc6d5d87068f97bce7d9b5279452a994e5ce07dcf66aefdcd
+previous_090_program=$root/bin/km3-company/0.9.0/km3
+previous_090_sha=7dca6ecc4975e85356d475562af3a690778df6401d769572709bec79ba9b7c34
+previous_070_program=$root/bin/km3-company/0.7.0/km3
+previous_070_sha=7e6eb888783f11f1d44c6c60cbaa1af012f6139806e7621af1d68fed46ad6fba
+previous_063_program=$root/bin/km3-company/0.6.3/km3
+previous_063_sha=cb7712695db07af1ce6950e78e749d5115132f8866465f9716779f254f55431e
+previous_062_program=$root/bin/km3-company/0.6.2/km3
+previous_062_sha=e6372e6fd88bb827136fdc8d0a7f9cf2ae1b2d493087d8c2893d15101194cc3e
+previous_061_program=$root/bin/km3-company/0.6.1/km3
+previous_061_sha=3d510acde9ac45dc9e86d60d21166fa728db49be1e3f7c21c67bce1a0c7fb82a
+previous_060_program=$root/bin/km3-company/0.6.0/km3
+previous_060_sha=5b9b3a9e1929b82fe31ed5cc30cf098ce630e11b35ed344824b95c43151efc4e
+previous_054_program=$root/bin/km3-company/0.5.4/km3
+previous_054_sha=7125c7b7c6961943584a76a0e3b94cbc9a0392b849d15f165e630279e399b084
+previous_053_program=$root/bin/km3-company/0.5.3/km3
+previous_053_sha=f1aaf7fde14de976b53a3c66f000801b935eb4d57977f2298a411f0795d110ec
+previous_052_program=$root/bin/km3-company/0.5.2/km3
+previous_052_sha=da5caad56b542d3450841515a2e6c44b8615315997435488f3179d271a9a244b
+previous_051_program=$root/bin/km3-company/0.5.1/km3
+previous_051_sha=8de785b2c70ed3e88839527c29b2881ee945280f98388fce5a72c89ef4ac8c78
+previous_050_program=$root/bin/km3-company/0.5.0/km3
+previous_050_sha=bc51c31d0d3078b67486df93c2a28d476753aeaa24e0d07e28c22e3da4a4ee26
+previous_040_program=$root/bin/km3-company/0.4.0/km3
+previous_040_sha=ba110951917f7aefd86d5600f25b5064f3a41898f7eeae9d2652b948560bcca9
+previous_034_program=$root/bin/km3-company/0.3.4/km3
+previous_034_sha=1ca122abd0b1edb081d1d1c0c8c6ff505e434763cf8ae18174ec438bc8ff1401
+previous_033_program=$root/bin/km3-company/0.3.3/km3
+previous_033_sha=9a322bcc6aba1438ed25e6c7453bcdef588d621fd1c8a150e054c66b69978eaa
+previous_release_program=$root/bin/km3-company/0.3.2/km3
+previous_release_sha=d9006fcd16ba5b0c2a0b864d00177b330ed12dae21a20bb5b5e03cbd3bb7ae68
+previous_stable_program=$root/bin/km3-company/0.3.1/km3
+previous_stable_sha=8f19abc21f09a5bbdd960d3fa79478ae849db713e0accd4d91f899b0a55fac33
+stable_company_program=$root/bin/km3-company/0.3.0/km3
+stable_company_sha=c24a0e1931e4d10cb18358c27ad6676d5c17823921047cc9e3e3f1d04141ffc4
+candidate_company_program=$root/bin/km3-company/0.3.0-rc.6/km3
+candidate_company_sha=b006f0d7583119d38f29997c45392bc80715caeb8aba8a4569a91c8f74d45ec5
+previous_company_program=$root/bin/km3-company/0.2.0-rc.1/km3
+previous_company_sha=69dc4735f11a88930a6548251e742f044e1ed8baf6b2e0ed4a4270569c4f09b7
+deployed_company_program=$root/bin/km3-company/0.2.0-rc.2/km3
+deployed_company_sha=d290bdba9e70a1e9bdb211df680b9535ea046541212f73e1438e01b406de21b0
+recent_company_program=$root/bin/km3-company/0.3.0-rc.2/km3
+recent_company_sha=cd8e9a00884f4f26c8d07ed0b093347014f872013d89d281e94eb8308bff8082
+last_company_program=$root/bin/km3-company/0.3.0-rc.3/km3
+last_company_sha=e1ea535906de64e909ab3e4b10b690346e5e5c5c3cbc4ebf1b99545bf049bbe8
+installed_company_program=$root/bin/km3-company/0.3.0-rc.4/km3
+installed_company_sha=85adf5a910341dbcee5157ce55b288b2dac3aefa5d1ad97664108929a8a6880b
+prior_company_program=$root/bin/km3-company/0.3.0-rc.5/km3
+prior_company_sha=5191a96458c902327f543b218a7fd14859c0352fe4648f779fa983e570a9391c
+company_config=/etc/km3/company-device/fleet-enrollment.json
+operator=$root/bin/km3-remote
+key=$root/private/remote.key
+logs=$root/logs
+company_control_log=$logs/company-control-current
+legacy_company_control_log=/run/km3-preview-company-control.log
+unit=km3-preview-remote-monitor.service
+description='KM3 preview remote gateway'
+legacy_description='KM3 047 G30 遥控监看'
+
+usage() {
+    cat <<'HELP'
+用法  km3-remote monitor [--debug|--local|--test-mode] | control [--test-mode] | status | logs [--follow] | recover | confirm-stopped <会话日志>
+  monitor              启动或恢复只读监看
+  monitor --debug      只读详细日志，5 分钟后结束
+  monitor --local      使用原板端程序恢复只读监看
+  monitor --test-mode  启动只读监看并记录实机保护检查
+  control              允许实机接管，仍须在 G30 中立并手动启用控制
+  control --test-mode  在同一实机接管流程中记录保护检查
+  status               查看当前模式、进程和最近会话日志
+  logs [--follow]      查看最近会话日志，或持续追踪
+  recover              核对异常会话，现场确认后恢复实机待接管
+  confirm-stopped      仅在现场已核实并固定执行器、网关已退出控制后，确认指定异常会话
+HELP
+}
+
+fail() {
+    printf '%s\n' "$*" >&2
+    exit 1
+}
+
+session_log() {
+    [[ $1 == "$logs/${1##*/}" && ${1##*/} =~ ^remote-[A-Za-z0-9_.-]+\.log$ &&
+        -f $1 && ! -L $1 && -O $1 ]]
+}
+
+recent_log() {
+    local path
+    [[ -L $logs/current ]] || return 1
+    path=$(readlink -- "$logs/current") || return 1
+    session_log "$path" || return 1
+    printf '%s\n' "$path"
+}
+
+company_binary_matches() {
+    [[ $2 =~ ^[0-9a-f]{64}$ && -f $1 && ! -L $1 && -x $1 && $(sha256sum < "$1") == "$2  -" ]]
+}
+
+company_supports_test_mode() {
+    [[ $1 == "$company_program" && $field_diagnostics_sha =~ ^[0-9a-f]{64}$ && $company_sha == "$field_diagnostics_sha" ]]
+}
+
+ensure_read_only=false
+local_monitor=false
+test_suffix=''
+case ${1:-} in
+    ''|-h|--help) usage; exit 0 ;;
+    monitor)
+        mode=monitor
+        case "$#:${2:-}" in
+            1:) ;;
+            2:--debug) mode=monitor-debug ;;
+            2:--local) local_monitor=true ;;
+            2:--test-mode) test_suffix=-test ;;
+            2:--ensure-read-only) ensure_read_only=true ;;
+            *) usage >&2; exit 2 ;;
+        esac
+        ;;
+    control)
+        mode=control
+        case "$#:${2:-}" in
+            1:) ;;
+            2:--test-mode) test_suffix=-test ;;
+            *) usage >&2; exit 2 ;;
+        esac
+        ;;
+    status)
+        [[ $# == 1 ]] || { usage >&2; exit 2; }
+        mode=$1
+        ;;
+    recover)
+        case "$#:${2:-}" in
+            1:)
+                [[ -t 0 && -t 2 ]] || fail '请通过 ssh -t 进入交互终端执行恢复。'
+                report=$("$0" recover --status)
+                case "$report" in
+                    healthy) printf '%s\n' '实机网关正在运行，本次未切换。'; exit 0 ;;
+                    'confirm '*) read -r _ recovery_id _ <<< "$report" ;;
+                    *) fail '当前没有可核验的恢复目标，请查看网关状态与会话日志。' ;;
+                esac
+                printf '%s' '仅在现场已核实设备停稳并固定执行器后，输入「恢复」确认：' >&2
+                read -r confirmation
+                [[ $confirmation == 恢复 ]] || fail '未收到现场恢复确认，已取消。'
+                [[ $("$0" recover --confirm "$recovery_id") == recovered ]] ||
+                    fail '未能恢复，请重新检查当前会话。'
+                printf '%s\n' '已恢复实机待接管。请在 G30 查看停控状态，按正常流程手动启控。'
+                exit 0
+                ;;
+            2:--status) mode=recover-status ;;
+            3:--confirm)
+                [[ $3 =~ ^[0-9a-f]{32}$ ]] || fail '恢复编号无效。'
+                mode=recover-confirm
+                ;;
+            *) usage >&2; exit 2 ;;
+        esac
+        ;;
+    --serve-recovery)
+        [[ $# == 1 ]] || { usage >&2; exit 2; }
+        company_binary_matches "$company_program" "$company_sha" || fail '公司恢复程序摘要不符。'
+        exec "$company_program" recovery
+        ;;
+    --start-company-live)
+        [[ $# == 1 ]] || { usage >&2; exit 2; }
+        mode=live-ready
+        ;;
+    --retire-company)
+        [[ $# == 1 ]] || { usage >&2; exit 2; }
+        mode=retire
+        ;;
+    --verify-install-stop)
+        [[ $# == 1 ]] || { usage >&2; exit 2; }
+        mode=verify-install-stop
+        ;;
+    confirm-stopped)
+        [[ $# == 2 ]] || { usage >&2; exit 2; }
+        mode=confirm-stopped
+        ;;
+    --verify-legacy-release)
+        [[ $# == 2 && -f $2 && ! -L $2 ]] || exit 1
+        digest=$(sha256sum < "$2")
+        case "${digest%% *}" in
+            "$previous_092_sha"|"$previous_091_sha"|"$previous_090_sha"|"$previous_070_sha"|"$previous_063_sha"|"$previous_062_sha"|"$previous_061_sha"|"$previous_060_sha"|"$previous_054_sha"|"$previous_053_sha"|"$previous_052_sha"|"$previous_051_sha"|"$previous_050_sha"|"$previous_040_sha"|"$previous_034_sha"|"$previous_033_sha"|"$previous_release_sha"|"$previous_stable_sha"|"$stable_company_sha"|"$candidate_company_sha"|"$previous_company_sha"|"$deployed_company_sha"|"$recent_company_sha"|\
+            "$last_company_sha"|"$installed_company_sha"|"$prior_company_sha") exit 0 ;;
+            *) exit 1 ;;
+        esac
+        ;;
+    logs)
+        [[ $# == 1 || ( $# == 2 && $2 == --follow ) ]] || { usage >&2; exit 2; }
+        log=$(recent_log) || fail '暂无板端会话日志。'
+        if [[ $# == 2 ]]; then exec tail -n 80 -f -- "$log"; fi
+        exec cat -- "$log"
+        ;;
+    --record-result)
+        # systemd 在主进程退出后记录，供启动器确认 SIGTERM 收尾是否成功。
+        printf 'gateway_result=%s exit_code=%s exit_status=%s\n' \
+            "${SERVICE_RESULT:-unknown}" "${EXIT_CODE:-unknown}" "${EXIT_STATUS:-unknown}"
+        exit 0
+        ;;
+    --record-launch)
+        printf '%s\n' 'gateway_launch_attempted=yes'
+        exit 0
+        ;;
+    *) usage >&2; exit 2 ;;
+esac
+
+[[ $mode == status || ( -d $root && ! -L $root && ! -L $logs ) ]] ||
+    fail '预览目录或日志路径不可用。'
+if [[ $mode != status ]]; then
+    mkdir -p -- "$logs"
+    exec 9>"$root/bin/.remote.lock"
+    if [[ $mode == recover-* ]]; then
+        flock -x -w 5 9 || fail '另一个遥控模式切换尚未结束。'
+    else
+        flock -x 9
+    fi
+fi
+
+unit_state() {
+    local properties property value
+    load=''
+    active=''
+    transient=''
+    current_description=''
+    pid=''
+    result=''
+    control_pid=''
+    control_group=unknown
+    stdout=''
+    fragment=''
+    job=unknown
+    properties=$(systemctl show --all "$unit" -p LoadState -p ActiveState -p Transient \
+        -p Description -p MainPID -p ControlPID -p ControlGroup -p StandardOutput -p FragmentPath -p Job -p Result) ||
+        [[ $properties == *'LoadState=not-found'* ]] || return 1
+    while IFS='=' read -r property value; do
+        case $property in
+            LoadState) load=$value ;;
+            ActiveState) active=$value ;;
+            Transient) transient=$value ;;
+            Description) current_description=$value ;;
+            MainPID) pid=$value ;;
+            ControlPID) control_pid=$value ;;
+            ControlGroup) control_group=$value ;;
+            StandardOutput) stdout=$value ;;
+            FragmentPath) fragment=$value ;;
+            Job) job=$value ;;
+            Result) result=$value ;;
+        esac
+    done <<< "$properties"
+}
+
+gateway_mode() {
+    local exe gateway argc digest
+    local -a argv=()
+    current_test_suffix=''
+    [[ $transient == yes && $pid =~ ^[1-9][0-9]*$ ]] || return 1
+    exe=$(readlink -- "/proc/$pid/exe") || return 1
+    mapfile -d '' -t argv < "/proc/$pid/cmdline" || return 1
+    gateway=${argv[0]:-}
+    [[ ( $exe == "$gateway" || $exe == "$gateway (deleted)" ) && ${argv[1]:-} == remote &&
+        ${argv[2]:-} == --interface && ${argv[3]:-} == eth1 &&
+        ${argv[4]:-} == --key-file && ${argv[5]:-} == "$key" ]] || return 1
+    argc=${#argv[@]}
+    case "$gateway" in
+            "$company_program") digest=$company_sha ;;
+            "$previous_092_program") digest=$previous_092_sha ;;
+            "$previous_091_program") digest=$previous_091_sha ;;
+            "$previous_090_program") digest=$previous_090_sha ;;
+            "$previous_070_program") digest=$previous_070_sha ;;
+            "$previous_063_program") digest=$previous_063_sha ;;
+            "$previous_062_program") digest=$previous_062_sha ;;
+            "$previous_061_program") digest=$previous_061_sha ;;
+            "$previous_060_program") digest=$previous_060_sha ;;
+            "$previous_054_program") digest=$previous_054_sha ;;
+            "$previous_053_program") digest=$previous_053_sha ;;
+            "$previous_052_program") digest=$previous_052_sha ;;
+            "$previous_051_program") digest=$previous_051_sha ;;
+            "$previous_050_program") digest=$previous_050_sha ;;
+            "$previous_040_program") digest=$previous_040_sha ;;
+            "$previous_034_program") digest=$previous_034_sha ;;
+            "$previous_033_program") digest=$previous_033_sha ;;
+            "$previous_release_program") digest=$previous_release_sha ;;
+            "$previous_stable_program") digest=$previous_stable_sha ;;
+            "$stable_company_program") digest=$stable_company_sha ;;
+            "$candidate_company_program") digest=$candidate_company_sha ;;
+            "$previous_company_program") digest=$previous_company_sha ;;
+            "$deployed_company_program") digest=$deployed_company_sha ;;
+            "$recent_company_program") digest=$recent_company_sha ;;
+            "$last_company_program") digest=$last_company_sha ;;
+            "$installed_company_program") digest=$installed_company_sha ;;
+            "$prior_company_program") digest=$prior_company_sha ;;
+            *) digest= ;;
+    esac
+    if [[ -n $digest ]]; then
+        [[ $current_description == "$description" && /proc/$pid/exe -ef $gateway &&
+            ${argv[6]:-} == --fleet-config &&
+            ${argv[7]:-} == "$company_config" ]] || return 1
+        company_binary_matches "$gateway" "$digest" || return 1
+        case "$argc:${argv[8]:-}:${argv[9]:-}" in
+            8::) current_mode=monitor ;;
+            9:--debug:) current_mode=monitor-debug ;;
+            9:--test-mode:)
+                [[ $gateway == "$previous_092_program" || $gateway == "$previous_091_program" || $gateway == "$previous_090_program" ]] ||
+                    company_supports_test_mode "$gateway" || return 1
+                current_mode=monitor
+                current_test_suffix=-test
+                ;;
+            9:--enable-motion:|10:--enable-motion:--test-mode)
+                case "$gateway" in
+                    "$company_program"|"$previous_092_program"|"$previous_091_program"|"$previous_090_program"|"$previous_070_program"|"$previous_063_program"|"$previous_062_program"|"$previous_061_program"|"$previous_060_program"|"$previous_054_program"|"$previous_053_program"|"$previous_052_program"|"$previous_051_program"|"$previous_050_program"|\
+                    "$previous_040_program"|"$previous_034_program"|"$previous_033_program"|"$previous_release_program"|"$previous_stable_program"|"$stable_company_program") ;;
+                    *) return 1 ;;
+                esac
+                if (( argc == 10 )); then
+                    [[ $gateway == "$previous_092_program" || $gateway == "$previous_091_program" || $gateway == "$previous_090_program" ]] ||
+                        company_supports_test_mode "$gateway" || return 1
+                    current_test_suffix=-test
+                fi
+                current_mode=live-ready
+                ;;
+            *) return 1 ;;
+        esac
+        source=company
+    elif [[ $gateway != "$program" ]]; then
+        return 1
+    elif [[ $current_description == "$legacy_description" && $argc == 6 ]]; then
+        current_mode=legacy-monitor
+        source=local
+    elif [[ $current_description == "$description" ]]; then
+        case "$argc:${argv[6]:-}" in
+            6:) current_mode=monitor ;;
+            7:--debug) current_mode=monitor-debug ;;
+            7:--enable-motion) current_mode=control ;;
+            *) return 1 ;;
+        esac
+        source=local
+    else
+        return 1
+    fi
+}
+
+unit_state || fail '无法查询遥控网关服务。'
+current_mode=none
+current_test_suffix=''
+source=none
+if [[ $active == active ]]; then gateway_mode || current_mode=unknown; fi
+
+bound_session_log() {
+    local contents path
+    [[ $load == loaded && $transient == yes && $current_description == "$description" &&
+        $fragment == "/run/systemd/transient/$unit" && $stdout == append ]] || return 1
+    contents=$(systemctl cat "$unit") || return 1
+    path=$(sed -n 's/^StandardOutput=append://p' <<< "$contents")
+    session_log "$path" || return 1
+    printf '%s\n' "$path"
+}
+
+idle_unit() {
+    [[ $pid == 0 && $control_pid == 0 && -z $control_group && -z $job ]]
+}
+
+if [[ $mode == status ]]; then
+    printf 'unit=%s state=%s mode=%s pid=%s result=%s source=%s\n' \
+        "$unit" "$active" "$current_mode$current_test_suffix" "$pid" "$result" "$source"
+    if log=$(bound_session_log) || log=$(recent_log); then printf 'log=%s\n' "$log"; fi
+    exit 0
+fi
+
+company_live_log() {
+    session_log "$1" && [[ $1 == "$logs"/remote-*-live-ready-*.log ]] &&
+        grep -qE "^started_utc=[^ ]+ mode=live-ready interface=eth1 version=km3 [0-9.]+ sha256=($company_sha|$previous_092_sha|$previous_091_sha|$previous_090_sha|$previous_070_sha|$previous_063_sha|$previous_062_sha|$previous_061_sha|$previous_060_sha|$previous_054_sha|$previous_053_sha|$previous_052_sha|$previous_051_sha|$previous_050_sha|$previous_040_sha|$previous_034_sha|$previous_033_sha|$previous_release_sha|$previous_stable_sha|$stable_company_sha)\$" "$1"
+}
+
+controlled_log() {
+    company_live_log "$1" ||
+        { session_log "$1" && [[ $1 == "$logs"/remote-*-control-*.log ]] &&
+            grep -qE '^started_utc=[^ ]+ mode=control interface=eth1 version=km3 [^ ]+ sha256=[0-9a-f]{64}$' "$1"; }
+}
+
+clean_exit() {
+    [[ $(grep '^gateway_result=' "$1" | tail -n 1) == 'gateway_result=success exit_code=exited exit_status=0' ]]
+}
+
+valid_gateway_id() {
+    [[ $1 =~ ^[0-9a-f]{32}$ && $1 != 00000000000000000000000000000000 ]]
+}
+
+stop_state_matches() {
+    local evidence=$1 instance=$2 state=$3
+    [[ -f $evidence && ! -L $evidence && -O $evidence &&
+        $(stat -c '%a:%h' -- "$evidence") == 600:1 ]] || return 1
+    valid_gateway_id "$instance" || return 1
+    cmp -s -- "$evidence" <(printf 'gateway_stop_state=%s:%s\n' "$instance" "$state")
+}
+
+durable_stop() {
+    local instance
+    instance=$(sed -n 's/^gateway_instance=//p' -- "$1")
+    stop_state_matches "$1.stop-state" "$instance" idle || stop_state_matches "$1.stop-state" "$instance" released
+}
+
+verified_stop_evidence() {
+    if [[ -e $1.stop-state || -L $1.stop-state ]]; then
+        durable_stop "$1"
+    else
+        clean_exit "$1" || grep -Fxq 'gateway_not_started=yes' "$1"
+    fi
+}
+
+read -r boot_id < /proc/sys/kernel/random/boot_id
+
+operator_confirmed() {
+    grep -Fxq "gateway_operator_confirmed_stopped=$boot_id" "$1"
+}
+
+stop_log=''
+bound_live=''
+migration_logs=()
+if [[ $current_mode == live-ready || $current_mode == control ]]; then
+    bound_live=$(bound_session_log) && controlled_log "$bound_live" ||
+        fail '无法从当前服务核验实机控制会话日志。'
+elif [[ $active == failed ]] && log=$(bound_session_log) && controlled_log "$log"; then
+    bound_live=$log
+fi
+if [[ -L $company_control_log ]]; then
+    stop_log=$(readlink -- "$company_control_log")
+    controlled_log "$stop_log" || fail "无法核验实机控制会话日志 $stop_log。"
+    [[ -z $bound_live || $bound_live == "$stop_log" ]] || fail '实际控制服务日志与已绑定会话不一致。'
+elif [[ -e $company_control_log ]]; then
+    fail '实机控制会话指针类型不符。'
+elif [[ -n $bound_live ]]; then
+    stop_log=$bound_live
+elif [[ -L $legacy_company_control_log ]]; then
+    stop_log=$(readlink -- "$legacy_company_control_log")
+    company_live_log "$stop_log" || fail "无法核验上一版公司控制会话日志 $stop_log。"
+elif log=$(recent_log) && controlled_log "$log"; then
+    stop_log=$log
+else
+    # 上一版的 /run 指针可能已随重启丢失，且最近日志可能是监看。
+    for log in "$logs"/remote-*-live-ready-*.log "$logs"/remote-*-control-*.log; do
+        controlled_log "$log" || continue
+        verified_stop_evidence "$log" && continue
+        confirmations=$(grep -Ex 'gateway_operator_confirmed_stopped=[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}' "$log" || true)
+        if grep -vFxq -e "gateway_operator_confirmed_stopped=$boot_id" -e '' <<< "$confirmations"; then
+            continue
+        fi
+        migration_logs+=("$log")
+    done
+    if (( ${#migration_logs[@]} == 1 )); then
+        stop_log=${migration_logs[0]}
+        migration_logs=()
+    elif (( ${#migration_logs[@]} > 1 )); then
+        # 部分确认后可能再次断电，不能把剩下的一条旧日志当成谱系来源。
+        for log in "${migration_logs[@]}"; do
+            if ! grep -Fxq 'gateway_lineage_unbound=yes' "$log"; then
+                printf '%s\n' 'gateway_lineage_unbound=yes' >> "$log"
+                sync -d -- "$log"
+            fi
+        done
+    fi
+fi
+if [[ -n $stop_log && ! -L $company_control_log ]]; then
+    ln -sfnT -- "$stop_log" "$company_control_log"
+    sync -- "$logs"
+fi
+
+verified_stop() {
+    verified_stop_evidence "$1" || operator_confirmed "$1"
+}
+
+migration_pending() {
+    local path
+    for path in "${migration_logs[@]}"; do
+        if ! operator_confirmed "$path"; then printf '%s\n' "$path"; fi
+    done
+}
+
+require_stop() {
+    local unresolved
+    if [[ -n $stop_log ]] && ! verified_stop "$stop_log"; then
+        fail "实机控制会话停控未确认。现场核实并固定执行器后，运行 km3-remote confirm-stopped '$stop_log'。"
+    fi
+    unresolved=$(migration_pending)
+    [[ -z $unresolved ]] ||
+        fail "实机控制会话停控未确认。现场核实并固定执行器后，逐一执行 km3-remote confirm-stopped 并指定下列日志路径。"$'\n'"$unresolved"
+}
+
+require_diagnostic_stop() {
+    [[ ! -e $stop_log.stop-state.fault && ! -L $stop_log.stop-state.fault ]] ||
+        fail '当前实机网关已有锁控凭证，请先按恢复流程处理。'
+    durable_stop "$stop_log" || fail '切换现场保护诊断前，请先在 G30 停控并确认实机已停稳。'
+}
+
+target=$program
+options=()
+if [[ $mode != retire && $mode != confirm-stopped && $mode != verify-install-stop ]] && ! $local_monitor && [[ -e $company_config || -L $company_config ]]; then
+    [[ -r $company_config ]] || fail '公司登记配置不可用。'
+    company_binary_matches "$company_program" "$company_sha" || fail '公司网关制品摘要不符。'
+    target=$company_program
+    options+=(--fleet-config "$company_config")
+    if [[ $mode == control ]]; then mode=live-ready; fi
+elif $ensure_read_only || [[ $mode == live-ready || $mode == recover-* ]]; then
+    fail '公司网关程序或登记配置不可用。'
+fi
+if [[ -n $test_suffix ]]; then
+    company_supports_test_mode "$target" || fail '当前公司网关制品未获准开启现场保护诊断。'
+fi
+
+check_port_owners() {
+    local owner=$1 listeners line
+    listeners=$(ss -H -lntup '( sport = :45830 or sport = :45831 )') || fail '无法检查遥控网关端口。'
+    [[ -z $listeners ]] && return
+    while IFS= read -r line; do
+        [[ -n $owner && $line =~ pid=([0-9]+), ]] || fail '遥控端口已有未核实的进程使用。'
+        while [[ $line =~ pid=([0-9]+), ]]; do
+            [[ ${BASH_REMATCH[1]} == "$owner" ]] || fail '遥控端口已有未核实的进程使用。'
+            line=${line#*"${BASH_REMATCH[0]}"}
+        done
+    done <<< "$listeners"
+}
+
+if [[ $mode == verify-install-stop ]]; then
+    require_stop
+    case $active:$current_mode$current_test_suffix in
+        active:monitor|active:legacy-monitor) check_port_owners "$pid" ;;
+        inactive:none)
+            [[ $load == not-found && ( -z $result || $result == success ) ]] && idle_unit ||
+                fail '无法确认原网关已退出。'
+            check_port_owners ''
+            ;;
+        *) fail '请先恢复经核实的只读监看。' ;;
+    esac
+    exit
+fi
+
+idle_failed_control() {
+    [[ -n $stop_log && $bound_live == "$stop_log" ]] && idle_unit
+}
+
+idle_failed_monitor() {
+    local path
+    idle_unit && path=$(bound_session_log) && [[ $path == "$logs"/remote-*-monitor-*.log ]] &&
+        grep -qE '^started_utc=[^ ]+ mode=monitor interface=eth1 version=km3 [0-9.]+ sha256=[0-9a-f]{64}$' "$path"
+}
+
+record_operator_stop() {
+    printf 'gateway_operator_confirmed_stopped=%s\n' "$boot_id" >> "$stop_log"
+    sync -d -- "$stop_log"
+}
+
+active_fault() {
+    local instance lineage
+    [[ $bound_live == "$stop_log" && $(sed -n 's/^boot_id=//p' -- "$stop_log") == "$boot_id" ]] || return 1
+    instance=$(sed -n 's/^gateway_instance=//p' -- "$stop_log")
+    lineage=$(sed -n 's/^gateway_lineage=//p' -- "$stop_log")
+    valid_gateway_id "$lineage" && stop_state_matches "$stop_log.stop-state.fault" "$instance" fault &&
+        grep -zFxq "KM3_GATEWAY_INSTANCE=$instance" "/proc/$pid/environ" &&
+        grep -zFxq "KM3_GATEWAY_LINEAGE=$lineage" "/proc/$pid/environ" &&
+        grep -zFxq "KM3_GATEWAY_STOP_STATE=$stop_log.stop-state" "/proc/$pid/environ"
+}
+
+recovery_status() {
+    local instance
+    if [[ -n $(migration_pending) ]]; then
+        fail '存在多条待核实的旧控制记录，请通过 SSH 按日志逐一确认停控。'
+    fi
+    [[ -n $stop_log ]] || fail '没有已绑定的原实机控制会话。'
+    case $active:$current_mode in
+        active:live-ready|active:control)
+            [[ $result == success && $control_pid == 0 && -z $job ]] &&
+                (check_port_owners "$pid") || fail '网关状态正在切换，或专网端口被其他进程占用。'
+            # pending 也用于正常接管，只有当前 Rust 实例写出的锁控凭证允许重启。
+            if ! active_fault; then
+                [[ ! -e $stop_log.stop-state.fault && ! -L $stop_log.stop-state.fault ]] ||
+                    fail '运行中网关的锁控凭证无法核验，已保留现有进程。'
+                if [[ -e $stop_log.stop-state || -L $stop_log.stop-state ]]; then
+                    instance=$(sed -n 's/^gateway_instance=//p' -- "$stop_log")
+                    durable_stop "$stop_log" || stop_state_matches "$stop_log.stop-state" "$instance" pending ||
+                        fail '运行中网关的停控凭证无法核验，已保留现有进程。'
+                fi
+                grep -Fq '开始监听 H30/G30 控制与监看' "$stop_log" ||
+                    fail '原网关尚未报告专网监听就绪，请稍后重试。'
+                printf '%s\n' healthy
+                return
+            fi
+            if [[ $mode == recover-status ]]; then printf '%s\n' '当前实机网关因控制故障已锁控。' >&2; fi
+            ;;
+        active:monitor|active:legacy-monitor)
+            [[ $result == success && $control_pid == 0 && -z $job ]] &&
+                (check_port_owners "$pid") || fail '网关状态正在切换，或专网端口被其他进程占用。'
+            if [[ $current_mode == monitor ]]; then bound_session_log >/dev/null || fail '无法核验当前只读监看会话。'; fi
+            if [[ $mode == recover-status ]]; then printf '%s\n' '当前只运行监看，原实机控制会话已退出。' >&2; fi
+            ;;
+        inactive:none)
+            [[ $load == not-found ]] && idle_unit && (check_port_owners '') ||
+                fail '无法确认原网关已退出，或专网端口仍被占用。'
+            if [[ $mode == recover-status ]]; then printf '%s\n' '原实机网关已退出。' >&2; fi
+            ;;
+        failed:none)
+            { idle_failed_control || idle_failed_monitor; } && (check_port_owners '') ||
+                fail '无法核验异常网关及其退出状态。'
+            if [[ $mode == recover-status ]]; then printf '%s\n' '已核验网关异常退出。' >&2; fi
+            ;;
+        *) fail '当前网关为诊断、未知或切换状态，已保留现有进程。' ;;
+    esac
+    printf '%s\n' confirm
+}
+
+recovery_id_for() {
+    local digest
+    digest=$(printf '%s\0' "$boot_id" "$stop_log" "$recovery_inode" "$recovery_instance" "$recovery_lineage" "$1" | sha256sum)
+    printf '%.32s\n' "$digest"
+}
+
+recovering=false
+if [[ $mode == recover-* ]]; then
+    report=$(recovery_status) || report=unavailable
+    if [[ $report == confirm ]]; then
+        recovery_instance=$(sed -n 's/^gateway_instance=//p' -- "$stop_log")
+        recovery_lineage=$(sed -n 's/^gateway_lineage=//p' -- "$stop_log")
+        if ! valid_gateway_id "$recovery_instance" || ! valid_gateway_id "$recovery_lineage" ||
+            grep -Fxq 'gateway_lineage_unbound=yes' "$stop_log"; then
+            printf '旧会话没有可核验的控制谱系，请通过 SSH 核实现场停控并查看 %s。\n' "$stop_log" >&2
+            report=unavailable
+        fi
+    fi
+    if [[ $report == confirm ]]; then
+        read -r uptime _ < /proc/uptime
+        recovery_window=$((${uptime%.*} / 300))
+        recovery_inode=$(stat -c '%d:%i' -- "$stop_log")
+        recovery_id=$(recovery_id_for "$recovery_window")
+    fi
+    if [[ $mode == recover-status ]]; then
+        if [[ $report == confirm ]]; then
+            printf 'confirm %s %s %s\n' "$recovery_id" "$recovery_instance" "$recovery_lineage"
+            printf '待恢复会话 %s\n' "$stop_log" >&2
+        else
+            printf '%s\n' "$report"
+        fi
+        exit 0
+    fi
+    [[ $report == confirm && ( $3 == "$recovery_id" || $3 == "$(recovery_id_for "$((recovery_window - 1))")" ) ]] ||
+        fail '恢复编号已过期，或当前网关状态不允许恢复。'
+    if [[ $current_mode == live-ready || $current_mode == control ]]; then
+        active_fault || fail '原网关锁控状态已变化，请重新检查。'
+        systemctl stop "$unit" || true
+        unit_state && idle_unit || fail '原网关尚未完全退出，已保留该会话。'
+        case $active:$load in
+            inactive:not-found) ;;
+            failed:loaded) idle_failed_control && [[ $(bound_session_log) == "$stop_log" ]] ||
+                fail '无法核验退出的原网关会话。' ;;
+            *) fail '无法核验原网关已退出。' ;;
+        esac
+        check_port_owners ''
+        current_mode=none
+    fi
+    if [[ $active == failed ]]; then
+        systemctl reset-failed "$unit" || fail '无法清除已退出网关的失败状态。'
+        unit_state && idle_unit && [[ $active == inactive && $load == not-found ]] ||
+            fail '无法核验已清除的网关服务。'
+    fi
+    if ! verified_stop "$stop_log"; then record_operator_stop; fi
+    recovering=true
+    mode=live-ready
+fi
+
+if [[ $mode == confirm-stopped ]]; then
+    if [[ -n $stop_log ]]; then
+        [[ $2 == "$stop_log" ]] && ! verified_stop "$stop_log" ||
+            fail '给定日志与待确认的实机控制会话不符。'
+    else
+        grep -Fxq -- "$2" <<< "$(migration_pending)" || fail '给定日志与待确认的实机控制会话不符。'
+        stop_log=$2
+    fi
+    case $active in
+        active)
+            [[ $current_mode == monitor || $current_mode == legacy-monitor ]] ||
+                fail '请先退出控制或诊断会话，恢复经核实的只读监看。'
+            check_port_owners "$pid"
+            ;;
+        inactive)
+            [[ $load == not-found ]] && idle_unit ||
+                fail '无法确认原网关已退出。'
+            check_port_owners ''
+            ;;
+        failed)
+            idle_failed_control || idle_failed_monitor || fail '无法确认原网关已退出。'
+            check_port_owners ''
+            systemctl reset-failed "$unit" || fail '无法清除已退出网关的失败状态。'
+            ;;
+        *) fail '无法确认原网关已退出。' ;;
+    esac
+    record_operator_stop
+    printf '已记录现场停控确认 %s\n' "$stop_log"
+    exit 0
+fi
+
+if [[ ( $mode == control || $mode == live-ready || $mode == retire ) &&
+        $current_mode != live-ready && $current_mode != control ]]; then
+    # 冷启留下未核实的控制日志时，启动入口仍可提供只读监看。
+    if [[ $1 == --start-company-live && $active == inactive ]] &&
+        { [[ -n $(migration_pending) ]] ||
+          { [[ -n $stop_log ]] && ! verified_stop "$stop_log" &&
+            [[ $(sed -n 's/^boot_id=//p' -- "$stop_log") != "$boot_id" ]]; }; }; then
+        flock -u 9
+        "$0" monitor --ensure-read-only >&2 || true
+    fi
+    require_stop
+fi
+
+switching_live_diagnostics=false
+case $active in
+    active)
+        [[ $current_mode != unknown ]] || fail '占用服务身份未核实，请先检查服务。'
+        if $ensure_read_only; then
+            [[ $current_mode$current_test_suffix == monitor || $current_mode == legacy-monitor ]] ||
+                fail '当前会话正在控制或诊断，完成操作后再安装公司服务。'
+            check_port_owners "$pid"
+        fi
+        if [[ $current_mode$current_test_suffix == "$mode$test_suffix" && /proc/$pid/exe -ef $target ]]; then
+            printf 'mode=%s pid=%s\n' "$mode$test_suffix" "$pid"
+            exit 0
+        fi
+        if [[ ${1:-} == --start-company-live && $current_mode$current_test_suffix != monitor && $current_mode != legacy-monitor ]]; then
+            fail '当前正在控制或诊断，请先停控并恢复只读监看。'
+        fi
+        if [[ $mode == retire ]]; then
+            [[ $current_mode$current_test_suffix == monitor || $current_mode == legacy-monitor ]] ||
+                fail '请先停控并切换为公司只读监看。'
+            if [[ $source == local ]]; then exit 0; fi
+        fi
+        if [[ ( $current_mode == live-ready || $current_mode == control ) &&
+            $current_test_suffix != "$test_suffix" && ( $mode == live-ready || -n $test_suffix ) ]]; then
+            require_diagnostic_stop
+            switching_live_diagnostics=true
+        fi
+        ;;
+    inactive)
+        [[ $load == not-found && ( -z $result || $result == success ) ]] && idle_unit ||
+            fail "服务仍存在或异常退出（$load/$result），请先检查日志。"
+        ;;
+    failed)
+        # 详细监看的正常到期由 systemd 记为 timeout，仍须核对应用正常退出。
+        previous_log=$(bound_session_log) || fail '无法核验异常网关的实际会话日志。'
+        if [[ $mode == monitor || $mode == monitor-debug ]] && idle_failed_control; then
+            check_port_owners ''
+            printf '实机控制会话异常退出，保留日志 %s；恢复只读监看。\n' "$stop_log" >&2
+        elif $ensure_read_only; then
+            fail '网关先前异常退出，请检查日志并恢复只读监看后重试。'
+        elif [[ $transient == yes && $current_description == "$description" &&
+            $result == timeout && $previous_log == "$logs"/remote-*-monitor-debug-*.log ]] &&
+            grep -qx 'gateway_result=timeout exit_code=exited exit_status=0' "$previous_log"; then
+            :
+        else
+            fail "网关异常退出（$result），请先检查 $previous_log。"
+        fi
+        systemctl reset-failed "$unit" || fail '无法清理已退出网关的失败状态。'
+        ;;
+    *) fail "网关状态为 $active（$result），请先检查日志。" ;;
+esac
+
+if [[ $mode == live-ready || $mode == control || -n $test_suffix ]]; then
+    if [[ $active == active ]]; then check_port_owners "$pid"; else check_port_owners ''; fi
+    if [[ $mode == live-ready ]]; then
+        [[ -n $(ip -4 -o addr show dev eth1 scope global) ]] || fail '专网 eth1 尚无 IPv4 地址，等待重新启动。'
+    fi
+elif $ensure_read_only && [[ $active != active ]]; then
+    check_port_owners ''
+fi
+if [[ $mode != retire ]]; then
+    [[ -x $target && -r $key ]] || fail '板端程序或配对密钥文件不可用。'
+    version=$("$target" --version)
+    sha=$(sha256sum < "$target")
+fi
+previous_log=''
+if [[ $active == active ]]; then
+    if [[ $current_mode != legacy-monitor ]]; then
+        previous_log=$(bound_session_log) || fail '无法从当前服务核验网关日志。'
+    fi
+    systemctl stop "$unit" || fail '网关停机失败，请检查该会话日志。'
+    unit_state || fail '无法确认原网关已停止。'
+    [[ $active == inactive && ( -z $result || $result == success ) ]] && idle_unit ||
+        fail "网关停机未确认（$active/$result），请检查该会话日志。"
+    if [[ -n $previous_log ]]; then
+        clean_exit "$previous_log" ||
+            fail '网关清理结果未确认，请检查该会话日志。'
+    fi
+fi
+if [[ $mode == retire ]]; then exit 0; fi
+# 停机期间可能有新的接管请求，以停机后的同一会话凭证为准。
+if $switching_live_diagnostics && [[ $mode == live-ready ]]; then require_diagnostic_stop; fi
+if [[ $mode == live-ready || $mode == control ]]; then require_stop; fi
+if $ensure_read_only || [[ $mode == live-ready || $mode == control || -n $test_suffix ]]; then check_port_owners ''; fi
+
+properties=()
+if [[ $mode == live-ready || $mode == control ]]; then
+    instance=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
+    valid_gateway_id "$instance" || fail '无法生成实机控制会话身份。'
+    lineage=$instance
+    if [[ -n $stop_log ]] && verified_stop "$stop_log" && ! grep -Fxq 'gateway_lineage_unbound=yes' "$stop_log"; then
+        previous_instance=$(sed -n 's/^gateway_instance=//p' -- "$stop_log")
+        previous_lineage=$(sed -n 's/^gateway_lineage=//p' -- "$stop_log")
+        if valid_gateway_id "$previous_instance" && valid_gateway_id "$previous_lineage"; then
+            lineage=$previous_lineage
+        fi
+    fi
+    properties+=("--setenv=KM3_GATEWAY_INSTANCE=$instance" "--setenv=KM3_GATEWAY_LINEAGE=$lineage"
+        "--property=ExecStartPre=$operator --record-launch")
+fi
+
+started=$(date -u +%Y%m%dT%H%M%SZ)
+log=$(mktemp --suffix=.log -- "$logs/remote-$started-$mode-XXXXXXXX")
+printf 'started_utc=%s mode=%s interface=eth1 version=%s sha256=%s\n' \
+    "$started" "$mode" "$version" "${sha%% *}" >> "$log"
+if [[ $mode == live-ready || $mode == control ]]; then
+    properties+=("--setenv=KM3_GATEWAY_STOP_STATE=$log.stop-state")
+    printf 'boot_id=%s\ngateway_instance=%s\ngateway_lineage=%s\n' "$boot_id" "$instance" "$lineage" >> "$log"
+fi
+# 板端用前四行核验控制身份，诊断字段追加在身份之后。
+if [[ -n $test_suffix ]]; then
+    printf '%s\n' 'test_mode=field_diagnostics' >> "$log"
+fi
+if [[ $mode == live-ready || $mode == control ]]; then
+    sync -d -- "$log"
+    ln -sfnT -- "$log" "$company_control_log"
+    sync -- "$logs"
+fi
+
+case $mode in
+    control) options+=(--enable-motion) ;;
+    live-ready) options+=(--enable-motion); properties+=(--collect) ;;
+    monitor-debug) options+=(--debug); properties+=(--property=RuntimeMaxSec=5min) ;;
+esac
+if [[ -n $test_suffix ]]; then options+=(--test-mode); fi
+
+if ! systemd-run --quiet --unit="$unit" --description="$description" \
+    --property=Type=exec --property=KillMode=mixed --property=SendSIGKILL=no \
+    --property="RequiresMountsFor=$root" --property=After=network.target \
+    --property=TimeoutStopSec=30s --property=Restart=no \
+    --property="StandardOutput=append:$log" --property="StandardError=append:$log" \
+    --property="ExecStopPost=$operator --record-result" "${properties[@]}" \
+    -- "$target" remote --interface eth1 --key-file "$key" "${options[@]}"; then
+    # ExecStartPre 先于主程序。确认主程序没有启动后才能撤回新日志绑定。
+    launch_record=0
+    grep -Fxq 'gateway_launch_attempted=yes' "$log" || launch_record=$?
+    if (( launch_record == 1 )) && unit_state && [[ $active == inactive ]] && idle_unit &&
+        { [[ $load == not-found ]] || [[ -n $previous_log && $(bound_session_log) == "$previous_log" ]]; }; then
+        if [[ $mode == live-ready || $mode == control ]]; then
+            printf '%s\n' 'gateway_not_started=yes' >> "$log"
+            sync -d -- "$log"
+            if [[ -n $stop_log ]]; then
+                ln -sfnT -- "$stop_log" "$company_control_log"
+            else
+                rm -- "$company_control_log"
+            fi
+            sync -- "$logs"
+        fi
+    else
+        ln -sfnT -- "$log" "$logs/current"
+    fi
+    fail "网关启动失败，请检查 $log。"
+fi
+ln -sfnT -- "$log" "$logs/current"
+
+for ((attempt = 0; attempt < 50; attempt++)); do
+    unit_state || fail "无法核实网关启动状态，请检查 $log。"
+    [[ $active == active ]] || fail "网关退出（$active/$result），请检查 $log。"
+    if grep -qF '开始监听 H30/G30 控制与监看' "$log"; then
+        if [[ $target == "$company_program" ]]; then
+            [[ /proc/$pid/exe -ef $target ]] && gateway_mode &&
+                [[ $current_mode$current_test_suffix == "$mode$test_suffix" ]] ||
+                fail "公司网关进程身份未确认，请检查 $log。"
+        fi
+        printf 'gateway_pid=%s\n' "$pid" >> "$log"
+        if $recovering; then
+            printf '%s\n' recovered
+        else
+            printf 'mode=%s pid=%s log=%s\n' "$mode$test_suffix" "$pid" "$log"
+        fi
+        exit 0
+    fi
+    sleep 0.1
+done
+fail "网关就绪未确认，请检查 $log。"

@@ -1,0 +1,365 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export LC_ALL=C
+
+server=47.102.210.95
+g30_board_ip=192.168.144.10
+g30_peer_ip=192.168.144.11
+max_offset_ms=1000
+etc_dir=/etc
+run_dir=/run
+backup_dir=/var/backups/km3-company-time
+clients=(ntp.service chrony.service ntpd.service ntpsec.service openntpd.service systemd-timesyncd.service)
+dhcp_units=(ntp-systemd-netif.path ntp-systemd-netif.service)
+
+say() { printf '%s\n' "$*" >&2; }
+fail() { say "$*"; return 1; }
+ctl() { timeout -k 2 35 systemctl "$@"; }
+
+g30_link_ready() {
+    ip -o -4 addr show dev eth1 scope global 2>/dev/null |
+        awk -v addr="$g30_board_ip/24" '$3 == "inet" && $4 == addr {found=1} END {exit !found}'
+}
+
+render_time_config() {
+    local client=$1 g30_relay=$2
+    case "$client" in
+        ntp.service)
+            cat <<NTP
+# KM3 公司校时
+tinker step 0
+driftfile /var/lib/ntp/ntp.drift
+restrict default ignore
+restrict -6 default ignore
+restrict 127.0.0.1 nomodify
+restrict $server nomodify nopeer noquery notrap
+server $server iburst
+NTP
+            if $g30_relay; then
+                printf 'restrict %s nomodify nopeer noquery notrap\n' "$g30_peer_ip"
+            fi
+            ;;
+        chrony.service)
+            cat <<CHRONY
+# KM3 公司校时
+server $server iburst
+driftfile /var/lib/chrony/chrony.drift
+rtcsync
+CHRONY
+            if $g30_relay; then
+                printf 'port 123\nbindaddress %s\nbinddevice eth1\nallow %s/32\n' "$g30_board_ip" "$g30_peer_ip"
+            else
+                printf 'port 0\n'
+            fi
+            ;;
+    esac
+}
+
+choose_client() {
+    local unit state
+    local -a supported=()
+    ctl show --property=SystemState --value >/dev/null
+    if command -v ntpd >/dev/null && command -v ntpq >/dev/null; then
+        supported+=(ntp.service)
+    fi
+    if command -v chronyd >/dev/null && command -v chronyc >/dev/null; then
+        supported+=(chrony.service)
+    fi
+    for state in is-active is-enabled show; do
+        for unit in "${supported[@]}"; do
+            if [[ $state == show ]]; then
+                [[ $(ctl show -p LoadState --value "$unit") == loaded ]] || continue
+            else
+                ctl "$state" --quiet "$unit" || continue
+            fi
+            client=$unit
+            return
+        done
+    done
+    fail '未找到可用的 ntp.service 或 chrony.service。请从公司软件源安装 NTP 客户端。'
+}
+
+install_time() (
+    [[ $EUID -eq 0 ]] || { fail '安装校时配置需要 root 权限。'; return; }
+    local config config_body daemon dropin unit id enabled active file g30_relay=false
+    local -a other_units=() files=()
+    local -A was_active=() was_enabled=() seen=()
+    local changed=false stage='' pending=''
+    local snapshot
+    install -d -m 0700 "$backup_dir"
+    exec 9>"$backup_dir/install.lock"
+    flock -w 10 9
+    choose_client
+    if g30_link_ready; then g30_relay=true; fi
+
+    case "$client" in
+        ntp.service)
+            config=$etc_dir/ntp.conf
+            daemon="$(command -v ntpd) -n -u ntp:ntp -c $config"
+            id ntp >/dev/null
+            ;;
+        chrony.service)
+            config=$etc_dir/chrony/chrony.conf
+            daemon="$(command -v chronyd) -n -F 1 -f $config"
+            ;;
+    esac
+    dropin=$etc_dir/systemd/system/$client.d/95-km3-company-time.conf
+    files=("$config" "$dropin")
+    local ntpdate_defaults=$etc_dir/default/ntpdate
+    local ntpdate_dhcp=$run_dir/ntpdate.dhcp
+    local -a hooks=()
+    for file in "$etc_dir"/dhcp/dhclient-exit-hooks.d/{ntp,ntpdate} "$etc_dir/network/if-up.d/ntpdate"; do
+        if [[ -e $file ]]; then hooks+=("$file"); fi
+    done
+    files+=("${hooks[@]}")
+    if [[ -e $ntpdate_defaults ]]; then files+=("$ntpdate_defaults"); fi
+    if [[ -e $ntpdate_dhcp ]]; then files+=("$ntpdate_dhcp"); fi
+
+    for unit in "${dhcp_units[@]}" "${clients[@]}"; do
+        [[ $(ctl show -p LoadState --value "$unit") == loaded ]] || continue
+        id=$(ctl show -p Id --value "$unit")
+        [[ -n $id && ! ${seen[$id]+x} ]] || continue
+        seen[$id]=1
+        active=$(ctl is-active "$id" || :)
+        enabled=$(ctl is-enabled "$id" || :)
+        was_active[$id]=$active
+        was_enabled[$id]=$enabled
+        if [[ $id != "$client" ]]; then other_units+=("$id"); fi
+    done
+
+    snapshot=$(mktemp -d "$backup_dir/.install.XXXXXX")
+    trap 'recover_install $?' EXIT
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+    for file in "${files[@]}"; do
+        [[ ! -L $file && ( ! -e $file || -f $file ) ]] || { fail "需要检查配置文件 $file"; return; }
+        if [[ -e $file ]]; then
+            mkdir -p -- "$snapshot${file%/*}"
+            cp -a -- "$file" "$snapshot$file"
+        fi
+    done
+    if [[ ! -d $backup_dir/original ]]; then
+        { for id in "$client" "${other_units[@]}"; do
+            printf '%s %s %s\n' "$id" "${was_enabled[$id]}" "${was_active[$id]}"
+        done; } > "$snapshot/services"
+        stage=$(mktemp -d "$backup_dir/.original.XXXXXX")
+        cp -a "$snapshot/." "$stage"
+        mv -T -- "$stage" "$backup_dir/original"
+        stage=''
+    fi
+
+    for unit in "${other_units[@]}"; do
+        case "${was_enabled[$unit]}" in
+            enabled|enabled-runtime)
+                changed=true
+                ctl disable --now "$unit"
+                ;;
+            *)
+                if [[ ${was_active[$unit]} == active ]]; then
+                    changed=true
+                    ctl stop "$unit"
+                fi
+                ;;
+        esac
+    done
+
+    config_body=$(render_time_config "$client" "$g30_relay")
+    write_config "$config" 644 <<< "$config_body"
+    # Direct invocation bypasses the distro ntpd DHCP wrapper and stale /run config.
+    write_config "$dropin" 644 <<UNIT
+[Service]
+Type=simple
+PIDFile=
+ExecStart=
+ExecStart=$daemon
+TimeoutStartSec=15s
+TimeoutStopSec=10s
+UNIT
+    for file in "${hooks[@]}"; do
+        write_config "$file" "$(stat -c '%a' "$file")" <<'HOOK'
+#!/bin/sh
+# KM3 校时由常驻服务负责。
+:
+HOOK
+    done
+    if [[ -e $ntpdate_defaults ]]; then
+        write_config "$ntpdate_defaults" 644 <<NTPDATE
+NTPDATE_USE_NTP_CONF=no
+NTPSERVERS="$server"
+NTPOPTIONS="-q -u"
+NTPDATE
+    fi
+    if [[ -e $ntpdate_dhcp ]]; then
+        changed=true
+        rm -- "$ntpdate_dhcp"
+    fi
+
+    if $changed; then ctl daemon-reload; fi
+    [[ $(ctl show -p ExecStart --value "$client") == *"argv[]=$daemon ;"* ]] || {
+        fail "服务 $client 的启动命令与公司校时配置不符。"
+        return
+    }
+    if [[ ${was_enabled[$client]} != enabled ]]; then
+        changed=true
+        ctl enable "$client"
+    fi
+    if $changed; then
+        ctl restart "$client"
+    else
+        ctl start "$client"
+    fi
+    sleep 1
+    ctl is-active --quiet "$client" || {
+        fail "服务 $client 启动失败，请检查 journalctl -u $client。"
+        return
+    }
+    trap - EXIT INT TERM
+    rm -rf -- "$snapshot"
+    say "已启用 $client，唯一时间源为 $server:123。首次安装前的配置保存在 $backup_dir/original。"
+    if $g30_relay; then
+        say "已配置 G30 专线授时 $g30_board_ip:123，允许 $g30_peer_ip 读取时间。"
+    else
+        say "eth1 未配置 $g30_board_ip/24，仅启用公司上游校时。配置专线后请重跑 install。"
+    fi
+    say '运行 km3-company-time check 60 确认同步状态。'
+)
+
+write_config() {
+    local path=$1 mode=$2
+    mkdir -p -- "${path%/*}"
+    pending=$(mktemp "$path.km3.XXXXXX")
+    cat > "$pending"
+    if ! cmp -s "$pending" "$path"; then
+        chmod "$mode" "$pending"
+        changed=true
+        mv -fT -- "$pending" "$path"
+    else
+        rm -- "$pending"
+    fi
+    pending=''
+}
+
+recover_install() {
+    local status=$1 recovery_failed=false file unit
+    trap - EXIT INT TERM
+    set +e
+    if [[ -n $pending ]]; then rm -f -- "$pending"; fi
+    if [[ -n $stage ]]; then rm -rf -- "$stage"; fi
+    if $changed; then
+        ctl stop "$client" || recovery_failed=true
+        for file in "${files[@]}"; do
+            if [[ -e $snapshot$file ]]; then
+                cp -a --remove-destination "$snapshot$file" "$file" || recovery_failed=true
+            else
+                rm -f -- "$file" || recovery_failed=true
+            fi
+        done
+        ctl daemon-reload || recovery_failed=true
+        for unit in "$client" "${other_units[@]}"; do
+            case "${was_enabled[$unit]}" in
+                enabled) ctl enable "$unit" || recovery_failed=true ;;
+                enabled-runtime)
+                    ctl disable "$unit" || recovery_failed=true
+                    ctl enable --runtime "$unit" || recovery_failed=true
+                    ;;
+                disabled) ctl disable "$unit" || recovery_failed=true ;;
+            esac
+            if [[ ${was_active[$unit]} == active ]]; then
+                ctl start "$unit" || recovery_failed=true
+            fi
+        done
+    fi
+    if $recovery_failed; then
+        say "安装失败，部分设置恢复失败。切换前的副本位于 $snapshot。"
+    else
+        rm -rf -- "$snapshot"
+        say '安装失败，已保留切换前的设置。'
+    fi
+    exit "$status"
+}
+
+check_sample() {
+    local sources tracking offset
+    case "$client" in
+        ntp.service)
+            sources=$(timeout -k 1 3 ntpq -pn 127.0.0.1) || { fail '无法读取 ntpd 源列表。'; return; }
+            tracking=$(timeout -k 1 3 ntpq -n -c rv 127.0.0.1) || { fail '无法读取 ntpd 同步状态。'; return; }
+            if ! awk -v server="$server" 'NR > 2 && NF {
+                count++
+                if ($1 == "*" server && $3 >= 1 && $3 <= 15 && $7 ~ /^[0-7]+$/ && $7 > 0) selected=1
+            } END {exit !(count == 1 && selected)}' <<< "$sources" ||
+                [[ $tracking != *sync_ntp* || $tracking == *leap_alarm* ]]; then
+                fail "ntpd 尚未仅选中公司源或同步未收敛。"$'\n'"$sources"
+                return
+            fi
+            offset=$(awk -F'[, ]+' '{for (i=1; i<=NF; i++) if ($i ~ /^offset=/) {sub(/^offset=/, "", $i); print $i}}' <<< "$tracking")
+            ;;
+        chrony.service)
+            sources=$(timeout -k 1 3 chronyc -n sources -a) || { fail '无法读取 chronyd 源列表。'; return; }
+            tracking=$(timeout -k 1 3 chronyc -n tracking) || { fail '无法读取 chronyd 同步状态。'; return; }
+            if ! awk -v server="$server" 'NR > 2 && NF {
+                count++
+                if ($1 == "^*" && $2 == server && $3 >= 1 && $3 <= 15 && $5 ~ /^[0-7]+$/ && $5 > 0) selected=1
+            } END {exit !(count == 1 && selected)}' <<< "$sources" ||
+                ! awk '/^Leap status/ && /: (Normal|Insert second|Delete second)$/ {ok=1} END {exit !ok}' <<< "$tracking"; then
+                fail "chronyd 尚未仅选中公司源或同步未收敛。"$'\n'"$sources"
+                return
+            fi
+            offset=$(awk '/^System time *:/ && $4 ~ /^[0-9]+([.][0-9]+)?$/ {printf "%.6f", $4 * 1000 * ($6 == "slow" ? -1 : 1)}' <<< "$tracking")
+            ;;
+    esac
+    [[ $offset =~ ^[+-]?[0-9]+([.][0-9]+)?$ ]] || { fail "无法读取 $client 的时钟偏差。"; return; }
+    awk -v offset="$offset" -v limit="$max_offset_ms" 'BEGIN {exit !(offset >= -limit && offset <= limit)}' ||
+        { fail "公司时间源 $server 已选中，时钟偏差 ${offset} ms 超过 ${max_offset_ms} ms。"; return; }
+    printf '已同步至公司时间源 %s:123，偏差 %s ms（%s）。\n' "$server" "$offset" "$client"
+}
+
+diagnose() {
+    say "$1"
+    if command -v ntpdate >/dev/null; then
+        say "正在直接查询公司源 $server:123 的应答和偏差。"
+        timeout -k 1 5 ntpdate -qu "$server" >&2 || say '未获得有效的 NTP 应答。'
+    fi
+    fail "请检查公司源 $server 的 UDP 123 连通性及 journalctl -u $client。"
+}
+
+check_time() {
+    local wait=${1:-0} client unit id deadline start now details
+    [[ $wait =~ ^(0|[1-9][0-9]{0,2})$ && $wait -le 120 ]] ||
+        { fail '等待秒数须为 0 到 120 的整数。'; return; }
+    choose_client
+    ctl is-active --quiet "$client" || {
+        diagnose "$client 未运行。"
+        return
+    }
+    for unit in "${clients[@]}"; do
+        if ctl is-active --quiet "$unit"; then
+            id=$(ctl show -p Id --value "$unit")
+            [[ $id == "$client" ]] || { fail "检测到其他运行中的校时服务 $id。"; return; }
+        fi
+    done
+    read -r start _ < /proc/uptime
+    deadline=$((${start%.*} + wait))
+    until details=$(check_sample 2>&1); do
+        read -r now _ < /proc/uptime
+        if (( ${now%.*} >= deadline )); then
+            diagnose "$details"
+            return
+        fi
+        sleep 2
+    done
+    printf '%s\n' "$details"
+}
+
+main() {
+    case "$#:${1:-}" in
+        1:install) install_time ;;
+        1:check|2:check) check_time "${2:-0}" ;;
+        1:-h|1:--help) printf '用法: %s install | check [等待秒数]\n' "${0##*/}" ;;
+        *) say "用法: ${0##*/} install | check [等待秒数]"; exit 2 ;;
+    esac
+}
+
+if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
+    main "$@"
+fi

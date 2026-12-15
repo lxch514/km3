@@ -1,0 +1,89 @@
+#!/usr/bin/env perl
+use strict;
+use warnings;
+use IO::Select;
+use IO::Socket::IP;
+use IO::Socket::UNIX;
+use POSIX qw(WNOHANG);
+
+sub relay {
+    my ($side, $path, $board, $handset, $loopback, $port, $idle_timeout) = @_;
+    umask 0077;
+    $SIG{PIPE} = 'IGNORE';
+    my %children;
+    $SIG{CHLD} = sub {
+        while ((my $child = waitpid(-1, WNOHANG)) > 0) { delete $children{$child}; }
+    };
+    $SIG{TERM} = sub {
+        kill 'TERM', keys %children;
+        unlink $path if $side eq 'board';
+        exit 0;
+    };
+
+    my $listener;
+    if ($side eq 'board') {
+        unlink $path if -S $path;
+        $listener = IO::Socket::UNIX->new(Type => SOCK_STREAM, Local => $path, Listen => 4)
+            or die "ADB relay Unix listener: $!\n";
+    } else {
+        $listener = IO::Socket::IP->new(LocalAddr => $loopback, LocalPort => $port,
+            Proto => 'tcp', Listen => 4, ReuseAddr => 1) or die "ADB relay namespace listener: $!\n";
+    }
+
+    while (1) {
+        my $incoming = $listener->accept();
+        next if !$incoming && $!{EINTR};
+        die "ADB relay accept: $!\n" unless $incoming;
+        next unless keys(%children) < 4;
+        my $signals = POSIX::SigSet->new(POSIX::SIGCHLD(), POSIX::SIGTERM());
+        POSIX::sigprocmask(POSIX::SIG_BLOCK(), $signals);
+        my $child = fork();
+        if (!defined($child) || $child) {
+            $children{$child} = 1 if $child;
+            POSIX::sigprocmask(POSIX::SIG_UNBLOCK(), $signals);
+            close $incoming;
+            next;
+        }
+        $SIG{TERM} = 'DEFAULT';
+        $SIG{CHLD} = 'DEFAULT';
+        POSIX::sigprocmask(POSIX::SIG_UNBLOCK(), $signals);
+        alarm 110;
+        close $listener;
+        my $outgoing = $side eq 'board'
+            ? IO::Socket::IP->new(LocalAddr => $board, PeerAddr => $handset,
+                PeerPort => $port, Proto => 'tcp', Timeout => 4)
+            : IO::Socket::UNIX->new(Type => SOCK_STREAM, Peer => $path);
+        exit 1 unless $outgoing;
+
+        my $readable = IO::Select->new($incoming, $outgoing);
+        while (my @ready = $readable->can_read($idle_timeout)) {
+            for my $source (@ready) {
+                my $target = $source == $incoming ? $outgoing : $incoming;
+                my $length = sysread($source, my $data, 16384);
+                exit 1 unless defined $length;
+                if ($length == 0) {
+                    $readable->remove($source);
+                    shutdown($target, 1);
+                    next;
+                }
+                my $offset = 0;
+                while ($offset < $length) {
+                    my $written = syswrite($target, $data, $length - $offset, $offset);
+                    exit 1 unless $written;
+                    $offset += $written;
+                }
+            }
+            last unless $readable->count();
+        }
+        exit 0;
+    }
+}
+
+unless (caller) {
+    my ($side, $path) = @ARGV;
+    die "invalid relay arguments\n" unless @ARGV == 2 && $side =~ /\A(?:board|namespace)\z/
+        && $path eq '/var/lib/km3-g30-adb/relay.sock';
+    relay($side, $path, '192.168.144.10', '192.168.144.11', '127.0.0.2', 1234, 35);
+}
+
+1;

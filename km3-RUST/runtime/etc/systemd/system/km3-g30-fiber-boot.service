@@ -1,0 +1,19 @@
+[Unit]
+Description=047 配套 G30 开机光纤恢复
+After=network.target km3-company-device.service
+ConditionPathExists=/etc/km3/g30-fiber-boot.identity
+
+[Service]
+Type=oneshot
+UMask=0077
+StateDirectory=km3-g30-fiber-boot
+StateDirectoryMode=0700
+RuntimeDirectory=km3-g30-fiber-boot
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1/32
+IPAddressAllow=127.0.0.2/32
+IPAddressAllow=192.168.144.11/32
+ExecStart=/usr/local/libexec/km3-g30-fiber-boot
+TimeoutStartSec=100s

@@ -1,0 +1,10 @@
+[Unit]
+Description=定期检查 KM3 IPv4 上联
+
+[Timer]
+OnBootSec=0
+OnUnitInactiveSec=15s
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

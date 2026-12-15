@@ -1,0 +1,10 @@
+[Unit]
+Description=检查 047 配套 G30 的开机代次
+
+[Timer]
+OnBootSec=10s
+OnUnitInactiveSec=15s
+AccuracySec=2s
+
+[Install]
+WantedBy=timers.target

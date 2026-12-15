@@ -1,0 +1,16 @@
+serverAddr = "km3-fleet.robot.klnzz.com"
+serverPort = 31888
+user = "318981704e27b11c"
+loginFailExit = true
+transport.protocol = "wss"
+transport.tls.enable = true
+transport.tls.trustedCaFile = "/etc/ssl/certs/ca-certificates.crt"
+transport.tls.serverName = "km3-fleet.robot.klnzz.com"
+metadatas.device_token = "device_-812LdiwjSc47OVH2ee9YnZbPjnAHPIwR0S9kgjNccE"
+
+[[proxies]]
+name = "ssh-24001"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 22
+remotePort = 24001

@@ -1,0 +1,214 @@
+#!/usr/bin/env bash
+# 由公司板端安装器加载。
+
+legacy_backup=/var/backups/km3-company-0.3.0/legacy
+system_units=/etc/systemd/system
+sys_net=/sys/class/net
+
+legacy_unit_name() {
+    [[ $1 =~ ^[A-Za-z0-9][A-Za-z0-9_:.-]*(@[A-Za-z0-9_:.-]*)?\.(service|socket|timer|path)$ ]] || return 1
+    case $1 in
+        km3-preview*|km3-company*|km3-uplink*|km3-sim*|*frp*|*ntp*|*chrony*|*timesync*|*ssh*|*skydroid*) return 1 ;;
+    esac
+}
+
+is_masked() { [[ -L $1 && $(readlink -- "$1") == /dev/null ]]; }
+
+same_unit_file() {
+    if [[ -L $1 ]]; then
+        [[ -L $2 && $(readlink -- "$1") == "$(readlink -- "$2")" ]]
+    else
+        [[ -f $1 && -f $2 && ! -L $2 && $(stat -c '%u:%g:%a' -- "$1") == "$(stat -c '%u:%g:%a' -- "$2")" ]] &&
+            cmp -s -- "$1" "$2"
+    fi
+}
+
+can_link() {
+    ip -j -details link show dev "$1" | perl -MJSON::PP -e '
+        local $/;
+        my $links = decode_json(<STDIN>);
+        die "CAN 接口不符\n" unless @$links == 1 && $links->[0]{ifname} eq $ARGV[0] &&
+            $links->[0]{linkinfo}{info_kind} eq "can";
+        my $link = $links->[0];
+        my $data = $link->{linkinfo}{info_data};
+        die "需要单独装配 CAN 特殊模式\n" if defined($data->{ctrlmode}) &&
+            (ref($data->{ctrlmode}) ne "ARRAY" || @{$data->{ctrlmode}});
+        my $up = grep { $_ eq "UP" } @{$link->{flags}};
+        my $timing = $data->{bittiming};
+        my $sample = $timing->{sample_point} // $timing->{"sample-point"} // 0;
+        die "CAN 采样点参数无效\n" unless $sample =~ /\A[01](?:\.[0-9]{1,3})?\z/;
+        print join(" ", $up ? "up" : "down", $timing->{bitrate} // 0, sprintf("%.3f", $sample), $data->{restart_ms} // 0), "\n";
+    ' -- "$1"
+}
+
+snapshot_legacy_can() {
+    local names name device state bitrate sample restart contents contents_line snapshot=$legacy_backup/../can-boot
+    names=$(perl -MJSON::PP -e '
+        local $/;
+        my $cfg = decode_json(<STDIN>);
+        for my $name ($cfg->{can0}, $cfg->{can1}) {
+            next unless defined $name;
+            die "CAN 接口需要单独装配\n" unless $name =~ /\Acan[01]\z/;
+            print "$name\n";
+        }
+    ' < "$profile") || fail '无法确定本机的开机 CAN 接口。'
+    contents=''
+    for name in $names; do
+        device=$(realpath -e -- "$sys_net/$name/device") || fail "无法核对 CAN 设备路径 $name"
+        [[ $device =~ ^/sys/devices/platform/[A-Za-z0-9_./:-]+$ ]] || fail "CAN 设备不是本机固定接口 $name"
+        contents_line=$(can_link "$name") || fail "无法读取 CAN 接口 $name"
+        read -r state bitrate sample restart <<< "$contents_line"
+        [[ $state == up && $bitrate =~ ^[1-9][0-9]{0,6}$ && $bitrate -le 1000000 &&
+            $sample =~ ^0\.[0-9]{3}$ && $sample != 0.000 && $restart =~ ^[0-9]{1,5}$ ]] ||
+            fail "无法从已运行的 CAN 接口确认速率和恢复参数 $name"
+        contents+="$name $device $bitrate $sample $restart"$'\n'
+    done
+    if [[ -e $snapshot || -L $snapshot ]]; then
+        has_mode "$snapshot" 600 && cmp -s -- "$snapshot" <(printf '%s' "$contents") || fail '已备份的开机 CAN 配置与现场不符。'
+    else
+        put_file <(printf '%s' "$contents") "$snapshot" 600
+    fi
+}
+
+prepare_legacy_can() {
+    local snapshot=$legacy_backup/../can-boot name device bitrate sample restart state line
+    [[ -e $snapshot || -L $snapshot ]] || return 0
+    has_mode "$snapshot" 600 || fail '开机 CAN 配置的所有者或权限不符。'
+    while read -r name device bitrate sample restart; do
+        [[ $name =~ ^can[01]$ && $device =~ ^/sys/devices/platform/[A-Za-z0-9_./:-]+$ &&
+            $bitrate =~ ^[1-9][0-9]{0,6}$ && $bitrate -le 1000000 &&
+            $sample =~ ^0\.[0-9]{3}$ && $sample != 0.000 && $restart =~ ^[0-9]{1,5}$ &&
+            $(realpath -e -- "$sys_net/$name/device") == "$device" ]] || fail '开机 CAN 接口身份或参数不符。'
+        line=$(can_link "$name") || fail "无法读取 CAN 接口 $name"
+        read -r state _ <<< "$line"
+        if [[ $state == down ]]; then
+            ip link set dev "$name" type can bitrate "$bitrate" sample-point "$sample" restart-ms "$restart"
+            ip link set dev "$name" up
+        fi
+        [[ $(can_link "$name") == "up $bitrate $sample $restart" ]] || fail "CAN 配置读回不符 $name"
+    done < "$snapshot"
+}
+
+mask_legacy() {
+    local program=$1 names name alias deps dependency target temp
+    local -A units=()
+    secure_directory "${legacy_backup%/*}" 700
+    secure_directory "$legacy_backup" 700
+    secure_directory "$legacy_backup/original" 700
+    secure_directory "$legacy_backup/absent" 700
+    names=$("$program" legacy --motor-profile "$profile" units) || fail '无法核对实机配置或识别旧版 KM3 开机单元。'
+    for name in $names; do
+        legacy_unit_name "$name" || fail "旧版候选包含受保护或无效单元 $name"
+        units[$name]=1
+        if [[ $name != *@.* ]]; then
+            names=$(systemctl show -p Names --value "$name") || fail "无法核对旧版单元别名 $name"
+            for alias in $names; do
+                legacy_unit_name "$alias" || fail "旧版候选包含受保护或无效别名 $alias"
+                units[$alias]=1
+            done
+        fi
+    done
+    for target in "$legacy_backup"/{original,absent}/*; do
+        [[ -e $target || -L $target ]] || continue
+        name=${target##*/}
+        legacy_unit_name "$name" || fail "旧版备份包含无效单元 $name"
+        units[$name]=1
+    done
+    for name in "${!units[@]}"; do
+        [[ $name != *@.* ]] || continue
+        deps=$(systemctl show --value -p RequiredBy -p BoundBy -p RequisiteOf "$name") ||
+            fail "无法核对旧版单元的硬依赖 $name"
+        for dependency in $deps; do
+            [[ -v units[$dependency] ]] || fail "旧版单元 $name 被其他单元强依赖 $dependency"
+        done
+    done
+    if [[ -v units[km3-can.service] ]] && ! is_masked "$system_units/km3-can.service"; then
+        snapshot_legacy_can
+    fi
+    # 复用旧 RT、独立程序与相机的实物交接，以及 CAN 链路的受控退出。
+    "$program" legacy --motor-profile "$profile" stop || fail '旧版控制、相机或总线交接失败。'
+    for name in "${!units[@]}"; do
+        target=$system_units/$name
+        if is_masked "$target"; then continue; fi
+        [[ ! -d $target ]] || fail "旧版单元路径不是文件 $target"
+        if [[ ! -e $legacy_backup/absent/$name && ! -e $legacy_backup/original/$name && ! -L $legacy_backup/original/$name ]]; then
+            if [[ -e $target || -L $target ]]; then
+                temp=$(mktemp -- "$legacy_backup/.original.XXXXXXXX")
+                if ! cp -aT -- "$target" "$temp" || ! mv -fT -- "$temp" "$legacy_backup/original/$name"; then
+                    rm -f -- "$temp"
+                    fail "无法备份旧版单元 $name"
+                fi
+            else
+                touch -- "$legacy_backup/absent/$name"
+            fi
+        elif [[ -e $legacy_backup/absent/$name ]]; then
+            [[ ! -e $target && ! -L $target ]] || fail "已备份单元路径出现未知文件 $name"
+        else
+            same_unit_file "$legacy_backup/original/$name" "$target" || fail "已备份单元被改动 $name"
+        fi
+        temp=$(mktemp -- "$system_units/.km3-mask.XXXXXXXX")
+        if ! ln -sfnT -- /dev/null "$temp" || ! mv -fT -- "$temp" "$target"; then
+            rm -f -- "$temp"
+            fail "无法持久屏蔽旧版单元 $name"
+        fi
+    done
+    systemctl daemon-reload
+    check_legacy
+}
+
+check_legacy() {
+    local saved name target mode
+    for saved in "$legacy_backup"/{original,absent}/*; do
+        [[ -e $saved || -L $saved ]] || continue
+        name=${saved##*/}
+        target=$system_units/$name
+        is_masked "$target" || fail "旧版单元未保持屏蔽 $name"
+        if [[ $name != *@.* ]]; then
+            mode=$(systemctl show --all -p LoadState -p ActiveState -p MainPID -p ControlPID -p ControlGroup -p Job -- "$name") ||
+                fail "无法核对旧版单元 $name"
+            grep -Fxq 'LoadState=masked' <<< "$mode" && grep -Eqx 'ActiveState=(inactive|failed)' <<< "$mode" &&
+                grep -Fxq 'Job=' <<< "$mode" ||
+                fail "旧版单元尚未完全屏蔽和退出 $name"
+            if [[ $name == *.service ]]; then
+                grep -Fxq 'MainPID=0' <<< "$mode" && grep -Fxq 'ControlPID=0' <<< "$mode" &&
+                    grep -Fxq 'ControlGroup=' <<< "$mode" || fail "旧版服务仍有进程或控制组 $name"
+            fi
+        fi
+    done
+}
+
+restore_legacy() {
+    local saved name target temp
+    for saved in "$legacy_backup"/{original,absent}/*; do
+        [[ -e $saved || -L $saved ]] || continue
+        name=${saved##*/}
+        legacy_unit_name "$name" || fail "旧版备份包含无效单元 $name"
+        target=$system_units/$name
+        if is_masked "$target"; then continue; fi
+        if [[ $saved == "$legacy_backup/absent/"* ]]; then
+            [[ ! -e $target && ! -L $target ]] || fail "恢复路径包含未知内容 $name"
+        else
+            same_unit_file "$saved" "$target" || fail "恢复路径包含未知内容 $name"
+        fi
+    done
+    for saved in "$legacy_backup"/{original,absent}/*; do
+        [[ -e $saved || -L $saved ]] || continue
+        name=${saved##*/}
+        legacy_unit_name "$name" || fail "旧版备份包含无效单元 $name"
+        target=$system_units/$name
+        if ! is_masked "$target"; then
+            rm -- "$saved"
+            continue
+        elif [[ $saved == "$legacy_backup/absent/"* ]]; then
+            rm -- "$target"
+        else
+            temp=$(mktemp -- "$system_units/.km3-restore.XXXXXXXX")
+            if ! cp -aT -- "$saved" "$temp" || ! mv -fT -- "$temp" "$target"; then
+                rm -f -- "$temp"
+                fail "无法恢复旧版单元 $name"
+            fi
+        fi
+        rm -- "$saved"
+    done
+    systemctl daemon-reload
+}

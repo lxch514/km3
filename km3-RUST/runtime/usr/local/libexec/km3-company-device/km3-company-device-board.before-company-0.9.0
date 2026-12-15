@@ -1,0 +1,506 @@
+#!/usr/bin/env bash
+set +x
+set -euo pipefail
+umask 077
+
+root=/data/km3-preview
+operator=$root/bin/km3-remote
+key=$root/private/remote.key
+state=$root/fleet-registration.json
+config=/etc/km3/company-device/fleet-enrollment.json
+helpers=/usr/local/libexec/km3-company-device
+service=km3-company-device.service
+unit=/etc/systemd/system/$service
+recovery_service=km3-company-recovery.service
+recovery_unit=/etc/systemd/system/$recovery_service
+version=0.8.1
+program=$root/bin/km3-company/$version/km3
+local_program=$root/bin/km3
+origin=https://km3-fleet.robot.klnzz.com:31888
+artifact=$origin/downloads/km3/apps/$version/linux-arm64/km3
+sha256=64f04f540389840923cbb187d687e77b1bc18fedef8c786ccb1f393e0c4efeaa
+profile=$root/live-feedback.json
+fiber_helper=/usr/local/libexec/km3-g30-fiber-boot
+previous_fiber_sha=6cdb4a87d1ff874ed49420036c5f3a764ada342da506ed093d5994f57705e785
+
+fail() { printf '%s\n' "$*" >&2; exit 1; }
+
+secure_directory() {
+    local directory=$1 mode=$2
+    [[ ! -L $directory ]] || fail "目录不能是符号链接 $directory"
+    if [[ ! -d $directory ]]; then install -d -m "$mode" -- "$directory"; fi
+    local permission
+    permission=$(stat -c '%a' -- "$directory")
+    [[ -O $directory ]] && (( (8#$permission & 0022) == 0 )) || fail "目录所有者或权限不符 $directory"
+}
+
+has_mode() {
+    [[ -f $1 && ! -L $1 && $(stat -c '%u:%a' -- "$1") == "$EUID:$2" ]]
+}
+
+put_file() {
+    local src=$1 dest=$2 mode=$3 pending
+    [[ ! -L $dest && ( ! -e $dest || ( -f $dest && -O $dest ) ) ]] || fail "安装目标类型或所有者不符 $dest"
+    if has_mode "$dest" "$mode" && cmp -s -- "$src" "$dest"; then return; fi
+    pending=$(mktemp -- "$dest.new.XXXXXXXX")
+    if ! install -m "$mode" -- "$src" "$pending" || ! mv -fT -- "$pending" "$dest"; then
+        rm -f -- "$pending"
+        fail "安装文件失败 $dest"
+    fi
+}
+
+board_serial() {
+    perl -e '
+        for my $path (@ARGV) {
+            open my $file, "<:raw", $path or next;
+            my $size = read($file, my $serial, 1025);
+            next unless defined($size) && $size <= 1024;
+            $serial =~ s/[\x00\r\n]+\z//;
+            if ($serial =~ /\A[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}\z/) { print $serial; exit 0; }
+        }
+        exit 1;
+    ' /proc/device-tree/serial-number /sys/firmware/devicetree/base/serial-number
+}
+
+validate_json() {
+    perl -MJSON::PP -MFcntl=:DEFAULT,:mode -MErrno=ENOENT -e '
+        use strict;
+        use warnings;
+        use utf8;
+        binmode STDERR, ":encoding(UTF-8)";
+        binmode STDOUT, ":encoding(UTF-8)";
+        my ($kind, $path, $origin, $serial) = @ARGV;
+        sub invalid { die "公司登记文件内容、身份或权限不符。\n"; }
+        sysopen(my $file, $path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK) or
+            ($kind eq "state" && $! == ENOENT ? exit 75 : invalid());
+        my @info = stat($file);
+        invalid() unless @info && S_ISREG($info[2]) && $info[4] == $> && ($info[2] & 07777) == 0600;
+        my $size = read($file, my $data, 4097);
+        invalid() unless defined($size) && $size <= 4096;
+        my $doc = eval { decode_json($data) };
+        invalid() unless ref($doc) eq "HASH";
+        if ($kind eq "config") {
+            my ($url, $secret, $uplink) = @$doc{qw(serverUrl enrollmentKey uplinkInterface)};
+            invalid() if grep { $_ !~ /\A(?:serverUrl|enrollmentKey|uplinkInterface)\z/ } keys %$doc;
+            invalid() unless defined($url) && !ref($url) && ($url eq $origin || $url eq "$origin/") &&
+                defined($secret) && !ref($secret) && $secret =~ /\A[!-~]{32,512}\z/;
+            invalid() if defined($uplink) && (ref($uplink) || $uplink =~ /\A\.{1,2}\z/ || $uplink !~ /\A[A-Za-z0-9_.-]{1,15}\z/);
+            exit 0;
+        }
+        my ($id, $device, $remote, $reg) = @$doc{qw(identity deviceToken remoteToken registration)};
+        invalid() unless ref($id) eq "HASH" && ($id->{serial} // "") eq $serial &&
+            ($id->{serverUrl} // "") eq $origin && !exists($id->{requestedNumber}) && !exists($id->{requestedRemoteCode}) &&
+            defined($device) && !ref($device) && $device =~ /\Adevice_[A-Za-z0-9_-]{43}\z/ &&
+            defined($remote) && !ref($remote) && $remote =~ /\Aremote_[A-Za-z0-9_-]{43}\z/;
+        exit 75 unless defined($reg);
+        invalid() unless ref($reg) eq "HASH";
+        my ($pair, $number, $code, $port) = @$reg{qw(id number remoteCode frpPort)};
+        invalid() unless defined($pair) && !ref($pair) && $pair =~ /\A[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\z/i &&
+            defined($number) && !ref($number) && $number =~ /\A[^\p{Cc}]{1,64}\z/ &&
+            defined($code) && !ref($code) && $code =~ /\A[^\p{Cc}]{1,128}\z/ &&
+            defined($port) && !ref($port) && encode_json([$port]) =~ /\A\[[1-9][0-9]{0,4}\]\z/ && $port <= 65535;
+        print "硬件序列号=$serial 设备=$number 遥控器=$code FRP端口=$port\n";
+    ' -- "$1" "$2" "$origin" "${serial:-}"
+}
+
+has_digest() {
+    [[ -f $1 && ! -L $1 ]] && printf '%s  %s\n' "$sha256" "$1" | sha256sum --check --status
+}
+
+prepare_candidate() {
+    local cache=$1 stage=$2 status
+    [[ $sha256 =~ ^[0-9a-f]{64}$ ]] || fail '公司板端发行摘要尚未冻结。'
+    if has_mode "$program" 755 && has_digest "$program"; then return; fi
+    [[ ! -e $program && ! -L $program ]] || fail '公司 ARM64 网关的版本路径已存在不同制品或属性。'
+    if [[ $cache != - ]]; then
+        has_digest "$cache" || fail '板端缓存制品摘要不符。'
+        install -m 755 -- "$cache" "$stage/km3"
+    else
+        status=$(curl --disable --silent --show-error --fail --noproxy '*' --proto '=https' --max-redirs 0 \
+            --cacert /etc/ssl/certs/ca-certificates.crt --connect-timeout 10 --max-time 180 --max-filesize 134217728 \
+            --output "$stage/km3" --write-out '%{http_code}' -- "$artifact") || fail '无法下载公司 ARM64 网关。'
+        [[ $status == 200 ]] || fail '公司 ARM64 网关下载没有返回 HTTP 200。'
+        chmod 755 -- "$stage/km3"
+    fi
+    has_digest "$stage/km3" || fail '公司 ARM64 网关制品摘要不符。'
+    [[ $("$stage/km3" --version) == "km3 $version" ]] || fail '公司 ARM64 网关版本不符或不能在板端执行。'
+    put_file "$stage/km3" "$program" 755
+}
+
+install_gateway_status() {
+    local status
+    status=$(bash "$1" status) || fail '无法核对当前网关状态。'
+    status=${status%%$'\n'*}
+    case "$status" in
+        *'state=active mode=monitor '*|*'state=active mode=legacy-monitor '*|*'state=inactive mode=none '*) ;;
+        *'state=active mode=live-ready '*'source=company')
+            if [[ ! $status =~ mode=live-ready\ pid=([1-9][0-9]*)\ result=success\ source=company$ ]] ||
+                [[ ! /proc/${BASH_REMATCH[1]}/exe -ef $program ]]; then
+                fail "旧版公司网关仍可接管。请先在 G30 停控并执行 $operator monitor，再重试安装。"
+            fi
+            ;;
+        *) fail '当前网关为控制、诊断、未知或异常状态。请先结束操作并恢复只读监看。' ;;
+    esac
+    printf '%s\n' "$status"
+}
+
+install_local_program() (
+    local staged_operator=$1 lock=$root/bin/.remote.lock backup=$local_program.before-company-$version
+    local status monitor_pid='' exe target smoke
+    [[ ! -L $lock && ( ! -e $lock || ( -f $lock && -O $lock ) ) ]] || fail '遥控入口锁类型或所有者不符。'
+    exec 9>"$lock"
+    flock -w 30 9 || fail '另一个遥控模式切换尚未结束。'
+    status=$(install_gateway_status "$staged_operator") || exit 1
+    has_mode "$program" 755 && has_digest "$program" || fail '公司 ARM64 网关缺失或摘要不符。'
+    if has_mode "$local_program" 755 && has_digest "$local_program"; then return; fi
+
+    if [[ -e $local_program || -L $local_program ]]; then
+        has_mode "$local_program" 755 && bash "$staged_operator" --verify-legacy-release "$local_program" ||
+            fail "本地 KM3 程序来源或属性未核实，已保留 $local_program"
+    fi
+    if [[ $status =~ state=active\ mode=(monitor|legacy-monitor)\ pid=([1-9][0-9]*)\ result=success\ source=local$ ]]; then
+        monitor_pid=${BASH_REMATCH[2]}
+    fi
+    for exe in /proc/[0-9]*/exe; do
+        [[ $exe != /proc/"$monitor_pid"/exe ]] || continue
+        target=$(readlink -- "$exe" 2>/dev/null) || continue
+        if [[ $exe -ef $local_program || $target == "$local_program" || $target == "$local_program (deleted)" ]]; then
+            fail "本地 KM3 进程仍在运行，请先退出对应会话 ${exe%/exe}"
+        fi
+    done
+
+    smoke=$(timeout -k 2s 10s "$program" run --cycles 5) || fail '公司制品 CPU 实时循环核验失败。'
+    [[ $smoke == 'policy=SCHED_FIFO '*' cycles=5 '* ]] || fail '公司制品未以 SCHED_FIFO 完成 5 次循环。'
+    if [[ -e $local_program ]]; then
+        if [[ -e $backup || -L $backup ]]; then
+            has_mode "$backup" 755 && cmp -s -- "$local_program" "$backup" || fail "已有不同的本地 KM3 备份 $backup"
+        else
+            put_file "$local_program" "$backup" 755
+        fi
+    fi
+    put_file "$program" "$local_program" 755
+    has_mode "$local_program" 755 && has_digest "$local_program" || fail '本地 KM3 正式制品读回失败。'
+    printf '已安装本地 KM3 %s，SHA-256 %s\n' "$local_program" "$sha256"
+)
+
+upgrade_fiber_helper() {
+    local candidate=$1 backup=$fiber_helper.before-company-$version
+    [[ -e $fiber_helper || -L $fiber_helper ]] || return 0
+    has_mode "$fiber_helper" 755 || fail '现有 G30 光纤恢复入口权限或类型不符。'
+    cmp -s -- "$candidate" "$fiber_helper" && return 0
+    [[ $(sha256sum < "$fiber_helper") == "$previous_fiber_sha  -" ]] || fail '现有 G30 光纤恢复入口来源未核实，已保留。'
+    if [[ -e $backup || -L $backup ]]; then
+        has_mode "$backup" 755 && cmp -s -- "$fiber_helper" "$backup" || fail '现有 G30 光纤恢复入口备份不匹配。'
+    else
+        put_file "$fiber_helper" "$backup" 755
+    fi
+    put_file "$candidate" "$fiber_helper" 755
+}
+
+render_old_unit() {
+    cat <<UNIT
+[Unit]
+Description=KM3 公司只读网关启动器
+After=network.target
+RequiresMountsFor=$root
+
+[Service]
+Type=oneshot
+ExecStart=$operator monitor --ensure-read-only
+TimeoutStartSec=90
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+}
+
+render_unit() {
+    cat <<UNIT
+[Unit]
+Description=KM3 公司实机待接管网关启动器
+After=network.target
+RequiresMountsFor=$root
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStartPre=$helpers/km3-company-device-board prepare-boot 0
+ExecStart=$operator --start-company-live
+RemainAfterExit=yes
+TimeoutStartSec=90
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+}
+
+render_recovery_unit() {
+    cat <<UNIT
+[Unit]
+Description=KM3 公司专网手动恢复
+After=network.target
+RequiresMountsFor=$root
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+ExecStart=$operator --serve-recovery
+KillMode=mixed
+TimeoutStopSec=50s
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+}
+
+check_unit() {
+    [[ $(systemctl show -p FragmentPath --value "$service") == "$unit" &&
+        -z $(systemctl show -p DropInPaths --value "$service") ]] || fail '公司网关启动单元的实际加载路径或覆盖项不符。'
+}
+
+check_recovery_unit() {
+    has_mode "$recovery_unit" 644 && cmp -s -- "$recovery_unit" <(render_recovery_unit) &&
+        [[ $(systemctl show -p FragmentPath --value "$recovery_service") == "$recovery_unit" &&
+            -z $(systemctl show -p DropInPaths --value "$recovery_service") ]] ||
+        fail '公司专网恢复单元的文件、实际加载路径或覆盖项不符。'
+}
+
+check_recovery_process() {
+    local pid listener
+    pid=$(systemctl show -p MainPID --value "$recovery_service") || return 1
+    [[ $pid =~ ^[1-9][0-9]*$ && /proc/$pid/exe -ef $program ]] || return 1
+    listener=$(ss -H -lntp '( sport = :45832 )') || return 1
+    [[ $listener =~ [[:blank:]]192\.168\.144\.10(%eth1)?:45832[[:blank:]] && $listener == *"pid=$pid,"* &&
+        $listener != *$'\n'* ]]
+}
+
+wait_recovery() {
+    local wait=$1 started now
+    read -r started _ < /proc/uptime
+    until check_recovery_process; do
+        read -r now _ < /proc/uptime
+        (( ${now%.*} - ${started%.*} < wait )) ||
+            fail "专网恢复端口未就绪。请查看 journalctl -u $recovery_service。"
+        sleep 1
+    done
+}
+
+check_gateway() {
+    local status pid
+    status=$("$operator" status) || return 1
+    printf '%s\n' "$status"
+    [[ $status =~ state=active\ mode=live-ready\ pid=([1-9][0-9]*)\ result=success\ source=company ]] || return 1
+    pid=${BASH_REMATCH[1]}
+    [[ /proc/$pid/exe -ef $program ]]
+}
+
+wait_gateway() {
+    local wait=$1 status started now
+    read -r started _ < /proc/uptime
+    while ! status=$(check_gateway); do
+        read -r now _ < /proc/uptime
+        if (( ${now%.*} - ${started%.*} >= wait )); then
+            printf '%s\n' "$status" >&2
+            fail "实机待接管网关未就绪。请查看 journalctl -u $service 和 km3-remote logs。"
+        fi
+        sleep 1
+    done
+    printf '%s\n' "$status"
+}
+
+wait_registration() {
+    local wait=$1 started now rc
+    read -r started _ < /proc/uptime
+    while :; do
+        if validate_json state "$state"; then return; else rc=$?; fi
+        [[ $rc == 75 ]] || fail '已有登记状态与实际硬件或公司平台不匹配。'
+        read -r now _ < /proc/uptime
+        (( ${now%.*} - ${started%.*} < wait )) || fail '设备未在指定时间内完成登记。请检查 km3-remote 日志后重跑，现有凭据会保留。'
+        sleep 1
+    done
+}
+
+ensure_pairing_key() {
+    local pending
+    if [[ ! -e $key && ! -L $key ]]; then
+        pending=$(mktemp -- "$key.new.XXXXXXXX")
+        if openssl rand -hex 32 > "$pending" && ln -T -- "$pending" "$key"; then
+            printf '%s\n' "已生成 G30 配对密钥 $key。请经可信渠道将密钥录入 G30 的连接设置。"
+        fi
+        rm -f -- "$pending"
+    fi
+    has_mode "$key" 600 || has_mode "$key" 400 || fail 'G30 配对密钥缺失、所有者或权限不符。'
+    perl -e 'read(STDIN, my $key, 67); exit($key =~ /\A[0-9a-fA-F]{64}(?:\r?\n)?\z/ ? 0 : 1)' < "$key" ||
+        fail 'G30 配对密钥格式无效。'
+}
+
+install_device() {
+    local wait=$1 cache=$2 stage status rc live_already=false
+    stage=$(dirname -- "${BASH_SOURCE[0]}")
+    [[ $(uname -m) == aarch64 ]] || fail '当前公司设备制品仅支持 Linux ARM64。'
+    secure_directory "$root" 755
+    secure_directory "$root/bin" 755
+    secure_directory "${config%/*}" 700
+    [[ ! -L ${config%/*}/install.lock ]] || fail '安装锁不能是符号链接。'
+    exec 8>"${config%/*}/install.lock"
+    flock -w 30 8 || fail '已有公司设备安装进行中。'
+
+    status=$(install_gateway_status "$stage/km3-remote")
+    if [[ $status == *'state=active mode=live-ready '*'source=company' ]]; then
+        live_already=true
+    else
+        bash "$stage/km3-remote" --verify-install-stop
+    fi
+    [[ -f $profile && ! -L $profile && -O $profile ]] || fail "请先为本机装配已校核的实机电机配置 $profile"
+    render_unit > "$stage/$service"
+    if [[ -e $unit || -L $unit ]]; then
+        has_mode "$unit" 644 || fail '同名启动单元不是可信系统文件。'
+        check_unit
+        if ! cmp -s -- "$stage/$service" "$unit"; then
+            cmp -s -- "$unit" <(render_old_unit) || fail '已有不同的同名启动单元，请检查后再安装。'
+        fi
+    fi
+    if [[ -e $recovery_unit || -L $recovery_unit ]]; then check_recovery_unit; fi
+    render_recovery_unit > "$stage/$recovery_service"
+    if [[ -e $config || -L $config ]]; then
+        validate_json config "$config"
+        if [[ -f $stage/enrollment.json ]]; then
+            validate_json config "$stage/enrollment.json"
+            cmp -s -- "$stage/enrollment.json" "$config" || fail '已存在不同的公司登记配置，请保留现有配置并检查来源。'
+        fi
+    else
+        validate_json config "$stage/enrollment.json"
+    fi
+    if validate_json state "$state" >/dev/null; then :; else
+        rc=$?
+        [[ $rc == 75 ]] || fail '已有登记状态与实际硬件或公司平台不匹配。'
+    fi
+
+    secure_directory "$helpers" 755
+    secure_directory "$root/bin/km3-company" 755
+    secure_directory "${program%/*}" 755
+    secure_directory "${key%/*}" 700
+    prepare_candidate "$cache" "$stage"
+    install_local_program "$stage/km3-remote"
+    upgrade_fiber_helper "$stage/km3-g30-fiber-boot"
+    for helper in km3-company-device-board km3-company-time km3-company-frpc km3-company-legacy; do
+        put_file "$stage/$helper" "$helpers/$helper" 755
+    done
+    "$helpers/km3-company-time" install
+    "$helpers/km3-company-time" check "$wait"
+    ensure_pairing_key
+    if [[ ! -e $config ]]; then put_file "$stage/enrollment.json" "$config" 600; fi
+
+    source "$helpers/km3-company-legacy"
+    if $live_already; then
+        check_legacy
+    else
+        mask_legacy "$program"
+    fi
+    if [[ -f $operator && ! -e $operator.before-company && ! -L $operator.before-company ]] && ! cmp -s -- "$stage/km3-remote" "$operator"; then
+        put_file "$operator" "$operator.before-company" 755
+    fi
+    if [[ -f $unit && ! -e $legacy_backup/../company-device.service.before && ! -L $legacy_backup/../company-device.service.before ]] &&
+        cmp -s -- "$unit" <(render_old_unit); then
+        put_file "$unit" "$legacy_backup/../company-device.service.before" 644
+    fi
+    put_file "$stage/km3-remote" "$operator" 755
+    put_file "$stage/$service" "$unit" 644
+    put_file "$stage/$recovery_service" "$recovery_unit" 644
+    systemctl daemon-reload
+    check_unit
+    check_recovery_unit
+    systemctl enable "$recovery_service"
+    if ! check_recovery_process; then systemctl restart --no-block "$recovery_service"; fi
+    if ! $live_already; then systemctl restart --no-block "$service"; fi
+    wait_recovery "$wait"
+    wait_gateway "$wait"
+    wait_registration "$wait"
+    wait_gateway 0
+    "$helpers/km3-company-frpc" install --state "$state"
+    "$helpers/km3-company-frpc" check --state "$state"
+    systemctl enable "$service"
+    printf '%s\n' '公司校时、硬件登记、FRPC、专网恢复和开机实机待接管网关已完成核验。启控由 G30 操作员完成。'
+}
+
+check_device() {
+    local wait=$1
+    validate_json config "$config"
+    has_mode "$program" 755 && has_digest "$program" || fail '公司 ARM64 网关缺失或摘要不符。'
+    has_mode "$local_program" 755 && has_digest "$local_program" || fail '本地 KM3 正式制品缺失、属性或摘要不符。'
+    has_mode "$unit" 644 && cmp -s -- "$unit" <(render_unit) && [[ $(systemctl is-enabled "$service") == enabled ]] ||
+        fail '公司网关开机启动单元缺失、内容不一致或未启用。'
+    check_unit
+    check_recovery_unit
+    [[ $(systemctl is-enabled "$recovery_service") == enabled ]] || fail '公司专网恢复单元未启用。'
+    wait_recovery "$wait"
+    source "$helpers/km3-company-legacy"
+    check_legacy
+    wait_gateway "$wait"
+    wait_registration "$wait"
+    "$helpers/km3-company-frpc" check --state "$state"
+    "$helpers/km3-company-time" check "$wait"
+}
+
+prepare_boot() (
+    local status
+    has_mode "$program" 755 && has_digest "$program" || fail '公司 ARM64 网关缺失或摘要不符。'
+    source "$helpers/km3-company-legacy"
+    check_legacy
+    exec 9>"$root/bin/.remote.lock"
+    flock -w 30 9 || fail '另一个遥控模式切换尚未结束。'
+    status=$("$operator" status) || fail '无法核对开机网关状态。'
+    case "${status%%$'\n'*}" in
+        *'state=active mode=live-ready '*|*'state=active mode=control '*) return ;;
+        *'state=inactive mode=none '*|*'state=failed mode=none '*|*'state=active mode=monitor '*|*'state=active mode=legacy-monitor '*) ;;
+        *) fail '网关状态尚未核实，未执行开机驱动接线准备。' ;;
+    esac
+    "$program" legacy --motor-profile "$profile" units >/dev/null || fail '无法核对开机实机电机配置。'
+    "$program" legacy --motor-profile "$profile" stop
+    prepare_legacy_can
+)
+
+rollback_legacy() {
+    local installed=false
+    source "$helpers/km3-company-legacy"
+    exec 8>"${config%/*}/install.lock"
+    flock -w 30 8 || fail '已有公司设备安装进行中。'
+    if [[ -e $unit || -L $unit ]]; then
+        check_unit
+        cmp -s -- "$unit" <(render_unit) || cmp -s -- "$unit" <(render_old_unit) ||
+            fail '公司启动单元与已知版本不符。'
+        systemctl stop "$service" || fail '无法停止公司网关启动单元。'
+        installed=true
+    fi
+    if [[ -e $recovery_unit || -L $recovery_unit ]]; then
+        check_recovery_unit
+        systemctl stop "$recovery_service" || fail '无法停止公司专网恢复单元。'
+    fi
+    "$operator" --retire-company || fail '无法确认公司网关可退役，已保留旧版单元屏蔽。'
+    if $installed; then
+        systemctl disable "$service" || fail '无法禁用公司网关启动单元。'
+    fi
+    if [[ -e $recovery_unit ]]; then systemctl disable "$recovery_service"; fi
+    restore_legacy
+    printf '%s\n' '已恢复旧版 systemd 启动配置。原登记、配对、公司授时与 FRPC 保留。'
+}
+
+main() {
+    [[ $EUID == 0 ]] || fail '板端初始化须以 root 运行。'
+    [[ ${2:-} =~ ^(0|[1-9][0-9]{0,2})$ && $2 -le 120 ]] || fail '等待秒数须为 0 到 120 的整数。'
+    local serial
+    serial=$(board_serial) || fail '无法从设备树读取可用于公司登记的硬件序列号。'
+    case "$#:$1" in
+        3:install) install_device "$2" "$3" ;;
+        2:check) check_device "$2" ;;
+        2:prepare-boot) prepare_boot ;;
+        2:rollback-legacy) rollback_legacy ;;
+        *) fail '板端初始化入口参数不正确。' ;;
+    esac
+}
+
+if [[ ${BASH_SOURCE[0]} == "$0" ]]; then main "$@"; fi

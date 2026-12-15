@@ -1,0 +1,8 @@
+[Unit]
+Description=KM3 IPv4 上联可达性与默认路由
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/km3-uplink-policy
+TimeoutStartSec=12s

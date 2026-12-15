@@ -1,0 +1,17 @@
+[Unit]
+Description=KM3 公司 SSH 隧道
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+ExecStart=/usr/local/libexec/km3-company-frpc/frpc -c /etc/km3/company-frpc/frpc.toml
+Restart=always
+RestartSec=15s
+TimeoutStopSec=10s
+LimitCORE=0
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
