@@ -1,0 +1,109 @@
+{
+  "RT_PROCESS": {
+    "pid": "16974",
+    "threads": [
+      {
+        "tid": 16974,
+        "policy": 1,
+        "priority": 90,
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "tid": 16979,
+        "policy": 0,
+        "priority": 0,
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "tid": 16980,
+        "policy": 0,
+        "priority": 0,
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "tid": 16981,
+        "policy": 0,
+        "priority": 0,
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "LATCH": {
+    "path": "/data/km3/state/estop-latch.json",
+    "sha256": "fb523dd797ab58d90690c9dd7cee80c48854b784b30ae19ec53fbad451de0fb0",
+    "state": "latched",
+    "updated_us": 1794236480853624,
+    "reasons": [
+      "shutdown",
+      "persistent_latch"
+    ],
+    "uid": 999,
+    "gid": 999,
+    "mode": "0600"
+  },
+  "AUDIT_BASELINE": {
+    "exists": true,
+    "sha256": "ca6c4eedebf6479e3bc6e44b122a6fbd04ea55138761c3dcf5fab4bd25504787",
+    "record_count": 1,
+    "uid": 0,
+    "mode": "0600"
+  },
+  "FRESH_PASSIVE_STATE": [
+    {
+      "device_id": "km3-test-17362708709642891524",
+      "mode": "estop",
+      "boot_id": "69cba017-d94b-44f1-ba83-c81da9692853",
+      "sequence": 1413,
+      "sample_seq": 1413,
+      "sample_mono_us": 137281297220,
+      "received_mono_us": 137281297220,
+      "driver_submit_count": 0,
+      "driver_dispatch_count": 0,
+      "stop_request_count": 2
+    },
+    {
+      "device_id": "km3-test-17362708709642891524",
+      "mode": "estop",
+      "boot_id": "69cba017-d94b-44f1-ba83-c81da9692853",
+      "sequence": 1415,
+      "sample_seq": 1415,
+      "sample_mono_us": 137282298047,
+      "received_mono_us": 137282298047,
+      "driver_submit_count": 0,
+      "driver_dispatch_count": 0,
+      "stop_request_count": 2
+    },
+    {
+      "device_id": "km3-test-17362708709642891524",
+      "mode": "estop",
+      "boot_id": "69cba017-d94b-44f1-ba83-c81da9692853",
+      "sequence": 1417,
+      "sample_seq": 1417,
+      "sample_mono_us": 137283298638,
+      "received_mono_us": 137283298638,
+      "driver_submit_count": 0,
+      "driver_dispatch_count": 0,
+      "stop_request_count": 2
+    }
+  ]
+}

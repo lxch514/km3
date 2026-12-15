@@ -1,0 +1,53 @@
+Host ctest -R ^ts5009_ # rc=0
+71: 1052 check(s), 0 failure(s)
+72: 76 check(s), 0 failure(s)
+73:   group_stages_both_and_dispatches_both_before_any_ack_with_independent_arrival ok
+73:   group_rejects_all_before_any_release_on_second_members_fresh_fault_or_limit ok
+73:   group_missing_reply_stops_both_and_only_healthy_peer_can_complete_hold ok
+73:   group_duplicate_or_partial_send_stops_both_without_retry ok
+73:   group_poll_of_other_axis_enforces_travel_deadline_and_stop_expands_to_both ok
+73:   group_fault_in_early_held_member_stops_both_during_monitoring ok
+73:   group_late_ack_or_unconfirmed_release_stops_both ok
+73:   group_reserves_the_combined_legacy_budget_before_any_release ok
+73: 5189 check(s), 0 failure(s)
+88: TS5009 C ABI assertions=1613
+100% tests passed, 0 tests failed out of 4
+
+TSan ctest controller/ABI (setarch -R) # rc=0
+73: 5189 check(s), 0 failure(s)
+88: TS5009 C ABI assertions=1613
+100% tests passed, 0 tests failed out of 2
+
+$ cmake --build build-arm64 -j8 --target km3_ts5009_bench # rc=0
+[ 50%] Linking CXX shared library ../libkm3_ts5009_bench.so
+[100%] Built target km3_ts5009_bench
+
+lift-python # unittest exit 0
+Ran 474 tests in 33.011s
+OK
+
+ts-python # unittest exit 0
+Ran 63 tests in 0.413s
+OK
+
+lift-delivery # unittest exit 0
+Ran 44 tests in 1.045s
+OK
+
+ts-delivery # unittest exit 0
+Ran 29 tests in 0.023s
+OK
+
+Package and state-preserving migration # rc=0
+e2d14013e1fcc045871c231e6197c73f8a1c0947c82648b2edf2ecea7cb15520  build-ts5009-bench/unified-simultaneous-group/migration-plan.json
+ce2b78854f1426f992c5f67a41169483f5573491cd133b112590c8f2c2e32f1f  build-ts5009-bench/unified-simultaneous-group/lift-bench-3749628ee32a.tar.gz
+
+Board preflight, guard and mock # rc=0
+preflight 0
+guard 0
+can0 same full state: True
+can0 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+can1 same full state: True
+can1 CAN controller state ERROR-WARNING -> ERROR-WARNING
+ARM TS-only group mock scenarios: 3
+spaced sections at [7, 14, 19, 22, 25] old running PID(s) before/after [] []

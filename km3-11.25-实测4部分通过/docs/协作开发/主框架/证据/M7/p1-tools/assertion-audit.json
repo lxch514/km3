@@ -1,0 +1,848 @@
+{
+  "normalization": "One vhost expected domain changed to api.example.invalid; original username zakiu/id1 assertions retained. All other assertions exact AST.",
+  "original_test_methods": 120,
+  "original_assertions": 417,
+  "missing_assertions": 0,
+  "tests": [
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "DatabaseTests.test_reset_commit_only_target_and_sessions",
+      "before_assertions": 7,
+      "after_assertions": 7,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "DatabaseTests.test_execute_only_ancestors_preserve_private_state_guards",
+      "before_assertions": 7,
+      "after_assertions": 7,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "DatabaseTests.test_explicit_rollback_and_duplicate_claim",
+      "before_assertions": 5,
+      "after_assertions": 5,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "DatabaseTests.test_rollback_refuses_later_password",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "DatabaseTests.test_audit_error_rolls_back_password_and_sessions",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "DatabaseTests.test_connection_disconnect_reports_unknown_without_retry",
+      "before_assertions": 4,
+      "after_assertions": 4,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "DatabaseTests.test_cancel_does_not_write_database",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "DatabaseTests.test_mismatch_does_not_write_database",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "DatabaseTests.test_empty_and_too_long_rejected",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "DatabaseTests.test_no_tty_has_no_claim_or_database_write",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "DatabaseTests.test_check_readonly_and_default_dryrun_no_db",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "DatabaseTests.test_identity_schema_and_plan_hash_refuse",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "DatabaseTests.test_backup_symlink_and_loose_permissions_refuse",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "DatabaseTests.test_rollback_refuses_public_backup_permissions",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "LauncherTests.test_success_and_failures_restore_only_km3",
+      "before_assertions": 7,
+      "after_assertions": 7,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "LauncherTests.test_arm_failure_never_stops_service",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "LauncherTests.test_service_identity_mismatch_never_stops_service",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "LauncherTests.test_child_refusal_and_uncertainty_propagate",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "LauncherTests.test_maintenance_lifecycle_gc_and_incomplete_samples",
+      "before_assertions": 4,
+      "after_assertions": 4,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "LauncherTests.test_restore_waits_for_expected_exec_and_rejects_permanent_mismatch",
+      "before_assertions": 5,
+      "after_assertions": 5,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "LauncherTests.test_public_diagnostics_fixed_codes_and_preserve_recovery_on_failure",
+      "before_assertions": 12,
+      "after_assertions": 12,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "LauncherTests.test_default_launcher_no_os_calls",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "LauncherTests.test_client_timeout_and_cancel_kill_public_descendants",
+      "before_assertions": 4,
+      "after_assertions": 4,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "HostTests.test_offline_plan_no_ssh_and_freezes_exact_artifacts",
+      "before_assertions": 5,
+      "after_assertions": 5,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "HostTests.test_execute_hash_mismatch_zero_ssh",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/testing/admin-password-reset/tests/test_recovery.py",
+      "test": "HostTests.test_explicit_execute_staging_uses_fake_ssh_only",
+      "before_assertions": 6,
+      "after_assertions": 6,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_default_snapshot_read_only",
+      "before_assertions": 4,
+      "after_assertions": 4,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_first_install_real_files_and_source_mount_kept",
+      "before_assertions": 13,
+      "after_assertions": 13,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_serial_derived_id",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_id_rules_and_serial_mapping",
+      "before_assertions": 6,
+      "after_assertions": 6,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_invalid_id_and_empty_serial_rejected_before_write",
+      "before_assertions": 4,
+      "after_assertions": 4,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_generated_full_candidate_passes_real_cpp_parser",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_upgrade_preserves_config_units_data_can_and_enable",
+      "before_assertions": 8,
+      "after_assertions": 8,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_release_never_chowns_code_or_dependencies_to_business_user",
+      "before_assertions": 6,
+      "after_assertions": 6,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_unit_log_files_are_prepared_and_existing_contents_preserved",
+      "before_assertions": 5,
+      "after_assertions": 5,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_log_symlink_and_nonregular_file_rejected",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_source_units_append_to_data_with_mount_dependency",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_rollback_preserves_new_log_once_written",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_rollback_restores_existing_log_permissions_and_contents",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_expected_target_identity_mismatch_refused_before_any_write",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_journal_after_commit_write_failure_rolls_back",
+      "before_assertions": 4,
+      "after_assertions": 4,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_active_rt_refused_without_writes",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_manual_process_refused",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_same_version_never_overwritten",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_data_nonempty_refused",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_root_overlay_tmpfs_ro_unmounted_rejected",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_missing_source_persistence_refused",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_fstab_and_mount_unit_conflict",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_reuse_existing_independent_data_mount",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_symlink_data_and_source_refused",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_unknown_partial_install_refused_but_empty_skeleton_allowed",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_other_stage_not_ignored",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_config_validation_failure_keeps_first_current_absent",
+      "before_assertions": 4,
+      "after_assertions": 4,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_first_failure_before_and_after_commit_rolls_back_new_only",
+      "before_assertions": 12,
+      "after_assertions": 12,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_upgrade_after_switch_failure_restores_old_current",
+      "before_assertions": 5,
+      "after_assertions": 5,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_fstab_wrong_uuid_and_device_drift_refused",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_existing_data_on_other_disk_refused",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_foreign_release_created_during_transaction_not_deleted",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_failure_after_daemon_reload_reloads_after_cleanup",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "InstallTests.test_lock_conflict",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "PreserveCanTests.test_upgrade_from_legacy_preserves_can_and_installs_root_controlled_clear",
+      "before_assertions": 11,
+      "after_assertions": 11,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "PreserveCanTests.test_unsafe_can_or_nonactive_can_unit_refused_before_mutations",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "PreserveCanTests.test_failure_restores_metadata_but_never_restarts_legacy_rt_or_clears_state",
+      "before_assertions": 12,
+      "after_assertions": 12,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "PreserveCanTests.test_stop_failure_reports_partial_without_can_actions_or_legacy_restart",
+      "before_assertions": 6,
+      "after_assertions": 6,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "PreserveCanTests.test_first_missing_can_log_is_prepared_before_start_and_maintenance_is_passive",
+      "before_assertions": 7,
+      "after_assertions": 7,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "PreserveCanTests.test_mode_requires_activation_and_cli_propagates_to_readonly_preflight",
+      "before_assertions": 4,
+      "after_assertions": 4,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "PackageTests.test_real_package_curated_files_library_alias_and_hash",
+      "before_assertions": 9,
+      "after_assertions": 9,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "PackageTests.test_clear_tool_is_required_and_requires_exact_executable_mode",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "PackageTests.test_mutable_runtime_dependency_or_script_is_rejected",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "PackageTests.test_wrong_hash_arch_sanitizer_missing",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "PackageTests.test_tar_traversal_symlink_hardlink_duplicate_refused",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "PackageTests.test_inner_manifest_mismatch_refused",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "CLITests.test_help_no_network_any_cwd",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "CLITests.test_non_tty_default_only_check_and_receipt",
+      "before_assertions": 5,
+      "after_assertions": 5,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "CLITests.test_injection_refused_before_ssh",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "CLITests.test_apply_cli_real_package_fake_build_and_ssh_to_temp_board",
+      "before_assertions": 8,
+      "after_assertions": 8,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "CLITests.test_system_validate_only_safe_config_flag_and_missing_library_refused",
+      "before_assertions": 4,
+      "after_assertions": 4,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "CLITests.test_ssh_argv_options_quote_and_failure_chinese",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "CLITests.test_ssh_failure_summary_preserves_raw_receipt",
+      "before_assertions": 5,
+      "after_assertions": 5,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_board.py",
+      "test": "CLITests.test_facts_python_c_source_not_process_but_real_tool_is",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_package_removal_rejected",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_unrelated_upgrade_rejected",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_libpq_wrong_major_rejected",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_reviewed_libpq_upgrade_and_new_packages",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_first_deployment_rollback_removes_current",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_upgrade_rollback_restores_previous_active",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_site_or_native_service_change_stops",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_certificate_change_stops",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_nginx_same_inode_write",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_nginx_failed_test_rolls_back_before_reload",
+      "before_assertions": 5,
+      "after_assertions": 5,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_upgrade_stops_writer_before_backup_and_restores_on_failure",
+      "before_assertions": 5,
+      "after_assertions": 5,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_https_failed_gate_rolls_back_loaded_config",
+      "before_assertions": 4,
+      "after_assertions": 4,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_existing_km3_identity_rejected_before_remote_commands",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_rollback_link_failure_still_restores_enabled_state",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_failed_database_restore_does_not_skip_link_and_unit_restore",
+      "before_assertions": 4,
+      "after_assertions": 4,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_provision_preflight_failure_performs_no_rollback_writes",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_source_only_failure_removes_only_new_metadata_no_packages",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_certbot_cli_failure_removes_only_owned_daemon_container",
+      "before_assertions": 4,
+      "after_assertions": 4,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_lowercase_docker_absence_allows_start_and_final_cleanup",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_daemon_socket_failure_does_not_establish_container_absence",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_absence_requires_exact_current_random_name",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_acme_cleanup_refuses_unowned_container",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_memory_dip_terminates_own_process_group",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_https_gate_checks_both_protocols_and_readiness",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_https_gate_rejects_old_tls_success",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_vhost_exact_domain_and_upgrade",
+      "before_assertions": 6,
+      "after_assertions": 6,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_cli_bad_version_rejected_before_ssh",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_cli_default_apply_is_false",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_deploy_server.py",
+      "test": "DeploymentTests.test_systemd_native_user_and_persistent_root",
+      "before_assertions": 5,
+      "after_assertions": 5,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_server_acme_renew.py",
+      "test": "RenewalTests.test_not_due_does_not_start_certbot_or_reload",
+      "before_assertions": 4,
+      "after_assertions": 4,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_server_acme_renew.py",
+      "test": "RenewalTests.test_changed_certificate_api_failure_restores_only_previous_pointer",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_server_acme_renew.py",
+      "test": "RenewalTests.test_check_only_when_due_never_calls_CA",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_server_acme_renew.py",
+      "test": "RenewalTests.test_concurrent_lock_refuses_second_operation",
+      "before_assertions": 1,
+      "after_assertions": 1,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_server_acme_renew.py",
+      "test": "RenewalTests.test_expiry_window_uses_exact_30_days",
+      "before_assertions": 2,
+      "after_assertions": 2,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_server_acme_renew.py",
+      "test": "RenewalTests.test_unit_uses_stable_helper_and_independent_paths",
+      "before_assertions": 7,
+      "after_assertions": 7,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_server_acme_renew.py",
+      "test": "InstallationRollbackTests.test_each_nonzero_stop_or_disable_is_partial_and_retains_helpers",
+      "before_assertions": 6,
+      "after_assertions": 6,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_server_acme_renew.py",
+      "test": "InstallationRollbackTests.test_all_stop_failures_are_aggregated_without_deleting_files",
+      "before_assertions": 4,
+      "after_assertions": 4,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_server_acme_renew.py",
+      "test": "InstallationRollbackTests.test_successful_rollback_removes_only_created_paths",
+      "before_assertions": 4,
+      "after_assertions": 4,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_server_acme_renew.py",
+      "test": "InstallationRollbackTests.test_nonzero_daemon_reload_remains_partial",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    },
+    {
+      "file": "tools/tests/test_server_acme_renew.py",
+      "test": "InstallationRollbackTests.test_cleanup_failure_preserves_unrelated_file_and_reports_partial",
+      "before_assertions": 3,
+      "after_assertions": 3,
+      "missing_after_authorized_site_literal_migration": 0
+    }
+  ]
+}

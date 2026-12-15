@@ -1,0 +1,47 @@
+{
+  "expected_command_rc": 2,
+  "ssh_wrapper_rc": 0,
+  "before_latch": {
+    "path": "/data/km3/state/estop-latch.json",
+    "sha256": "be440baec85d959e65b47a43e6128dd5d5a4910fa257e0d6a898bf9adf3e9f3e",
+    "state": "latched",
+    "updated_us": 1794227899351437,
+    "reasons": [
+      "missing_or_invalid_state",
+      "signed_estop",
+      "shutdown",
+      "persistent_latch"
+    ],
+    "uid": 999,
+    "gid": 999,
+    "mode": "0600"
+  },
+  "after_latch": {
+    "path": "/data/km3/state/estop-latch.json",
+    "sha256": "be440baec85d959e65b47a43e6128dd5d5a4910fa257e0d6a898bf9adf3e9f3e",
+    "state": "latched",
+    "updated_us": 1794227899351437,
+    "reasons": [
+      "missing_or_invalid_state",
+      "signed_estop",
+      "shutdown",
+      "persistent_latch"
+    ],
+    "uid": 999,
+    "gid": 999,
+    "mode": "0600"
+  },
+  "audit_before": {
+    "exists": false,
+    "record_count": 0
+  },
+  "audit_after": {
+    "exists": false,
+    "record_count": 0
+  },
+  "RT_pid": "15779",
+  "IPC_boot": "b67f6112-e750-4bb9-b4a7-568fbb2f7986",
+  "stop_request_count": 2,
+  "unchanged": true,
+  "root_clear_executed": false
+}

@@ -1,0 +1,65 @@
+{
+  "status": "LOCAL_PREPARED_CLOSED_NO_DEVICE_OPERATIONS",
+  "freeze_sha256": "88de3f8ccedf72b953b3390aadf0927a4c9a4a0ce2321d039f276aa006cb8e01",
+  "dry_run_rc": 0,
+  "closed_gate_rc": 2,
+  "test_runs": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tools/testing/fiber-status073/test_status073.py"
+      ],
+      "tests": 49,
+      "rc": 0,
+      "observed_output_summary": "Ran 49 tests in 0.034s; OK"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "tools/testing/fiber-status073/test_status073.py",
+        "Recovery073",
+        "Finalization.test_task_metadata_ambiguous_foreign_unknown",
+        "Finalization.test_task_parser_verbatim_pinned_source",
+        "Privacy.test_transport_exception_no_details_no_cleanup"
+      ],
+      "tests": 14,
+      "rc": 0,
+      "observed_output_summary": "Ran 14 tests in 0.011s; OK",
+      "reason": "dedicated task metadata exception and unknown exception no-format regression"
+    }
+  ],
+  "test_definitions": 50,
+  "copied_validator_sha256": "7332ad5e23fa65339e43c0a2d807ec165888472267bbfb425b55d40bb3e1a383",
+  "copied_source_guard_sha256": "1f06eb3d94467d137398a025261bf00eb4a745277a7505f412d40fd28bf22125",
+  "064_freeze_unchanged_sha256": "bcf7cf95a09c1ac9b81ae97feb3780f7520b9a903e56cd6bb32b2548500fefec",
+  "064_failure_receipt_unchanged_sha256": "ccdd4dd968fce861f8d80dbc25afc0590c366c27942a06fe736526d2babba5d2",
+  "bindings": {
+    "source_manifest": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/app-status-trace056/integrated-v3-001/source81-frozen.json",
+      "sha256": "80a67e1245aa5ef1fa62c0379bb6d0fb2f25252ad18f770c08f3dd6149d675e5"
+    },
+    "main_apk": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/app-status-trace056/integrated-v3-001/artifacts/km3-console-trace056-v3-debug.apk",
+      "sha256": "1147abb7c82f06daeca77b6fd1a325599e24e3b18c9c80794a31a29d58280d61"
+    },
+    "test_apk": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-upgrade063/frozen-old005/test.apk",
+      "sha256": "844c38e047f468a8e84e0f7cd4ef91089e32283d7a98e9f962e563a13db252e4"
+    },
+    "upgrade_receipt": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-upgrade063/apply-001/receipt.json",
+      "sha256": "23980e0ece763a36b7c84d5ee34d7eaec075e2cd51238e6babcd8c20acbf32ea"
+    },
+    "pid": 28215,
+    "uid": 10140,
+    "task_id": 74,
+    "failure064_receipt": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-status064/actual-receipt.json",
+      "sha256": "ccdd4dd968fce861f8d80dbc25afc0590c366c27942a06fe736526d2babba5d2"
+    }
+  },
+  "device_operations": 0,
+  "cleanup": "LOCAL_TEST_TEMP_DIRS_REMOVED_NO_DEVICE_CLEANUP"
+}

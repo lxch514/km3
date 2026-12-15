@@ -1,0 +1,557 @@
+{
+  "result": "STOPPED_PASSWORD_NODE_AFTER_SELECT_DEVICE",
+  "utc": "2026-11-08T10:16:55.537930+00:00",
+  "command_id": null,
+  "mock_send_click_count": 0,
+  "selected_device_count": 1,
+  "target_selection_source": "nav-enter-tap-plan.json",
+  "intended_command": {
+    "target_id": "thruster.left",
+    "type": "thruster.set_output",
+    "params": {
+      "target_id": "thruster.left",
+      "output_percent": "1"
+    }
+  },
+  "issued_marker_exists": false,
+  "terminal": null,
+  "stop_reason": "After one UI enter-device tap, topResumedActivity remained MainActivity, in-memory uiautomator parsing found password=true. No nodes, raw XML or screenshot from that page persisted. No further ADB or board actions after detection.",
+  "last_action_command_prefix": "nav-enter",
+  "g30_identity_apk_public_policy_source_guard": true,
+  "signing_identity_self_verified_before_selection": true,
+  "direct_host_empty": true,
+  "direct_port_empty": true,
+  "device_unique_and_online_before_select": true,
+  "board_before": {
+    "source": "board-before-003.json",
+    "serial": "f0f4bb9470d87104",
+    "os_boot_id": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3",
+    "config_sha256": "054564a1c8e6799457e0039ce7c950d4cb37dcb6f35573aaa53476dd90120503",
+    "instances": [
+      {
+        "instance_id": 1,
+        "runtime_id": "thruster.left",
+        "model": "mock_thruster",
+        "bus": "m5-software"
+      },
+      {
+        "instance_id": 2,
+        "runtime_id": "climb.main",
+        "model": "mock_climber",
+        "bus": "m5-software"
+      }
+    ],
+    "software_bus": [
+      {
+        "logical": "m5-software",
+        "device": "software:m5",
+        "protocol": "software"
+      }
+    ],
+    "sync": {
+      "network.sync_enabled": false
+    },
+    "state_endpoint": "ipc:///data/km3/ipc/state.sock",
+    "trust": {
+      "path": "/etc/km3/authorized_users.json",
+      "uid": 0,
+      "gid": 999,
+      "mode": "0o640",
+      "nlink": 1,
+      "inode": 36991,
+      "regular": true,
+      "socket": false,
+      "size": 284,
+      "sha256": "c04b2266d5160f46c63151dfa713ea36d36efa6bc0bd5ea1f9d1f4885254c00b",
+      "key_count": 1,
+      "key_ids": [
+        "0221f9798d83445e8e26f71c112641d6fc1ff35f14c04872866eade5084a76e9"
+      ]
+    },
+    "observer": {
+      "path": "/data/km3/acceptance/ipc-observer-20261108T0045Z-88945bb1/ipc-state-observer",
+      "uid": 0,
+      "gid": 999,
+      "mode": "0o550",
+      "nlink": 1,
+      "inode": 7340093,
+      "regular": true,
+      "socket": false,
+      "size": 716768,
+      "sha256": "88945bb1fa5c0287fa7fe0ca6288aa1a94f4d64ffc41326ac2598512fa64178a"
+    },
+    "services": {
+      "km3-core.service": {
+        "MainPID": "5803",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "32481926222",
+        "ExecMainStatus": "0",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "6b464e9ee4f54256939b3e5d211f4c7f",
+        "exe_sha256": "b0d446ba0be5564877ef1e3bffa1f712cdc0745b6b84ba452af733569120d3c5"
+      },
+      "km3-rt-controller.service": {
+        "MainPID": "1207",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "5661232",
+        "ExecMainStatus": "0",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "4a1ef290acee42e49ed9577d7d34d792",
+        "exe_sha256": "27461df8b4c35e4a6ee75bea400fc8e14585f5e6c0e02b87f13e2ab6af9a045a"
+      },
+      "km3-can.service": {
+        "MainPID": "0",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "5141898",
+        "ExecMainStatus": "0",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "UnitFileState": "enabled",
+        "InvocationID": "2f5209fd5b2e4743b9bc883d09e745dc"
+      },
+      "km3-video.service": {
+        "MainPID": "2221",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "10873399",
+        "ExecMainStatus": "0",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "8ac80dc1a5b3431e9c1c478367e0401f",
+        "exe_sha256": "b16c14d0f97c9c498ef3ee989a867137792c890bfeabdc5dfbb4f4a310a9833f"
+      }
+    },
+    "can_tx": {
+      "can0": {
+        "tx_packets": 0,
+        "tx_bytes": 0,
+        "tx_errors": 0,
+        "tx_dropped": 0
+      },
+      "can1": {
+        "tx_packets": 0,
+        "tx_bytes": 0,
+        "tx_errors": 0,
+        "tx_dropped": 0
+      }
+    }
+  },
+  "before_ipc_samples": "NOT_EXECUTED",
+  "after_ipc_samples": "NOT_EXECUTED",
+  "counter_delta": "UNKNOWN: no samples, never converted to zero",
+  "ui_new_source_samples": "NOT_OBSERVED: selected-device navigation stopped at password guard",
+  "ui_ACK_RESULT": "NOT_OBSERVED: no command sent",
+  "post_snapshot_differences": "UNKNOWN: no post-stop board or G30 access",
+  "pending": [
+    "Main session investigate authenticated UI transition without reusing credentials here",
+    "Fresh authorized session must precede any resumed positive command",
+    "Source-sampling interval and ACK-origin correlation remain pending"
+  ],
+  "preserved_failures": [
+    {
+      "source": "board-before.command.json",
+      "rc": 1,
+      "cause": "new evidence script expected config.buses; no remote mutation"
+    },
+    {
+      "source": "board-before-002.command.json",
+      "rc": 1,
+      "cause": "overbroad sync guard incorrectly included sync_period_us, sync_cob_id and require_sync_before_signed_ops; no remote mutation"
+    },
+    {
+      "action": "nav-enter",
+      "runner_rc": 1,
+      "cause": "PASSWORD_PRESENT safe stop after target selection"
+    }
+  ],
+  "scope": {
+    "no_app_install_restart_or_login": true,
+    "no_credentials_or_private_keys_or_session_read": true,
+    "no_direct_A_channel": true,
+    "no_command_IPC": true,
+    "no_CAN_RS485_NMT_SYNC_frames": true,
+    "no_server_access": true,
+    "no_services_or_network_or_trust_changes": true
+  },
+  "cleanup": {
+    "phase_lock": "released by context manager on exception; original phase.lock retained",
+    "persistent_processes_created": 0,
+    "remote_files_created": 0,
+    "local_artifacts": "retained only this evidence directory",
+    "cleanup_required": false
+  },
+  "receipts": [
+    {
+      "path": "board-before-002.command.json",
+      "rc": 1,
+      "started_utc": "2026-11-08T10:14:08.219191+00:00",
+      "ended_utc": "2026-11-08T10:14:08.724038+00:00"
+    },
+    {
+      "path": "board-before-003.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:14:34.001397+00:00",
+      "ended_utc": "2026-11-08T10:14:34.455538+00:00"
+    },
+    {
+      "path": "board-before.command.json",
+      "rc": 1,
+      "started_utc": "2026-11-08T10:12:51.132696+00:00",
+      "ended_utc": "2026-11-08T10:12:51.652561+00:00"
+    },
+    {
+      "path": "board-retry003-01.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:14:34.468610+00:00",
+      "ended_utc": "2026-11-08T10:14:34.610239+00:00"
+    },
+    {
+      "path": "board-retry003-02.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:14:34.628326+00:00",
+      "ended_utc": "2026-11-08T10:14:36.916733+00:00"
+    },
+    {
+      "path": "board-retry003-03.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:14:36.937266+00:00",
+      "ended_utc": "2026-11-08T10:14:37.026093+00:00"
+    },
+    {
+      "path": "board-retry003-04.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:14:37.038112+00:00",
+      "ended_utc": "2026-11-08T10:14:37.123032+00:00"
+    },
+    {
+      "path": "board-retry003-05.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:14:37.134039+00:00",
+      "ended_utc": "2026-11-08T10:14:39.485453+00:00"
+    },
+    {
+      "path": "board-retry003-06.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:14:39.499731+00:00",
+      "ended_utc": "2026-11-08T10:14:39.840894+00:00"
+    },
+    {
+      "path": "guard-01.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:12:49.925397+00:00",
+      "ended_utc": "2026-11-08T10:12:49.926981+00:00"
+    },
+    {
+      "path": "guard-02.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:12:49.929839+00:00",
+      "ended_utc": "2026-11-08T10:12:50.040401+00:00"
+    },
+    {
+      "path": "guard-03.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:12:50.052086+00:00",
+      "ended_utc": "2026-11-08T10:12:50.124848+00:00"
+    },
+    {
+      "path": "guard-04.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:12:50.131072+00:00",
+      "ended_utc": "2026-11-08T10:12:50.184285+00:00"
+    },
+    {
+      "path": "guard-05.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:12:50.191374+00:00",
+      "ended_utc": "2026-11-08T10:12:50.239879+00:00"
+    },
+    {
+      "path": "guard-06.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:12:50.247139+00:00",
+      "ended_utc": "2026-11-08T10:12:50.297271+00:00"
+    },
+    {
+      "path": "guard-07.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:12:50.305092+00:00",
+      "ended_utc": "2026-11-08T10:12:50.356863+00:00"
+    },
+    {
+      "path": "guard-08.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:12:50.364188+00:00",
+      "ended_utc": "2026-11-08T10:12:50.420891+00:00"
+    },
+    {
+      "path": "guard-09.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:12:50.428244+00:00",
+      "ended_utc": "2026-11-08T10:12:50.505400+00:00"
+    },
+    {
+      "path": "guard-10.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:12:50.513094+00:00",
+      "ended_utc": "2026-11-08T10:12:50.572209+00:00"
+    },
+    {
+      "path": "guard-11.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:12:50.580228+00:00",
+      "ended_utc": "2026-11-08T10:12:50.693769+00:00"
+    },
+    {
+      "path": "guard-12.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:12:50.705788+00:00",
+      "ended_utc": "2026-11-08T10:12:50.792551+00:00"
+    },
+    {
+      "path": "guard-13.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:12:50.798830+00:00",
+      "ended_utc": "2026-11-08T10:12:50.888154+00:00"
+    },
+    {
+      "path": "guard-14.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:12:50.896506+00:00",
+      "ended_utc": "2026-11-08T10:12:50.977400+00:00"
+    },
+    {
+      "path": "guard-15.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:12:50.984626+00:00",
+      "ended_utc": "2026-11-08T10:12:51.066482+00:00"
+    },
+    {
+      "path": "guard-16.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:12:51.072377+00:00",
+      "ended_utc": "2026-11-08T10:12:51.125157+00:00"
+    },
+    {
+      "path": "nav-devices-01.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:35.053529+00:00",
+      "ended_utc": "2026-11-08T10:15:35.249431+00:00"
+    },
+    {
+      "path": "nav-devices-02.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:35.266491+00:00",
+      "ended_utc": "2026-11-08T10:15:37.568633+00:00"
+    },
+    {
+      "path": "nav-devices-03.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:37.587311+00:00",
+      "ended_utc": "2026-11-08T10:15:37.709191+00:00"
+    },
+    {
+      "path": "nav-devices-04.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:38.523376+00:00",
+      "ended_utc": "2026-11-08T10:15:38.700701+00:00"
+    },
+    {
+      "path": "nav-devices-05.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:38.717666+00:00",
+      "ended_utc": "2026-11-08T10:15:41.048746+00:00"
+    },
+    {
+      "path": "nav-devices-06.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:41.070381+00:00",
+      "ended_utc": "2026-11-08T10:15:41.168113+00:00"
+    },
+    {
+      "path": "nav-devices-07.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:41.188627+00:00",
+      "ended_utc": "2026-11-08T10:15:41.253626+00:00"
+    },
+    {
+      "path": "nav-devices-08.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:41.265060+00:00",
+      "ended_utc": "2026-11-08T10:15:43.606626+00:00"
+    },
+    {
+      "path": "nav-devices-09.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:43.620467+00:00",
+      "ended_utc": "2026-11-08T10:15:44.003075+00:00"
+    },
+    {
+      "path": "nav-enter-01.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:52.422467+00:00",
+      "ended_utc": "2026-11-08T10:15:52.532492+00:00"
+    },
+    {
+      "path": "nav-enter-02.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:52.549278+00:00",
+      "ended_utc": "2026-11-08T10:15:54.855309+00:00"
+    },
+    {
+      "path": "nav-enter-03.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:54.874041+00:00",
+      "ended_utc": "2026-11-08T10:15:54.989246+00:00"
+    },
+    {
+      "path": "nav-enter-04.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:55.803694+00:00",
+      "ended_utc": "2026-11-08T10:15:55.898983+00:00"
+    },
+    {
+      "path": "nav-enter-05.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:55.916085+00:00",
+      "ended_utc": "2026-11-08T10:15:58.435889+00:00"
+    },
+    {
+      "path": "schema-readonly.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:13:45.765198+00:00",
+      "ended_utc": "2026-11-08T10:13:46.173299+00:00"
+    },
+    {
+      "path": "swipe-settings-top001-01.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:14:49.513678+00:00",
+      "ended_utc": "2026-11-08T10:14:49.665564+00:00"
+    },
+    {
+      "path": "swipe-settings-top001-02.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:14:49.682618+00:00",
+      "ended_utc": "2026-11-08T10:14:52.056145+00:00"
+    },
+    {
+      "path": "swipe-settings-top001-03.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:14:52.069732+00:00",
+      "ended_utc": "2026-11-08T10:14:52.674563+00:00"
+    },
+    {
+      "path": "swipe-settings-top001-04.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:14:52.687935+00:00",
+      "ended_utc": "2026-11-08T10:14:52.744454+00:00"
+    },
+    {
+      "path": "swipe-settings-top001-05.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:14:52.756501+00:00",
+      "ended_utc": "2026-11-08T10:14:55.084424+00:00"
+    },
+    {
+      "path": "swipe-settings-top001-06.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:14:55.104690+00:00",
+      "ended_utc": "2026-11-08T10:14:55.179563+00:00"
+    },
+    {
+      "path": "swipe-settings-top001-07.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:14:55.191531+00:00",
+      "ended_utc": "2026-11-08T10:14:55.269843+00:00"
+    },
+    {
+      "path": "swipe-settings-top001-08.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:14:55.281231+00:00",
+      "ended_utc": "2026-11-08T10:14:57.609809+00:00"
+    },
+    {
+      "path": "swipe-settings-top001-09.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:14:57.624132+00:00",
+      "ended_utc": "2026-11-08T10:14:57.965249+00:00"
+    },
+    {
+      "path": "swipe-settings-top002-01.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:16.155445+00:00",
+      "ended_utc": "2026-11-08T10:15:16.285698+00:00"
+    },
+    {
+      "path": "swipe-settings-top002-02.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:16.304148+00:00",
+      "ended_utc": "2026-11-08T10:15:18.613589+00:00"
+    },
+    {
+      "path": "swipe-settings-top002-03.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:18.627661+00:00",
+      "ended_utc": "2026-11-08T10:15:19.244249+00:00"
+    },
+    {
+      "path": "swipe-settings-top002-04.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:19.257554+00:00",
+      "ended_utc": "2026-11-08T10:15:19.317401+00:00"
+    },
+    {
+      "path": "swipe-settings-top002-05.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:19.329274+00:00",
+      "ended_utc": "2026-11-08T10:15:21.657230+00:00"
+    },
+    {
+      "path": "swipe-settings-top002-06.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:21.676888+00:00",
+      "ended_utc": "2026-11-08T10:15:21.749991+00:00"
+    },
+    {
+      "path": "swipe-settings-top002-07.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:21.761356+00:00",
+      "ended_utc": "2026-11-08T10:15:21.839488+00:00"
+    },
+    {
+      "path": "swipe-settings-top002-08.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:21.851642+00:00",
+      "ended_utc": "2026-11-08T10:15:24.166251+00:00"
+    },
+    {
+      "path": "swipe-settings-top002-09.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:15:24.181675+00:00",
+      "ended_utc": "2026-11-08T10:15:24.539879+00:00"
+    },
+    {
+      "path": "sync-readonly.command.json",
+      "rc": 0,
+      "started_utc": "2026-11-08T10:13:56.232143+00:00",
+      "ended_utc": "2026-11-08T10:13:56.630872+00:00"
+    }
+  ],
+  "route": {
+    "requested_role": "laborer",
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "high",
+    "resolved_model": "unknown",
+    "resolved_effort": "unknown",
+    "last_token_usage.input_tokens": "unknown",
+    "fresh_estimate": 13000,
+    "estimate_is_actual": false
+  }
+}

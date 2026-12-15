@@ -1,0 +1,25 @@
+[?1049h[22;0;0t[1;24r(B[m[4l[?7h[?1h=[39;49m[?1h=[?25l[39;49m[37m[40m[H[2J[r[2J[H统一多电机台架 / 单台 / 模拟                                                    
+TS5009 2台                                                                      
+   型号 / ID         反馈位置         反馈实速         状态                     
+>  TS5009 ID1        -- 度            -- 度/s          配置预览/未连接          
+   TS5009 ID3        -- 度            -- 度/s          配置预览/未连接          
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+TS5009 ID1 / 本台                                                               
+当前 -- 度   目标 --度                                                          
+步长 [a] 0.1度   速度 [s] 1.0度/s                                               
+[p]绝对 [r]相对 [f]正向 [b]反向  [e]开电机0x88                                  
+[B]抱闸 输入1刹闸/0放闸；d/v/z/m/c/l不支持                                      
+减速比:36 方向:1（配置值，未现场核实）                                          
+起点:未知度；配置预览/未连接                                                    
+停止等待当前原生调用返回；尚非物理停机确认                                      
+                                                                                
+                                                                                
+TS5009 等待会话；无 A/B USB 访问                                                
+上下/Tab选台 g组控 j选 J全选 ?帮助 | 空格全停 x停 q退出                         [4;22H27.7777777777777~0.0[4;56H开启 / 抱闸:释放[5;22H27.7777777777777~0.0[5;56H开启 / 抱闸:释放[14;6H27.77777777777778度[14;28H目标[14;33H--度[18;10H.0 方向:1（配置值，未现场核实）[19;6H27.77777777777778度；开启[19;32H/[19;34H抱闸:释放[14;1H[r] 输入：1_ 输出轴度   [14;28H    [14;33H    [15;1H输入对象锁定；Enter仅提交一次，E[15;34Hc取消[16;1H当前 27.77777777777778度   目标[16;33H--度          [17;1H步长 [a] 0.1度   速度 [s] 1.0度/s         [18;1H[p]绝对 [r]相对 [f]正向 [b]反向  [e]开电机0x88[19;1H[B]抱闸 输入1刹闸/0放闸；d/v/z/m/c/l不支持[20;1H减速比:36.0 方向:1（配置值，未现场核实）  [21;1H起点:27.77777777777778度；开启[21;32H/[21;34H抱闸:释放[22;1H停止等待当前原生调用返回；尚非物理停机确认[23;8H输入对象已锁定；Enter提交一次，Esc取消[24;1HEnter提交 Esc取消 | 空格[24;27H部停止 x当前/本组[24;47Hq退出    [14;1H退出中；等待各型号原生实际关闭报告[15;1HA/B承托后d失能；TS5009原生停止并尝试恢复初始抱闸[23;1HA/B 已关闭；等待 TS5009 原生停止/抱闸恢复和退出报告[24;1H上下/Tab选台 g组控 j选 J[24;27H选 ?帮助 | 空格全[24;47Hx停 q退出[?12l[?25h[?1l>[39;49m[24d[K[24;1H[?1049l[23;0;0t[?1l> TS5009 原生退出结果：0；{'bus_close_error': 0, 'nodes': [{'arrival_tolerance_raw': 100, 'brake_restored': True, 'brake_write_needed': False, 'final_motor_state': '0x00', 'final_position_raw': 100000, 'initial_brake': '释放', 'initial_motor_state': '0x00', 'initial_position_raw': 100000, 'motor_state_restored': True, 'node_id': 1, 'observation_error': 0, 'physical_stop_observed': True, 'position_restored': True, 'stability_observation': '容差内稳定', 'stationary_speed_dps': 20, 'stop_error': 0, 'stop_sent': True}, {'arrival_tolerance_raw': 100, 'brake_restored': True, 'brake_write_needed': False, 'final_motor_state': '0x00', 'final_position_raw': 100000, 'initial_brake': '释放', 'initial_motor_state': '0x00', 'initial_position_raw': 100000, 'motor_state_restored': True, 'node_id': 3, 'observation_error': 0, 'physical_stop_observed': True, 'position_restored': True, 'stability_observation': '容差内稳定', 'stationary_speed_dps': 20, 'stop_error': 0, 'stop_sent': True}], 'notice': '发送不代表物理停止；恢复结果按各字段报告', 'readonly_zero_control_writes': False, 'result': 0}
+TS5009 退出报告：{'bus_close_error': 0, 'nodes': [{'arrival_tolerance_raw': 100, 'brake_restored': True, 'brake_write_needed': False, 'final_motor_state': '0x00', 'final_position_raw': 100000, 'initial_brake': '释放', 'initial_motor_state': '0x00', 'initial_position_raw': 100000, 'motor_state_restored': True, 'node_id': 1, 'observation_error': 0, 'physical_stop_observed': True, 'position_restored': True, 'stability_observation': '容差内稳定', 'stationary_speed_dps': 20, 'stop_error': 0, 'stop_sent': True}, {'arrival_tolerance_raw': 100, 'brake_restored': True, 'brake_write_needed': False, 'final_motor_state': '0x00', 'final_position_raw': 100000, 'initial_brake': '释放', 'initial_motor_state': '0x00', 'initial_position_raw': 100000, 'motor_state_restored': True, 'node_id': 3, 'observation_error': 0, 'physical_stop_observed': True, 'position_restored': True, 'stability_observation': '容差内稳定', 'stationary_speed_dps': 20, 'stop_error': 0, 'stop_sent': True}], 'notice': '发送不代表物理停止；恢复结果按各字段报告', 'readonly_zero_control_writes': False, 'result': 0}

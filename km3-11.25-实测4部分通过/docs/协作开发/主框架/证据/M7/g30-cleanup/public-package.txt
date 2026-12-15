@@ -1,0 +1,18 @@
+command: /home/zakiu/Android/Sdk/platform-tools/adb -H 127.0.0.1 -P 5037 -s 192.168.0.199:1234 shell pm list packages com.km3.console
+rc: 0
+stdout:
+package:com.km3.console
+stderr:
+
+command: /home/zakiu/Android/Sdk/platform-tools/adb -H 127.0.0.1 -P 5037 -s 192.168.0.199:1234 shell pm path com.km3.console
+rc: 0
+stdout:
+package:/data/app/~~MD1GsXdG8wkPBDgpF_FFKQ==/com.km3.console-bghPWRhhUrLUgDp077B2_w==/base.apk
+stderr:
+
+command: /home/zakiu/Android/Sdk/platform-tools/adb -H 127.0.0.1 -P 5037 -s 192.168.0.199:1234 shell sha256sum /data/app/~~MD1GsXdG8wkPBDgpF_FFKQ==/com.km3.console-bghPWRhhUrLUgDp077B2_w==/base.apk
+rc: 0
+stdout:
+4cc3f14edde6dacfec25f2a652aa4927df561625151de4a529e70548381aadea  /data/app/~~MD1GsXdG8wkPBDgpF_FFKQ==/com.km3.console-bghPWRhhUrLUgDp077B2_w==/base.apk
+stderr:
+

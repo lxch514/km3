@@ -1,0 +1,412 @@
+{
+  "status": "STOPPED_NO_RETRY",
+  "runner_exit_code": 2,
+  "failure_code": "UNTRUSTED_UI_STOP",
+  "receipt_path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-status064/actual-receipt.json",
+  "receipt_sha256": "ccdd4dd968fce861f8d80dbc25afc0590c366c27942a06fe736526d2babba5d2",
+  "receipt_bytes": 63599,
+  "first_device_call_utc": "2026-11-09T05:54:25.079837+00:00",
+  "last_device_call_utc": "2026-11-09T05:56:04.441134+00:00",
+  "final_phase": "END",
+  "counts": {
+    "calls": 112,
+    "navigation": 4,
+    "scroll": 9,
+    "about": 0,
+    "begin": 1,
+    "end": 0,
+    "export": 0
+  },
+  "foreground_task": {
+    "component": "com.km3.console/com.km3.console.MainActivity",
+    "task_id": 74
+  },
+  "bound_pid": 28215,
+  "bound_uid": 10140,
+  "last_verified_foreground": {
+    "component": "com.km3.console/com.km3.console.MainActivity",
+    "task_id": 74,
+    "pid": 28215,
+    "observed_epoch": 1794203761.4249806
+  },
+  "phase_ranges": {
+    "PRE_IDENTITY": {
+      "calls": 19,
+      "first_utc": "2026-11-09T05:54:25.079837+00:00",
+      "last_utc": "2026-11-09T05:54:29.692331+00:00"
+    },
+    "OPEN_DEBUG": {
+      "calls": 38,
+      "first_utc": "2026-11-09T05:54:29.729929+00:00",
+      "last_utc": "2026-11-09T05:54:59.936014+00:00"
+    },
+    "BEGIN": {
+      "calls": 4,
+      "first_utc": "2026-11-09T05:54:59.979223+00:00",
+      "last_utc": "2026-11-09T05:55:02.811882+00:00"
+    },
+    "STATUS_FOREGROUND": {
+      "calls": 31,
+      "first_utc": "2026-11-09T05:55:02.850667+00:00",
+      "last_utc": "2026-11-09T05:55:47.250213+00:00"
+    },
+    "END": {
+      "calls": 20,
+      "first_utc": "2026-11-09T05:55:47.290195+00:00",
+      "last_utc": "2026-11-09T05:56:04.441134+00:00"
+    }
+  },
+  "actions": [
+    {
+      "phase": "OPEN_DEBUG",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "tap",
+        "727",
+        "270"
+      ],
+      "kind": "navigation",
+      "rc": 0,
+      "started_utc": "2026-11-09T05:54:32.452982+00:00",
+      "ended_utc": "2026-11-09T05:54:32.560579+00:00",
+      "raw_saved_or_hashed": false
+    },
+    {
+      "phase": "OPEN_DEBUG",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "swipe",
+        "600",
+        "921",
+        "600",
+        "577",
+        "350"
+      ],
+      "kind": "scroll",
+      "rc": 0,
+      "started_utc": "2026-11-09T05:54:38.053925+00:00",
+      "ended_utc": "2026-11-09T05:54:38.493256+00:00",
+      "raw_saved_or_hashed": false
+    },
+    {
+      "phase": "OPEN_DEBUG",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "swipe",
+        "600",
+        "921",
+        "600",
+        "577",
+        "350"
+      ],
+      "kind": "scroll",
+      "rc": 0,
+      "started_utc": "2026-11-09T05:54:41.237083+00:00",
+      "ended_utc": "2026-11-09T05:54:41.683133+00:00",
+      "raw_saved_or_hashed": false
+    },
+    {
+      "phase": "OPEN_DEBUG",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "swipe",
+        "600",
+        "921",
+        "600",
+        "577",
+        "350"
+      ],
+      "kind": "scroll",
+      "rc": 0,
+      "started_utc": "2026-11-09T05:54:44.354538+00:00",
+      "ended_utc": "2026-11-09T05:54:44.802311+00:00",
+      "raw_saved_or_hashed": false
+    },
+    {
+      "phase": "OPEN_DEBUG",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "swipe",
+        "600",
+        "921",
+        "600",
+        "577",
+        "350"
+      ],
+      "kind": "scroll",
+      "rc": 0,
+      "started_utc": "2026-11-09T05:54:47.510379+00:00",
+      "ended_utc": "2026-11-09T05:54:47.962135+00:00",
+      "raw_saved_or_hashed": false
+    },
+    {
+      "phase": "OPEN_DEBUG",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "swipe",
+        "600",
+        "921",
+        "600",
+        "577",
+        "350"
+      ],
+      "kind": "scroll",
+      "rc": 0,
+      "started_utc": "2026-11-09T05:54:50.681462+00:00",
+      "ended_utc": "2026-11-09T05:54:51.151044+00:00",
+      "raw_saved_or_hashed": false
+    },
+    {
+      "phase": "OPEN_DEBUG",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "swipe",
+        "600",
+        "921",
+        "600",
+        "577",
+        "350"
+      ],
+      "kind": "scroll",
+      "rc": 0,
+      "started_utc": "2026-11-09T05:54:53.909053+00:00",
+      "ended_utc": "2026-11-09T05:54:54.363141+00:00",
+      "raw_saved_or_hashed": false
+    },
+    {
+      "phase": "OPEN_DEBUG",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "tap",
+        "143",
+        "1041"
+      ],
+      "kind": "navigation",
+      "rc": 0,
+      "started_utc": "2026-11-09T05:54:57.118403+00:00",
+      "ended_utc": "2026-11-09T05:54:57.216125+00:00",
+      "raw_saved_or_hashed": false
+    },
+    {
+      "phase": "BEGIN",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "tap",
+        "143",
+        "843"
+      ],
+      "kind": "begin",
+      "rc": 0,
+      "started_utc": "2026-11-09T05:55:02.700523+00:00",
+      "ended_utc": "2026-11-09T05:55:02.811882+00:00",
+      "raw_saved_or_hashed": false
+    },
+    {
+      "phase": "STATUS_FOREGROUND",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "tap",
+        "243",
+        "270"
+      ],
+      "kind": "navigation",
+      "rc": 0,
+      "started_utc": "2026-11-09T05:55:05.537999+00:00",
+      "ended_utc": "2026-11-09T05:55:05.660359+00:00",
+      "raw_saved_or_hashed": false
+    },
+    {
+      "phase": "END",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "tap",
+        "727",
+        "270"
+      ],
+      "kind": "navigation",
+      "rc": 0,
+      "started_utc": "2026-11-09T05:55:49.928586+00:00",
+      "ended_utc": "2026-11-09T05:55:50.040174+00:00",
+      "raw_saved_or_hashed": false
+    },
+    {
+      "phase": "END",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "swipe",
+        "600",
+        "941",
+        "600",
+        "639",
+        "350"
+      ],
+      "kind": "scroll",
+      "rc": 0,
+      "started_utc": "2026-11-09T05:55:55.369856+00:00",
+      "ended_utc": "2026-11-09T05:55:55.834315+00:00",
+      "raw_saved_or_hashed": false
+    },
+    {
+      "phase": "END",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "swipe",
+        "600",
+        "941",
+        "600",
+        "639",
+        "350"
+      ],
+      "kind": "scroll",
+      "rc": 0,
+      "started_utc": "2026-11-09T05:55:58.539046+00:00",
+      "ended_utc": "2026-11-09T05:55:58.976392+00:00",
+      "raw_saved_or_hashed": false
+    },
+    {
+      "phase": "END",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "swipe",
+        "600",
+        "941",
+        "600",
+        "639",
+        "350"
+      ],
+      "kind": "scroll",
+      "rc": 0,
+      "started_utc": "2026-11-09T05:56:01.602743+00:00",
+      "ended_utc": "2026-11-09T05:56:02.028475+00:00",
+      "raw_saved_or_hashed": false
+    }
+  ],
+  "all_transports_rc_zero": true,
+  "trace_retained": false,
+  "measurement_counts_and_stats": "UNAVAILABLE_NO_PUBLIC_TRACE_EXPORT",
+  "last_status_observation": {
+    "observed_epoch": 1794203749.8906906,
+    "observed_monotonic": 1828113.953731106,
+    "channel": "路径 A · 直连",
+    "fresh_0_to_2": true,
+    "sequence_observable": false
+  },
+  "known_ui_stop_specific_cause": "NOT_RETAINED_RAW_UI_MEMORY_ONLY",
+  "no_retry": true,
+  "no_post_latch_device_calls": true,
+  "exclusive_adb_released": true,
+  "cleanup": "NO_DEVICE_CLEANUP",
+  "raw_ui_or_foreground_persisted_or_hashed": false
+}

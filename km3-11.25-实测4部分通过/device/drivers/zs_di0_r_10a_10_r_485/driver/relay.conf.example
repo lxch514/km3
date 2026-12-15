@@ -1,0 +1,21 @@
+# 继电器板型号参数样例（不是实机值）
+#
+# 用法：复制到 /etc/km3/relay.conf，或用 KM3_RELAY_CONF 指到本文件。
+# 解析器不提供任何默认值：缺一条就是拒绝启动，不静默回落到旧项目参数。
+# 本文件只提供设备与通道参数。停止策略批准不在这里：整机看 device.json 的实例配置，
+# 台架看命令行 --stop-policy-approved。写 stop_policy_approved 会被当成未知键拒绝。
+#
+# 端口、波特率、站号的上位来源分别是 device.json 的 rs485-1 端点与实例 address，
+# 本文件不再维护第二份真相；slave 在这里会被实例配置覆盖。
+
+instance_id                     = 30      # 实例号，与 device.json 的 instances[].instance_id 一致
+# 站号：2026-11-23 已在台架把本台继电器从出厂 1 改成 18（0x12），18 应答、1 不再应答。
+# 整机以 device.json 的 address 为准（会覆盖本值），这里只给台架用。
+slave                           = 18
+channel_count                   = 10      # 板载输出路数
+forward_channel                 = 3       # 毛刷正转：通道 3 吸合（用户确认）
+reverse_channel                 = 4       # 毛刷反转：通道 4 吸合（用户确认）
+max_age_ms                      = 500     # 样本新鲜度窗口（整机以 device.json 的实例 max_age_ms 为准）
+poll_interval_us                = 200000  # 空闲巡检间隔：毛刷是电平量，不必高频轮询；
+                                          # 但必须满足 2×巡检间隔 ≤ 新鲜度窗口，否则在线也会周期性判陈旧
+reversal_gap_ms                 = 250     # 换向断开间隔；待核定，需覆盖继电器释放与电机换向

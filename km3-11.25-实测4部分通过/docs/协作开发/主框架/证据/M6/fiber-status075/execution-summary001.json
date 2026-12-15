@@ -1,0 +1,110 @@
+{
+  "status": "STOPPED_NO_RETRY",
+  "runner_exit_code": 2,
+  "failure_code": "UNTRUSTED_UI_STOP",
+  "receipt_sha256": "15362bf8de5b108dcf6a30b8cd74c16e88259b61d35f92a415da2ef6c12dbb68",
+  "receipt_bytes": 41415,
+  "counts": {
+    "calls": 56,
+    "navigation": 1,
+    "scroll": 6,
+    "about": 0,
+    "begin": 0,
+    "end": 0,
+    "export": 0,
+    "old_end": 0,
+    "old_export": 0,
+    "back": 0
+  },
+  "stop_event": {
+    "code": "UNTRUSTED_UI_STOP",
+    "phase": "OLD_RECOVERY",
+    "window_elapsed_ms": null,
+    "total_elapsed_ms": 34414.597,
+    "device_call_count": 56,
+    "observed_utc": "2026-11-09T06:37:52.594069+00:00"
+  },
+  "foreground_task": {
+    "component": "com.km3.console/com.km3.console.MainActivity",
+    "task_id": 74
+  },
+  "bound_pid": 28215,
+  "bound_uid": 10140,
+  "first_call_epoch": 1794206238.2127006,
+  "last_call_end_epoch": 1794206272.586241,
+  "last_verified_foreground": {
+    "component": "com.km3.console/com.km3.console.MainActivity",
+    "task_id": 74,
+    "pid": 28215,
+    "observed_epoch": 1794206272.4295957
+  },
+  "seek_predicates": [
+    {
+      "attempt": 0,
+      "about_visible": false,
+      "debug_present": false,
+      "debug_contained": false,
+      "logout_contained": false
+    },
+    {
+      "attempt": 1,
+      "about_visible": false,
+      "debug_present": false,
+      "debug_contained": false,
+      "logout_contained": false
+    },
+    {
+      "attempt": 2,
+      "about_visible": false,
+      "debug_present": false,
+      "debug_contained": false,
+      "logout_contained": false
+    },
+    {
+      "attempt": 3,
+      "about_visible": false,
+      "debug_present": false,
+      "debug_contained": false,
+      "logout_contained": false
+    },
+    {
+      "attempt": 4,
+      "about_visible": false,
+      "debug_present": false,
+      "debug_contained": false,
+      "logout_contained": false
+    },
+    {
+      "attempt": 5,
+      "about_visible": false,
+      "debug_present": false,
+      "debug_contained": false,
+      "logout_contained": false
+    }
+  ],
+  "last_call_phase": "OLD_RECOVERY",
+  "last_call_kind": "public-read",
+  "last_call_argv": [
+    "/home/zakiu/Android/Sdk/platform-tools/adb",
+    "-H",
+    "127.0.0.1",
+    "-P",
+    "5037",
+    "-s",
+    "192.168.0.199:1234",
+    "shell",
+    "dumpsys",
+    "input_method"
+  ],
+  "all_transports_rc_zero": true,
+  "new_end_start_epoch": null,
+  "new_public_last3": null,
+  "fresh065_proof_available": false,
+  "prior074_restamped": false,
+  "trace_retained": false,
+  "no_retry": true,
+  "no_after_stop_device_ops": true,
+  "exclusive_adb_released": true,
+  "raw_ui_or_foreground_saved_or_hashed": false,
+  "cleanup": "NO_DEVICE_CLEANUP"
+}

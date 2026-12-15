@@ -1,0 +1,44 @@
+{
+  "schema": "km3-root062-actual-wire-acceptance-v1",
+  "reviewed_utc": "2026-11-09T05:12:09.706281+00:00",
+  "accepted_scope": "TWO_CRC_VALID_HEARTBEATS_SELECTED_ETH1_FLOW_HAVE_OUTER_SEQ0_VS_NONZERO_FRAME_SEQ",
+  "sanitized_path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-heartbeat062/actual001/sanitized.json",
+  "sanitized_sha256": "afd699952a4f7712eb2b39c02f0fad72e25e90d547390b8299a45a2e22553161",
+  "transport_receipt_sha256": "2c1e067b09f47e657365f18fa4ce217e6d4108070d46da5ac7bdfe943bbc76fa",
+  "transport_rc": 0,
+  "heartbeats": [
+    {
+      "crc_valid": true,
+      "flow_occurrence": 1,
+      "frame_header_seq": 2411,
+      "frame_order_in_flow": 1,
+      "outer_seq_num": 0,
+      "seq_equal": false,
+      "type": "HEARTBEAT"
+    },
+    {
+      "crc_valid": true,
+      "flow_occurrence": 2,
+      "frame_header_seq": 2412,
+      "frame_order_in_flow": 1,
+      "outer_seq_num": 0,
+      "seq_equal": false,
+      "type": "HEARTBEAT"
+    }
+  ],
+  "selected_packets": 8,
+  "pre_identity": true,
+  "post_identity": true,
+  "raw_persisted": false,
+  "app_process_attribution": "not independently captured by062",
+  "closure_causality": "not solely proved bycapture; M5 release declaration associatescoreb0 withreceiver seqequalitycode",
+  "source_provenance": {
+    "manifest_path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/board/apply-20261106T080213Z/release-manifest.json",
+    "manifest_sha256": "52949f5d91b99003408ffabecae6a3f7d582dcbc5899fd30d7ef1a4cca159fac",
+    "core_sha256": "b0d446ba0be5564877ef1e3bffa1f712cdc0745b6b84ba452af733569120d3c5",
+    "runtime_source_sha256": "5157fefbd74b072f793009e8eefdb289e4ec85edfaab0c1085b1d10e1d20109c",
+    "boundary": "declaredbuildassociation, not reproduciblebuild or identical remote manifestbytes"
+  },
+  "incomplete_counter": "1 frompartial/unconsumed PCAP remainder; not grounds toinvalidate completeCRC heartbeat rows norinferloss",
+  "no_retry": true
+}

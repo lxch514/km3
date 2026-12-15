@@ -1,0 +1,473 @@
+{
+  "schema_version": 2,
+  "device": {
+    "id": "km3-test-001",
+    "name": "km3 实际机器（风机 + 爬绳器）",
+    "model": "km3"
+  },
+  "network": {
+    "server_url": "",
+    "iface_uplink": "eth0",
+    "iface_g30": "eth1",
+    "heartbeat_interval_ms": 5000,
+    "heartbeat_timeout_ms": 30000,
+    "direct_takeover_idle_ms": 10000,
+    "sync_period_us": 4000,
+    "sync_cob_id": 128,
+    "sync_enabled": false,
+    "watchdog_direct_us": 2000000,
+    "watchdog_relay_us": 3000000,
+    "listen_address": "192.168.144.10",
+    "listen_port": 8888,
+    "direct_allowed_peers": [
+      "192.168.0.105",
+      "192.168.0.199",
+      "192.168.144.101",
+      "192.168.144.66",
+      "192.168.144.180",
+      "192.168.144.11",
+      "192.168.0.211",
+      "192.168.144.10",
+      "192.168.1.47",
+      "192.168.1.49",
+      "192.168.1.50"
+    ],
+    "server_ca_file": "",
+    "status_interval_ms": 1000
+  },
+  "command": {
+    "timeout_max_ms": 60000,
+    "future_skew_ms": 30000
+  },
+  "storage": {
+    "data_root": "/data",
+    "log_retention_days": 30,
+    "log_max_bytes": 1048576,
+    "log_archive_max_bytes": 67108864,
+    "sensor_data_retention_days": 30,
+    "recording_enabled": false,
+    "recording_root": "/data/recordings"
+  },
+  "bus": {
+    "rs485": [
+      {
+        "logical": "rs485-1",
+        "device": "/dev/ttyS9",
+        "baudrate": 9600,
+        "protocol": "modbus",
+        "data_bits": 8,
+        "stop_bits": 1,
+        "parity": "N",
+        "read_timeout_ms": 100,
+        "direction_delay_us": 200,
+        "direction_mode": "transceiver_auto"
+      }
+    ],
+    "rs485_usb": [],
+    "can": [
+      {
+        "logical": "can-1",
+        "iface": "can0",
+        "bitrate": 1000000,
+        "protocol": "raw"
+      }
+    ],
+    "usb_can": [],
+    "mock": []
+  },
+  "video": {
+    "stream": {
+      "rtsp_port": 8554,
+      "listen_port": 8096,
+      "bind_address": "",
+      "max_total_sessions": 6,
+      "max_sessions_per_camera": 1,
+      "session_ttl_ms": 1800000,
+      "first_frame_timeout_ms": 5000,
+      "queue_capacity": 8,
+      "queue_max_bytes": 524288,
+      "frame_max_age_ms": 250,
+      "rtsp_send_timeout_ms": 120,
+      "rtsp_send_buffer_bytes": 65536,
+      "catalog_valid_for_ms": 5000,
+      "uvc_payload": 1024
+    },
+    "cameras": [
+      {
+        "id": "camera1",
+        "label": "camera1",
+        "usb_port_path": "fc400000.usb:2:1.1.1",
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15,
+        "uvc_payload": 1024
+      },
+      {
+        "id": "camera2",
+        "label": "camera2",
+        "usb_port_path": "fc400000.usb:2:1.1.2",
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15,
+        "uvc_payload": 1024
+      },
+      {
+        "id": "camera3",
+        "label": "camera3",
+        "usb_port_path": "fc400000.usb:2:1.1.3",
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15,
+        "uvc_payload": 1024
+      },
+      {
+        "id": "camera4",
+        "label": "camera4",
+        "usb_port_path": "fc400000.usb:2:1.2.1",
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15,
+        "uvc_payload": 512
+      },
+      {
+        "id": "camera5",
+        "label": "camera5",
+        "usb_port_path": "fc400000.usb:2:1.2.2",
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15,
+        "uvc_payload": 512
+      },
+      {
+        "id": "camera6",
+        "label": "camera6",
+        "usb_port_path": "fc400000.usb:2:1.2.3",
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15,
+        "uvc_payload": 512
+      }
+    ]
+  },
+  "time": {
+    "ntp_servers": [
+      "ntp.aliyun.com"
+    ],
+    "require_sync_before_signed_ops": true
+  },
+  "ipc": {
+    "command_endpoint": "ipc:///data/km3/ipc/cmd.sock",
+    "state_endpoint": "ipc:///data/km3/ipc/state.sock",
+    "video_endpoint": "ipc:///data/km3/ipc/video.sock"
+  },
+  "security": {
+    "authorized_users_file": "/etc/km3/authorized_users.json",
+    "device_key_file": "/etc/km3/keys/device.ed25519",
+    "replay_state_file": "/data/km3/state/replay.state",
+    "estop_latch_file": "/data/km3/state/estop.latch",
+    "replay_max_records": 1024,
+    "replay_max_bytes": 1048576,
+    "replay_expiry_skew_ms": 30000
+  },
+  "runtime": {
+    "rt_priority": 90,
+    "rt_cpus": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "boundary_cpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "require_realtime": true
+  },
+  "drivers": {
+    "queue_capacity": 32,
+    "max_pending": 128
+  },
+  "instances": [
+    {
+      "instance_id": 2,
+      "runtime_id": "climb.main",
+      "inventory_id": "km3.climb.main",
+      "model": "l7p",
+      "bus": "rs485-1",
+      "address": 2,
+      "limits": {
+        "max_percent": 0,
+        "max_climb_speed_mps": 30
+      },
+      "stop_policy_approved": true,
+      "max_age_ms": 500,
+      "completion_basis": "feedback_reached"
+    },
+    {
+      "instance_id": 3,
+      "runtime_id": "thruster.left",
+      "inventory_id": "km3.thruster.left",
+      "model": "x6_plus",
+      "bus": "can-1",
+      "address": 257,
+      "limits": {
+        "max_percent": 100,
+        "max_climb_speed_mps": 0
+      },
+      "stop_policy_approved": true,
+      "max_age_ms": 500,
+      "completion_basis": "write_ack"
+    },
+    {
+      "instance_id": 4,
+      "runtime_id": "thruster.right",
+      "inventory_id": "km3.thruster.right",
+      "model": "x6_plus",
+      "bus": "can-1",
+      "address": 514,
+      "limits": {
+        "max_percent": 100,
+        "max_climb_speed_mps": 0
+      },
+      "stop_policy_approved": true,
+      "max_age_ms": 500,
+      "completion_basis": "write_ack"
+    },
+    {
+      "instance_id": 20,
+      "runtime_id": "lift.front_left",
+      "inventory_id": "km3.lift.front_left",
+      "model": "pmp4010",
+      "bus": "",
+      "pending": true,
+      "address": 6,
+      "max_age_ms": 300,
+      "limits": {
+        "max_percent": 100,
+        "max_climb_speed_mps": 0
+      },
+      "completion_basis": "feedback_reached",
+      "stop_policy_approved": false,
+      "model_options": {
+        "lift": {
+          "reduction_ratio": 1.0,
+          "direction": -1,
+          "mm": {
+            "range_min": 0.0,
+            "range_max": 250.0,
+            "tolerance": 1.0
+          }
+        }
+      }
+    },
+    {
+      "instance_id": 21,
+      "runtime_id": "lift.front_right",
+      "inventory_id": "km3.lift.front_right",
+      "model": "pmp4010",
+      "bus": "",
+      "pending": true,
+      "address": 7,
+      "max_age_ms": 300,
+      "limits": {
+        "max_percent": 100,
+        "max_climb_speed_mps": 0
+      },
+      "completion_basis": "feedback_reached",
+      "stop_policy_approved": false,
+      "model_options": {
+        "lift": {
+          "reduction_ratio": 1.0,
+          "direction": 1,
+          "mm": {
+            "range_min": 0.0,
+            "range_max": 250.0,
+            "tolerance": 1.0
+          }
+        }
+      }
+    },
+    {
+      "instance_id": 22,
+      "runtime_id": "lift.rear_left",
+      "inventory_id": "km3.lift.rear_left",
+      "model": "pmp4010",
+      "bus": "",
+      "pending": true,
+      "address": 8,
+      "max_age_ms": 300,
+      "limits": {
+        "max_percent": 100,
+        "max_climb_speed_mps": 0
+      },
+      "completion_basis": "feedback_reached",
+      "stop_policy_approved": false,
+      "model_options": {
+        "lift": {
+          "reduction_ratio": 1.0,
+          "direction": 1,
+          "mm": {
+            "range_min": 0.0,
+            "range_max": 250.0,
+            "tolerance": 1.0
+          }
+        }
+      }
+    },
+    {
+      "instance_id": 23,
+      "runtime_id": "lift.rear_right",
+      "inventory_id": "km3.lift.rear_right",
+      "model": "pmp4010",
+      "bus": "",
+      "pending": true,
+      "address": 9,
+      "max_age_ms": 300,
+      "limits": {
+        "max_percent": 100,
+        "max_climb_speed_mps": 0
+      },
+      "completion_basis": "feedback_reached",
+      "stop_policy_approved": false,
+      "model_options": {
+        "lift": {
+          "reduction_ratio": 1.0,
+          "direction": -1,
+          "mm": {
+            "range_min": 0.0,
+            "range_max": 250.0,
+            "tolerance": 1.0
+          }
+        }
+      }
+    },
+    {
+      "instance_id": 24,
+      "runtime_id": "lift.strip_left",
+      "inventory_id": "km3.lift.strip_left",
+      "model": "pmp4010",
+      "bus": "",
+      "pending": true,
+      "address": 321,
+      "max_age_ms": 300,
+      "limits": {
+        "max_percent": 100,
+        "max_climb_speed_mps": 0
+      },
+      "completion_basis": "feedback_reached",
+      "stop_policy_approved": false,
+      "model_options": {
+        "lift": {
+          "reduction_ratio": 1.0,
+          "direction": -1,
+          "mm": {
+            "range_min": 0.0,
+            "range_max": 250.0,
+            "tolerance": 1.0
+          }
+        }
+      }
+    },
+    {
+      "instance_id": 25,
+      "runtime_id": "lift.strip_right",
+      "inventory_id": "km3.lift.strip_right",
+      "model": "pmp4010",
+      "bus": "",
+      "pending": true,
+      "address": 322,
+      "max_age_ms": 300,
+      "limits": {
+        "max_percent": 100,
+        "max_climb_speed_mps": 0
+      },
+      "completion_basis": "feedback_reached",
+      "stop_policy_approved": false,
+      "model_options": {
+        "lift": {
+          "reduction_ratio": 1.0,
+          "direction": 1,
+          "mm": {
+            "range_min": 0.0,
+            "range_max": 250.0,
+            "tolerance": 1.0
+          }
+        }
+      }
+    },
+    {
+      "instance_id": 26,
+      "runtime_id": "lift.brush_left",
+      "inventory_id": "km3.lift.brush_left",
+      "model": "pmp4010",
+      "bus": "",
+      "pending": true,
+      "address": 323,
+      "max_age_ms": 300,
+      "limits": {
+        "max_percent": 100,
+        "max_climb_speed_mps": 0
+      },
+      "completion_basis": "feedback_reached",
+      "stop_policy_approved": false,
+      "model_options": {
+        "lift": {
+          "reduction_ratio": 1.0,
+          "direction": 1,
+          "mm": {
+            "range_min": 0.0,
+            "range_max": 250.0,
+            "tolerance": 1.0
+          }
+        }
+      }
+    },
+    {
+      "instance_id": 27,
+      "runtime_id": "lift.brush_right",
+      "inventory_id": "km3.lift.brush_right",
+      "model": "pmp4010",
+      "bus": "",
+      "pending": true,
+      "address": 324,
+      "max_age_ms": 300,
+      "limits": {
+        "max_percent": 100,
+        "max_climb_speed_mps": 0
+      },
+      "completion_basis": "feedback_reached",
+      "stop_policy_approved": false,
+      "model_options": {
+        "lift": {
+          "reduction_ratio": 1.0,
+          "direction": -1,
+          "mm": {
+            "range_min": 0.0,
+            "range_max": 250.0,
+            "tolerance": 1.0
+          }
+        }
+      }
+    }
+  ]
+}

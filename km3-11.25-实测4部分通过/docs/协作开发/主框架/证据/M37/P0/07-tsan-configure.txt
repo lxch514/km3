@@ -1,0 +1,43 @@
+command: cmake -S device -B build-tsan -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=thread
+start: 2026-11-17T09:37:19.845855+08:00
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found PkgConfig: /usr/bin/pkg-config (found version "0.29.2") 
+-- Checking for module 'protobuf'
+--   Found protobuf, version 3.12.4
+-- Looking for C++ include google/protobuf/message.h
+-- Looking for C++ include google/protobuf/message.h - found
+-- km3 host protoc: /usr/bin/protoc (3.12.4); target protobuf: 3.12.4
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Checking for module 'libzmq'
+--   Found libzmq, version 4.3.4
+-- Looking for C++ include zmq.h
+-- Looking for C++ include zmq.h - found
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+-- Checking for module 'libsodium'
+--   Found libsodium, version 1.0.18
+-- Looking for C++ include sodium.h
+-- Looking for C++ include sodium.h - found
+-- Found Python3: /usr/bin/python3.10 (found version "3.10.12") found components: Interpreter 
+-- Performing Test KM3_COMPILER_HAS_BOOST
+-- Performing Test KM3_COMPILER_HAS_BOOST - Success
+-- km3 device configuration:
+--   build type    : Debug
+--   protobuf      : TRUE
+--   zeromq        : TRUE
+--   spdlog        : 1
+--   sqlite3       : TRUE
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/zakiu/km3-worktrees/ts5009-lift/build-tsan
+
+rc: 0
+end: 2026-11-17T09:37:22.456624+08:00

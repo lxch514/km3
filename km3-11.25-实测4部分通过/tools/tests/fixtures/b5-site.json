@@ -1,0 +1,59 @@
+{
+  "schema": "km3-b5-nonce-site-v1",
+  "device_id": "km3-fixture-42",
+  "public_key_base64": "11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=",
+  "public_key_sha256": "21fe31dfa154a261626bf854046fd2271b7bed4b6abe45aa58877ef47f9721b9",
+  "board": {
+    "ssh_target": "root@board.example.invalid",
+    "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "minimum_available_kib": 131072,
+    "services": [
+      "km3-core",
+      "km3-rt-controller"
+    ],
+    "serial_path": "/sys/firmware/devicetree/base/serial-number",
+    "serial": "FIXTURE-BOARD",
+    "config_path": "/etc/km3/device.json",
+    "key_file": "/etc/km3/keys/device.ed25519",
+    "trust_file": "/etc/km3/authorized_users.json",
+    "replay_file": "/data/km3/state/replay.json",
+    "key_user": "km3",
+    "key_uid": 1001,
+    "elf_sha256": {
+      "km3-core": "2222222222222222222222222222222222222222222222222222222222222222",
+      "km3-rt-controller": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "staging_prefix": "/data/km3-fixture-"
+  },
+  "vps": {
+    "ssh_target": "root@server.example.invalid",
+    "config_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+    "minimum_available_kib": 307200,
+    "services": [
+      "km3-server"
+    ],
+    "ip": "192.0.2.10",
+    "tls_hostname": "server.example.invalid",
+    "tls_port": 443,
+    "websocket_path": "/api/v1/device/ws",
+    "database_peer_user": "km3",
+    "database_name": "km3_fixture",
+    "hostname": "fixture-server",
+    "config_path": "/etc/km3/server.json",
+    "server_service": "km3-server",
+    "server_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "server_unit_file": "/etc/systemd/system/km3-server.service"
+  },
+  "timing": {
+    "A_to_B_send_budget_ms": 3000,
+    "B_send_budget_ms": 2000,
+    "challenge_ttl_ms": 5000,
+    "auth_timeout_ms": 5000,
+    "heartbeat_timeout_ms": 30000,
+    "online_age_seconds": 30,
+    "signer_max_timestamp_age_ms": 30000
+  },
+  "reviewed_public_preflight": {},
+  "historical_metadata_only": true,
+  "origin": "synthetic offline unit-test fixture; not operational evidence"
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "b4-server-rewrite-019/remote-result/v1",
+  "utc": "2026-11-09T01:21:04.928649+00:00",
+  "task": "vps-insert",
+  "source_template_sha256": "0292562d5690c7d7f283f97ab41561131e1f3332cfcfb9840f87e0d4284cde83",
+  "payload_sha256": "dfaeab972274d3939237b2185dac026294ad2a43a4c1d2c58c29300c01117dd5",
+  "steps": [
+    {
+      "utc": "2026-11-09T01:21:04.955724+00:00",
+      "argv": [
+        "runuser",
+        "-u",
+        "km3",
+        "--",
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "--no-password",
+        "--host=/var/run/postgresql",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-d",
+        "km3",
+        "-f",
+        "-"
+      ],
+      "timeout_s": 5,
+      "source_template_sha256": "0292562d5690c7d7f283f97ab41561131e1f3332cfcfb9840f87e0d4284cde83",
+      "stdin_sha256": "9fe87e462425ad99bd2b8300d1136820acc9da71e21f367b78b2c6ece3b7f970",
+      "rc": 0,
+      "stdout": "\n{\"phase\" : \"inserted-original\", \"command_id\" : \"01a1bde4-ec28-79cd-94dc-33ea81d9f977\", \"envelope_b64\" : \"eyJ0eXBlIjoiY29tbWFuZCIsImlkIjoiOTA4ODMzNjktYzcwNi00ZTNmLWIzODgtNTBiM2ZjYzgx\\nZGI4IiwidHMiOiIyMDI2LTExLTA5VDAxOjIwOjU4LjkyMFoiLCJwYXlsb2FkIjp7ImNvbW1hbmRf\\naWQiOiIwMWExYmRlNC1lYzI4LTc5Y2QtOTRkYy0zM2VhODFkOWY5NzciLCJjb21tYW5kX3NlcSI6\\nIjEwIiwiY29tbWFuZF90eXBlIjoidGhydXN0ZXIuc2V0X291dHB1dCIsImRldmljZV9pZCI6Imtt\\nMy10ZXN0LTE3MzYyNzA4NzA5NjQyODkxNTI0Iiwia2V5X2lkIjoiMDIyMWY5Nzk4ZDgzNDQ1ZThl\\nMjZmNzFjMTEyNjQxZDZmYzFmZjM1ZjE0YzA0ODcyODY2ZWFkZTUwODRhNzZlOSIsInBhcmFtcyI6\\neyJvdXRwdXRfcGVyY2VudCI6IjAiLCJ0YXJnZXRfaWQiOiJ0aHJ1c3Rlci5sZWZ0In0sInByaW9y\\naXR5IjozLCJ0aW1lb3V0X21zIjozMDAwMCwidHMiOiIyMDI2LTExLTA5VDAxOjIwOjU4LjkyMFoi\\nLCJzaWciOiJNRVlDSVFEbHhiRWR1REplWllTOU5mZnVSc3UyaE4wS3YwMnMwcjdxVjZHaFJoNitj\\nUUloQUx4WFd4Zk5yd21wTThJcmhxaU0zZzl4aVJnQjJzYytpbXdZRkVndnZlTTUiLCJzaWdfYWxn\\nIjoiRUNEU0FfUDI1Nl9TSEEyNTZfREVSIn19\"}\n{\"phase\" : \"altered-before-commit\", \"command_id\" : \"01a1bde4-ec28-79cd-94dc-33ea81d9f977\", \"envelope_b64\" : \"eyJ0eXBlIjoiY29tbWFuZCIsImlkIjoiOTA4ODMzNjktYzcwNi00ZTNmLWIzODgtNTBiM2ZjYzgx\\nZGI4IiwidHMiOiIyMDI2LTExLTA5VDAxOjIwOjU4LjkyMFoiLCJwYXlsb2FkIjp7ImNvbW1hbmRf\\naWQiOiIwMWExYmRlNC1lYzI4LTc5Y2QtOTRkYy0zM2VhODFkOWY5NzciLCJjb21tYW5kX3NlcSI6\\nIjEwIiwiY29tbWFuZF90eXBlIjoidGhydXN0ZXIuc2V0X291dHB1dCIsImRldmljZV9pZCI6Imtt\\nMy10ZXN0LTE3MzYyNzA4NzA5NjQyODkxNTI0Iiwia2V5X2lkIjoiMDIyMWY5Nzk4ZDgzNDQ1ZThl\\nMjZmNzFjMTEyNjQxZDZmYzFmZjM1ZjE0YzA0ODcyODY2ZWFkZTUwODRhNzZlOSIsInBhcmFtcyI6\\neyJvdXRwdXRfcGVyY2VudCI6IjAuMCIsInRhcmdldF9pZCI6InRocnVzdGVyLmxlZnQifSwicHJp\\nb3JpdHkiOjMsInRpbWVvdXRfbXMiOjMwMDAwLCJ0cyI6IjIwMjYtMTEtMDlUMDE6MjA6NTguOTIw\\nWiIsInNpZyI6Ik1FWUNJUURseGJFZHVESmVaWVM5TmZmdVJzdTJoTjBLdjAyczByN3FWNkdoUmg2\\nK2NRSWhBTHhYV3hmTnJ3bXBNOElyaHFpTTNnOXhpUmdCMnNjK2ltd1lGRWd2dmVNNSIsInNpZ19h\\nbGciOiJFQ0RTQV9QMjU2X1NIQTI1Nl9ERVIifX0=\", \"status\" : \"queued\", \"attempts\" : 0, \"deadline_us\" : 1794187288920000}\n",
+      "stderr": ""
+    }
+  ],
+  "ok": true,
+  "guard": {
+    "utc": "2026-11-09T01:21:04.955439+00:00",
+    "hostname": "iZuf6blyuuekyivahbj131Z",
+    "pid": 1274335,
+    "elf_sha256": "9d55e3371078c8f4d8448423ea3101c4b8ed7ad037a50426c1b26595ec64fb5a",
+    "starttime_ticks": 1832117254,
+    "memory_available_kib": 1447584
+  },
+  "marker": "/run/km3-b4-server-rewrite-019-e6a37a71-3f16-4c79-a099-0eb541763cce.once",
+  "transaction": [
+    {
+      "phase": "inserted-original",
+      "command_id": "01a1bde4-ec28-79cd-94dc-33ea81d9f977",
+      "envelope_b64": "eyJ0eXBlIjoiY29tbWFuZCIsImlkIjoiOTA4ODMzNjktYzcwNi00ZTNmLWIzODgtNTBiM2ZjYzgx\nZGI4IiwidHMiOiIyMDI2LTExLTA5VDAxOjIwOjU4LjkyMFoiLCJwYXlsb2FkIjp7ImNvbW1hbmRf\naWQiOiIwMWExYmRlNC1lYzI4LTc5Y2QtOTRkYy0zM2VhODFkOWY5NzciLCJjb21tYW5kX3NlcSI6\nIjEwIiwiY29tbWFuZF90eXBlIjoidGhydXN0ZXIuc2V0X291dHB1dCIsImRldmljZV9pZCI6Imtt\nMy10ZXN0LTE3MzYyNzA4NzA5NjQyODkxNTI0Iiwia2V5X2lkIjoiMDIyMWY5Nzk4ZDgzNDQ1ZThl\nMjZmNzFjMTEyNjQxZDZmYzFmZjM1ZjE0YzA0ODcyODY2ZWFkZTUwODRhNzZlOSIsInBhcmFtcyI6\neyJvdXRwdXRfcGVyY2VudCI6IjAiLCJ0YXJnZXRfaWQiOiJ0aHJ1c3Rlci5sZWZ0In0sInByaW9y\naXR5IjozLCJ0aW1lb3V0X21zIjozMDAwMCwidHMiOiIyMDI2LTExLTA5VDAxOjIwOjU4LjkyMFoi\nLCJzaWciOiJNRVlDSVFEbHhiRWR1REplWllTOU5mZnVSc3UyaE4wS3YwMnMwcjdxVjZHaFJoNitj\nUUloQUx4WFd4Zk5yd21wTThJcmhxaU0zZzl4aVJnQjJzYytpbXdZRkVndnZlTTUiLCJzaWdfYWxn\nIjoiRUNEU0FfUDI1Nl9TSEEyNTZfREVSIn19"
+    },
+    {
+      "phase": "altered-before-commit",
+      "command_id": "01a1bde4-ec28-79cd-94dc-33ea81d9f977",
+      "envelope_b64": "eyJ0eXBlIjoiY29tbWFuZCIsImlkIjoiOTA4ODMzNjktYzcwNi00ZTNmLWIzODgtNTBiM2ZjYzgx\nZGI4IiwidHMiOiIyMDI2LTExLTA5VDAxOjIwOjU4LjkyMFoiLCJwYXlsb2FkIjp7ImNvbW1hbmRf\naWQiOiIwMWExYmRlNC1lYzI4LTc5Y2QtOTRkYy0zM2VhODFkOWY5NzciLCJjb21tYW5kX3NlcSI6\nIjEwIiwiY29tbWFuZF90eXBlIjoidGhydXN0ZXIuc2V0X291dHB1dCIsImRldmljZV9pZCI6Imtt\nMy10ZXN0LTE3MzYyNzA4NzA5NjQyODkxNTI0Iiwia2V5X2lkIjoiMDIyMWY5Nzk4ZDgzNDQ1ZThl\nMjZmNzFjMTEyNjQxZDZmYzFmZjM1ZjE0YzA0ODcyODY2ZWFkZTUwODRhNzZlOSIsInBhcmFtcyI6\neyJvdXRwdXRfcGVyY2VudCI6IjAuMCIsInRhcmdldF9pZCI6InRocnVzdGVyLmxlZnQifSwicHJp\nb3JpdHkiOjMsInRpbWVvdXRfbXMiOjMwMDAwLCJ0cyI6IjIwMjYtMTEtMDlUMDE6MjA6NTguOTIw\nWiIsInNpZyI6Ik1FWUNJUURseGJFZHVESmVaWVM5TmZmdVJzdTJoTjBLdjAyczByN3FWNkdoUmg2\nK2NRSWhBTHhYV3hmTnJ3bXBNOElyaHFpTTNnOXhpUmdCMnNjK2ltd1lGRWd2dmVNNSIsInNpZ19h\nbGciOiJFQ0RTQV9QMjU2X1NIQTI1Nl9ERVIifX0=",
+      "status": "queued",
+      "attempts": 0,
+      "deadline_us": 1794187288920000
+    }
+  ],
+  "finished_utc": "2026-11-09T01:21:05.056839+00:00"
+}

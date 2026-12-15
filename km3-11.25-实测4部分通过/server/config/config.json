@@ -1,0 +1,43 @@
+{
+  "server": {
+    "listen": "127.0.0.1",
+    "port": 8080,
+    "api_prefix": "/api/v1",
+    "tls": {
+      "enabled": false
+    },
+    "environment": "test"
+  },
+  "database": {
+    "postgres": {
+      "host": "127.0.0.1",
+      "port": 5432,
+      "user": "km3",
+      "dbname": "km3",
+      "max_connections": 8,
+      "password_env": "KM3_DB_PASSWORD"
+    }
+  },
+  "storage": {
+    "data_root": "/var/lib/km3-server",
+    "sensor_retention_days": 90,
+    "log_retention_days": 30,
+    "migrations_path": "server/migrations",
+    "partition_months_ahead": 2,
+    "partition_maintenance_interval_ms": 3600000
+  },
+  "firmware": {
+    "distribution_root": "/var/lib/km3-server/firmware",
+    "download_base_url": ""
+  },
+  "limits": {
+    "max_command_queue": 1000,
+    "command_timeout_ms": 10000,
+    "frontend_wait_timeout_ms": 15000,
+    "rate_limit_per_min": 120
+  },
+  "notice": {
+    "_no_docker": "原生部署：systemd + nginx。不引入 Docker/Redis/InfluxDB/RabbitMQ",
+    "_session": "会话票据存 Postgres，不用 JWT；见服务器端程序架构.md §4.3"
+  }
+}

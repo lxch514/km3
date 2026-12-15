@@ -1,0 +1,702 @@
+{
+  "time": "2026-11-18T09:34:21.069883+08:00",
+  "source_sha": "1aa68eb7b2ff4d994a900a1520e705a067215fd9",
+  "attempt": "actual-final",
+  "success": false,
+  "electrical_success": true,
+  "failure": null,
+  "native_audit_occurrences": 1073,
+  "unique_hal_tx_attempts": 1053,
+  "physical_rx": 1053,
+  "pairwise_node_and_command_match": true,
+  "command_counts": {
+    "0x9a": 252,
+    "0x9c": 252,
+    "0x8c": 260,
+    "0x92": 252,
+    "0x90": 8,
+    "0x94": 8,
+    "0xa4": 15,
+    "0x81": 6
+  },
+  "a4_frames": [
+    {
+      "id": "0x141",
+      "hex": "A4 00 10 0E A0 71 FF FF",
+      "speed_dps": 3600,
+      "target_raw": -36448
+    },
+    {
+      "id": "0x141",
+      "hex": "A4 00 10 0E 8F 63 FF FF",
+      "speed_dps": 3600,
+      "target_raw": -40049
+    },
+    {
+      "id": "0x141",
+      "hex": "A4 00 10 0E D0 A9 FF FF",
+      "speed_dps": 3600,
+      "target_raw": -22064
+    },
+    {
+      "id": "0x141",
+      "hex": "A4 00 10 0E E1 63 FF FF",
+      "speed_dps": 3600,
+      "target_raw": -39967
+    },
+    {
+      "id": "0x141",
+      "hex": "A4 00 10 0E 33 AA FF FF",
+      "speed_dps": 3600,
+      "target_raw": -21965
+    },
+    {
+      "id": "0x141",
+      "hex": "A4 00 10 0E A3 93 FF FF",
+      "speed_dps": 3600,
+      "target_raw": -27741
+    },
+    {
+      "id": "0x141",
+      "hex": "A4 00 10 0E 8F 63 FF FF",
+      "speed_dps": 3600,
+      "target_raw": -40049
+    },
+    {
+      "id": "0x143",
+      "hex": "A4 00 10 0E 0D 2C 03 00",
+      "speed_dps": 3600,
+      "target_raw": 207885
+    },
+    {
+      "id": "0x143",
+      "hex": "A4 00 10 0E FA 1D 03 00",
+      "speed_dps": 3600,
+      "target_raw": 204282
+    },
+    {
+      "id": "0x143",
+      "hex": "A4 00 10 0E 55 64 03 00",
+      "speed_dps": 3600,
+      "target_raw": 222293
+    },
+    {
+      "id": "0x143",
+      "hex": "A4 00 10 0E 63 1E 03 00",
+      "speed_dps": 3600,
+      "target_raw": 204387
+    },
+    {
+      "id": "0x143",
+      "hex": "A4 00 10 0E F9 1D 03 00",
+      "speed_dps": 3600,
+      "target_raw": 204281
+    },
+    {
+      "id": "0x143",
+      "hex": "A4 00 10 0E 54 64 03 00",
+      "speed_dps": 3600,
+      "target_raw": 222292
+    },
+    {
+      "id": "0x143",
+      "hex": "A4 00 10 0E 4E 50 03 00",
+      "speed_dps": 3600,
+      "target_raw": 217166
+    },
+    {
+      "id": "0x143",
+      "hex": "A4 00 10 0E FA 1D 03 00",
+      "speed_dps": 3600,
+      "target_raw": 204282
+    }
+  ],
+  "checks": [
+    {
+      "check": "initial Released; no redundant release",
+      "passed": true,
+      "node_id": 1
+    },
+    {
+      "check": "release settle",
+      "passed": true,
+      "node_id": 1,
+      "observations": 2,
+      "elapsed_ns": 68314734,
+      "first_raw": -40048,
+      "second_raw": -40048,
+      "stable_pair_interval_ns": 59227000
+    },
+    {
+      "check": "J1 tolerance stable",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -40048,
+      "second_raw": -40048,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "J2",
+      "passed": true,
+      "status": "passed",
+      "node_id": 1,
+      "preflight_start_raw": -40048,
+      "start_raw": -40048,
+      "target_raw": -36448,
+      "final_raw": -36427,
+      "target_error_raw": 21,
+      "observations": 6,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "not applicable"
+    },
+    {
+      "check": "J3 segment1 preplan stable",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -36427,
+      "second_raw": -36429,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "J3 segment1",
+      "passed": true,
+      "status": "passed",
+      "node_id": 1,
+      "preflight_start_raw": -36432,
+      "start_raw": -36435,
+      "target_raw": -40049,
+      "final_raw": -40066,
+      "target_error_raw": 17,
+      "observations": 6,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "not applicable"
+    },
+    {
+      "check": "J4",
+      "passed": true,
+      "status": "passed",
+      "node_id": 1,
+      "preflight_start_raw": -40066,
+      "start_raw": -40064,
+      "target_raw": -22064,
+      "final_raw": -22082,
+      "target_error_raw": 18,
+      "observations": 10,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "unknown: no acoustic channel"
+    },
+    {
+      "check": "J5 segment1 preplan stable",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -22078,
+      "second_raw": -22074,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "J5 segment1",
+      "passed": true,
+      "status": "passed",
+      "node_id": 1,
+      "preflight_start_raw": -22069,
+      "start_raw": -22067,
+      "target_raw": -39967,
+      "final_raw": -39960,
+      "target_error_raw": 7,
+      "observations": 11,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "not applicable"
+    },
+    {
+      "check": "J5 segment2 preplan stable",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -39960,
+      "second_raw": -39960,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "J5 within tolerance; no extra movement",
+      "passed": true,
+      "node_id": 1,
+      "delta_raw": -86
+    },
+    {
+      "check": "J6",
+      "passed": false,
+      "status": "unverified",
+      "node_id": 1,
+      "preflight_start_raw": -39964,
+      "start_raw": -39965,
+      "target_raw": -21965,
+      "final_raw": -9841,
+      "target_error_raw": 12124,
+      "observations": 15,
+      "stopped": true,
+      "stop": {
+        "request_before": {
+          "monotonic_ns": 3422648451141,
+          "realtime_ns": 1794965640181461848
+        },
+        "request_after": {
+          "monotonic_ns": 3422649364648,
+          "realtime_ns": 1794965640182375647
+        },
+        "progress_raw": 9536,
+        "observation": 3,
+        "observed_raw": -30429,
+        "target_raw": -21965,
+        "intermediate_captured": true
+      },
+      "acoustic": "not applicable"
+    },
+    {
+      "check": "J6 return segment1 preplan stable",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -9841,
+      "second_raw": -9841,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "J6 return segment1",
+      "passed": true,
+      "status": "passed",
+      "node_id": 1,
+      "preflight_start_raw": -9841,
+      "start_raw": -9841,
+      "target_raw": -27741,
+      "final_raw": -27719,
+      "target_error_raw": 22,
+      "observations": 11,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "not applicable"
+    },
+    {
+      "check": "J6 return segment2 preplan stable",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -27725,
+      "second_raw": -27730,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "J6 return segment2",
+      "passed": true,
+      "status": "passed",
+      "node_id": 1,
+      "preflight_start_raw": -27735,
+      "start_raw": -27737,
+      "target_raw": -40049,
+      "final_raw": -40047,
+      "target_error_raw": 2,
+      "observations": 8,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "not applicable"
+    },
+    {
+      "check": "J7 stable",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -40047,
+      "second_raw": -40047,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "B1 apply",
+      "passed": true,
+      "node_id": 1,
+      "ack_and_independent_read": true
+    },
+    {
+      "check": "B1 separated tolerance stable",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -40045,
+      "second_raw": -40041,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "B1 release original Released",
+      "passed": true,
+      "node_id": 1,
+      "ack_and_independent_read": true
+    },
+    {
+      "check": "release settle",
+      "passed": true,
+      "node_id": 1,
+      "observations": 2,
+      "elapsed_ns": 68786071,
+      "first_raw": -40041,
+      "second_raw": -40039,
+      "stable_pair_interval_ns": 59349000
+    },
+    {
+      "check": "B1 original Released tolerance stable",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -40039,
+      "second_raw": -40039,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "release",
+      "passed": true,
+      "node_id": 3,
+      "ack_and_independent_read": true
+    },
+    {
+      "check": "release settle",
+      "passed": true,
+      "node_id": 3,
+      "observations": 2,
+      "elapsed_ns": 69141907,
+      "first_raw": 204283,
+      "second_raw": 204285,
+      "stable_pair_interval_ns": 59477000
+    },
+    {
+      "check": "J1 tolerance stable",
+      "passed": true,
+      "node_id": 3,
+      "first_raw": 204285,
+      "second_raw": 204285,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "J2",
+      "passed": true,
+      "status": "passed",
+      "node_id": 3,
+      "preflight_start_raw": 204285,
+      "start_raw": 204285,
+      "target_raw": 207885,
+      "final_raw": 207870,
+      "target_error_raw": 15,
+      "observations": 9,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "not applicable"
+    },
+    {
+      "check": "J3 segment1 preplan stable",
+      "passed": true,
+      "node_id": 3,
+      "first_raw": 207875,
+      "second_raw": 207879,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "J3 segment1",
+      "passed": true,
+      "status": "passed",
+      "node_id": 3,
+      "preflight_start_raw": 207883,
+      "start_raw": 207884,
+      "target_raw": 204282,
+      "final_raw": 204302,
+      "target_error_raw": 20,
+      "observations": 8,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "not applicable"
+    },
+    {
+      "check": "J4",
+      "passed": true,
+      "status": "passed",
+      "node_id": 3,
+      "preflight_start_raw": 204297,
+      "start_raw": 204293,
+      "target_raw": 222293,
+      "final_raw": 222264,
+      "target_error_raw": 29,
+      "observations": 13,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "unknown: no acoustic channel"
+    },
+    {
+      "check": "J5 segment1 preplan stable",
+      "passed": true,
+      "node_id": 3,
+      "first_raw": 222271,
+      "second_raw": 222277,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "J5 segment1",
+      "passed": true,
+      "status": "passed",
+      "node_id": 3,
+      "preflight_start_raw": 222284,
+      "start_raw": 222287,
+      "target_raw": 204387,
+      "final_raw": 204414,
+      "target_error_raw": 27,
+      "observations": 13,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "not applicable"
+    },
+    {
+      "check": "J5 segment2 preplan stable",
+      "passed": true,
+      "node_id": 3,
+      "first_raw": 204406,
+      "second_raw": 204402,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "J5 segment2",
+      "passed": true,
+      "status": "passed",
+      "node_id": 3,
+      "preflight_start_raw": 204395,
+      "start_raw": 204392,
+      "target_raw": 204281,
+      "final_raw": 204301,
+      "target_error_raw": 20,
+      "observations": 3,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "not applicable"
+    },
+    {
+      "check": "J6",
+      "passed": false,
+      "status": "unverified",
+      "node_id": 3,
+      "preflight_start_raw": 204296,
+      "start_raw": 204292,
+      "target_raw": 222292,
+      "final_raw": 235067,
+      "target_error_raw": 12775,
+      "observations": 9,
+      "stopped": true,
+      "stop": {
+        "request_before": {
+          "monotonic_ns": 3424096732543,
+          "realtime_ns": 1794965641629743250
+        },
+        "request_after": {
+          "monotonic_ns": 3424097667050,
+          "realtime_ns": 1794965641630678050
+        },
+        "progress_raw": 9596,
+        "observation": 3,
+        "observed_raw": 213888,
+        "target_raw": 222292,
+        "intermediate_captured": true
+      },
+      "acoustic": "not applicable"
+    },
+    {
+      "check": "J6 return segment1 preplan stable",
+      "passed": true,
+      "node_id": 3,
+      "first_raw": 235067,
+      "second_raw": 235067,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "J6 return segment1",
+      "passed": true,
+      "status": "passed",
+      "node_id": 3,
+      "preflight_start_raw": 235066,
+      "start_raw": 235066,
+      "target_raw": 217166,
+      "final_raw": 217182,
+      "target_error_raw": 16,
+      "observations": 14,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "not applicable"
+    },
+    {
+      "check": "J6 return segment2 preplan stable",
+      "passed": true,
+      "node_id": 3,
+      "first_raw": 217176,
+      "second_raw": 217171,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "J6 return segment2",
+      "passed": true,
+      "status": "passed",
+      "node_id": 3,
+      "preflight_start_raw": 217167,
+      "start_raw": 217166,
+      "target_raw": 204282,
+      "final_raw": 204304,
+      "target_error_raw": 22,
+      "observations": 11,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "not applicable"
+    },
+    {
+      "check": "J7 stable",
+      "passed": true,
+      "node_id": 3,
+      "first_raw": 204312,
+      "second_raw": 204311,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "B1 apply",
+      "passed": true,
+      "node_id": 3,
+      "ack_and_independent_read": true
+    },
+    {
+      "check": "B1 separated tolerance stable",
+      "passed": true,
+      "node_id": 3,
+      "first_raw": 204312,
+      "second_raw": 204316,
+      "drift_limit_raw": 100
+    }
+  ],
+  "last_fresh_position": {
+    "node_id": "0x143",
+    "raw": 204316,
+    "hex": "92 1C 1E 03 00 00 00 00",
+    "capture_line": 1053
+  },
+  "motor_error_zero_in_all_status1": true,
+  "stop_ack_lines": [
+    270,
+    441,
+    832,
+    1003,
+    1036,
+    1037
+  ],
+  "brake_writes": [
+    {
+      "id": "0x141",
+      "hex": "8C 00 00 00 00 00 00 00"
+    },
+    {
+      "id": "0x141",
+      "hex": "8C 01 00 00 00 00 00 00"
+    },
+    {
+      "id": "0x143",
+      "hex": "8C 01 00 00 00 00 00 00"
+    },
+    {
+      "id": "0x143",
+      "hex": "8C 00 00 00 00 00 00 00"
+    }
+  ],
+  "instruction_budget": {
+    "per_node": {
+      "1": 91326,
+      "3": 91997
+    },
+    "total": 183323
+  },
+  "unverified": [
+    {
+      "node_id": 1,
+      "check": "J6",
+      "reason": "停止后未停在目标前，停止距离/目标前停止性能未验证",
+      "final_raw": -9841,
+      "target_raw": -21965,
+      "stop": {
+        "request_before": {
+          "monotonic_ns": 3422648451141,
+          "realtime_ns": 1794965640181461848
+        },
+        "request_after": {
+          "monotonic_ns": 3422649364648,
+          "realtime_ns": 1794965640182375647
+        },
+        "progress_raw": 9536,
+        "observation": 3,
+        "observed_raw": -30429,
+        "target_raw": -21965,
+        "intermediate_captured": true
+      }
+    },
+    {
+      "node_id": 3,
+      "check": "J6",
+      "reason": "停止后未停在目标前，停止距离/目标前停止性能未验证",
+      "final_raw": 235067,
+      "target_raw": 222292,
+      "stop": {
+        "request_before": {
+          "monotonic_ns": 3424096732543,
+          "realtime_ns": 1794965641629743250
+        },
+        "request_after": {
+          "monotonic_ns": 3424097667050,
+          "realtime_ns": 1794965641630678050
+        },
+        "progress_raw": 9596,
+        "observation": 3,
+        "observed_raw": 213888,
+        "target_raw": 222292,
+        "intermediate_captured": true
+      }
+    }
+  ],
+  "exit": {
+    "bus_close_error": 0,
+    "nodes": [
+      {
+        "arrival_tolerance_raw": 100,
+        "brake_restored": true,
+        "brake_write_needed": false,
+        "final_motor_state": "0x00",
+        "final_position_raw": -40040,
+        "initial_brake": "释放",
+        "initial_motor_state": "0x00",
+        "initial_position_raw": -40048,
+        "motor_state_restored": true,
+        "node_id": 1,
+        "observation_error": 0,
+        "physical_stop_observed": true,
+        "position_restored": true,
+        "stability_observation": "容差内稳定",
+        "stationary_speed_dps": 20,
+        "stop_error": 0,
+        "stop_sent": true
+      },
+      {
+        "arrival_tolerance_raw": 100,
+        "brake_restored": true,
+        "brake_write_needed": false,
+        "final_motor_state": "0x30",
+        "final_position_raw": 204316,
+        "initial_brake": "刹住",
+        "initial_motor_state": "0x30",
+        "initial_position_raw": 204282,
+        "motor_state_restored": true,
+        "node_id": 3,
+        "observation_error": 0,
+        "physical_stop_observed": true,
+        "position_restored": true,
+        "stability_observation": "容差内稳定",
+        "stationary_speed_dps": 20,
+        "stop_error": 0,
+        "stop_sent": true
+      }
+    ],
+    "notice": "发送不代表物理停止；恢复结果按各字段报告",
+    "readonly_zero_control_writes": false,
+    "result": 0
+  }
+}

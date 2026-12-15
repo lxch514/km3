@@ -1,0 +1,54 @@
+{
+  "commands": [
+    {
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "rc": 0,
+      "stdout": "feat/ts5009-lift-drivers\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "79e0ef972bc76680faaaf8a2346e501dadc9b641",
+        "--",
+        "device",
+        "common",
+        "tools"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "7cfecdc9d21e04fa2f493d602a47cb2cf22b3787",
+        "--",
+        "docs/架构设计"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "no_business_code_change": true,
+  "no_production_rebuild_or_redeploy": true,
+  "route_followup": {
+    "task": "offset_id_probe_r1 final R2 validation",
+    "requested_role": "light_worker",
+    "requested_model": "gpt-6.1-terra",
+    "requested_effort": "high",
+    "last_token_usage_input_tokens": "unknown",
+    "estimate": "<120K focused context; conservative estimate not actual usage",
+    "actual_model": "unknown",
+    "actual_effort": "unknown"
+  }
+}

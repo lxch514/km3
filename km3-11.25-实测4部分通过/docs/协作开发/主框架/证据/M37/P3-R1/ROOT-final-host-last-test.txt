@@ -1,0 +1,3215 @@
+Start testing: Nov 17 11:35 CST
+----------------------------------------------------------
+1/103 Testing: driver_host
+1/103 Test: driver_host
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_driver_host"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"driver_host" start time: Nov 17 11:35 CST
+Output:
+----------------------------------------------------------
+running 31 test(s)
+  one_mock_hal_owner_per_bound_endpoint_unions_filters_and_dispatches_rx ok
+  wildcard_and_finite_receivers_share_a_universal_hal_filter ok
+  unbound_physical_endpoints_are_never_created_or_opened ok
+  software_feedback_sampling_unblocks_first_command_without_faking_write_ack_measurement ok
+  queue_full_does_not_block_stop_or_lose_cancelled_ticket_results ok
+  results_are_reserved_until_polled_and_unknown_is_not_success ok
+  write_ack_does_not_invent_measured_feedback_and_stop_policy_is_explicit ok
+  all_accepted_commands_have_one_terminal_and_unique_process_ticket ok
+  bad_registry_or_physical_binding_is_rejected_before_any_factory_action ok
+  builtin_registry_retains_mocks_and_ported_models_fail_closed ok
+  software_stop_has_a_separate_slot_even_with_unpolled_normal_events ok
+  expired_stop_confirmation_is_unknown_and_restart_never_reuses_process_tickets ok
+  private_command_stop_resumes_only_after_confirmation_and_never_clears_frozen_estop ok
+  v2_registry_metadata_matches_typed_options_before_creating_hal ok
+  v2_stop_lift_uses_dedicated_mailbox_with_full_queue_and_unique_terminal_results ok
+  v2_host_rejects_old_registration_before_any_owner_or_hal_is_created ok
+  v2_dual_unit_model_exposes_only_configured_unit_before_driver_dispatch ok
+  v2_software_stop_lift_does_not_wait_for_unconsumed_ordinary_results ok
+  clear_blockers_append_lift_or_relay_to_stopped_legacy_instances_and_remove_cleanly ok
+  clear_blockers_use_full_registration_before_capability_filter_and_clear_failed_start ok
+  initial_software_snapshot_is_missing_without_an_acquired_sample_timestamp ok
+  m36_registered_physical_models_require_runtime_before_first_hal_factory ok
+  m36_all_runtime_and_pair_failures_precede_hal_factory_open_and_send ok
+  m36_later_physical_failure_does_not_open_earlier_valid_endpoint ok
+  review_fix001_invalid_ownership_paths_never_reach_hal_for_either_model ok
+  p3f_delegated_skips_host_rx_filters_and_binding_availability_is_independent ok
+  p3f_published_open_high_water_deduplicates_full_generation_and_resets ok
+  p3f_exact_local_each_phase_survives_terminal_reclamation_and_slot_reuse ok
+  p3f_detail_absence_bad_identity_utf8_and_sync_refusal_never_lose_credit ok
+  p3f_host_timeout_close_and_late_confirmed_have_own_terminal_origin ok
+  p3f_stop_sidecar_and_local_accepted_before_dispatch_keep_independent_origins ok
+
+1371 check(s), 0 failure(s)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"driver_host" end time: Nov 17 11:35 CST
+"driver_host" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/103 Testing: rs485
+2/103 Test: rs485
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_rs485"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"rs485" start time: Nov 17 11:35 CST
+Output:
+----------------------------------------------------------
+running 8 test(s)
+  shared_modbus_codec_has_known_crc_limits_and_exact_ack_checks ok
+  pty_partial_response_is_collected_within_one_absolute_deadline ok
+  modbus_exception_is_explicit_failure_and_does_not_fake_a_write_ack ok
+  crc_or_wrong_address_poison_the_connection_instead_of_retrying ok
+  timeout_late_same_address_response_cannot_satisfy_a_new_transaction ok
+  write_requires_verified_matching_echo_and_mock_uses_the_same_codec ok
+  mismatched_write_echo_and_partial_timeout_are_not_success ok
+  pty_mode_rejects_non_pty_before_opening_a_physical_device ok
+
+65 check(s), 0 failure(s)
+<end of output>
+Test time =   0.12 sec
+----------------------------------------------------------
+Test Passed.
+"rs485" end time: Nov 17 11:35 CST
+"rs485" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/103 Testing: core_security
+3/103 Test: core_security
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_core_security"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"core_security" start time: Nov 17 11:35 CST
+Output:
+----------------------------------------------------------
+325 checks, 0 failures
+<end of output>
+Test time =   1.18 sec
+----------------------------------------------------------
+Test Passed.
+"core_security" end time: Nov 17 11:36 CST
+"core_security" time elapsed: 00:00:01
+----------------------------------------------------------
+
+4/103 Testing: core_safety_journal
+4/103 Test: core_safety_journal
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_core_safety_journal"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"core_safety_journal" start time: Nov 17 11:36 CST
+Output:
+----------------------------------------------------------
+90 checks, 0 failures
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"core_safety_journal" end time: Nov 17 11:36 CST
+"core_safety_journal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/103 Testing: ipc_core_shutdown
+5/103 Test: ipc_core_shutdown
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_ipc_core_shutdown"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"ipc_core_shutdown" start time: Nov 17 11:36 CST
+Output:
+----------------------------------------------------------
+running 1 test(s)
+durable safety ACK after fresh query: received=1 elapsed_us=20541 budget_us=200000
+  durable_safety_receipt_after_a_query_is_acknowledged_inside_200ms_without_query_loop ok
+
+15 check(s), 0 failure(s)
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"ipc_core_shutdown" end time: Nov 17 11:36 CST
+"ipc_core_shutdown" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/103 Testing: core_admission
+6/103 Test: core_admission
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_core_admission"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"core_admission" start time: Nov 17 11:36 CST
+Output:
+----------------------------------------------------------
+running 21 test(s)
+  core_holds_ordinary_ack_until_authoritative_boundary_admission_and_orders_result ok
+  expired_stop_with_ordinary_id_keeps_separate_fresh_result_correlation ok
+  oversized_replay_file_poisoning_keeps_actual_core_stop_listener_live ok
+blocked replay IO: actual mock stop_us=6330 before_2s_unblock=1
+blocked safety-journal IO: actual mock stop_us=6152 before_2s_unblock=1
+  two_second_disk_stall_does_not_block_signed_stop_or_late_dispatch_expired_ordinary ok
+  latched_rejections_use_exact_existing_audit_reason_and_other_guards_do_not ok
+  saturated_best_effort_stop_note_never_permits_ordinary_below_observed_stop_sequence ok
+  long_durable_save_cannot_dispatch_with_stale_source_or_changed_rt_boot ok
+  direct_peers_are_checked_before_slot_and_empty_list_denies_all ok
+  disallowed_and_active_legal_new_peers_cannot_evict_current_source ok
+  legal_idle_takeover_retires_old_route_and_never_routes_old_reply_to_new_connection ok
+  time_cap_rejections_do_not_consume_sequence_or_persistence_before_valid_command ok
+  idle_takeover_during_blocked_persistence_cannot_dispatch_or_reply_for_old_source ok
+  actual_core_accepts_signed_clear_same_boot_and_rejects_tunnel_provenance ok
+  actual_core_new_stop_or_rt_restart_defeats_late_signed_clear_result ok
+  state_refresh_cold_config_and_single_flight_follow_actual_completion ok
+  state_refresh_lost_invalid_and_failed_requests_back_off_without_token_aliasing ok
+  published_target_age_boundary_and_metadata_preserve_raw_feedback_and_latch_priority ok
+  actual_core_expires_old_target_inside_fresh_outer_network_report ok
+refresh-worker blocked_extra=0 recovered=3 release=2510943155183 first=2510943159862
+  actual_core_refresh_waits_through_blocked_worker_and_recovers_without_flood ok
+refresh-network frame_wall=1794886580229862 RX_mono=2510944295241 targets=1
+refresh-network frame_wall_interval_us=1007756 RX_mono=2510945302352
+refresh-network frame_wall=1794886581237618 RX_mono=2510945302352 targets=1
+refresh-rate ipc_queries=44 network_status=2 cold=0 target_reports=2 observation_us=2200000
+  actual_core_adaptive_ipc_refresh_keeps_external_network_one_hz ok
+refresh-late-state durable_ack=1 latched_network=1 journal_bytes=134
+  actual_core_late_refresh_state_preserves_new_boot_latch_and_durable_safety_event ok
+
+371 check(s), 0 failure(s)
+<end of output>
+Test time =  21.17 sec
+----------------------------------------------------------
+Test Passed.
+"core_admission" end time: Nov 17 11:36 CST
+"core_admission" time elapsed: 00:00:21
+----------------------------------------------------------
+
+7/103 Testing: rt_pipeline
+7/103 Test: rt_pipeline
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_rt_pipeline"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"rt_pipeline" start time: Nov 17 11:36 CST
+Output:
+----------------------------------------------------------
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=3
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=3
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=3
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=3
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=3
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=6
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=6
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=6
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=256
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=6
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=6
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=6
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=6
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=6
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=6
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=6
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=8
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=6
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=6
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=6
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=8
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=6
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=6
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+running 40 test(s)
+  report_boundary_follows_all_three_driver_reads_with_valid_zero_feedback ok
+  report_boundary_preserves_future_stale_missing_and_invalid_samples ok
+  real_ipc_ack_then_result_and_operation_specific_capabilities ok
+  normal64_ring_really_full_still_performs_p1_before_rt_step ok
+  feedback_mock_first_command_uses_an_independent_fresh_simulator_sample ok
+  host_ticket_full_rejection_does_not_renew_command_lease ok
+  confirmed_watchdog_stop_accepts_only_new_work_and_estop_never_recovers ok
+  second_watchdog_round_cannot_reuse_prior_confirmations_or_skip_a_delayed_instance ok
+expired authorization: additional Submit=0 dispatch=0
+  old_ready_decision_expires_even_if_rt_trips_after_boundary_health_read ok
+  unconfirmed_watchdog_stop_rejects_new_work     ok
+  unapproved_instance_is_unknown_in_global_estop_and_watchdog ok
+  global_stop_completion_basis_is_weakest_independent_of_instance_order ok
+  fail_closed_stops_every_mock_before_shutdown   ok
+  control_spsc_overflow_stops_all_instances_and_rejects_old_decisions ok
+  unknown_stop_is_persistent_and_journal_requires_matching_boot_ack ok
+  rejected_messages_do_not_renew_watchdog_and_timeout_stops_every_instance ok
+  reliable_backpressure_retains_accepted_and_rejected_responses ok
+  stop_response_capacity_overflow_keeps_accepted_ack_and_honest_unknown ok
+  safety_journal_capacity_is_explicit_and_overflow_stays_fail_closed ok
+  shutdown_drains_host_terminals_and_reports_undelivered_safety ok
+  expired_estop_dispatches_before_deadline_gate_and_replay_stops_again ok
+  targeted_stop_bypasses_expiry_normal_capacity_and_estop_without_stopping_other_instances ok
+  targeted_stop_preserves_issued_unknown_unissued_failed_and_other_target ok
+  targeted_stop_rejects_unacknowledged_permission_without_host_dispatch ok
+  reliable_8192_backlog_drops_bounded_replies_without_throw_and_preserves_stop_receive ok
+  clear_requires_latched_all_stopped_and_independent_feedback ok
+  clear_never_uses_one_missing_stale_future_or_moving_instance_as_stopped ok
+  clear_is_durable_rt_confirmed_stays_stopped_and_normal_restart_relatches ok
+  clear_path_c_tunnel_and_priority_one_rejected_at_boundary ok
+  new_stop_after_durable_prepare_and_expired_commit_cannot_unlock ok
+  v2_lift_relay_and_deprecated_alias_cross_actual_ipc_rt_and_driver_boundary ok
+  v2_sample_fields_metadata_and_exact_int64_survive_actual_ipc ok
+  v2_signed_core_admission_crosses_ipc_rt_and_driver ok
+  v2_dual_lift_units_keep_distinct_operations_and_independent_ranges ok
+  signed_clear_reports_static_blockers_through_core_real_ipc_and_rt_and_removal_clears ok
+  p3f_stop_aggregate_message_follows_unknown_error_and_absence_clears_prior_text ok
+  p3f_signed_detail_crosses_core_ipc_rt_with_exact_terminal_message ok
+receive-time full-horizon caller=2510970317171 created=2510970317172 deadline=2510971317172 first_tick_begin=2510970317212 queued_observed=2510970318506 reply_observed=2510970319797 replies=2 Submit=1 dispatch=1 ack_accepted=1 ack_error=EOK terminal_success=1
+  receive_time_admission_accepts_full_horizon_created_after_tick_sample ok
+receive-time expired caller=2510970554313 created=2510970554313 deadline=1 first_tick_begin=2510970554354 queued_observed=0 reply_observed=2510970556732 replies=1 Submit=0 dispatch=0 ack_accepted=0 ack_error=ECOMMAND_TIMEOUT terminal_success=0
+receive-time future caller=2510970791249 created=2510970791249 deadline=2511031791249 first_tick_begin=2510970791290 queued_observed=0 reply_observed=2510970792577 replies=1 Submit=0 dispatch=0 ack_accepted=0 ack_error=ECOMMAND_TIMEOUT terminal_success=0
+receive-time later-caller caller=2510971524795 created=2510971024795 deadline=2510971524794 first_tick_begin=2510971024836 queued_observed=0 reply_observed=2510971027233 replies=1 Submit=0 dispatch=0 ack_accepted=0 ack_error=ECOMMAND_TIMEOUT terminal_success=0
+  receive_time_admission_preserves_expiry_future_horizon_and_later_caller_boundary ok
+receive-time expired-stop caller=2510971264615 created=2510971264615 deadline=1 first_tick_begin=2510971264661 queued_observed=0 reply_observed=2510971267062 rshutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+eplies=2 Submit=0 dispatch=0 ack_accepted=1 ack_error=EOK terminal_success=1
+receive-time expired-estop caller=2510971501951 created=2510971501951 deadline=1 first_tick_begin=2510971501994 queued_observed=0 reply_observed=2510971510478 replies=2 Submit=0 dispatch=0 ack_accepted=1 ack_error=EOK terminal_success=1
+  receive_time_admission_preserves_expired_signed_stop_exceptions ok
+
+14009 check(s), 0 failure(s)
+<end of output>
+Test time =  25.76 sec
+----------------------------------------------------------
+Test Passed.
+"rt_pipeline" end time: Nov 17 11:36 CST
+"rt_pipeline" time elapsed: 00:00:25
+----------------------------------------------------------
+
+8/103 Testing: estop_latch
+8/103 Test: estop_latch
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_estop_latch"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"estop_latch" start time: Nov 17 11:36 CST
+Output:
+----------------------------------------------------------
+running 11 test(s)
+  missing_invalid_and_duplicate_key_latch_state_is_conservative ok
+  running_marker_closes_crash_window_and_latch_survives_two_restarts ok
+  signed_overflow_failclosed_shutdown_reasons_and_singleton_are_durable ok
+  symlink_parent_file_and_stale_temporary_do_not_escape_directory ok
+root-clear evidence uses identity/ownership syscall seams; real root/systemd acceptance pending
+  simulated_root_clear_audits_before_atomic_clear_and_failed_audit_cannot_clear ok
+  simulated_root_operation_lock_serializes_whole_stop_clear_start_transaction ok
+  repeated_open_never_caches_an_invalid_directory_validation ok
+  recovered_latch_stops_before_persisting_unclean_reason ok
+  signed_clear_audits_intent_running_then_shutdown_and_unclean_restart_relatch ok
+  signed_clear_fsync_failures_and_repeated_abort_never_leave_running_unlatched ok
+  signed_clear_append_budget_and_unsafe_audit_rejected_without_truncation ok
+
+119 check(s), 0 failure(s)
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"estop_latch" end time: Nov 17 11:36 CST
+"estop_latch" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/103 Testing: stop_correlations
+9/103 Test: stop_correlations
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_stop_correlations"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"stop_correlations" start time: Nov 17 11:36 CST
+Output:
+----------------------------------------------------------
+running 3 test(s)
+  one_hundred_thousand_unique_stops_without_replies_have_bounded_contexts ok
+  retry_owns_fresh_request_outcome_and_never_consumes_ordinary_route ok
+  failed_new_stop_send_cannot_route_an_old_same_id_confirmation ok
+
+99756 check(s), 0 failure(s)
+<end of output>
+Test time =   0.98 sec
+----------------------------------------------------------
+Test Passed.
+"stop_correlations" end time: Nov 17 11:36 CST
+"stop_correlations" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/103 Testing: process_log
+10/103 Test: process_log
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_process_log"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"process_log" start time: Nov 17 11:36 CST
+Output:
+----------------------------------------------------------
+running 3 test(s)
+  concurrent_stdio_writers_reopen_both_descriptors_without_lost_lines ok
+  rotation_failures_preserve_active_writer_and_next_attempt_bounds_growth ok
+  previous_archive_descriptors_are_reattached_after_partial_switch_failure ok
+
+4051 check(s), 0 failure(s)
+<end of output>
+Test time =   1.05 sec
+----------------------------------------------------------
+Test Passed.
+"process_log" end time: Nov 17 11:36 CST
+"process_log" time elapsed: 00:00:01
+----------------------------------------------------------
+
+11/103 Testing: rt_pipeline_bridge
+11/103 Test: rt_pipeline_bridge
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_rt_pipeline_bridge"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"rt_pipeline_bridge" start time: Nov 17 11:36 CST
+Output:
+----------------------------------------------------------
+running 6 test(s)
+  watchdog_direct_relay_switch_resets_and_same_channel_does_not_renew ok
+  decision_backpressure_does_not_consume_work_and_health_epochs_survive_saturation ok
+  rt_clear_requires_prepare_fresh_zero_feedback_and_epoch_deadline_fences ok
+  rt_clear_commit_discards_queued_setpoints_and_new_stop_wins_before_boundary_confirmation ok
+  commit_result_cannot_overtake_its_cleared_health_even_when_health_ring_full ok
+  rt_clear_unknown_operation_permanently_blocks_both_registration_orders ok
+
+323 check(s), 0 failure(s)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"rt_pipeline_bridge" end time: Nov 17 11:36 CST
+"rt_pipeline_bridge" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/103 Testing: rt_pipeline_lift
+12/103 Test: rt_pipeline_lift
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_rt_pipeline_lift" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-pipeline-test-helper"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"rt_pipeline_lift" start time: Nov 17 11:36 CST
+Output:
+----------------------------------------------------------
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=10
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=10
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+case allocation_probe_overload_family ok
+fixture rt-pipeline-lift-evidence/B01-pipeline-1 shared_bytes=23593152 lock_free=1
+fixture rt-pipeline-lift-evidence/B01-host-stats-2 shared_bytes=23593152 lock_free=1
+case production_wiring_observation_and_open_stats ok
+fixture rt-pipeline-lift-evidence/B02-no-initial-3 shared_bytes=23593152 lock_free=1
+case no_initial_b_rx_keeps_missing ok
+fixture rt-pipeline-lift-evidence/B03-snapshot-4 shared_bytes=23593152 lock_free=1
+case tick_drain_snapshot_and_per_binding_health ok
+fixture rt-pipeline-lift-evidence/B04-helper-death-5 shared_bytes=23593152 lock_free=1
+case helper_death_and_stop_are_not_stopped ok
+fixture rt-pipeline-lift-evidence/B05-native-6 shared_bytes=23593152 lock_free=1
+case real_native_positions_on_relay_budget ok
+fixture rt-pipeline-lift-evidence/B06-open-hang-7 shared_bytes=23593152 lock_free=1
+fixture rt-pipeline-lift-evidence/B06-publication-8 shared_bytes=23593152 lock_free=1
+fixture rt-pipeline-lift-evidence/B06-generation1-9 shared_bytes=23593152 lock_free=1
+fixture rt-pipeline-lift-evidence/B06-generation2-10 shared_bytes=23593152 lock_free=1
+fixture rt-pipeline-lift-evidence/B06-start-failed-11 shared_bytes=23593152 lock_free=1
+fixture rt-pipeline-lift-evidence/B06-ctor-exception-12 shared_bytes=23593152 lock_free=1
+fixture rt-pipeline-lift-evidence/B06-implicit-destructor-13 shared_bytes=23593152 lock_free=1
+case async_open_and_owning_lifetime_cleanup ok
+fake self-test pid=2954203 waited=2954203 status=0 exit=0 fd_before=5 fd_after=5 raw=rt-pipeline-lift-evidence/fake-sdo-self-test.raw
+case fake_sdo_target_edges ok
+8 tests, 13796 checks, 0 failures, guarded=26381 forbidden=0
+<end of output>
+Test time =   5.38 sec
+----------------------------------------------------------
+Test Passed.
+"rt_pipeline_lift" end time: Nov 17 11:36 CST
+"rt_pipeline_lift" time elapsed: 00:00:05
+----------------------------------------------------------
+
+13/103 Testing: lift_p3g_p65_reply30_oldmid
+13/103 Test: lift_p3g_p65_reply30_oldmid
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_p65" "--case" "P01" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/P01"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_p65_reply30_oldmid" start time: Nov 17 11:36 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/P01/P01-2954204-2510979409422
+running 1 test case=P01 skips=0 pid=2954204
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+rt_reply_wrap_hits=291 rt_reply_overflow=0
+guarded=7693 forbidden=0 module_overflow=0
+admit_wrap_hits=3 admit_observer_overflow=0
+1 case, 2743 checks, 0 failures, 0 skips
+<end of output>
+Test time =   5.27 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_p65_reply30_oldmid" end time: Nov 17 11:37 CST
+"lift_p3g_p65_reply30_oldmid" time elapsed: 00:00:05
+----------------------------------------------------------
+
+14/103 Testing: lift_p3g_p65_stale100
+14/103 Test: lift_p3g_p65_stale100
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_p65" "--case" "P02" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/P02"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_p65_stale100" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/P02/P02-2954275-2510984671500
+running 1 test case=P02 skips=0 pid=2954275
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=1
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+rt_reply_wrap_hits=188 rt_reply_overflow=0
+guarded=5004 forbidden=0 module_overflow=0
+admit_wrap_hits=2 admit_observer_overflow=0
+1 case, 2915 checks, 0 failures, 0 skips
+<end of output>
+Test time =   3.75 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_p65_stale100" end time: Nov 17 11:37 CST
+"lift_p3g_p65_stale100" time elapsed: 00:00:03
+----------------------------------------------------------
+
+15/103 Testing: lift_p3g_estop_before_admit
+15/103 Test: lift_p3g_estop_before_admit
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_p65" "--case" "E01" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/E01"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_estop_before_admit" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/E01/E01-2954319-2510988425360
+running 1 test case=E01 skips=0 pid=2954319
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=1
+rt_reply_wrap_hits=173 rt_reply_overflow=0
+guarded=4530 forbidden=0 module_overflow=0
+admit_wrap_hits=2 admit_observer_overflow=0
+1 case, 1586 checks, 0 failures, 0 skips
+<end of output>
+Test time =   3.24 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_estop_before_admit" end time: Nov 17 11:37 CST
+"lift_p3g_estop_before_admit" time elapsed: 00:00:03
+----------------------------------------------------------
+
+16/103 Testing: lift_p3g_estop_after_admit
+16/103 Test: lift_p3g_estop_after_admit
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_p65" "--case" "E02" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/E02"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_estop_after_admit" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/E02/E02-2954426-2510991667553
+running 1 test case=E02 skips=0 pid=2954426
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=1
+rt_reply_wrap_hits=174 rt_reply_overflow=0
+guarded=4575 forbidden=0 module_overflow=0
+admit_wrap_hits=2 admit_observer_overflow=0
+1 case, 3088 checks, 0 failures, 0 skips
+<end of output>
+Test time =   3.35 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_estop_after_admit" end time: Nov 17 11:37 CST
+"lift_p3g_estop_after_admit" time elapsed: 00:00:03
+----------------------------------------------------------
+
+17/103 Testing: lift_p3g_b_enabled_restart
+17/103 Test: lift_p3g_b_enabled_restart
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_p65" "--case" "R01" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/R01"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_b_enabled_restart" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/R01/R01-2954466-2510995019916
+running 1 test case=R01 skips=0 pid=2954466
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+rt_reply_wrap_hits=93 rt_reply_overflow=0
+guarded=2471 forbidden=0 module_overflow=0
+admit_wrap_hits=1 admit_observer_overflow=0
+1 case, 920 checks, 0 failures, 0 skips
+<end of output>
+Test time =   1.79 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_b_enabled_restart" end time: Nov 17 11:37 CST
+"lift_p3g_b_enabled_restart" time elapsed: 00:00:01
+----------------------------------------------------------
+
+18/103 Testing: lift_p3g_aggregate_send_all_unknown
+18/103 Test: lift_p3g_aggregate_send_all_unknown
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_p65" "--case" "M02" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/M02"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_aggregate_send_all_unknown" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/M02/M02-2954491-2510996810023
+running 1 test case=M02 skips=0 pid=2954491
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=8
+rt_reply_wrap_hits=100 rt_reply_overflow=0
+guarded=9965 forbidden=0 module_overflow=0
+admit_wrap_hits=4 admit_observer_overflow=0
+1 case, 2136 checks, 0 failures, 0 skips
+<end of output>
+Test time =   2.11 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_aggregate_send_all_unknown" end time: Nov 17 11:37 CST
+"lift_p3g_aggregate_send_all_unknown" time elapsed: 00:00:02
+----------------------------------------------------------
+
+19/103 Testing: lift_p3g_sdo_cal_608f_1
+19/103 Test: lift_p3g_sdo_cal_608f_1
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdo" "--case" "S01" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S01"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_sdo_cal_608f_1" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S01/S01-2954514-2510998925131
+running 1 test case=S01 skips=0 pid=2954514
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=10
+rt_reply_wrap_hits=52 rt_reply_overflow=0
+guarded=7051 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 14788 checks, 0 failures, 0 skips
+<end of output>
+Test time =   1.98 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_sdo_cal_608f_1" end time: Nov 17 11:37 CST
+"lift_p3g_sdo_cal_608f_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+20/103 Testing: lift_p3g_sdo_cal_608f_2
+20/103 Test: lift_p3g_sdo_cal_608f_2
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdo" "--case" "S02" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S02"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_sdo_cal_608f_2" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S02/S02-2954552-2511000905421
+running 1 test case=S02 skips=0 pid=2954552
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=10
+rt_reply_wrap_hits=52 rt_reply_overflow=0
+guarded=6879 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 14579 checks, 0 failures, 0 skips
+<end of output>
+Test time =   1.98 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_sdo_cal_608f_2" end time: Nov 17 11:37 CST
+"lift_p3g_sdo_cal_608f_2" time elapsed: 00:00:01
+----------------------------------------------------------
+
+21/103 Testing: lift_p3g_sdo_cal_6091_1
+21/103 Test: lift_p3g_sdo_cal_6091_1
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdo" "--case" "S03" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S03"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_sdo_cal_6091_1" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S03/S03-2954589-2511002880654
+running 1 test case=S03 skips=0 pid=2954589
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=10
+rt_reply_wrap_hits=54 rt_reply_overflow=0
+guarded=7244 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 15225 checks, 0 failures, 0 skips
+<end of output>
+Test time =   2.01 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_sdo_cal_6091_1" end time: Nov 17 11:37 CST
+"lift_p3g_sdo_cal_6091_1" time elapsed: 00:00:02
+----------------------------------------------------------
+
+22/103 Testing: lift_p3g_sdo_cal_6091_2
+22/103 Test: lift_p3g_sdo_cal_6091_2
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdo" "--case" "S04" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S04"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_sdo_cal_6091_2" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S04/S04-2954631-2511004890961
+running 1 test case=S04 skips=0 pid=2954631
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=1 replies=0 safety=9
+rt_reply_wrap_hits=224 rt_reply_overflow=0
+guarded=7086 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 14708 checks, 0 failures, 0 skips
+<end of output>
+Test time =   2.00 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_sdo_cal_6091_2" end time: Nov 17 11:37 CST
+"lift_p3g_sdo_cal_6091_2" time elapsed: 00:00:02
+----------------------------------------------------------
+
+23/103 Testing: lift_p3g_pmmp_warning_history
+23/103 Test: lift_p3g_pmmp_warning_history
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdo" "--case" "W01" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/W01"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_pmmp_warning_history" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/W01/W01-2954667-2511006891831
+running 1 test case=W01 skips=0 pid=2954667
+shutdown retained undelivered IPC: normal=0 stops=1 replies=0 safety=9
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+rt_reply_wrap_hits=198 rt_reply_overflow=0
+guarded=3250 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 8485 checks, 0 failures, 0 skips
+<end of output>
+Test time =   1.42 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_pmmp_warning_history" end time: Nov 17 11:37 CST
+"lift_p3g_pmmp_warning_history" time elapsed: 00:00:01
+----------------------------------------------------------
+
+24/103 Testing: lift_p3g_pmmp_startup_policy
+24/103 Test: lift_p3g_pmmp_startup_policy
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdo" "--case" "W02" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/W02"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_pmmp_startup_policy" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/W02/W02-2954704-2511008314313
+running 1 test case=W02 skips=0 pid=2954704
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=10
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+rt_reply_wrap_hits=61 rt_reply_overflow=0
+guarded=8839 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 22827 checks, 0 failures, 0 skips
+<end of output>
+Test time =   2.60 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_pmmp_startup_policy" end time: Nov 17 11:37 CST
+"lift_p3g_pmmp_startup_policy" time elapsed: 00:00:02
+----------------------------------------------------------
+
+25/103 Testing: lift_p3g_sdo_status_read
+25/103 Test: lift_p3g_sdo_status_read
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdo" "--case" "S05" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S05"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_sdo_status_read" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S05/S05-2954756-2511010912909
+running 1 test case=S05 skips=0 pid=2954756
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+rt_reply_wrap_hits=87 rt_reply_overflow=0
+guarded=12448 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 25667 checks, 0 failures, 0 skips
+<end of output>
+Test time =   3.09 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_sdo_status_read" end time: Nov 17 11:37 CST
+"lift_p3g_sdo_status_read" time elapsed: 00:00:03
+----------------------------------------------------------
+
+26/103 Testing: lift_p3g_sdo_position_read
+26/103 Test: lift_p3g_sdo_position_read
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdo" "--case" "S06" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S06"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_sdo_position_read" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S06/S06-2954825-2511014006439
+running 1 test case=S06 skips=0 pid=2954825
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+rt_reply_wrap_hits=44 rt_reply_overflow=0
+guarded=6515 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 13467 checks, 0 failures, 0 skips
+<end of output>
+Test time =   1.59 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_sdo_position_read" end time: Nov 17 11:37 CST
+"lift_p3g_sdo_position_read" time elapsed: 00:00:01
+----------------------------------------------------------
+
+27/103 Testing: lift_p3g_sdo_history_read
+27/103 Test: lift_p3g_sdo_history_read
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdo" "--case" "S07" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S07"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_sdo_history_read" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S07/S07-2954850-2511015591955
+running 1 test case=S07 skips=0 pid=2954850
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+rt_reply_wrap_hits=46 rt_reply_overflow=0
+guarded=6789 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 13982 checks, 0 failures, 0 skips
+<end of output>
+Test time =   1.62 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_sdo_history_read" end time: Nov 17 11:37 CST
+"lift_p3g_sdo_history_read" time elapsed: 00:00:01
+----------------------------------------------------------
+
+28/103 Testing: lift_p3g_sdo_anchor_write
+28/103 Test: lift_p3g_sdo_anchor_write
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdo" "--case" "S08" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S08"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_sdo_anchor_write" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S08/S08-2954875-2511017210153
+running 1 test case=S08 skips=0 pid=2954875
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+rt_reply_wrap_hits=44 rt_reply_overflow=0
+guarded=6277 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 12922 checks, 0 failures, 0 skips
+<end of output>
+Test time =   1.55 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_sdo_anchor_write" end time: Nov 17 11:37 CST
+"lift_p3g_sdo_anchor_write" time elapsed: 00:00:01
+----------------------------------------------------------
+
+29/103 Testing: lift_p3g_sdo_goal_write
+29/103 Test: lift_p3g_sdo_goal_write
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdo" "--case" "S09" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S09"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_sdo_goal_write" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S09/S09-2954899-2511018761423
+running 1 test case=S09 skips=0 pid=2954899
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+rt_reply_wrap_hits=48 rt_reply_overflow=0
+guarded=7012 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 14346 checks, 0 failures, 0 skips
+<end of output>
+Test time =   1.67 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_sdo_goal_write" end time: Nov 17 11:37 CST
+"lift_p3g_sdo_goal_write" time elapsed: 00:00:01
+----------------------------------------------------------
+
+30/103 Testing: lift_p3g_sdo_setpoint_control
+30/103 Test: lift_p3g_sdo_setpoint_control
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdo" "--case" "S10" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S10"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_sdo_setpoint_control" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S10/S10-2954925-2511020430734
+running 1 test case=S10 skips=0 pid=2954925
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+rt_reply_wrap_hits=53 rt_reply_overflow=0
+guarded=7466 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 15835 checks, 0 failures, 0 skips
+<end of output>
+Test time =   2.03 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_sdo_setpoint_control" end time: Nov 17 11:37 CST
+"lift_p3g_sdo_setpoint_control" time elapsed: 00:00:02
+----------------------------------------------------------
+
+31/103 Testing: lift_p3g_sdo_stop_write
+31/103 Test: lift_p3g_sdo_stop_write
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdo" "--case" "S11" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S11"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_sdo_stop_write" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/S11/S11-2954961-2511022464502
+running 1 test case=S11 skips=0 pid=2954961
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+rt_reply_wrap_hits=53 rt_reply_overflow=0
+guarded=7324 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 15229 checks, 0 failures, 0 skips
+<end of output>
+Test time =   1.70 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_sdo_stop_write" end time: Nov 17 11:37 CST
+"lift_p3g_sdo_stop_write" time elapsed: 00:00:01
+----------------------------------------------------------
+
+32/103 Testing: lift_p3g_one_confirmed_three_fail
+32/103 Test: lift_p3g_one_confirmed_three_fail
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdo" "--case" "M01" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/M01"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_one_confirmed_three_fail" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/M01/M01-2954986-2511024165347
+running 1 test case=M01 skips=0 pid=2954986
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+rt_reply_wrap_hits=132 rt_reply_overflow=0
+guarded=15737 forbidden=0 module_overflow=0
+admit_wrap_hits=4 admit_observer_overflow=0
+1 case, 32790 checks, 0 failures, 0 skips
+<end of output>
+Test time =   2.66 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_one_confirmed_three_fail" end time: Nov 17 11:37 CST
+"lift_p3g_one_confirmed_three_fail" time elapsed: 00:00:02
+----------------------------------------------------------
+
+33/103 Testing: lift_p3g_core_mm_direct
+33/103 Test: lift_p3g_core_mm_direct
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_core" "--case" "C01" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/C01"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_core_mm_direct" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/C01/C01-2955008-2511026831456
+running 1 test case=C01 skips=0 pid=2955008
+C01 signed_positive terminal=1 tx=1 parent_send=1236 parent_rx=1354 correlated=1236 deadline=2511028489516 confirmed=2511028044860
+rt_reply_wrap_hits=87 rt_reply_overflow=0
+guarded=4373 forbidden=0 module_overflow=0
+admit_wrap_hits=1 admit_observer_overflow=0
+1 case, 46 checks, 0 failures, 0 skips
+<end of output>
+Test time =   1.51 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_core_mm_direct" end time: Nov 17 11:37 CST
+"lift_p3g_core_mm_direct" time elapsed: 00:00:01
+----------------------------------------------------------
+
+34/103 Testing: lift_p3g_core_deg_direct
+34/103 Test: lift_p3g_core_deg_direct
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_core" "--case" "C02" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/C02"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_core_deg_direct" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+shutdown retained undelivered IPC: normal=0 stops=1 replies=0 safety=4
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/C02/C02-2955025-2511028342266
+running 1 test case=C02 skips=0 pid=2955025
+C02 signed_positive terminal=1 tx=23 parent_send=1586 parent_rx=1755 correlated=1586 deadline=2511029998472 confirmed=2511029984842
+rt_reply_wrap_hits=293 rt_reply_overflow=0
+guarded=6004 forbidden=0 module_overflow=0
+admit_wrap_hits=1 admit_observer_overflow=0
+1 case, 351 checks, 0 failures, 0 skips
+<end of output>
+Test time =   1.96 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_core_deg_direct" end time: Nov 17 11:37 CST
+"lift_p3g_core_deg_direct" time elapsed: 00:00:01
+----------------------------------------------------------
+
+35/103 Testing: lift_p3g_host_pmmp_parameters
+35/103 Test: lift_p3g_host_pmmp_parameters
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_host" "--case" "H01" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/H01"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_host_pmmp_parameters" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/H01/H01-2955044-2511030308693
+running 1 test case=H01 skips=0 pid=2955044
+rt_reply_wrap_hits=25 rt_reply_overflow=0
+guarded=1003 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 167 checks, 0 failures, 0 skips
+<end of output>
+Test time =   0.90 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_host_pmmp_parameters" end time: Nov 17 11:37 CST
+"lift_p3g_host_pmmp_parameters" time elapsed: 00:00:00
+----------------------------------------------------------
+
+36/103 Testing: lift_p3g_host_p65_parameters
+36/103 Test: lift_p3g_host_p65_parameters
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_host" "--case" "H02" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/H02"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_host_p65_parameters" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=1 replies=0 safety=3
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/H02/H02-2955067-2511031208098
+running 1 test case=H02 skips=0 pid=2955067
+rt_reply_wrap_hits=219 rt_reply_overflow=0
+guarded=2299 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 703 checks, 0 failures, 0 skips
+<end of output>
+Test time =   1.56 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_host_p65_parameters" end time: Nov 17 11:37 CST
+"lift_p3g_host_p65_parameters" time elapsed: 00:00:01
+----------------------------------------------------------
+
+37/103 Testing: lift_p3g_core_security_rejects_dedup
+37/103 Test: lift_p3g_core_security_rejects_dedup
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_core" "--case" "C03" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/C03"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_core_security_rejects_dedup" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/C03/C03-2955109-2511032770375
+running 1 test case=C03 skips=0 pid=2955109
+rt_reply_wrap_hits=121 rt_reply_overflow=0
+guarded=6146 forbidden=0 module_overflow=0
+admit_wrap_hits=8 admit_observer_overflow=0
+1 case, 136 checks, 0 failures, 0 skips
+<end of output>
+Test time =   2.01 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_core_security_rejects_dedup" end time: Nov 17 11:37 CST
+"lift_p3g_core_security_rejects_dedup" time elapsed: 00:00:02
+----------------------------------------------------------
+
+38/103 Testing: lift_p3g_core_persist_revalidation_terminal
+38/103 Test: lift_p3g_core_persist_revalidation_terminal
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_core" "--case" "C04" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/C04"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_core_persist_revalidation_terminal" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/C04/C04-2955128-2511034783194
+running 1 test case=C04 skips=0 pid=2955128
+rt_reply_wrap_hits=277 rt_reply_overflow=0
+guarded=14333 forbidden=0 module_overflow=0
+admit_wrap_hits=3 admit_observer_overflow=0
+1 case, 163 checks, 0 failures, 0 skips
+<end of output>
+Test time =   4.87 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_core_persist_revalidation_terminal" end time: Nov 17 11:37 CST
+"lift_p3g_core_persist_revalidation_terminal" time elapsed: 00:00:04
+----------------------------------------------------------
+
+39/103 Testing: lift_p3g_core_direct_expiry
+39/103 Test: lift_p3g_core_direct_expiry
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_core" "--case" "C05" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/C05"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_core_direct_expiry" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/C05/C05-2955183-2511039658830
+running 1 test case=C05 skips=0 pid=2955183
+rt_reply_wrap_hits=215 rt_reply_overflow=0
+guarded=10791 forbidden=0 module_overflow=0
+admit_wrap_hits=2 admit_observer_overflow=0
+1 case, 406 checks, 0 failures, 0 skips
+<end of output>
+Test time =   3.58 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_core_direct_expiry" end time: Nov 17 11:37 CST
+"lift_p3g_core_direct_expiry" time elapsed: 00:00:03
+----------------------------------------------------------
+
+40/103 Testing: lift_p3g_core_cold_stops_clear
+40/103 Test: lift_p3g_core_cold_stops_clear
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_core" "--case" "C06" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/C06"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_core_cold_stops_clear" start time: Nov 17 11:37 CST
+Output:
+----------------------------------------------------------
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/C06/C06-2955218-2511043243632
+running 1 test case=C06 skips=0 pid=2955218
+rt_reply_wrap_hits=113 rt_reply_overflow=0
+guarded=5571 forbidden=0 module_overflow=0
+admit_wrap_hits=2 admit_observer_overflow=0
+1 case, 125 checks, 0 failures, 0 skips
+<end of output>
+Test time =   1.83 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_core_cold_stops_clear" end time: Nov 17 11:38 CST
+"lift_p3g_core_cold_stops_clear" time elapsed: 00:00:01
+----------------------------------------------------------
+
+41/103 Testing: lift_p3g_sdk_open_hang
+41/103 Test: lift_p3g_sdk_open_hang
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdk" "--case" "F01" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/F01"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_sdk_open_hang" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/F01/F01-2955264-2511045079674
+running 1 test case=F01 skips=0 pid=2955264
+B0 actual_api method=0 total=3970 hang_completed=3510 nominal_completed=3504 max_us=8
+B0 actual_api method=1 total=3972 hang_completed=3510 nominal_completed=3504 max_us=8
+B0 actual_api method=2 total=12142 hang_completed=10730 nominal_completed=10710 max_us=13
+B0 actual_api method=3 total=3976 hang_completed=3514 nominal_completed=3504 max_us=9
+rt_reply_wrap_hits=112 rt_reply_overflow=0
+guarded=24113 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 28565 checks, 0 failures, 0 skips
+<end of output>
+Test time =   3.15 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_sdk_open_hang" end time: Nov 17 11:38 CST
+"lift_p3g_sdk_open_hang" time elapsed: 00:00:03
+----------------------------------------------------------
+
+42/103 Testing: lift_p3g_sdk_send_hang
+42/103 Test: lift_p3g_sdk_send_hang
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdk" "--case" "F02" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/F02"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_sdk_send_hang" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/F02/F02-2955279-2511048226296
+running 1 test case=F02 skips=0 pid=2955279
+B0 actual_api method=0 total=3 hang_completed=0 nominal_completed=0 max_us=2
+B0 actual_api method=1 total=2 hang_completed=0 nominal_completed=0 max_us=1
+B0 actual_api method=2 total=1134 hang_completed=36 nominal_completed=36 max_us=8
+B0 actual_api method=3 total=552 hang_completed=18 nominal_completed=18 max_us=8
+rt_reply_wrap_hits=19 rt_reply_overflow=0
+guarded=1702 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 1786 checks, 0 failures, 0 skips
+<end of output>
+Test time =   0.67 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_sdk_send_hang" end time: Nov 17 11:38 CST
+"lift_p3g_sdk_send_hang" time elapsed: 00:00:00
+----------------------------------------------------------
+
+43/103 Testing: lift_p3g_sdk_recv_hang
+43/103 Test: lift_p3g_sdk_recv_hang
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdk" "--case" "F03" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/F03"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_sdk_recv_hang" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=2
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/F03/F03-2955291-2511048899217
+running 1 test case=F03 skips=0 pid=2955291
+B0 actual_api method=0 total=3 hang_completed=0 nominal_completed=0 max_us=3
+B0 actual_api method=1 total=2 hang_completed=0 nominal_completed=0 max_us=1
+B0 actual_api method=2 total=1162 hang_completed=34 nominal_completed=34 max_us=7
+B0 actual_api method=3 total=566 hang_completed=16 nominal_completed=16 max_us=3
+rt_reply_wrap_hits=19 rt_reply_overflow=0
+guarded=1750 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 1829 checks, 0 failures, 0 skips
+<end of output>
+Test time =   0.68 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_sdk_recv_hang" end time: Nov 17 11:38 CST
+"lift_p3g_sdk_recv_hang" time elapsed: 00:00:00
+----------------------------------------------------------
+
+44/103 Testing: lift_p3g_usb_disconnect_generation
+44/103 Test: lift_p3g_usb_disconnect_generation
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_p3g_sdk" "--case" "F04" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/F04"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_p3g_usb_disconnect_generation" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=6
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-host/Testing/p3g/F04/F04-2955306-2511049583372
+running 1 test case=F04 skips=0 pid=2955306
+rt_reply_wrap_hits=45 rt_reply_overflow=0
+guarded=4346 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 3617 checks, 0 failures, 0 skips
+<end of output>
+Test time =   1.50 sec
+----------------------------------------------------------
+Test Passed.
+"lift_p3g_usb_disconnect_generation" end time: Nov 17 11:38 CST
+"lift_p3g_usb_disconnect_generation" time elapsed: 00:00:01
+----------------------------------------------------------
+
+45/103 Testing: rt_controller_startup
+45/103 Test: rt_controller_startup
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_rt_controller_startup" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-rt-controller"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"rt_controller_startup" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 2 test(s)
+startup fixture path=/tmp/km3-startup-CGvbkb/device.json loaded=EOK
+startup actual executable=/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-rt-controller pid=2955334 argv=--config /tmp/km3-startup-CGvbkb/device.json --require-config
+actual controller raw:
+km3-rt-controller starting
+  config      : ok  (/tmp/km3-startup-CGvbkb/device.json)
+  device id   : km3-startup-test-1
+  data root   : /tmp/km3-startup-CGvbkb
+  period      : 1000 us
+  watchdog    : direct=500 ms relay=3000 ms
+  late thresh : 100 us (周期/10；超阈值才计入 late ticks)
+  ring caps   : state=1024 sample=4096 safety=64
+  SYNC        : disabled (use --enable-sync with validated config)
+framework boundary startup: DriverHost start: EINVALID_CONFIG
+  actual_main_preserves_host_invalid_config_after_legal_config_before_hal ok
+  p3f_pipeline_owned_factory_reaches_host_and_finalizes_after_adapters_on_all_exits ok
+
+35 check(s), 0 failure(s)
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"rt_controller_startup" end time: Nov 17 11:38 CST
+"rt_controller_startup" time elapsed: 00:00:00
+----------------------------------------------------------
+
+46/103 Testing: rt_pipeline_discipline
+46/103 Test: rt_pipeline_discipline
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_rt_pipeline_discipline"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"rt_pipeline_discipline" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 5 test(s)
+km3-rt-controller starting  config      : ok  (/tmp/km3-fifo-interval-1SrHr1/device.json)
+  device id   : km3-fifo-test-1
+  data root   : /tmp/km3-fifo-interval-1SrHr1
+  period      : 1000 us
+  watchdog    : direct=500 ms relay=3000 ms
+  late thresh : 100 us (周期/10；超阈值才计入 late ticks)
+  ring caps   : state=1024 sample=4096 safety=64
+  SYNC        : disabled (use --enable-sync with validated config)  realtime    : configuring priority=90
+  realtime    : policy=1 priority=90 cpu=0
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=4
+
+km3-rt-controller stopped  ticks        : 998
+  overruns     : 2
+  late ticks   : 4 (阈值 100 us；并非"迟到比例")
+  max late     : 2378 us
+  dropped      : state=0 sample=0 safety=0
+  complete_fifo_interval_has_no_allocation_io_or_lock_and_boundary_is_other_pinned ok
+  clear_prepare_commit_cyclic_path_has_no_allocations_io_or_locks ok
+  p3f_startup_pending_timeout_never_consumes_poison_payload_and_ready_is_immutable ok
+  p3f_real_boundary_preserves_scheduler_affinity_entropy_stage_codes ok
+wrapped startup mode=1 pid=2955352 raw:
+km3-rt-controller starting  config      : ok  (/tmp/km3-startup-stages-7Fc9MH/device.json)
+  device id   : km3-fifo-test-1
+  data root   : /tmp/km3-startup-stages-7Fc9MH
+  period      : 1000 us
+  watchdog    : direct=500 ms relay=3000 ms
+  late thresh : 100 us (周期/10；超阈值才计入 late ticks)
+  ring caps   : state=1024 sample=4096 safety=64
+framework boundary startup: boundary SCHED_OTHER setup: EPERMISSION
+  SYNC        : disabled (use --enable-sync with validated config)wrapped startup mode=2 pid=2955354 raw:
+km3-rt-controller starting  config      : ok  (/tmp/km3-startup-stages-7Fc9MH/device.json)
+  device id   : km3-fifo-test-1
+  data root   : /tmp/km3-startup-stages-7Fc9MH
+  period      : 1000 us
+  watchdog    : direct=500 ms relay=3000 ms
+  late thresh : 100 us (周期/10；超阈值才计入 late ticks)
+  ring caps   : state=1024 sample=4096 safety=64
+framework boundary startup: boundary exact affinity: EPERMISSION
+  SYNC        : disabled (use --enable-sync with validated config)wrapped startup mode=3 pid=2955356 raw:
+km3-rt-controller starting  config      : ok  (/tmp/km3-startup-stages-7Fc9MH/device.json)
+  device id   : km3-fifo-test-1
+  data root   : /tmp/km3-startup-stages-7Fc9MH
+  period      : 1000 us
+  watchdog    : direct=500 ms relay=3000 ms
+  late thresh : 100 us (周期/10；超阈值才计入 late ticks)
+  ring caps   : state=1024 sample=4096 safety=64
+framework boundary startup: boundary entropy: EINTERNAL
+  SYNC        : disabled (use --enable-sync with validated config)  p3f_included_real_main_reports_each_wrapped_startup_failure ok
+
+66 check(s), 0 failure(s)
+<end of output>
+Test time =   1.23 sec
+----------------------------------------------------------
+Test Passed.
+"rt_pipeline_discipline" end time: Nov 17 11:38 CST
+"rt_pipeline_discipline" time elapsed: 00:00:01
+----------------------------------------------------------
+
+47/103 Testing: m13_offline_registration
+47/103 Test: m13_offline_registration
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_m13_offline_registration"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"m13_offline_registration" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 2 test(s)
+  physical_lift_models_only_in_active_catalog    ok
+  lift_options_preserve_ratio_without_changing_motor_scale ok
+
+41 check(s), 0 failure(s)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"m13_offline_registration" end time: Nov 17 11:38 CST
+"m13_offline_registration" time elapsed: 00:00:00
+----------------------------------------------------------
+
+48/103 Testing: lys_can_device
+48/103 Test: lys_can_device
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lys_can_device"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lys_can_device" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 19 test(s)
+  lys_readonly_enumeration_never_initializes_or_sends ok
+  lys_serial_required_mismatch_and_duplicate_rejected ok
+  lys_index_reorder_and_reopen_identity_checked  ok
+  lys_lifecycle_failures_close_handles           ok
+  lys_close_failure_is_reported_and_explicit_cleanup_can_retry ok
+  lys_empty_board_serial_and_missing_sdk_fail_closed ok
+  lys_classic_and_fd_wire_fields_and_validation  ok
+  lys_tx_failure_and_timeout_unknown_never_retried ok
+  lys_rx_filters_esi_errors_and_nonblocking_sdk  ok
+  lys_classic_rx_and_filter_flags                ok
+  lys_two_adapters_concurrent_global_serialization ok
+MOCK SDK holds us: calls=4266 timeouts=1 overruns=1 max=30254 buckets=4252,10,0,2,0,0,0,2,
+  lys_stalled_sdk_bounds_admission_but_cannot_isolate_bus ok
+  lys_crossprocess_leases_skip_live_adapter_and_release_after_death ok
+  lys_failed_discovery_close_retains_identity_and_index_until_process_death ok
+  lys_real_table_requires_guard_and_guarded_duplicate_scan_stays_strict ok
+  lys_unsafe_directory_and_malformed_lock_paths_fail_before_sdk_open ok
+  lys_safe_hex_identity_filename_and_directory_replacement_rejected ok
+  lys_replaced_index_lease_inode_rejected_before_reopening_sdk ok
+  lys_trace_records_raw_esi_filtered_frames_and_tx_results_outside_mutex ok
+
+275 check(s), 0 failure(s)
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"lys_can_device" end time: Nov 17 11:38 CST
+"lys_can_device" time elapsed: 00:00:00
+----------------------------------------------------------
+
+49/103 Testing: lys_shared_device
+49/103 Test: lys_shared_device
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lys_shared_device"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lys_shared_device" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 9 test(s)
+  shared_one_successful_open_two_initializations_one_final_close ok
+  shared_empty_serial_unique_only_and_registered_serial_match ok
+  shared_invalid_types_channels_and_identity_disagreement_reject_before_open ok
+  shared_real_channel_count_required_and_initialization_failure_rolls_back_once ok
+  single_type41_api_rechecks_actual_channel_count_before_initialization ok
+  shared_receive_channel_isolation_preserves_esi_and_filter_semantics ok
+  shared_busy_preflight_and_crossprocess_device_lease_prevent_sdk_open ok
+M14_SDK_TIMING calls=116 admission_timeouts=1 overruns=0 max_hold_us=20075 hold_histogram=100,14,1,0,0,0,0,1,
+  shared_sdk_lock_contention_is_measured_without_claiming_independence ok
+  shared_failed_close_quarantines_until_process_death_without_implicit_retry ok
+
+98 check(s), 0 failure(s)
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"lys_shared_device" end time: Nov 17 11:38 CST
+"lys_shared_device" time elapsed: 00:00:00
+----------------------------------------------------------
+
+50/103 Testing: driver_api
+50/103 Test: driver_api
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_driver_api"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"driver_api" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 17 test(s)
+  pod_records_work_in_bounded_spsc_without_aliasing ok
+  instance_identity_never_silently_truncates     ok
+  percent_is_bounded_finite_and_never_clamped    ok
+  climb_uses_separate_nonnegative_speed_and_direction ok
+  switches_stop_and_deadlines_reject_ambiguous_payloads ok
+  snapshot_missing_is_distinct_from_zero_and_target_is_not_measured ok
+  snapshot_time_validity_masks_and_quality_are_checked ok
+  result_phase_requires_truthful_completion_basis ok
+  interface_rejection_has_no_accepted_ticket_and_snapshot_is_a_copy ok
+  stop_bypasses_full_queue_cancels_only_unsent_and_coalesces_pending_ticket ok
+  stop_requires_explicit_policy_and_does_not_skip_an_expired_confirmation_budget ok
+  registry_is_an_explicit_static_table_without_global_registration ok
+  v2_appends_enums_fields_and_preserves_fixed_copy_layout ok
+  lift_positions_stop_and_legacy_operations_reject_ambiguous_channel ok
+  relay_channel_accepts_both_boolean_states_and_full_uint16_api_range ok
+  new_value_fields_enforce_finite_ranges_and_preserve_raw_counts ok
+  snapshot_timestamp_source_uncertainty_and_pressure_reference_are_consistent ok
+
+284 check(s), 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"driver_api" end time: Nov 17 11:38 CST
+"driver_api" time elapsed: 00:00:00
+----------------------------------------------------------
+
+51/103 Testing: proto_contract
+51/103 Test: proto_contract
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_proto_contract"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"proto_contract" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 9 test(s)
+  all_legacy_field_numbers_are_preserved         ok
+  signature_extension_numbers_types_and_algorithm_are_frozen ok
+  full_message_roundtrip_preserves_original_timestamp_and_uint64_sequence ok
+  estop_has_a_complete_signed_command_in_its_own_oneof_branch ok
+  existing_ten_byte_golden_frames_are_unchanged  ok
+  result_data_preserves_unknown_separately_from_server_failed_state ok
+  capability_discovery_and_sample_presence_are_explicit ok
+  v2_additive_wire_fields_and_enums_are_frozen   ok
+  clear_blockers_append_field_26_and_roundtrip_without_changing_supported ok
+
+349 check(s), 0 failure(s)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"proto_contract" end time: Nov 17 11:38 CST
+"proto_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+52/103 Testing: spsc_ring
+52/103 Test: spsc_ring
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_spsc_ring"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"spsc_ring" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 5 test(s)
+  accepts_until_full_then_drops                  ok
+  preserves_fifo_order                           ok
+  wraps_around_without_loss                      ok
+  concurrent_producer_consumer_keeps_order       ok
+  is_allocation_free_and_compile_time_sized      ok
+
+32 check(s), 0 failure(s)
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"spsc_ring" end time: Nov 17 11:38 CST
+"spsc_ring" time elapsed: 00:00:00
+----------------------------------------------------------
+
+53/103 Testing: error_code
+53/103 Test: error_code
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_error_code"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"error_code" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 3 test(s)
+  error_codes_are_stable_and_unique              ok
+  error_codes_serialize_to_protocol_names        ok
+  result_carries_code_and_value                  ok
+
+13 check(s), 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"error_code" end time: Nov 17 11:38 CST
+"error_code" time elapsed: 00:00:00
+----------------------------------------------------------
+
+54/103 Testing: frame
+54/103 Test: frame
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_frame"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"frame" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 6 test(s)
+  crc16_matches_standard_check_value             ok
+  golden_frames_are_stable                       ok
+  round_trip_preserves_all_fields                ok
+  corruption_is_rejected                         ok
+  malformed_input_is_rejected                    ok
+  all_frame_types_encode                         ok
+
+93 check(s), 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"frame" end time: Nov 17 11:38 CST
+"frame" time elapsed: 00:00:00
+----------------------------------------------------------
+
+55/103 Testing: config
+55/103 Test: config
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_config"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"config" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 47 test(s)
+  loads_a_valid_config                           ok
+  rejects_malformed_json_with_a_specific_code    ok
+  missing_file_is_not_found_not_invalid          ok
+  accepts_can_iface_alias_and_serial_device      ok
+  rejects_unreplaced_placeholder_device_id       ok
+  rejects_device_id_whose_env_segment_is_not_a_known_environment ok
+  rejects_device_id_with_a_malformed_prefix_or_seq ok
+  shipped_template_must_not_validate_as_is       ok
+  rejects_server_url_without_api_version_prefix  ok
+  rejects_data_root_on_the_root_partition        ok
+  rejects_recording_root_outside_data_root       ok
+  derives_recording_root_when_omitted            ok
+  rejects_inverted_watchdog_thresholds           ok
+  rejects_absurd_control_period                  ok
+  rejects_inverted_lift_limits                   ok
+  rejects_duplicate_or_empty_logical_names       ok
+  rt_params_are_pod_suitable_for_the_snapshot    ok
+  cameras_are_absent_by_default_and_params_not_invented ok
+  wrong_typed_section_is_reported_not_crashed    ok
+  wrong_typed_bus_subarray_is_reported           ok
+  rejects_recording_root_sharing_a_string_prefix_but_not_a_path ok
+  rejects_out_of_range_g30_port                  ok
+  sync_period_is_defaulted_overridable_and_strictly_validated ok
+  socketcan_identity_and_rate_must_not_silently_fall_back ok
+  sync_cob_id_is_defaulted_overridable_and_strict ok
+  shipped_template_bus_allocation_matches_inventory_v2 ok
+  runtime_schema_is_explicit_and_no_server_is_required_for_local_a ok
+  runtime_ipc_replay_paths_and_cpu_sets_are_not_ambiguous ok
+  driver_instance_identity_address_limits_and_shapes_fail_closed ok
+  serial_aliases_and_incompatible_serial_fields_are_rejected ok
+  programmatic_nonfinite_limits_cannot_bypass_configuration_validation ok
+  p0_latch_replay_and_log_limits_have_strict_finite_configuration ok
+  command_time_caps_and_direct_peer_configuration_are_strict ok
+  model_options_parse_into_separate_typed_objects_and_preserve_json ok
+  model_options_reject_unknown_sections_shapes_keys_and_missing_required_fields ok
+  lift_options_require_finite_positive_ratio_explicit_direction_and_per_unit_ranges ok
+  pressure_options_require_positive_scale_ordered_ranges_and_typed_reference ok
+  relay_options_require_unique_nonzero_integer_channels_and_explicit_alias_membership ok
+  programmatic_model_options_cannot_bypass_nonfinite_enum_and_range_validation ok
+  m36_valid_runtime_json_is_accepted_before_native_construction ok
+  m36_duplicate_members_are_rejected_before_dom_last_wins ok
+  m36_lys_new_fields_cannot_be_silently_ignored_or_coerced ok
+  m36_runtime_required_fields_domains_types_and_defaults ok
+  m36_unit_model_ratio_and_module_binding_are_checked ok
+  m36_raw_overflow_and_nonfinite_programmatic_options_fail_closed ok
+  m36_bound_identity_must_be_representable_by_existing_native_provider ok
+  review_fix001_ownership_syntax_matches_native_path_length_and_trailing_slash ok
+
+796 check(s), 0 failure(s)
+<end of output>
+Test time =   0.12 sec
+----------------------------------------------------------
+Test Passed.
+"config" end time: Nov 17 11:38 CST
+"config" time elapsed: 00:00:00
+----------------------------------------------------------
+
+56/103 Testing: lift_runtime_config
+56/103 Test: lift_runtime_config
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_lift_runtime_config"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"lift_runtime_config" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 6 test(s)
+  json_reaches_both_explicit_lys_channel_configs_without_opening_sdk ok
+  pmmp_json_values_change_real_native_conversions_and_config ok
+  pmmp_live_quantization_rejects_sub_lsb_overflow_and_bad_calibration ok
+  p65_json_changes_native_gains_feedforward_id_and_actual_fd_brs_encoding ok
+  bridge_revalidates_programmatic_inputs_and_shipped_inventory_stays_unbound ok
+  review_fix001_speed_matches_native_signed_quantization_and_ramps_keep_uint32 ok
+
+215 check(s), 0 failure(s)
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"lift_runtime_config" end time: Nov 17 11:38 CST
+"lift_runtime_config" time elapsed: 00:00:00
+----------------------------------------------------------
+
+57/103 Testing: hal
+57/103 Test: hal
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_hal"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"hal" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 22 test(s)
+  socketcan_backend_does_not_support_can_fd      ok
+  usbcan_backend_supports_can_fd                 ok
+  fd_frame_is_rejected_on_classic_backend        ok
+  classic_frame_over_8_bytes_is_rejected         ok
+  payload_length_does_not_silently_clamp         ok
+  fd_frame_is_accepted_on_usbcan_backend         ok
+  can_send_is_recorded_and_receive_is_fifo       ok
+  can_empty_receive_is_timeout_not_error         ok
+  can_bus_off_blocks_io_and_recovers             ok
+  can_filters_can_be_applied_to_injection        ok
+  can_send_failure_is_counted                    ok
+  closed_can_device_rejects_operations           ok
+  can_open_failure_is_reported                   ok
+  rs485_modbus_read_returns_registers            ok
+  rs485_modbus_write_then_read_reflects_value    ok
+  rs485_timeout_is_distinct_from_crc_error       ok
+  rs485_rejects_out_of_range_register            ok
+  rs485_transact_records_request_and_returns_canned_response ok
+  rs485_write_only_has_no_response_counted       ok
+  rs485_latency_is_reported_for_cycle_budget_check ok
+  rs485_clock_tracks_last_success                ok
+  hal_kind_and_name_are_exposed_for_config_mapping ok
+
+102 check(s), 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"hal" end time: Nov 17 11:38 CST
+"hal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+58/103 Testing: socketcan
+58/103 Test: socketcan
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_socketcan"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"socketcan" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 10 test(s)
+  classic_frames_roundtrip_standard_extended_and_remote ok
+  invalid_raw_dlc_ids_and_fd_are_rejected_before_any_syscall ok
+  nonblocking_io_empty_bus_timeouts_filters_and_error_counters ok
+  netlink_nested_health_and_malformed_unaligned_messages ok
+  bus_off_notifications_are_not_data_and_recovery_requires_kernel_ack ok
+  link_queries_report_timeout_malformed_truncation_and_errno_without_fallback ok
+  tx_confirmation_is_opt_in_requires_driver_echo_and_preserves_tpdo ok
+  ordinary_echo_wrong_confirmation_and_queued_only_do_not_release_fence ok
+  quarantine_blocks_plain_send_and_late_confirmation_is_not_consumed ok
+  confirmation_mode_plain_send_cannot_create_an_orphan_completion ok
+
+643 check(s), 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"socketcan" end time: Nov 17 11:38 CST
+"socketcan" time elapsed: 00:00:00
+----------------------------------------------------------
+
+59/103 Testing: canopen_pdo
+59/103 Test: canopen_pdo
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_pdo"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"canopen_pdo" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 9 test(s)
+  generated_mapping_lengths_and_little_endian_raw_signed_roundtrips ok
+  encode_all_mappings_matches_handwritten_wire_bytes ok
+  decode_all_mappings_from_handwritten_wire_bytes ok
+  mapping_count_width_flags_and_values_are_rejected ok
+  rpdo_completion_precedes_sync_and_empty_tpdo_is_normal ok
+  partial_failed_or_overdue_batch_never_allows_a_later_sync ok
+  tpdo_receive_queue_overflow_and_no_allocations_on_runtime_paths ok
+  model_factory_preserves_od_guard_and_config_collisions_are_refused ok
+  worker_uses_same_non_rt_owner_and_spsc_paths_allocate_nothing ok
+
+2310 check(s), 0 failure(s)
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"canopen_pdo" end time: Nov 17 11:38 CST
+"canopen_pdo" time elapsed: 00:00:00
+----------------------------------------------------------
+
+60/103 Testing: canopen_sync
+60/103 Test: canopen_sync
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_sync"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"canopen_sync" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 13 test(s)
+  sync_frame_has_only_standard_zero_length_cob_id ok
+  sync_is_inactive_until_started_and_stays_inactive_after_stop ok
+  sync_jumps_over_expired_periods_without_drift_or_bursts ok
+  sync_send_margin_samples_positive_zero_negative_and_keeps_the_minimum ok
+  sync_before_failure_and_pre_send_timeout_have_margin_without_sending ok
+  sync_failed_send_records_return_margin_and_cycle_latches ok
+  sync_send_margin_saturates_without_signed_overflow_or_sentinel_collision ok
+  sync_success_failure_and_overrun_loop_allocates_nothing ok
+  sync_continuous_failure_is_observable_and_resets_on_success ok
+  sync_invalid_start_and_arithmetic_limit_are_explicit ok
+  worker_is_verified_sched_other_and_running_loop_allocates_nothing ok
+  worker_publishes_negative_send_margin_while_running_and_resets_on_restart ok
+  worker_stop_before_first_deadline_sends_no_final_frame ok
+
+261 check(s), 0 failure(s)
+<end of output>
+Test time =   0.32 sec
+----------------------------------------------------------
+Test Passed.
+"canopen_sync" end time: Nov 17 11:38 CST
+"canopen_sync" time elapsed: 00:00:00
+----------------------------------------------------------
+
+61/103 Testing: sync_config_cli
+61/103 Test: sync_config_cli
+Command: "/usr/bin/python3.10" "/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_sync_cli.py" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/km3-rt-controller" "/home/zakiu/km3-worktrees/ts5009-lift/device/config/validate-config.sh"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"sync_config_cli" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+91 check(s), 0 failure(s)
+<end of output>
+Test time =  10.44 sec
+----------------------------------------------------------
+Test Passed.
+"sync_config_cli" end time: Nov 17 11:38 CST
+"sync_config_cli" time elapsed: 00:00:10
+----------------------------------------------------------
+
+62/103 Testing: clock
+62/103 Test: clock
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_clock"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"clock" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 19 test(s)
+  monotonic_clock_never_goes_backwards           ok
+  monotonic_advances_with_real_time              ok
+  wall_clock_is_after_2020                       ok
+  rfc3339_formatting_is_utc_with_micros          ok
+  sleep_until_monotonic_actually_waits           ok
+  clock_nanosleep_and_monotonic_us_share_its_timebase ok
+  schedule_advances_by_absolute_period           ok
+  schedule_does_not_drift_over_many_cycles       ok
+  schedule_detects_overrun_and_catches_up        ok
+  schedule_counts_materially_late_cycles_only    ok
+  schedule_honours_explicit_late_threshold       ok
+    [info] 20x2ms: elapsed=40058 us, max_late=59 us, total_late=1160 us
+  periodic_timer_runs_and_reports_jitter         ok
+  cpu_affinity_binds_to_requested_core           ok
+  cpu_affinity_rejects_bad_input                 ok
+  realtime_setup_degrades_gracefully_without_privileges ok
+  describe_thread_is_readable                    ok
+  configure_realtime_thread_reports_step_failure ok
+  config_snapshot_swaps_atomically               ok
+  config_snapshot_stays_within_preallocated_slots ok
+
+1066 check(s), 0 failure(s)
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"clock" end time: Nov 17 11:38 CST
+"clock" time elapsed: 00:00:00
+----------------------------------------------------------
+
+63/103 Testing: rt_control
+63/103 Test: rt_control
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/test_rt_control"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+"rt_control" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 18 test(s)
+  ClimbRopeOverLimitIsRejectedAndSendsNothing    ok
+  ClimbRopeWithinLimitSendsAndUpdatesState       ok
+  ClimbRopeNullBusFailsExplicitlyInsteadOfSilentlySucceeding ok
+  SuspensionPointBeyondRangeIsRejected           ok
+  ThrusterPercentOverLimitIsRejected             ok
+  FdMotorOnClassicCanIsRejectedNotSilentlyDropped ok
+  FdMotorOnUsbCanBackendIsAccepted               ok
+  CanopenLiftMotorSendsSdoDownload               ok
+  BrushSpinIsPlainOnOffWithNoSpeedControl        ok
+  EmergencyStopStopsEveryBusButReportsNoFatalOnPartialFailure ok
+  ClearSafeModeDoesNotResumeMotion               ok
+  EvaluateLimitsReportsButTakesNoAction          ok
+  WatchdogUnarmedIsConsideredExpired             ok
+  WatchdogExpiresAtChannelSpecificThreshold      ok
+  SetChannelToSameChannelDoesNotExtendWatchdog   ok
+  ChannelSwitchResetsWatchdogInsteadOfImmediatelyTripping ok
+  SafetyVerdictSeverityOrderingIsStable          ok
+  MayFeedHardwareWatchdogIsConservativeByDefault ok
+
+69 check(s), 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"rt_control" end time: Nov 17 11:38 CST
+"rt_control" time elapsed: 00:00:00
+----------------------------------------------------------
+
+64/103 Testing: security
+64/103 Test: security
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/common/test_security"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/common
+"security" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+166 checks, 0 failures
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"security" end time: Nov 17 11:38 CST
+"security" time elapsed: 00:00:00
+----------------------------------------------------------
+
+65/103 Testing: p65max_s
+65/103 Test: p65max_s
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/p65max_s/tests/test_p65max_s"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/p65max_s/tests
+"p65max_s" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 70 test(s)
+  codec_neutral_special_and_bounds               ok
+  feedback_status_and_frame_rejection            ok
+  anchor_native_final_stop_and_continuous_hold   ok
+  msgid_zero_observation_does_not_confirm_enable ok
+  freshness_fault_safety_and_confirmation_gates  ok
+  no_retry_single_flight_and_bounded_receive     ok
+  explicit_disable_unknown_cannot_be_undone_by_stop_from_cached_enabled ok
+  stop_cancels_first_unsent_disable_and_keeps_normal_hold_semantics ok
+  lift_options_software_zero_and_review_without_io ok
+  msgid_wrap_beyond_eleven_minutes               ok
+  mechanical_zero_two_confirmations_and_delayed_enable ok
+  speed_torque_gates_and_stop_after_reply_timeout ok
+  native_position_sends_final_from_first_control_and_repeats_unchanged ok
+  native_position_rejects_full_final_torque_at_review_execute_and_prepare ok
+  native_position_wire_rounding_boundary_uses_final_encoded_demand ok
+  native_position_cancel_unadmitted_keeps_final_goal_and_identical_next_proposal ok
+  native_position_retains_measured_torque_fault_stale_and_deadline_gates ok
+  native_position_carry_cannot_cross_arrival_deadline_while_reply_is_pending ok
+  native_position_arrival_at_or_after_deadline_cannot_wash_timeout ok
+  native_position_arrival_requires_new_matched_final_near_zero_feedback ok
+  motion_observation_survives_disable_hold_and_completed_ramp ok
+  quantized_velocity_requires_matched_unchanged_position_window ok
+  near_zero_drift_and_unmatched_samples_cannot_establish_stability ok
+  stable_window_is_cancelled_by_trajectory_error_and_sample_gap ok
+  disabled_stable_observation_is_bounded_and_unknown_is_retained ok
+  fd_certificate_requires_prior_complete_window_and_current_special_receive_window ok
+  enable_capture_requires_two_decisions_and_never_uses_cached_feedback ok
+  enable_capture_new_zero_msgid_disabled_state_is_not_fd_ack_then_anchors_normally ok
+  enable_capture_bad_status_wrong_joint_and_transport_errors_never_enable ok
+  enable_capture_stop_and_close_cancellation_block_unsent_fd_and_later_fc ok
+  enable_capture_matched_disabled_reply_preserves_causal_fd_confirmation ok
+  enable_capture_stop_before_admission_cancels_after_admission_is_in_flight_without_retry ok
+  compatible_restart_retains_hardware_old_mid_and_anchors_without_timeout ok
+  compatible_direct_specials_keep_unknown_and_normal_mid_isolation ok
+  compatible_disable_danger_is_terminal_before_later_good_samples ok
+  compatible_fc_danger_cannot_be_washed_into_hold ok
+  compatible_special_windows_expire_and_do_not_accept_same_time_or_wrong_frames ok
+  compatible_flood_cannot_admit_fc_or_extend_capture_deadline ok
+  compatible_fc_cancellation_preserves_unknown_and_blocks_cached_enabled_hold ok
+  compatible_send_failures_are_not_recovered_by_old_or_zero_state ok
+  compatible_direct_enable_unknown_cannot_recover_from_cached_enabled_state ok
+  compatible_direct_special_receive_error_retires_window_without_auto_recovery ok
+  compatible_policy_does_not_relax_ef_or_ordinary_zero_mid_semantics ok
+  feedback_speed_guard_defaults_off_and_high_speed_keeps_healthy_hold_move_and_matching ok
+  feedback_speed_guard_off_accepts_high_speed_direct_fd_and_capture_for_both_policies ok
+  feedback_speed_guard_off_preserves_capture_fault_torque_and_timeout_rejection ok
+  feedback_speed_guard_off_preserves_zero_stationarity_and_hold_torque_model ok
+  zero_capture_enabled_uses_one_fd_then_strict_ef_without_enable_or_hold ok
+  zero_capture_stale_and_fresh_disabled_paths_have_bounded_independent_stages ok
+  zero_capture_fd_safety_stays_strict_when_feedback_speed_guard_is_off ok
+  zero_capture_ef_requires_strict_matching_zero_and_safe_disabled_readback ok
+  zero_capture_cancel_at_all_unsent_and_pending_boundaries_is_terminal ok
+  zero_capture_send_receive_failures_and_fixed_deadlines_never_retry ok
+  zero_capture_flood_cannot_admit_ef_or_confirm_it_or_extend_deadlines ok
+  zero_capture_cancel_after_matching_ef_before_final_empty_check_is_unknown ok
+  zero_capture_can_acquire_after_host_stale_latch_without_clearing_it ok
+  zero_capture_cancel_after_ef_admission_cannot_retract_or_confirm_it ok
+  ordinary_control_fixed_reply_window_rejects_same_tick_and_deadline_replies ok
+  ordinary_hold_timeout_keeps_existing_target_without_late_anchor_or_ack ok
+  max_step_requires_full_position_quantum_and_boundary_progresses_both_directions ok
+  mid0_after_control_timeout_refreshes_state_without_resuming_or_matching_motion ok
+  disabled_neutral_permission_requires_own_fd_observation_and_never_fakes_freshness ok
+  disabled_neutral_permission_is_revoked_by_unsafe_io_and_new_special_admission ok
+  enabled_carry_requires_current_hold_and_unexpired_pending_deadline ok
+  strict_healthy_zero_readback_authorizes_only_neutral_after_zero_apis ok
+  ef_noncausal_unsafe_same_tick_and_expired_readbacks_never_authorize_neutral ok
+  manual_recovery_stale_fault_sends_one_fc_then_new_feedback_hold ok
+  manual_recovery_never_retries_persistent_fault_timeout_send_failure_or_cancel ok
+  manual_recovery_stop_before_first_hold_and_unmatched_or_hot_reply_never_continue ok
+  manual_recovery_new_danger_before_first_hold_match_cannot_be_washed_by_good_reply ok
+
+206879 check(s), 0 failure(s)
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"p65max_s" end time: Nov 17 11:38 CST
+"p65max_s" time elapsed: 00:00:00
+----------------------------------------------------------
+
+66/103 Testing: hydraulic_reference
+66/103 Test: hydraulic_reference
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/hydraulic_reference/test_hydraulic_reference"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/hydraulic_reference
+"hydraulic_reference" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 2 test(s)
+  blocked_factory_snapshot_and_no_command_support ok
+  signed_decimal_boundaries_and_unknown_units    ok
+
+25 check(s), 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"hydraulic_reference" end time: Nov 17 11:38 CST
+"hydraulic_reference" time elapsed: 00:00:00
+----------------------------------------------------------
+
+67/103 Testing: jc102_rs485
+67/103 Test: jc102_rs485
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/jc102_rs485/test_jc102_rs485"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/jc102_rs485
+"jc102_rs485" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 8 test(s)
+  literal_decode_boundaries                      ok
+  real_pty_sampling_host_receive_stale_and_failure ok
+  real_pty_crc_address_short_timeout_poison_zero_retry ok
+  configuration_and_static_factory_fail_closed   ok
+  state_timestamp_sequence_and_configuration_boundaries ok
+  explicit_nondefault_scale_and_invalid_configuration ok
+  sequence_overflow_preserves_typed_last_good_atomically ok
+  production_type_has_no_sampling_or_hal_constructor ok
+
+131 check(s), 0 failure(s)
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"jc102_rs485" end time: Nov 17 11:38 CST
+"jc102_rs485" time elapsed: 00:00:00
+----------------------------------------------------------
+
+68/103 Testing: ks114_v100
+68/103 Test: ks114_v100
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/ks114_v100/test_ks114_v100"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/ks114_v100
+"ks114_v100" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 2 test(s)
+  blocked_factory_snapshot_and_no_command_support ok
+  no_echo_overrange_and_missing_are_never_zero_distance ok
+
+24 check(s), 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"ks114_v100" end time: Nov 17 11:38 CST
+"ks114_v100" time elapsed: 00:00:00
+----------------------------------------------------------
+
+69/103 Testing: nvvv_rs485
+69/103 Test: nvvv_rs485
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/nvvv_rs485/test_nvvv_rs485"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/nvvv_rs485
+"nvvv_rs485" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 8 test(s)
+  literal_decode_boundaries                      ok
+  real_pty_sampling_host_receive_stale_and_failure ok
+  real_pty_crc_address_short_timeout_poison_zero_retry ok
+  configuration_and_static_factory_fail_closed   ok
+  request_period_is_explicit_and_never_sleeps_or_writes ok
+  explicit_nondefault_scale_and_invalid_configuration ok
+  sequence_overflow_preserves_typed_last_good_atomically ok
+  production_type_has_no_sampling_or_hal_constructor ok
+
+151 check(s), 0 failure(s)
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"nvvv_rs485" end time: Nov 17 11:38 CST
+"nvvv_rs485" time elapsed: 00:00:00
+----------------------------------------------------------
+
+70/103 Testing: sht30_rs485
+70/103 Test: sht30_rs485
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/sht30_rs485/test_sht30_rs485"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/sht30_rs485
+"sht30_rs485" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 8 test(s)
+  literal_decode_boundaries                      ok
+  real_pty_sampling_host_receive_stale_and_failure ok
+  real_pty_crc_address_short_timeout_poison_zero_retry ok
+  configuration_and_static_factory_fail_closed   ok
+  actual_monotonic_host_receive_time_is_inside_transaction_window ok
+  explicit_nondefault_scale_and_invalid_configuration ok
+  sequence_overflow_preserves_typed_last_good_atomically ok
+  production_type_has_no_sampling_or_hal_constructor ok
+
+135 check(s), 0 failure(s)
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"sht30_rs485" end time: Nov 17 11:38 CST
+"sht30_rs485" time elapsed: 00:00:00
+----------------------------------------------------------
+
+71/103 Testing: ts5009_36b_semantics
+71/103 Test: ts5009_36b_semantics
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/ts5009_36b/tests/test_ts5009_36b"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/ts5009_36b/tests
+"ts5009_36b_semantics" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 12 test(s)
+  legacy_write_apis_are_always_rejected          ok
+  status_units_signs_faults_and_unknown_bits     ok
+  encoder_and_seven_byte_signed_angle_boundaries ok
+  config_drives_conversion_and_node_without_defaults ok
+  range_invalid_enum_and_malformed_frames_rejected ok
+  missing_stale_fault_last_good_and_timestamp_rules ok
+  all_frozen_actions_and_factory_are_unavailable_no_shutdown_writes ok
+  four_concurrent_instances_independent_state_and_capture ok
+  invalid_local_time_revokes_current_but_preserves_last_good ok
+  sequence_saturation_latches_fault_without_rollover_or_value_replacement ok
+  rejected_frames_preserve_all_last_good_observations ok
+  all_public_encodings_exclude_every_prohibited_command ok
+
+1052 check(s), 0 failure(s)
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ts5009_36b_semantics" end time: Nov 17 11:38 CST
+"ts5009_36b_semantics" time elapsed: 00:00:00
+----------------------------------------------------------
+
+72/103 Testing: ts5009_36b_golden
+72/103 Test: ts5009_36b_golden
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/ts5009_36b/tests/test_ts5009_36b_golden"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/ts5009_36b/tests
+"ts5009_36b_golden" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 5 test(s)
+  golden_manufacturer_a4_and_correct_axis_units  ok
+  golden_four_actual_manufacturer_status1_responses ok
+  golden_manufacturer_a4_status_reply            ok
+  golden_seven_byte_angles_and_single_turn       ok
+  golden_brake_read_release_apply_and_stop       ok
+
+76 check(s), 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"ts5009_36b_golden" end time: Nov 17 11:38 CST
+"ts5009_36b_golden" time elapsed: 00:00:00
+----------------------------------------------------------
+
+73/103 Testing: ts5009_36b_controller
+73/103 Test: ts5009_36b_controller
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/ts5009_36b/tests/test_ts5009_36b_controller"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/ts5009_36b/tests
+"ts5009_36b_controller" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 24 test(s)
+  controller_is_unique_owner_and_typed_config_is_validated ok
+  controller_full_readback_preserves_raw_and_computes_units_in_cpp ok
+  controller_default_and_evidence_gates_never_trust_same_id ok
+  controller_invalid_frames_echoes_and_wrong_commands_cannot_change_state ok
+  controller_timeout_latches_unknown_and_late_reply_is_never_reused ok
+  controller_reentrancy_is_rejected_without_nested_transactions ok
+  controller_known_unsafe_or_missing_preflight_has_zero_total_tx ok
+  controller_new_preflight_deterioration_has_zero_motion_tx ok
+  controller_jog_sends_new_safety_reads_then_a4_and_blocks_overlapping_nodes ok
+  controller_active_node_owns_refresh_until_stop_is_observed ok
+  controller_limits_reject_overflow_speed_soft_bounds_and_session_budget ok
+  controller_a4_timeout_sends_one_independent_stop_and_keeps_budget_and_unknown_motion ok
+  controller_a4_reply_danger_and_send_failure_stop_without_budget_refund ok
+  controller_readonly_optional_read_timeout_does_not_emit_a_stop ok
+  controller_receive_exceptions_after_a4_stop_and_preserve_original_failure ok
+  controller_readonly_receive_exception_isolates_without_stop_or_motion ok
+  controller_run_uncertain_send_or_readback_always_attempts_stop_and_isolates ok
+  controller_active_refresh_danger_or_timeout_immediately_stops_and_preserves_failure ok
+  controller_brake_write_taints_future_readback_and_run_uses_different_status_read ok
+  controller_profiles_are_per_node_and_never_union_known_states ok
+  controller_profile_evidence_and_identical_read_transport_proof_are_strict ok
+  controller_explicit_run_and_active_monitor_use_selected_profile ok
+  controller_zero_acceleration_requires_explicit_transport_proven_read_opt_in ok
+  controller_identical_opt_in_never_bypasses_id_layout_range_or_control_checks ok
+
+1760 check(s), 0 failure(s)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ts5009_36b_controller" end time: Nov 17 11:38 CST
+"ts5009_36b_controller" time elapsed: 00:00:00
+----------------------------------------------------------
+
+74/103 Testing: wtgahrs02a_reference
+74/103 Test: wtgahrs02a_reference
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/wtgahrs02a_reference/test_wtgahrs02a_reference"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/wtgahrs02a_reference
+"wtgahrs02a_reference" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 3 test(s)
+  blocked_factory_snapshot_and_no_command_support ok
+  clean_room_attitude_candidate_signed_boundaries ok
+  explicit_attitude_scales_and_invalid_scale_rejection ok
+
+35 check(s), 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"wtgahrs02a_reference" end time: Nov 17 11:38 CST
+"wtgahrs02a_reference" time elapsed: 00:00:00
+----------------------------------------------------------
+
+75/103 Testing: zs_di0_r_10a_10_r_485
+75/103 Test: zs_di0_r_10a_10_r_485
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/zs_di0_r_10a_10_r_485/tests/test_zs_di0_r_10a_10_r_485"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/zs_di0_r_10a_10_r_485/tests
+"zs_di0_r_10a_10_r_485" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 13 test(s)
+  production_boundary_rejects_generic_operations_stop_and_fake_feedback ok
+  explicit_configuration_and_out_of_range_channels_reject_before_tx ok
+  pty_ten_outputs_and_inputs_have_independent_bit_and_channel_mapping ok
+  pty_each_output_write_has_exact_fc05_frame_and_independent_fc01_readback ok
+  configured_wiring_permutation_changes_wire_channel_and_sample_order ok
+  pty_timeout_crc_wrong_slave_function_padding_and_short_frame_invalidate_and_latch ok
+  pty_wrong_fc05_echo_rejects_without_readback_and_readback_mismatch_is_fault ok
+  stale_is_age_of_last_host_received_value       ok
+  late_response_cannot_recover_a_poisoned_session_but_a_new_isolated_fixture_can ok
+  clock_zero_and_rollback_reject_candidate_and_preserve_last_good_sample ok
+  sequence_maximum_never_wraps_or_replaces_last_good_value ok
+  snapshot_clock_rollback_is_fault_and_age_boundary_is_timeout_without_unsigned_wrap ok
+  input_and_output_candidates_share_the_same_monotonic_clock_domain ok
+
+614 check(s), 0 failure(s)
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"zs_di0_r_10a_10_r_485" end time: Nov 17 11:38 CST
+"zs_di0_r_10a_10_r_485" time elapsed: 00:00:00
+----------------------------------------------------------
+
+76/103 Testing: lift_runtime
+76/103 Test: lift_runtime
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/src/lift/test_lift_runtime"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/src/lift
+"lift_runtime" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 31 test(s)
+  mailbox_missing_and_exact_instance_are_validated ok
+  mailbox_busy_reserved_before_release_and_no_post_push_write ok
+  mailbox_stop_copy_ack_repeat_upgrade_payload_immutable ok
+  mailbox_seal_waits_admitted_producer_before_final_drain ok
+  mailbox_snapshot_full_fault_overlay_and_post_fault_recovery ok
+  mailbox_original_deadline_stop_and_module_failure_revoke_authorization ok
+  mailbox_rejected_admission_preserves_terminal_detail ok
+  mailbox_detail_retains_complete_utf8_prefix    ok
+A paired_slot0 classic id=601 bytes=237a600000000000
+A paired_slot0 classic id=601 bytes=2b40600006000000
+A paired_slot0 classic id=601 bytes=2b40600007000000
+A paired_slot0 classic id=601 bytes=2b4060000f000000
+A paired_slot0 classic id=601 bytes=2b86600000000000
+A paired_slot0 classic id=601 bytes=2382600000000000
+A paired_slot0 classic id=601 bytes=2381600088130000
+A paired_slot0 classic id=601 bytes=238360004c1d0000
+A paired_slot0 classic id=601 bytes=2384600010270000
+A paired_slot0 classic id=601 bytes=2b4060000f000000
+A paired_slot0 classic id=601 bytes=237a60003cf6ffff
+A paired_slot0 classic id=601 bytes=2b4060001f000000
+A paired_slot0 classic id=601 bytes=2b4060000f000000
+  owner_A_native_parameters_feedback_and_paired_facade ok
+  owner_A_stop_mid_SDO_rechecks_original_epoch_before_physical_download ok
+  owner_A_expiry_at_final_physical_gate_never_counts_outer_attempt ok
+  owner_A_bad_current_calibration_and_disabled_policy_zero_actions ok
+B paired_slot1 FD/BRS=1 bytes=0100fffffffffffffffffffcfffffffffffffffffffcfffffffffffffffffffcfffffffffffffffffffc00800080000000000080008000800000000000800000
+B paired_slot1 FD/BRS=1 bytes=02000080008089015c0f00800080008089015c0f00800080008089015c0f00800080008089015c0f008000800080000000000080008000800000000000800000
+B paired_slot1 FD/BRS=1 bytes=03000080008089015c0f00800080008089015c0f00800080008089015c0f00800080008089015c0f008000800080000000000080008000800000000000800000
+B paired_slot1 FD/BRS=1 bytes=04002e80008089015c0f00802e80008089015c0f00802e80008089015c0f00802e80008089015c0f008000800080000000000080008000800000000000800000
+B paired_slot1 FD/BRS=1 bytes=05002e80008089015c0f00802e80008089015c0f00802e80008089015c0f00802e80008089015c0f008000800080000000000080008000800000000000800000
+  owner_B_independent_staged_native_FC_common_HOLD_and_stable_arrival ok
+  owner_B_missing_fourth_expiry_and_Stop_zero_FC ok
+  owner_B_post_queue_final_gate_tombstone_never_revives_old_FC ok
+  owner_B_failed_common_Send_same_Unknown_all_candidates ok
+  owner_B_strict_instance_age_and_reader_envelope_cannot_relax_it ok
+  owner_final_drain_retains_all_successful_tickets_and_no_implicit_FD_EF ok
+decorated Host after Start filters=0 receives=0
+decorated Host after 4 Tick filters=0 receives=0
+decorated Host after 52 more Tick filters=0 receives=0
+  owner_B_real_Host_one_command_per_Tick_with_counted_test_decoration ok
+  owner_close_seals_paused_successful_producer_before_real_final_drain ok
+  owner_channel_protocol_fault_is_local_shared_transport_failure_is_global ok
+four-entry blocked_us=5058620 calls=39356220 worst_us=82 alloc=0 release=0 forbidden=0
+  owner_four_entries_no_alloc_release_or_wait_while_transport_blocked_over5s ok
+  owner_A_native_outer_Stop_Attempted_is_not_final_physical_attempt ok
+  owner_B_every_Stop_source_persistent_authorized_HOLD_zero_FD_EF ok
+  owner_B_real_independent_thread_progresses_without_any_Host_Tick ok
+post-Send lease sample=2511072294053 gate=2511072295057 send=2511072295103 return=2511072301328 boundary=2511072297802 original_deadline=2511072297802 sends=64->65
+  owner_B_Send_success_crosses_original_deadline_is_Unknown ok
+post-Send strict-age sample=2511073097867 gate=2511073119998 send=2511073120098 return=2511073126329 boundary=2511073101638 original_deadline=2511074101638 sends=64->65
+  owner_B_Send_success_crosses_strict_instance_age_is_Unknown ok
+target second=0 stop=0 barrier_mask=0 target=0.000000 canceled_mask=0 target=0.000000 previous=0.000000 sends=3->3
+target second=0 stop=1 barrier_mask=0 target=0.000000 canceled_mask=0 target=0.000000 previous=0.000000 sends=3->3
+target second=1 stop=0 barrier_mask=2048 target=1.005435 canceled_mask=2048 target=1.005435 previous=1.005435 sends=50->50
+target second=1 stop=1 barrier_mask=2048 target=1.005435 canceled_mask=2048 target=1.005435 previous=1.005435 sends=50->50
+  owner_B_unadmitted_target_hidden_at_common_gate_and_after_cancel ok
+  owner_B_admitted_target_survives_Unknown_without_new_measurement ok
+startup fake fault=0 policy=0 epoch=0 status=00a7 reads=1/1/1 seq=1->2 time=2511074752560->2511074762918
+startup fake fault=0 policy=0 epoch=1 status=00a7 reads=1/1/1 seq=2->3 time=2511074762918->2511074773304
+startup fake fault=0 policy=1 epoch=0 status=0087 reads=1/1/1 seq=2->3 time=2511074773685->2511074783976
+startup fake fault=0 policy=1 epoch=1 status=0087 reads=1/1/1 seq=3->4 time=2511074783976->2511074794382
+startup fake fault=1 policy=0 epoch=0 status=0008 reads=1/1/1 seq=1->2 time=2511074794683->2511074805055
+startup fake fault=1 policy=0 epoch=1 status=0008 reads=1/1/1 seq=2->3 time=2511074805055->2511074815364
+startup fake fault=1 policy=1 epoch=0 status=0008 reads=1/1/1 seq=1->2 time=2511074815676->2511074826071
+startup fake fault=1 policy=1 epoch=1 status=0008 reads=1/1/1 seq=2->3 time=2511074826071->2511074836370
+  owner_A_startup_alarm_remains_observable_without_repeated_control ok
+  owner_A_failed_initial_read_remains_sealed     ok
+
+1114 check(s), 0 failure(s)
+<end of output>
+Test time =  10.74 sec
+----------------------------------------------------------
+Test Passed.
+"lift_runtime" end time: Nov 17 11:38 CST
+"lift_runtime" time elapsed: 00:00:10
+----------------------------------------------------------
+
+77/103 Testing: lift_adapter
+77/103 Test: lift_adapter
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/src/lift/test_lift_adapter"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/src/lift
+"lift_adapter" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 3 test(s)
+  adapter_forwards_bounded_calls_and_exact_ticket_detail ok
+  adapter_missing_delegation_preserves_model_specific_error ok
+  adapter_create_identity_full_context_and_Ok_null_refusal ok
+
+30 check(s), 0 failure(s)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lift_adapter" end time: Nov 17 11:38 CST
+"lift_adapter" time elapsed: 00:00:00
+----------------------------------------------------------
+
+78/103 Testing: lift_factory
+78/103 Test: lift_factory
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/src/lift/test_lift_factory" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/src/lift/km3-lift-test-helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/src/lift/test-factory-evidence"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/src/lift
+"lift_factory" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+factory normal construct_us=480 open_us=1 close_us=0 max_cache_us=6
+factory open-hang construct_us=88 open_us=0 close_us=1 max_cache_us=3
+factory close-hang construct_us=112 open_us=0 close_us=0 max_cache_us=2
+factory helper-death construct_us=105 open_us=0 close_us=0 max_cache_us=2
+factory native owners attached; no feedback remains Missing; SDK TX only observations (no FD)
+lift factory checks=193 passed forbidden_endpoint_calls=0
+<end of output>
+Test time =   4.12 sec
+----------------------------------------------------------
+Test Passed.
+"lift_factory" end time: Nov 17 11:38 CST
+"lift_factory" time elapsed: 00:00:04
+----------------------------------------------------------
+
+79/103 Testing: lift_ipc
+79/103 Test: lift_ipc
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/src/lift/test_lift_ipc" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/src/lift/km3-lift-test-helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/src/lift/test-ipc-evidence"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/src/lift
+"lift_ipc" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+loader-cache-alternate good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=132 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-duplicate good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=218 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-first good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=218 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-hwcap good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=218 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-foreign good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=218 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 expected_reject=0
+loader-cache-alias good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=133 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-alias-duplicate good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=219 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-alias-first good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=219 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-alias-value good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=132 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-alias-long good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=643 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-alias-foreign good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=219 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 expected_reject=0
+loader-cache-alias-prefix good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 expected_reject=0
+loader-cache-alias-suffix good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 expected_reject=0
+loader-cache-alias-boundary good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 expected_reject=0
+loader-cache-alias-trusted good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=135 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 expected_reject=0
+loader-cache-symlink good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=132 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-dangling good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=132 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-offset good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-count good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-truncated good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=47 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-nul good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-endian good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-version good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-legacy good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=125 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-cache-extension good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-help-unknown good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-help-missing good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-help-root good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-help-name good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-no-modern good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 expected_reject=0
+loader-hwcap-modern good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-hwcap-tls good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-hwcap-platform good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-hwcap-combo good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+loader-hwcap-dangling good=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0 cache-bytes=134 alternate=/tmp/km3-p3d-ipc-FVNnWI/alternate-libusb.so selected= expected_reject=1
+shadow regular selected= shadow=/home/zakiu/km3-worktrees/ts5009-lift/build-host/src/lift/test-ipc-evidence/shadow-regular/libusb-1.0.so.0
+shadow symlink selected= shadow=/home/zakiu/km3-worktrees/ts5009-lift/build-host/src/lift/test-ipc-evidence/shadow-symlink/libusb-1.0.so.0
+publication open=0 send0=2001 send1=2001 close=0
+first-magic reply=0 fake SDK evidence:
+env LD_BIND_NOW=1 LD_PRELOAD=absent LD_LIBRARY_PATH=absent KM3_LIFT_FAKE=absent
+BootstrapConfig type=41 ch=1 mode=0 nominal=1000000 data=5000000 logical=lift.a serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+BootstrapConfig type=41 ch=0 mode=1 nominal=1000000 data=5000000 logical=lift.b serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+first-slot reply=0 fake SDK evidence:
+env LD_BIND_NOW=1 LD_PRELOAD=absent LD_LIBRARY_PATH=absent KM3_LIFT_FAKE=absent
+BootstrapConfig type=41 ch=1 mode=0 nominal=1000000 data=5000000 logical=lift.a serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+BootstrapConfig type=41 ch=0 mode=1 nominal=1000000 data=5000000 logical=lift.b serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+first-boot reply=0 fake SDK evidence:
+env LD_BIND_NOW=1 LD_PRELOAD=absent LD_LIBRARY_PATH=absent KM3_LIFT_FAKE=absent
+BootstrapConfig type=41 ch=1 mode=0 nominal=1000000 data=5000000 logical=lift.a serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+BootstrapConfig type=41 ch=0 mode=1 nominal=1000000 data=5000000 logical=lift.b serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+first-module reply=0 fake SDK evidence:
+env LD_BIND_NOW=1 LD_PRELOAD=absent LD_LIBRARY_PATH=absent KM3_LIFT_FAKE=absent
+BootstrapConfig type=41 ch=1 mode=0 nominal=1000000 data=5000000 logical=lift.a serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+BootstrapConfig type=41 ch=0 mode=1 nominal=1000000 data=5000000 logical=lift.b serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+first-helper reply=0 fake SDK evidence:
+env LD_BIND_NOW=1 LD_PRELOAD=absent LD_LIBRARY_PATH=absent KM3_LIFT_FAKE=absent
+BootstrapConfig type=41 ch=1 mode=0 nominal=1000000 data=5000000 logical=lift.a serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+BootstrapConfig type=41 ch=0 mode=1 nominal=1000000 data=5000000 logical=lift.b serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+first-op reply=0 fake SDK evidence:
+env LD_BIND_NOW=1 LD_PRELOAD=absent LD_LIBRARY_PATH=absent KM3_LIFT_FAKE=absent
+BootstrapConfig type=41 ch=1 mode=0 nominal=1000000 data=5000000 logical=lift.a serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+BootstrapConfig type=41 ch=0 mode=1 nominal=1000000 data=5000000 logical=lift.b serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+first-send reply=0 fake SDK evidence:
+env LD_BIND_NOW=1 LD_PRELOAD=absent LD_LIBRARY_PATH=absent KM3_LIFT_FAKE=absent
+BootstrapConfig type=41 ch=1 mode=0 nominal=1000000 data=5000000 logical=lift.a serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+BootstrapConfig type=41 ch=0 mode=1 nominal=1000000 data=5000000 logical=lift.b serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+first-seq reply=0 fake SDK evidence:
+env LD_BIND_NOW=1 LD_PRELOAD=absent LD_LIBRARY_PATH=absent KM3_LIFT_FAKE=absent
+BootstrapConfig type=41 ch=1 mode=0 nominal=1000000 data=5000000 logical=lift.a serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+BootstrapConfig type=41 ch=0 mode=1 nominal=1000000 data=5000000 logical=lift.b serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+first-deadline reply=296 fake SDK evidence:
+env LD_BIND_NOW=1 LD_PRELOAD=absent LD_LIBRARY_PATH=absent KM3_LIFT_FAKE=absent
+BootstrapConfig type=41 ch=1 mode=0 nominal=1000000 data=5000000 logical=lift.a serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+BootstrapConfig type=41 ch=0 mode=1 nominal=1000000 data=5000000 logical=lift.b serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+first-expired reply=296 fake SDK evidence:
+env LD_BIND_NOW=1 LD_PRELOAD=absent LD_LIBRARY_PATH=absent KM3_LIFT_FAKE=absent
+BootstrapConfig type=41 ch=1 mode=0 nominal=1000000 data=5000000 logical=lift.a serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+BootstrapConfig type=41 ch=0 mode=1 nominal=1000000 data=5000000 logical=lift.b serial=TEST-ONLY-ID scan=16 lock=2000 budget=2000 ownership=/tmp/km3-p3d-ipc-FVNnWI
+ipc normal failure=2001 bytes=1361
+ipc send-hang failure=2004 bytes=645
+ipc send-error failure=2003 bytes=645
+ipc wrong-boot failure=2001 bytes=408
+ipc wrong-module failure=2001 bytes=408
+ipc wrong-helper failure=2001 bytes=408
+ipc wrong-seq failure=2001 bytes=408
+ipc wrong-slot failure=2001 bytes=408
+ipc wrong-op failure=2001 bytes=408
+ipc wrong-magic failure=2001 bytes=408
+ipc wrong-trace failure=2001 bytes=408
+lift IPC checks=568 passed build=fb5a4a3eebf1befa0095871653c0a638eafec8eaa8cd24f205278412894e03c4
+<end of output>
+Test time =   0.56 sec
+----------------------------------------------------------
+Test Passed.
+"lift_ipc" end time: Nov 17 11:38 CST
+"lift_ipc" time elapsed: 00:00:00
+----------------------------------------------------------
+
+80/103 Testing: lift_bench_concurrency
+80/103 Test: lift_bench_concurrency
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/test_lift_bench" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/km3-lift-can-helper"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench
+"lift_bench_concurrency" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+feedback speed guard Session: default off retains >0.1 rad/s HOLD/matches/10deg review; explicit on rejects; actual State logged; ABI unchanged
+motion ABI1: raw 7fff preserved, 400ms matched position stability, bounded FD close, stale explicit unknown release, 12000 concurrent cache reads, no post-FD TX, release event retains actual false/true speed guard and finite raw velocity
+real DSO release: 4000 concurrent snapshot/diagnostics/motion cache copies; serialized mutator, joined resources, no post-FD TX
+native position ABI1: frozen old PODs, actual config cache, bounded factory, final-torque rejection, relative/absolute arrival
+M28 typed profile/ID ABI: independent caches, frozen review, one write/save, pending human power-cycle
+linear mm/s ABI: absolute/relative, live scales4/8, native6081, dual execute, invalid/limit/stale review
+mechanical method35 + speed ABI: current zero readback, disabled PP, dual invalidation
+zero action15 ABI: one FD + strict EF zero readback, no FC/control, retained result
+zero queued cancellation: operation sequence retained, Unknown terminal, no TX
+review generation: queued dual execute, in-flight publication, parameter/origin admission; no TX
+diagnostics ABI1: boundaries, 4000 concurrent cache reads, ordinary matches retain special Unknown, FD no later TX
+stop A_SDO_timeout_B_stop processed=503 hold_tx=606 ack=1685 fresh_holding=16121 us msgid=44
+P65 max_tx_gap_us (including enable startup)=11061
+cadence A_SDO_timeout_B_move_and_hold start=2511084752473 end=2511085123679 count=33 p50=10679 p90=10858 p99=11053 max=11053 policy_max=30000 us
+stop A_entered_SDO_wait_B_independent_stop processed=653 hold_tx=7223 ack=8322 fresh_holding=20442 us msgid=5
+cadence A_SDO_call_blocked_B_move_to_HOLD start=2511085201556 end=2511085351617 count=13 p50=10649 p90=10706 p99=10756 max=10756 policy_max=30000 us
+stop A_entered_SDO_wait_B_independent_stop processed=928 hold_tx=2177 ack=3305 fresh_holding=16104 us msgid=5
+cadence A_SDO_call_blocked_B_move_to_HOLD start=2511085427450 end=2511085577547 count=13 p50=10997 p90=11044 p99=11066 max=11066 policy_max=30000 us
+stop A_fault_B_moving_then_independent_stop processed=103 hold_tx=9173 ack=10402 fresh_holding=23494 us msgid=42
+cadence A_fault_B_move_then_hold start=2511085611232 end=2511086025686 count=38 p50=10658 p90=10783 p99=10842 max=10842 policy_max=30000 us
+cadence single_card_dual_channels start=2511086072593 end=2511086311148 count=20 p50=10688 p90=11080 p99=11094 max=11094 policy_max=30000 us
+lift_bench: 34022 checks passed; dual motion, atomic admission, SDO timeout, fault, HOLD stop, shared helper failure and cleanup
+<end of output>
+Test time =   6.81 sec
+----------------------------------------------------------
+Test Passed.
+"lift_bench_concurrency" end time: Nov 17 11:38 CST
+"lift_bench_concurrency" time elapsed: 00:00:06
+----------------------------------------------------------
+
+81/103 Testing: lift_bench_helper_signals
+81/103 Test: lift_bench_helper_signals
+Command: "/usr/bin/python3.10" "/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_helper_signals.py" "--test" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/test_lift_bench" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/km3-lift-can-helper"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench
+"lift_bench_helper_signals" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+辅助进程信号回归：7 场景通过；全部仅使用注入 SDK
+证据目录：/tmp/km3-helper-signals-4tj3679j
+<end of output>
+Test time =   0.14 sec
+----------------------------------------------------------
+Test Passed.
+"lift_bench_helper_signals" end time: Nov 17 11:38 CST
+"lift_bench_helper_signals" time elapsed: 00:00:00
+----------------------------------------------------------
+
+82/103 Testing: lift_bench_helper_ipc
+82/103 Test: lift_bench_helper_ipc
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/test_lift_helper_ipc" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/km3-lift-can-helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/helper-ipc-evidence"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench
+"lift_bench_helper_ipc" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+normal code=0 elapsed_us=169
+timely-queued-late-parent code=0 elapsed_us=25231
+late-completion code=2004 elapsed_us=25497
+wrong-sequence code=2001 elapsed_us=299
+wrong-magic code=2001 elapsed_us=371
+wrong-op code=2001 elapsed_us=325
+wrong-slot code=2001 elapsed_us=252
+wrong-deadline code=2001 elapsed_us=332
+future-completion code=2004 elapsed_us=259
+final-recv-eintr-recovered code=0 elapsed_us=25367
+final-recv-eintr-exhausted code=2004 elapsed_us=25512
+trace-health code=0 elapsed_us=105
+helper IPC checks=151 passed
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"lift_bench_helper_ipc" end time: Nov 17 11:38 CST
+"lift_bench_helper_ipc" time elapsed: 00:00:00
+----------------------------------------------------------
+
+83/103 Testing: lift_bench_discovery
+83/103 Test: lift_bench_discovery
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/test_lift_discovery" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/km3-lift-can-helper"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench
+"lift_bench_discovery" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+discovery-close-delay: phase=3 error=0 candidates=1/1 tx=127/1 closed=1 timing=1 root=/tmp/km3-discovery-test-cf1pxC/42
+discovery-close-error: phase=5 error=2003 candidates=1/1 tx=127/1 closed=1 timing=1 root=/tmp/km3-discovery-test-cf1pxC/43
+discovery-close-hang: phase=5 error=2004 candidates=1/1 tx=127/1 closed=1 timing=0 root=/tmp/km3-discovery-test-cf1pxC/44
+discovery: 23491 checks, 0 failures
+<end of output>
+Test time =  14.47 sec
+----------------------------------------------------------
+Test Passed.
+"lift_bench_discovery" end time: Nov 17 11:38 CST
+"lift_bench_discovery" time elapsed: 00:00:14
+----------------------------------------------------------
+
+84/103 Testing: lift_bench_multi_transport
+84/103 Test: lift_bench_multi_transport
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/test_lift_multi_transport"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench
+"lift_bench_multi_transport" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 8 test(s)
+  eight_nodes_reuse_linear_sessions_without_cross_talk ok
+  cross_node_heartbeat_and_reply_are_preserved   ok
+  no_response_quarantines_only_that_node_and_survives_new_endpoint ok
+  cross_node_queue_overflow_fails_closed         ok
+  six_joint_single_frame_and_hold_cache_no_neutral_overwrite ok
+  special_not_repeated_and_unknown_enabled_blocks_batch ok
+  unknown_powered_joint_latches_invalid_working_set ok
+  cancel_does_not_advance_msgid_send_failure_is_uncertain_no_retry ok
+
+222 check(s), 0 failure(s)
+<end of output>
+Test time =   0.73 sec
+----------------------------------------------------------
+Test Passed.
+"lift_bench_multi_transport" end time: Nov 17 11:38 CST
+"lift_bench_multi_transport" time elapsed: 00:00:00
+----------------------------------------------------------
+
+85/103 Testing: lift_bench_multi_p65
+85/103 Test: lift_bench_multi_p65
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/test_lift_multi_p65"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench
+"lift_bench_multi_p65" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 18 test(s)
+  silent_open_needs_explicit_group_fd_acquisition_no_initial_state ok
+  six_controllers_share_one_real_frame_and_demux_independent_feedback ok
+  single_fd_retains_other_enabled_holds_without_falsely_acknowledging_them ok
+  cancelled_preparation_sends_nothing_and_cannot_accumulate_trajectory_jump ok
+  real_send_failure_gives_every_admitted_joint_unknown_no_retry ok
+  group_boundary_prevents_late_cancel_from_splitting_same_frame_admission ok
+  range_accepts_stationary_background_hold_but_rejects_motion_specials_and_prepared ok
+  cached_ramp_cannot_be_carried_after_owner_timeout_while_other_joint_sends ok
+  shared_mid_still_respects_each_controller_fixed_deadline ok
+  healthy_pending_hold_can_carry_before_deadline_but_final_boundary_rechecks_all_members ok
+  strict_zero_readback_restores_only_disabled_neutral_carry_without_stalling_other_hold ok
+  p65_tuning_changes_next_wire_gains_without_target_or_implicit_action ok
+  p65_tuning_invalid_stale_and_prepared_requests_are_atomic ok
+  p65_tuning_disabled_restore_keeps_aged_own_fd_evidence_without_refresh_or_actions ok
+  p65_tuning_new_gains_revalidate_existing_hold_residual_and_measured_torque ok
+  p65_positive_gains_reject_encoded_zero_and_accept_exact_rounding_boundary ok
+  global_stop_preserves_stale_explicitly_disabled_neutral_carry_for_other_hold ok
+  stale_stop_does_not_create_disabled_carry_or_restore_faulted_uncertain_enable_state ok
+
+2980 check(s), 0 failure(s)
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"lift_bench_multi_p65" end time: Nov 17 11:38 CST
+"lift_bench_multi_p65" time elapsed: 00:00:00
+----------------------------------------------------------
+
+86/103 Testing: lift_bench_multi_runtime
+86/103 Test: lift_bench_multi_runtime
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/test_lift_multi_runtime"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench
+"lift_bench_multi_runtime" start time: Nov 17 11:38 CST
+Output:
+----------------------------------------------------------
+running 62 test(s)
+  multi_rejects_empty_duplicate_ids_bad_powered_set_and_bad_abi ok
+  explicit_mm_s_pair_and_group_preserve_speed_across_live_scales ok
+  eight_a_independent_config_range_rpm_group_and_action_results ok
+  four_a_startup_maintains_feedback_between_realistic_sdo_transactions ok
+  a_overlong_native_transaction_stays_stale_and_cancels_later_starts ok
+  a_startup_maintenance_lost_reply_or_fault_never_starts_later_nodes ok
+  six_b_silent_explicit_one_fd_then_group_movement_and_no_auto_zero_enable ok
+  a_review_failure_is_terminal_no_partial_start_and_stop_cancels_future_members ok
+  b_silent_direct_close_explicit_fd_no_reply_unknown_release ok
+  concurrent_cache_queries_and_only_a_clean_lifecycle ok
+  b_uncertain_aggregate_send_is_never_retried_and_partial_reply_unknown ok
+  second_stop_at_owner_completion_cannot_be_lost ok
+  single_member_stop_preserves_other_members_and_action_slots ok
+  repeated_zero_requested_does_not_inherit_previous_ef_readback ok
+  native_exception_finishes_inflight_action_unknown ok
+  member_log_write_failure_is_visible_and_fences_new_motion ok
+  a_partial_start_failure_never_starts_later_nodes_and_unknown_release_keeps_state ok
+  healthy_enabled_a_cannot_use_unknown_release_exception ok
+  enabled_b_fd_no_reply_retains_enabled_cache_but_allows_confirmed_unknown_exit ok
+  partial_p65_disabled_reply_is_terminal_unknown_without_retry ok
+  per_member_stop_at_final_b_gate_cancels_ef_without_disabling_other_hold ok
+  single_quarantined_a_release_has_zero_additional_transmissions ok
+  action_completion_tail_remains_visibly_busy_until_next_admission_is_available ok
+  permanent_unknown_joint_cancels_queued_zero_once_without_transmission ok
+  close_cleanup_is_two_phase_and_never_waits_for_blocked_hal_close ok
+  hal_close_error_finishes_resources_with_unknown_instead_of_success ok
+  zero_attempt_observation_b_can_release_unknown_without_fd_or_transmission ok
+  failed_fc_attempt_with_zero_success_stats_cannot_borrow_observation_exit ok
+  healthy_enabled_b_with_own_hold_and_no_fd_requires_explicit_disable ok
+  p65_stable_wrong_position_is_not_arrival_and_times_out_without_fd_retry ok
+  native_position_multi_cache_factories_rejection_and_near_zero_group_arrival ok
+  p65_review_ignores_legacy_speed_and_never_claims_profile_eta ok
+  queued_zero_cancel_then_new_zero_preserves_monotonic_cabi_identity ok
+  exception_owner_closes_once_and_rejects_ack_stop_while_cleanup_blocked ok
+  exception_terminates_queued_ack_without_losing_its_sequence ok
+  accepted_member_stop_remains_busy_through_close_admission ok
+  exception_finishes_active_zero_keeps_fd_and_unknown_identity ok
+  one_exception_owner_does_not_close_or_fence_healthy_other_owner ok
+  missing_joint_reply_cannot_carry_old_ramp_with_other_hold_or_special ok
+  faulted_joint_cannot_carry_old_ramp_with_other_hold_or_special ok
+  explicit_four_disabled_working_set_allows_slow_per_member_capture_enable ok
+  exception_closed_enabled_a_releases_communication_without_extra_frames ok
+  exception_finished_enabled_b_releases_after_close_without_fabricated_fd ok
+  exception_finished_enabled_b_preserves_close_error_and_never_retries_on_destroy ok
+  strict_zero_disabled_reply_preserves_other_hold_and_later_capture_enable ok
+  manual_b_recovery_terminal_and_cached_fault_status_preserve_other_abi ok
+  manual_b_recovery_runtime_keeps_first_hold_danger_failed_and_alarm_latched ok
+  alarm0 raw_stop_tx id=601 cs=2B dlc=8 bytes=2B40600002000000
+  alarm0 raw_stop_tx id=607 cs=2B dlc=8 bytes=2B40600002000000
+  alarm0 A1_stop=1 A7_stop=1
+  alarm1 raw_stop_tx id=601 cs=2B dlc=8 bytes=2B40600002000000
+  alarm1 raw_stop_tx id=607 cs=2B dlc=8 bytes=2B40600002000000
+  alarm1 A1_stop=1 A7_stop=1
+  a_alarm_guard_stops_once_and_group_stops_the_other_started_axis_once ok
+  a_manual_reset_field_retained_register_success_is_disabled_and_abi_raw_is_preserved ok
+  a_motion_review_bench_policy_keeps_local_rejection_online_and_logs_raw_delta ok
+  m28_multi_profile_per_member_review_invalidation_and_node_id_working_set_fence ok
+  m28_multi_zero_uses_only_explicit_zero_physical_gate_and_logs_deadband ok
+  data_log_uses_parameter_snapshot_when_node_id_is_queued_concurrently ok
+  m28_queued_profile_and_id_cancel_publish_terminal_without_downloads ok
+  m28_zero_final_offset_preserves_actual_position_and_raw_evidence_logs ok
+  M34 A1 phase=2 pos=0.100006 enabled=0 stops=1 disables=0
+  M34 A2 phase=2 pos=0.099983 enabled=0 stops=1 disables=0
+  M34 A3 phase=2 pos=0.100021 enabled=0 stops=1 disables=0
+  M34 A4 phase=4 pos=0.000000 enabled=1 stops=1 disables=0
+  a_acknowledged_no_motion_timeout_preserves_three_independent_arrivals ok
+  M34 Unknown release rc=2002 elapsed_us=7
+  M34 Unknown release rc=2002 elapsed_us=0
+  M34 Unknown release rc=2002 elapsed_us=0
+  M34 Unknown release rc=2002 elapsed_us=1
+  M34 Unknown release rc=2002 elapsed_us=0
+  M34 Unknown release rc=0 elapsed_us=2
+  unknown_release_is_two_phase_and_never_waits_for_blocked_hal_close ok
+  a_external_disabled_stationary_sample_never_fabricates_arrival ok
+  close_status_prioritizes_enabled_owner_and_queued_work_over_stale_a ok
+  per_member_tuning_after_disabled_acquisition_and_pending_normal_hold ok
+  initial_fourteen_member_host_parameters_are_present_before_open_without_extra_fd ok
+  a_fresh_warning_last2312_blocks_group_review_without_writes_or_automatic_reset ok
+
+2077 check(s), 0 failure(s)
+<end of output>
+Test time =  21.33 sec
+----------------------------------------------------------
+Test Passed.
+"lift_bench_multi_runtime" end time: Nov 17 11:39 CST
+"lift_bench_multi_runtime" time elapsed: 00:00:21
+----------------------------------------------------------
+
+87/103 Testing: ts5009_bench_abi
+87/103 Test: ts5009_bench_abi
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/ts5009_bench/test_ts5009_bench"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/ts5009_bench
+"ts5009_bench_abi" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+TS5009 C ABI assertions=139
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"ts5009_bench_abi" end time: Nov 17 11:39 CST
+"ts5009_bench_abi" time elapsed: 00:00:00
+----------------------------------------------------------
+
+88/103 Testing: pmp4010_mock_contract
+88/103 Test: pmp4010_mock_contract
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/pmp4010/tests/test_pmp4010"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/pmp4010/tests
+"pmp4010_mock_contract" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+running 12 test(s)
+  od_metadata_and_lookup_preserve_verification_status ok
+  open_requires_an_open_backend                  ok
+  open_accepts_the_classic_usbcan_backend        ok
+  open_requires_matching_nonempty_logical_names  ok
+  open_rejects_invalid_and_duplicate_node_addresses ok
+  open_accepts_the_highest_node_address          ok
+  open_rechecks_a_backend_closed_by_its_owner    ok
+  close_and_destruction_preserve_the_callers_backend ok
+  configuration_is_a_snapshot_without_invented_runtime_parameters ok
+  partial_od_is_truthful_without_a_global_gate   ok
+  invalid_nodes_still_reject_before_io_and_preserve_output ok
+  single_node_configuration_uses_only_the_active_prefix ok
+
+5368 check(s), 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"pmp4010_mock_contract" end time: Nov 17 11:39 CST
+"pmp4010_mock_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+89/103 Testing: pmp4010_production_od_guard
+89/103 Test: pmp4010_production_od_guard
+Command: "/usr/bin/cmake" "-DPMP4010_CXX_COMPILER=/usr/bin/c++" "-DPMP4010_REPO_ROOT=/home/zakiu/km3-worktrees/ts5009-lift" "-P" "/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/pmp4010/tests/test_od_guard.cmake"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/pmp4010/tests
+"pmp4010_production_od_guard" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+-- pmp4010 production driver compiles without OD overrides
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"pmp4010_production_od_guard" end time: Nov 17 11:39 CST
+"pmp4010_production_od_guard" time elapsed: 00:00:00
+----------------------------------------------------------
+
+90/103 Testing: pmp4010_verified_fixture
+90/103 Test: pmp4010_verified_fixture
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/pmp4010/tests/test_pmp4010_verified"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/pmp4010/tests
+"pmp4010_verified_fixture" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+running 37 test(s)
+  shared_golden_dialogues_execute_the_cpp_protocol ok
+  typed_signed_values_widths_and_status_reads    ok
+  metadata_and_validation_reject_before_send     ok
+  halt_probe_metadata_does_not_authorize_generic_writes ok
+  correlation_noise_and_abort_diagnostics        ok
+  absolute_timeout_malformed_and_stale_queue     ok
+  enable_fault_reset_and_confirmed_state_transitions ok
+  enable_selector_modes_and_transition_timeout_fail_closed ok
+  speed_modes_reject_unprepared_residuals_and_other_modes_keep_their_policy ok
+  mode_change_direction_and_pp_handshake         ok
+  home_success_stale_completion_error_and_lost_enable_ack_cleanup ok
+  home_invalid_config_selector_and_nmt_snapshot  ok
+  bounded_internals_and_vector_compatibility_do_not_allocate ok
+  segmented_strings_bounds_toggle_size_and_download_width3 ok
+  position_limits_fail_closed_inclusive_and_generic_writes_cannot_bypass ok
+  velocity_all_write_paths_share_live_conversion_limits_and_readback ok
+  velocity_calibration_is_not_cached_and_rpm_entry_is_explicit_and_exact ok
+  velocity_each_live_input_failure_denies_writes_and_timeout_quarantines ok
+  velocity_invalid_direction_selector_or_readback_cannot_report_success ok
+  expanded_access_preserves_provenance_addresses_and_read_only_policy ok
+  all_controlword_primitives_require_cia402_and_selector_failure_denies ok
+  string_access_comes_from_generated_od_and_unknown_objects_never_send ok
+  timeout_quarantines_node_until_external_recovery_prevents_late_reply_reuse ok
+  all_upload_command_bytes_match_independent_acceptance_table ok
+SPEED mode=3 target=0 TX 60FF-write[23] readback[24] 0006[28] 0007[32] 000F[49]
+SPEED mode=3 target=50000 TX 60FF-write[23] readback[24] 0006[28] 0007[32] 000F[49]
+SPEED mode=3 target=-50000 TX 60FF-write[23] readback[24] 0006[28] 0007[32] 000F[49]
+SPEED mode=9 target=0 TX 60FF-write[26] readback[27] 0006[33] 0007[38] 000F[57]
+SPEED mode=9 target=50000 TX 60FF-write[26] readback[27] 0006[33] 0007[38] 000F[57]
+SPEED mode=9 target=-50000 TX 60FF-write[26] readback[27] 0006[33] 0007[38] 000F[57]
+  speed_enable_writes_and_confirms_target_before_any_sequence_controlword ok
+  speed_modes_never_enable_existing_residuals_or_fault_reset_implicitly ok
+  speed_enable_preflight_failures_never_send_sequence_controlwords ok
+  speed_preparation_is_bound_to_node_mode_target_calibration_and_live_limits ok
+  speed_preparation_lifecycle_requires_another_explicit_setter ok
+  generic_enable_family_words_cannot_bypass_preparation_or_mode_exclusions ok
+  generic_mode_writes_cannot_switch_an_enabled_node_to_velocity_mode ok
+  observed_external_changes_and_failed_setters_cannot_resurrect_speed_proof ok
+  speed_mode_drift_to_an_allowed_nonvelocity_mode_never_downgrades_the_guard ok
+  csv_offset_must_be_read_zero_before_every_target_api_without_writing_offset ok
+  csv_offset_read_abort_timeout_and_bad_width_refuse_prepare_and_enable ok
+  csv_offset_drift_refuses_all_enable_apis_and_every_sequence_stage ok
+  csv_zero_offset_allows_enable_pv_does_not_read_offset_and_offset_writes_stay_closed ok
+
+2306 check(s), 0 failure(s)
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"pmp4010_verified_fixture" end time: Nov 17 11:39 CST
+"pmp4010_verified_fixture" time elapsed: 00:00:00
+----------------------------------------------------------
+
+91/103 Testing: pmp4010_velocity_shared_vectors
+91/103 Test: pmp4010_velocity_shared_vectors
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/pmp4010/tests/test_pmp4010_velocity"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/pmp4010/tests
+"pmp4010_velocity_shared_vectors" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+running 4 test(s)
+VECTOR manual_default_300rpm = 300/1; Int32 rc=-1
+VECTOR manual_default_inverse = 50000/1; Int32 rc=0
+VECTOR measured_exact_46875_over_2048rpm = 46875/2048; Int32 rc=-1
+VECTOR measured_fraction_inverse = 50000/1; Int32 rc=0
+VECTOR measured_rated_3000rpm = 3000/1; Int32 rc=-1
+VECTOR measured_rated_inverse = 6553600/1; Int32 rc=0
+VECTOR zero_direction_0 = 0/1; Int32 rc=-1
+VECTOR zero_direction_1 = 0/1; Int32 rc=0
+VECTOR gear3_forward = 900/1; Int32 rc=-1
+VECTOR gear3_inverse = 50000/1; Int32 rc=0
+VECTOR signed_forward = -900/1; Int32 rc=-1
+VECTOR signed_inverse = -50000/1; Int32 rc=0
+VECTOR negative_denominator_normalized = -300/1; Int32 rc=-1
+VECTOR fractional_write_rejected = 500/3; Int32 rc=5
+VECTOR positive_int32_overflow = 2147483648/1; Int32 rc=6
+VECTOR negative_int32_overflow = -2147483649/1; Int32 rc=6
+VECTOR int32_minimum_inverse = -2147483648/1; Int32 rc=0
+VECTOR int32_maximum_inverse = 2147483647/1; Int32 rc=0
+VECTOR wide_numerator = -2376844874321125483512594432000/1; Int32 rc=-1
+VECTOR wide_numerator_inverse = -2147483648/1; Int32 rc=0
+VECTOR wide_denominator = -8589934592/1229782937674641135; Int32 rc=-1
+VECTOR wide_denominator_inverse = -2147483648/1; Int32 rc=0
+VECTOR all_maximum = -128849018880/1; Int32 rc=-1
+VECTOR all_maximum_inverse = -2147483648/1; Int32 rc=0
+VECTOR maximum128_cross_cancel = 1/1; Int32 rc=-1
+VECTOR maximum128_identity = 340282366920938463463374607431768211455/1; Int32 rc=-1
+VECTOR maximum128_negative = -340282366920938463463374607431768211455/1; Int32 rc=-1
+VECTOR parse128_overflow rc=6
+VECTOR output128_overflow rc=6
+VECTOR zero_calibration_0 rc=2
+VECTOR zero_calibration_1 rc=2
+VECTOR zero_calibration_2 rc=2
+VECTOR zero_calibration_3 rc=2
+  one_shared_exact_vector_set_exercises_cpp_and_c_abi ok
+  integer_user_velocities_roundtrip_including_extreme_uint32_calibrations ok
+  c_abi_validation_never_changes_outputs_on_failure ok
+  signed_exact_rpm_limits_do_not_overflow_or_round_down ok
+
+490 check(s), 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"pmp4010_velocity_shared_vectors" end time: Nov 17 11:39 CST
+"pmp4010_velocity_shared_vectors" time elapsed: 00:00:00
+----------------------------------------------------------
+
+92/103 Testing: pmp4010_protocol_generated_check
+92/103 Test: pmp4010_protocol_generated_check
+Command: "/usr/bin/python3.10" "/home/zakiu/km3-worktrees/ts5009-lift/tools/hwdriver/gen-canopen.py" "--check"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/pmp4010/tests
+"pmp4010_protocol_generated_check" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"pmp4010_protocol_generated_check" end time: Nov 17 11:39 CST
+"pmp4010_protocol_generated_check" time elapsed: 00:00:00
+----------------------------------------------------------
+
+93/103 Testing: pmp4010_access_generated_check
+93/103 Test: pmp4010_access_generated_check
+Command: "/usr/bin/python3.10" "/home/zakiu/km3-worktrees/ts5009-lift/tools/hwdriver/gen-pmp4010-access.py" "--check"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/pmp4010/tests
+"pmp4010_access_generated_check" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"pmp4010_access_generated_check" end time: Nov 17 11:39 CST
+"pmp4010_access_generated_check" time elapsed: 00:00:00
+----------------------------------------------------------
+
+94/103 Testing: pmp4010_linear_session
+94/103 Test: pmp4010_linear_session
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/pmp4010/tests/test_pmp4010_linear"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/pmp4010/tests
+"pmp4010_linear_session" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+running 76 test(s)
+  linear_live_calibration_golden_and_inverse     ok
+  linear_open_scan_poll_are_read_only_and_no_fake_calibration ok
+  linear_feedback_timestamp_covers_delayed_sample_window ok
+  linear_enable_anchors_before_enable_and_review_executes_once ok
+  linear_software_zero_direction_relative_and_configured_range ok
+  linear_quickstop_reenable_keeps_live_pp_and_can_move_again ok
+  linear_live_static_offset_limits_and_review_drift_reject_before_motion ok
+  linear_quarantine_does_not_retry_after_timeout_or_send_failure ok
+  linear_fault_reset_is_explicit_and_never_reenables ok
+  linear_last_error_history_does_not_fabricate_current_fault_or_stop ok
+  linear_statusword_fault_remains_authoritative_even_when_603f_is_zero ok
+  linear_review_forgery_and_stale_zero_are_rejected ok
+  m11_options_preserve_ratio_metadata_and_apply_range_direction_tolerance ok
+  m11_tolerance_changes_measured_completion      ok
+  linear_feedback_selector_uses_live_rpm_or_user_units ok
+  linear_enable_late_fault_never_resets_or_continues_energizing ok
+  linear_explicit_reset_keeps_static_and_home_offset_guards ok
+  linear_method35_current_origin_restores_disabled_pp_and_consumes_review ok
+  linear_method35_failures_never_claim_zero_or_auto_reenable ok
+  linear_method35_sdo_timeout_quarantines_without_cleanup_retry ok
+  linear_method35_pp_restore_failure_cannot_report_success ok
+  linear_method35_stop_cancellation_before_and_after_trigger ok
+  linear_method35_rejects_moving_offset_selector_and_bad_calibration_without_writes ok
+  linear_timeout_budget_rounding_zero_invalid_and_boundaries ok
+  linear_trajectory_uses_quantized_triangular_trapezoidal_and_slow_motion_budget ok
+  linear_default_budget_preserves_existing_two_mm_at_point_two_rpm_review ok
+  linear_arrival_deadline_unreached_missing_bit_or_nonzero_velocity_latches_once ok
+  linear_normal_arrival_wins_even_when_polled_after_deadline ok
+  linear_timeout_explicit_enable_recovers_and_failed_stop_cannot_clear_cause ok
+  linear_transport_failure_after_deadline_never_sends_timeout_cleanup ok
+  linear_setrange_is_session_readonly_consumes_review_and_rejects_outside_current ok
+  linear_setrange_endpoint_inclusion_reuses_configured_arrival_tolerance ok
+  linear_range_relative_absolute_and_ratio_zero_targets_remain_exact ok
+  linear_live_velocity_ceilings_reject_review_and_changes_before_execute ok
+  linear_method35_cancel_before_start_keeps_software_reference_and_zero_writes ok
+  linear_completion_before_deadline_and_forged_budget_are_guarded ok
+  linear_range_rejects_inflight_and_invalid_attempt_consumes_old_review ok
+  linear_timeout_disable_does_not_clear_latch_or_implicitly_enable ok
+  partial-stale method35 outcome=2004 (0 means success)
+  linear_method35_stale_attained_with_only_target_reached_transition_is_unknown ok
+  partial-stale Home outcome=2004 (0 means success)
+  driver_home_stale_attained_with_only_target_reached_transition_is_unknown ok
+  linear_and_driver_home_independent_bit10_bit12_baseline_and_final_matrix ok
+  linear_and_driver_home_high_baseline_requires_observed_new_bit12_cycle ok
+  linear_method35_new_bit12_cycle_still_requires_zero_position_and_cancellation ok
+  linear_live_warning_and_error_register_cannot_claim_healthy_motion ok
+  linear_manual_reset_clears_live_error_keeps_history_and_stays_disabled ok
+  linear_warning_without_live_error_and_history_only_do_not_fabricate_fault ok
+  linear_reset_nonblocking_warning_survives_without_active_error_or_false_failure ok
+  linear_field_status_matrix_retained_register_requires_live_warning ok
+  linear_field_reset_retains_ro_register_and_confirms_disabled_without_auto_enable ok
+  linear_motion_deadband_replays_field_counts_and_live_scale_boundaries ok
+  linear_motion_deadband_keeps_velocity_calibration_and_strict_action_guards ok
+  linear_motion_deadband_execute_anchor_is_physical_and_review_is_consumed ok
+  linear_local_rejection_preserves_observation_but_io_busy_and_failures_invalidate ok
+  linear_motion_deadband_is_opt_in_capped_and_invalid_policy_is_rejected ok
+  linear_motion_deadband_execute_rejects_calibration_change_without_download ok
+  linear_zero_physical_policy_replays_both_gates_and_live_scale ok
+  linear_zero_policy_keeps_signed_velocity_calibration_and_other_strict_guards ok
+  linear_physical_profile_unsigned_rounding_zero_negative_overflow_and_live_gear ok
+  linear_physical_profile_is_host_only_frozen_trapezoid_and_respects_limits ok
+  linear_profile_shape_failure_and_calibration_change_never_start_motion ok
+  linear_node_id_single_transaction_truth_fence_and_safe_release_actions ok
+  linear_node_id_admission_rejects_invalid_identity_enabled_velocity_and_offsets ok
+  linear_node_id_partial_write_abort_timeout_readback_cancel_are_never_retried ok
+  linear_quickstop_diagnostics_are_read_only_and_not_polled_or_profile_writes ok
+  linear_node_id_attempt_truth_distinguishes_begin_drain_deadline_and_hal_send_failure ok
+  linear_zero_final_disabled_offset_requires_exact_origin_and_explicit_bounded_policy ok
+  linear_zero_final_offset_does_not_relax_velocity_calibration_mode_state_or_io_failures ok
+  linear_poll_policy_default_and_invalid_enum_keep_bounded_zero_action_open ok
+  linear_owner_open_and_poll_alarm_fault_are_read_only_legacy_stops_once ok
+  linear_policy_read_failure_without_motion_preserves_error_and_never_requests_stop ok
+  linear_owner_motion_deadline_requests_action_without_hiding_timeout_or_enabled ok
+  linear_owner_read_failure_past_deadline_advises_without_bypassing_quarantine ok
+  linear_owner_arrival_wins_before_native_timeout_with_unchanged_deadline_budget ok
+  linear_owner_explicit_stop_poll_never_recurses_and_keeps_actual_action_outcome ok
+  linear_owner_stop_attempt_truth_distinguishes_guard_drain_abort_send_and_success ok
+  linear_owner_policy_does_not_remove_explicit_enable_failure_cleanup_or_reset_guard ok
+
+4067 check(s), 0 failure(s)
+<end of output>
+Test time =   1.72 sec
+----------------------------------------------------------
+Test Passed.
+"pmp4010_linear_session" end time: Nov 17 11:39 CST
+"pmp4010_linear_session" time elapsed: 00:00:01
+----------------------------------------------------------
+
+95/103 Testing: l7p_offline_pty_contract
+95/103 Test: l7p_offline_pty_contract
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/l7p/tests/test_l7p"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/l7p/tests
+"l7p_offline_pty_contract" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+running 13 test(s)
+  configuration_and_registry_fail_closed_zero_tx ok
+  climb_positive_negative_ratio_and_confirmed_feedback ok
+  stop_requires_speed_run_and_brake_output_confirmations ok
+  stop_feedback_missing_is_unknown               ok
+  ordinary_full_stop_priority_and_cancelled_tickets_not_dropped ok
+  stop_preempts_partly_sent_climb_and_expired_stop_still_attempts_zero ok
+  transport_crc_address_timeout_exception_invalidates_last_good ok
+  preflight_rejects_mode_duplicate_di_and_high_physical_input_without_writes ok
+  alarm_raw_code_fault_snapshot_and_destructor_has_zero_tx ok
+  write_ambiguity_is_unknown_with_no_retry_or_cleanup_writes ok
+  stop_requires_each_run_brake_and_physical_input_proof ok
+  reject_invalid_speed_and_wrong_instance_without_ticket_or_bus_write ok
+  snapshot_sequence_clock_and_float_boundaries_fail_closed_keep_history ok
+
+2933 check(s), 0 failure(s)
+<end of output>
+Test time =   0.29 sec
+----------------------------------------------------------
+Test Passed.
+"l7p_offline_pty_contract" end time: Nov 17 11:39 CST
+"l7p_offline_pty_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+96/103 Testing: port_modbus_pty_contract
+96/103 Test: port_modbus_pty_contract
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/l7p/tests/test_port_modbus"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/l7p/tests
+"port_modbus_pty_contract" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+running 5 test(s)
+  register_manual_golden_and_coil_pty            ok
+  invalid_ranges_have_zero_tx                    ok
+  raw_failures_poison_without_retry              ok
+  register_exception_rejected_and_write_echo_mismatch_poisoned ok
+  baud_before_after_host_only_no_parameter_write ok
+
+72 check(s), 0 failure(s)
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"port_modbus_pty_contract" end time: Nov 17 11:39 CST
+"port_modbus_pty_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+97/103 Testing: lys_usb_identity
+97/103 Test: lys_usb_identity
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity/test_lys_usb_identity" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity/lys_identity_native_helper"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity
+"lys_usb_identity" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+running 15 test(s)
+  public_usb_dynamic_tags_reject_zero_and_duplicates ok
+  public_usb_full_scan_source_and_no_can         ok
+  public_usb_invalid_metadata_is_error_not_absence ok
+  public_usb_unscoped_sdk_open_rejects_before_real_usb ok
+  public_usb_invalid_capture_and_boardinfo_is_error ok
+  public_usb_valid_identity_does_not_invoke_unsupported_boardinfo ok
+  public_usb_config_and_descriptor_token_guards  ok
+  public_usb_long_serial_no_truncation_and_trace ok
+  public_usb_duplicate_and_reopen_change_reject_before_init ok
+PUBLIC USB MOCK concurrent: 2000 TX, 2000 RX polls, 1000 foreign opens
+  public_usb_two_cards_concurrent_send_receive_foreign_opens ok
+PUBLIC USB SWAP: stale index0 lease ignored, B opens at index0; active A at index1 gets 0 opens/0 resets/0 closes
+  public_usb_crossprocess_swapped_ordinals_never_touch_active_physical_card ok
+PUBLIC USB CLOSE FAILURE: physical lease retained alive; SIGKILL releases; replacement opens A at index1
+  public_usb_failed_close_keeps_physical_lease_until_process_death ok
+PUBLIC USB ACTUAL HELPER OUTPUT:
+模块数量：2
+devIndex=0 类型=41 SDK通道数=2 序列号=USB-PHYSICAL-A 身份来源=USB iSerialNumber 能力来源=SDK BoardInfo；BoardInfo调用=是 原始状态=1
+devIndex=1 类型=41 SDK通道数=2 序列号=USB-PHYSICAL-B 身份来源=USB iSerialNumber 能力来源=SDK BoardInfo；BoardInfo调用=是 原始状态=1
+sdk_timing_json={"calls":25,"admission_timeouts":0,"overruns":0,"max_hold_us":268,"hold_histogram":[17,4,3,0,1,0,0,0]}
+  public_usb_actual_helper_list_entry_and_source_label ok
+PUBLIC USB HELPER default-env self-exec: fd198/fd199 shared parent IPC Open/Close succeeded
+  public_usb_actual_helper_reexec_preserves_parent_ipc ok
+  public_usb_fixed_fd2_helper_listing_and_explicit_parent_ipc_configuration ok
+
+263 check(s), 0 failure(s)
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"lys_usb_identity" end time: Nov 17 11:39 CST
+"lys_usb_identity" time elapsed: 00:00:00
+----------------------------------------------------------
+
+98/103 Testing: lys_usb_identity_early_foreign
+98/103 Test: lys_usb_identity_early_foreign
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity/test_lys_usb_preflight_loader" "--early-foreign" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity/liblys_identity_backend.so"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity
+"lys_usb_identity_early_foreign" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+EARLY FOREIGN: first=0 expected0 error=-7 expected-7 concurrent_bad=0 preflight=1 SDK=0 USB=10002
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lys_usb_identity_early_foreign" end time: Nov 17 11:39 CST
+"lys_usb_identity_early_foreign" time elapsed: 00:00:00
+----------------------------------------------------------
+
+99/103 Testing: lys_usb_identity_first_prepare_race
+99/103 Test: lys_usb_identity_first_prepare_race
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity/test_lys_usb_preflight_loader" "--first-prepare-race" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity/liblys_identity_backend.so"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity
+"lys_usb_identity_first_prepare_race" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+EARLY FOREIGN: first=0 expected0 error=-7 expected-7 concurrent_bad=0 preflight=1 SDK=0 USB=10000
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lys_usb_identity_first_prepare_race" end time: Nov 17 11:39 CST
+"lys_usb_identity_first_prepare_race" time elapsed: 00:00:00
+----------------------------------------------------------
+
+100/103 Testing: lys_usb_identity_sdk_prebound
+100/103 Test: lys_usb_identity_sdk_prebound
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity/test_lys_usb_preflight_loader" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity/liblyscan.so" "--sdk-local" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity/liblys_identity_backend.so"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity
+"lys_usb_identity_sdk_prebound" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+LOADER sdk_deep=0 preflight=0 SDK=0 USB=0 resets=0
+PUBLIC USB dynamic-loader preflight rejected before SDK/USB open; 0/0 calls
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lys_usb_identity_sdk_prebound" end time: Nov 17 11:39 CST
+"lys_usb_identity_sdk_prebound" time elapsed: 00:00:00
+----------------------------------------------------------
+
+101/103 Testing: lys_usb_identity_preexisting_global_usb
+101/103 Test: lys_usb_identity_preexisting_global_usb
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity/test_lys_usb_preflight_loader" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity/libusb-1.0.so.0" "--global" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity/liblys_identity_backend.so"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity
+"lys_usb_identity_preexisting_global_usb" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+LOADER sdk_deep=0 preflight=0 SDK=0 USB=0 resets=0
+PUBLIC USB dynamic-loader preflight rejected before SDK/USB open; 0/0 calls
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lys_usb_identity_preexisting_global_usb" end time: Nov 17 11:39 CST
+"lys_usb_identity_preexisting_global_usb" time elapsed: 00:00:00
+----------------------------------------------------------
+
+102/103 Testing: lys_usb_identity_missing_symbol
+102/103 Test: lys_usb_identity_missing_symbol
+Command: "/usr/bin/cmake" "-E" "env" "LD_LIBRARY_PATH=/home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity/missing" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity/test_lys_usb_preflight_loader" "--missing" "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity/liblys_identity_backend.so"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity
+"lys_usb_identity_missing_symbol" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+LOADER sdk_deep=0 preflight=0 SDK=0 USB=0 resets=0
+PUBLIC USB dynamic-loader preflight rejected before SDK/USB open; 0/0 calls
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"lys_usb_identity_missing_symbol" end time: Nov 17 11:39 CST
+"lys_usb_identity_missing_symbol" time elapsed: 00:00:00
+----------------------------------------------------------
+
+103/103 Testing: lys_shared_usb_identity
+103/103 Test: lys_shared_usb_identity
+Command: "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity/test_lys_shared_usb_identity"
+Directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tests/lys_usb_identity
+"lys_shared_usb_identity" start time: Nov 17 11:39 CST
+Output:
+----------------------------------------------------------
+running 17 test(s)
+  fixed_fd2_explicit_capacity_never_queries_boardinfo_or_usb_serial ok
+  fixed_fd2_wrong_port_multiple_candidates_and_invalid_config_never_open_usb ok
+  fixed_fd2_actual_sdk_handle_and_topology_changes_remain_guarded ok
+  fixed_fd2_both_channel_init_and_start_failures_rollback_without_transmit ok
+  fixed_fd2_unsafe_ownership_and_nonshared_entry_reject_before_sdk_open ok
+  fixed_fd2_failed_close_quarantines_device_without_query_or_retry ok
+  fixed_fd2_crossprocess_physical_lease_blocks_listing_and_open_before_sdk ok
+  shared_public_usb_unique_missing_serial_one_sdk_open_no_discovery_reopen ok
+  shared_public_usb_listing_missing_serial_reports_actual_channel_count ok
+  shared_public_usb_listing_failure_stage_and_capture_are_preserved_before_close ok
+  shared_public_usb_listing_open_retains_bridge_vendor_and_libusb_raw_status ok
+  shared_public_usb_listing_close_failure_and_primary_read_failure_are_distinct ok
+  shared_public_usb_multiple_empty_and_duplicate_serial_reject_before_sdk_open ok
+  shared_public_usb_registered_select_uses_actual_handle_not_metadata_ordinal ok
+  shared_public_usb_registered_unique_match_with_other_serial_explicitly_absent ok
+  shared_public_usb_actual_can_num_and_wrong_handle_fail_before_any_init ok
+  shared_public_usb_busy_other_process_list_and_open_never_invoke_sdk ok
+
+281 check(s), 0 failure(s)
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"lys_shared_usb_identity" end time: Nov 17 11:39 CST
+"lys_shared_usb_identity" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 17 11:39 CST
+
+l7p =   0.29 sec*proc
+
+mock =   2.13 sec*proc
+
+modbus =   0.10 sec*proc
+
+offline =   0.39 sec*proc
+
+pmp4010 =   2.13 sec*proc
+
+pty =   0.39 sec*proc
+

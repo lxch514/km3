@@ -1,0 +1,589 @@
+--- before/tools/deploy_board.py
++++ after/tools/deploy_board.py
+@@ -223,6 +223,7 @@
+     result.add_argument('--device-id', default='', help='首次设备 ID；省略时由实测 serial 派生，升级保留现值')
+     result.add_argument('--data-source', default='/mnt/ssd', help='已挂载可写数据盘根（默认 /mnt/ssd），创建 km3-data bind 到 /data')
+     result.add_argument('--activate', action='store_true', help='显式停止/替换单元/启用启动四服务；失败恢复原服务状态，要求已完成字段置备')
++    result.add_argument('--preserve-can-state', action='store_true', help='M7升级：要求CAN DOWN/TX0且CAN服务active/exited；不改动CAN单元，失败回滚保守保持旧RT停止')
+     result.add_argument('--with-manual-tool', action='store_true', help='同时重建并打包独立 C++ PMP4010 手动工具')
+     return result
+ 
+@@ -244,7 +245,7 @@
+         receipt.update({'target': '{}@{}:{}'.format(args.user, args.host, args.port),
+                         'action': 'apply' if args.apply else 'check', 'started_at': time.time()})
+         print('[1/4] 只读检查 {}@{}:{} …'.format(args.user, args.host, args.port), flush=True)
+-        check_args = ['--data-source', args.data_source] + (['--activate'] if args.activate else [])
++        check_args = ['--data-source', args.data_source] + (['--activate'] if args.activate else []) + (['--preserve-can-state'] if args.preserve_can_state else [])
+         status = ssh.call(check_args)
+         receipt['preflight'] = status
+         print('架构：{}；serial：{}；安装：{}'.format(status['architecture'], status['serial'], status['installation']))
+@@ -271,6 +272,8 @@
+                     apply_cmd.extend([flag, value])
+             if args.activate:
+                 apply_cmd.append('--activate')
++            if args.preserve_can_state:
++                apply_cmd.append('--preserve-can-state')
+             if args.with_manual_tool:
+                 apply_cmd.append('--with-manual-tool')
+             print('只读检查结束；未构建、未上传或写入设备。安装命令：' + shlex.join(apply_cmd))
+@@ -296,7 +299,7 @@
+         print('[4/4] 上传新版本 {}，板端校验、安装并原子切换 …'.format(version), flush=True)
+         result = ssh.call(['--data-source', args.data_source, '--apply', '--package-sha256', digest(blob),
+                            '--device-id', args.device_id, '--expected-serial', status['serial'],
+-                           '--expected-boot-id', status['boot_id']] + (['--activate'] if args.activate else []), blob)
++                           '--expected-boot-id', status['boot_id']] + (['--activate'] if args.activate else []) + (['--preserve-can-state'] if args.preserve_can_state else []), blob)
+         receipt['remote_receipt'] = result
+         receipt['exit_code'] = 0
+         print('安装完成：{}；启动状态详见远端 receipt。'.format(version))
+--- before/tools/deploy_board_remote.py
++++ after/tools/deploy_board_remote.py
+@@ -24,7 +24,9 @@
+ import time
+ import uuid
+ 
+-BINS = ('km3-rt-controller', 'km3-core', 'km3-video')
++SERVICE_BINS = ('km3-rt-controller', 'km3-core', 'km3-video')
++CLEAR_ESTOP = 'km3-clear-estop-latch'
++BINS = (*SERVICE_BINS, CLEAR_ESTOP)
+ UNITS = ('km3-can.service', 'km3-core.service', 'km3-rt-controller.service', 'km3-video.service')
+ LIB = 'hwtools/drivers/pmp4010/libpmp4010_velocity.so'
+ RULE = '70-km3-serial.rules'
+@@ -145,6 +147,7 @@
+     require(all('units/' + u in files for u in UNITS) and 'device.json' in files and RULE in files,
+             '包缺配置模板、串口规则或 systemd 单元')
+     for name, (data, mode) in files.items():
++        require(not mode & 0o022, 'release产物权限不可组/其他人写：' + name)
+         if data.startswith(b'\x7fELF'):
+             elf_check(data, name)
+     return manifest, files
+@@ -210,7 +213,7 @@
+                 break
+         services = {}
+         for unit in UNITS:
+-            r = self.run(['systemctl', 'show', unit, '--property=LoadState,ActiveState,UnitFileState,MainPID', '--no-pager'], allowed=(0, 1))
++            r = self.run(['systemctl', 'show', unit, '--property=LoadState,ActiveState,SubState,UnitFileState,MainPID', '--no-pager'], allowed=(0, 1))
+             require(r.returncode == 0 or 'LoadState=not-found' in r.stdout, '无法读取 systemd 状态：' + r.stderr)
+             services[unit] = dict(line.split('=', 1) for line in r.stdout.splitlines() if '=' in line)
+         processes = []
+@@ -298,7 +301,20 @@
+             require(not path.is_symlink(), '路径含符号链接，拒绝操作：' + str(path))
+             path = path.parent
+ 
+-    def snapshot(self, source, activate=False):
++    @staticmethod
++    def check_preserved_can(facts, before=None):
++        can = facts.get('can_state')
++        require(can and all(c.get('tx_packets') == 0 and 'UP' not in c.get('flags', [])
++                            and c.get('operstate', 'down') == 'down' for c in can.values()),
++                '保留CAN模式要求全部CAN DOWN/TX0')
++        unit = facts['services']['km3-can.service']
++        require(unit.get('ActiveState') == 'active' and unit.get('SubState') == 'exited',
++                '保留CAN模式要求km3-can已active/exited；不得启动或重启CAN')
++        if before is not None:
++            require(can == before['can_state'] and unit == before['services']['km3-can.service'],
++                    '保留CAN模式检测到CAN或CAN服务状态变化')
++
++    def snapshot(self, source, activate=False, preserve_can_state=False):
+         safe_path(source)
+         self.no_links(source)
+         for path in ('/opt/km3', '/opt/km3/releases', '/opt/km3/.deploy-journal.json', '/etc/km3', '/data', '/etc/udev/rules.d', '/etc/systemd/system',
+@@ -309,6 +325,9 @@
+         facts['mounts'] = mounts
+         facts['limitations'] = LIMITATIONS
+         blockers = []
++        if preserve_can_state:
++            require(activate, '保留CAN模式必须同时指定--activate')
++            self.check_preserved_can(facts)
+         if facts['architecture'] not in ('aarch64', 'arm64'):
+             blockers.append('目标架构不是 aarch64')
+         if facts['uid'] != 0:
+@@ -329,7 +348,7 @@
+                 m = json.loads((target / 'manifest.json').read_text())
+                 token(m['version'])
+                 require(target.name == m['version'], 'current 与 manifest 版本不一致')
+-                for name in (*BINS, LIB):
++                for name in (*SERVICE_BINS, LIB, *((CLEAR_ESTOP,) if CLEAR_ESTOP in m['files'] else ())):
+                     self.no_links('/opt/km3/releases/' + target.name + '/' + name)
+                     require((target / name).is_file() and digest((target / name).read_bytes()) == m['files'][name]['sha256'],
+                             'current 必要产物损坏：' + name)
+@@ -453,12 +472,12 @@
+                 '数据源 km3-data 已有未接管数据，拒绝覆盖')
+         return {'kind': 'bind', 'source': source, 'directory': source + '/km3-data', 'target': '/data', 'uuid': source_uuid}
+ 
+-    def apply(self, source, blob, package_hash, device_id='', expected_identity=None, activate=False):
++    def apply(self, source, blob, package_hash, device_id='', expected_identity=None, activate=False, preserve_can_state=False):
+         if device_id:
+             validate_device_id(device_id)
+         manifest, files = unpack(blob, package_hash)
+         version = manifest['version']
+-        before = self.snapshot(source, activate)
++        before = self.snapshot(source, activate, preserve_can_state)
+         if expected_identity is not None:
+             require((before['serial'], before['boot_id']) == tuple(expected_identity),
+                     '目标 serial/boot_id 与构建前预检不同，拒绝写入；请重新检查目标')
+@@ -469,7 +488,7 @@
+             device_id_from_serial(before['serial'])
+         release = self.p('/opt/km3/releases/' + version)
+         require(not os.path.lexists(release), '同名版本已存在，禁止覆盖：' + version)
+-        self.p('/opt/km3').mkdir(parents=True, exist_ok=True)
++        self.p('/opt/km3').mkdir(mode=0o755, parents=True, exist_ok=True)
+         lock_path = self.p('/opt/km3/.deploy-lock')
+         self.no_links('/opt/km3/.deploy-lock')
+         with lock_path.open('a') as lock:
+@@ -478,17 +497,20 @@
+             except BlockingIOError:
+                 raise DeployError('另一部署正在进行，请稍后重试')
+             # 锁内重检，避免两次本工具同时提交。
+-            locked = self.snapshot(source, activate)
++            locked = self.snapshot(source, activate, preserve_can_state)
+             require((locked['serial'], locked['boot_id']) == (before['serial'], before['boot_id']), '锁内目标身份变化，停止安装')
+             require(locked['ready'], '锁内预检拒绝：' + '；'.join(locked['blockers']))
+             require(not os.path.lexists(release), '锁内同名版本已存在，禁止覆盖：' + version)
+-            return self.install(locked, source, manifest, files, package_hash, device_id, activate)
+-
+-    def install(self, before, source, manifest, files, package_hash, device_id, activate=False):
++            return self.install(locked, source, manifest, files, package_hash, device_id, activate, preserve_can_state)
++
++    def install(self, before, source, manifest, files, package_hash, device_id, activate=False, preserve_can_state=False):
+         version = manifest['version']
++        managed_units = tuple(u for u in UNITS if not preserve_can_state or u != 'km3-can.service')
++        stop_units = [u for u in ('km3-video.service', 'km3-core.service', 'km3-rt-controller.service', 'km3-can.service') if u in managed_units]
++        start_units = [u for u in ('km3-can.service', 'km3-rt-controller.service', 'km3-core.service', 'km3-video.service') if u in managed_units]
+         base = self.p('/opt/km3')
+         releases = base / 'releases'
+-        releases.mkdir(exist_ok=True)
++        releases.mkdir(mode=0o755, exist_ok=True)
+         stage = Path(tempfile.mkdtemp(prefix='.km3-stage-', dir=base))
+         stage.chmod(0o755)
+         self.stage = stage
+@@ -508,7 +530,8 @@
+         link = base / ('.current-' + uuid.uuid4().hex)
+         receipt = {'version': version, 'package_sha256': package_hash, 'source': manifest['source'],
+                    'serial': before['serial'], 'boot_id': before['boot_id'], 'previous': before.get('current'),
+-                   'events': self.events, 'rollback': '无需回退', 'exit_code': 1}
++                   'events': self.events, 'rollback': '无需回退', 'exit_code': 1,
++                   'preserve_can_state': preserve_can_state, 'log_metadata_before': []}
+         journal = base / '.deploy-journal.json'
+ 
+         def write_journal():
+@@ -557,9 +580,18 @@
+                 path.chmod(mode)
+             owner = self.s.owner()
+             phase('基础用户已就绪')
++            # 整个release及其依赖从创建起只由root写；业务用户仅read/exec。
++            # 不得先chown业务用户再收回，避免root入口存在可写竞态窗口。
+             for path in stage.rglob('*'):
+-                os.chown(path, *owner)
+-            os.chown(stage, *owner)
++                os.chown(path, os.geteuid(), os.getegid())
++                if path.is_dir():
++                    path.chmod(0o755)
++            os.chown(stage, os.geteuid(), os.getegid())
++            for parent in (self.p('/opt'), base, releases):
++                self.no_links('/' + str(parent.relative_to(self.s.root)))
++                info = parent.stat()
++                require(info.st_uid == os.geteuid() and not info.st_mode & 0o022,
++                        '清除工具父目录必须由root控制且不可组/其他人写：' + str(parent))
+             config = self.p('/etc/km3/device.json')
+             if config.exists():
+                 self.no_links('/etc/km3/device.json')
+@@ -593,7 +625,7 @@
+                     receipt['security_state_preserved_sha256'] = digest(self.p(state_path).read_bytes())
+             candidate.unlink()
+             # 变更前再次确认进程、服务、数据盘未变化。
+-            now = self.snapshot(source, activate)
++            now = self.snapshot(source, activate, preserve_can_state)
+             require(now['ready'] and now['storage_plan'] == before['storage_plan'] and
+                     now.get('current') == before.get('current') and now['boot_id'] == before['boot_id'],
+                     '校验期间设备状态变化，拒绝提交')
+@@ -633,8 +665,11 @@
+                 if ('dir', log_dir) not in created:
+                     info = os.fstat(dir_fd)
+                     log_metadata.append((log_dir, True, info))
+-                os.fchown(dir_fd, os.geteuid(), log_owner[1])
+-                os.fchmod(dir_fd, 0o750)
++                    receipt['log_metadata_before'].append({'path': '/data/km3/logs', 'uid': info.st_uid,
++                        'gid': info.st_gid, 'mode': stat.S_IMODE(info.st_mode)})
++                    write_journal()
++                os.fchown(dir_fd, *log_owner)
++                os.fchmod(dir_fd, 0o700)
+                 for unit in UNITS:
+                     name = unit[:-len('.service')] + '.log'
+                     path = log_dir / name
+@@ -652,6 +687,9 @@
+                                 '日志路径不是单链接普通文件：' + str(path))
+                         if ('log', path) not in created:
+                             log_metadata.append((path, False, info))
++                            receipt['log_metadata_before'].append({'path': '/data/km3/logs/' + name,
++                                'uid': info.st_uid, 'gid': info.st_gid, 'mode': stat.S_IMODE(info.st_mode)})
++                            write_journal()
+                         os.fchown(fd, *log_owner)
+                         os.fchmod(fd, 0o640)
+                     finally:
+@@ -672,7 +710,7 @@
+                 backup.chmod(0o700)
+                 receipt['backup'] = str(backup)
+                 receipt['backup_sha256'] = {}
+-                for unit in UNITS:
++                for unit in managed_units:
+                     path = self.p('/etc/systemd/system/' + unit)
+                     self.no_links('/etc/systemd/system/' + unit)
+                     data = path.read_bytes() if path.exists() else None
+@@ -689,15 +727,17 @@
+                 receipt['backup_metadata'] = unit_metadata
+                 phase('单元已备份')
+                 services_stopped = True
+-                self.s.run(['systemctl', 'stop', 'km3-video.service', 'km3-core.service', 'km3-rt-controller.service', 'km3-can.service'])
++                self.s.run(['systemctl', 'stop', *stop_units])
+                 stopped = self.s.facts()
+                 require(not stopped['processes'] and all(v.get('ActiveState') in ('inactive', 'failed', None)
+-                        for v in stopped['services'].values()), '停机后仍有业务进程/服务')
++                        for u, v in stopped['services'].items() if u in managed_units), '停机后仍有业务进程/服务')
++                if preserve_can_state:
++                    self.check_preserved_can(stopped, before)
+                 phase('旧服务已停止')
+-                for unit in UNITS:
++                for unit in managed_units:
+                     self.p('/etc/systemd/system/' + unit).write_bytes(files['units/' + unit][0])
+                     self.p('/etc/systemd/system/' + unit).chmod(0o644)
+-            for unit in UNITS:
++            for unit in managed_units:
+                 if not self.unit_existing(unit):
+                     put(self.p('/etc/systemd/system/' + unit), files['units/' + unit][0])
+             # can.env 有现值则保留；首次不猜 CAN 速率，不生成可误用的统一速率。
+@@ -719,22 +759,26 @@
+             require((latest['serial'], latest['boot_id']) == (before['serial'], before['boot_id']), '提交前目标身份变化')
+             require(self.storage(source, self.s.mounts())['uuid'] == before['storage_plan']['uuid'], '提交前数据盘身份变化')
+             require(not latest['processes'] and all(v.get('ActiveState') in ('inactive', 'failed', None)
+-                    for v in latest['services'].values()), '提交前出现运行中服务/进程，拒绝切换')
++                    for u, v in latest['services'].items() if u in managed_units), '提交前出现运行中服务/进程，拒绝切换')
+             require((old is None and not os.path.lexists(current)) or
+                     (current.is_symlink() and os.readlink(current) == old), '提交前 current 被其他操作者修改，拒绝切换')
++            if preserve_can_state:
++                self.check_preserved_can(latest, before)
+             phase('准备切换')
+             link.symlink_to('releases/' + version)
+             os.replace(link, current)
+             committed = True
+             phase('current 已原子切换')
+             if activate:
+-                self.s.run(['systemctl', 'enable', *UNITS])
+-                self.s.run(['systemctl', 'start', 'km3-can.service', 'km3-rt-controller.service', 'km3-core.service', 'km3-video.service'])
++                self.s.run(['systemctl', 'enable', *managed_units])
++                self.s.run(['systemctl', 'start', *start_units])
+                 time.sleep(2)
+                 after = self.s.facts()
+                 require(all(v.get('ActiveState') == 'active' and v.get('UnitFileState') == 'enabled'
+                             for v in after['services'].values()), '新服务未全部 active/enabled')
+                 require(after.get('can_state') and all(item.get('tx_packets') == 0 for item in after['can_state'].values()), '启动后CAN TX非0；停止并回滚，不继续动作')
++                if preserve_can_state:
++                    self.check_preserved_can(after, before)
+                 receipt['can_before'] = before['can_state']
+                 receipt['can_after'] = after['can_state']
+                 receipt['services'] = after['services']
+@@ -754,7 +798,7 @@
+                     recovery_errors.append(label + ': ' + str(cleanup))
+                     return None
+             if services_stopped:
+-                attempt('停止新服务', lambda: self.s.run(['systemctl', 'stop', 'km3-video.service', 'km3-core.service', 'km3-rt-controller.service', 'km3-can.service']))
++                attempt('停止新服务', lambda: self.s.run(['systemctl', 'stop', *stop_units]))
+             if committed:
+                 def restore_current():
+                     if old is not None:
+@@ -821,6 +865,8 @@
+                 attempt('重新读取单元', lambda: self.s.run(['systemctl', 'daemon-reload']))
+             if services_stopped:
+                 for unit, detail in before['services'].items():
++                    if unit not in managed_units:
++                        continue
+                     state = detail.get('UnitFileState')
+                     if state == 'enabled':
+                         attempt('恢复启用' + unit, lambda unit=unit: self.s.run(['systemctl', 'enable', unit]))
+@@ -828,7 +874,10 @@
+                         attempt('恢复禁用/未安装' + unit, lambda unit=unit: self.s.run(['systemctl', 'disable', unit], allowed=(0, 1)))
+                     else:
+                         recovery_errors.append('原启用状态无法自动恢复：' + unit + ' ' + str(state))
+-                for unit in UNITS:
++                for unit in managed_units:
++                    if preserve_can_state:
++                        receipt['rollback_safe_stop'] = 'legacy RT latch compatibility unproved; RT/core/video restart suppressed; persistent state retained; verify stopped state in rollback_observed'
++                        continue
+                     if before['services'][unit].get('ActiveState') == 'active':
+                         attempt('恢复原运行状态' + unit, lambda unit=unit: self.s.run(['systemctl', 'start', unit]))
+                 observed = attempt('读取回滚后PID/程序hash', self.s.facts)
+@@ -869,6 +918,7 @@
+     parser.add_argument('--data-source', required=True)
+     parser.add_argument('--apply', action='store_true')
+     parser.add_argument('--activate', action='store_true')
++    parser.add_argument('--preserve-can-state', action='store_true')
+     parser.add_argument('--package-sha256')
+     parser.add_argument('--device-id', default='')
+     parser.add_argument('--expected-serial')
+@@ -879,9 +929,9 @@
+         if args.apply:
+             require(args.expected_serial is not None and args.expected_boot_id is not None, '安装缺构建前目标身份约束')
+             result = board.apply(args.data_source, sys.stdin.buffer.read(LIMIT + 1),
+-                                 args.package_sha256, args.device_id, (args.expected_serial, args.expected_boot_id), args.activate)
++                                 args.package_sha256, args.device_id, (args.expected_serial, args.expected_boot_id), args.activate, args.preserve_can_state)
+         else:
+-            result = board.snapshot(args.data_source, args.activate)
++            result = board.snapshot(args.data_source, args.activate, args.preserve_can_state)
+         print(json.dumps(result, ensure_ascii=False))
+         return 0
+     except Exception as exc:
+--- before/tools/tests/test_deploy_board.py
++++ after/tools/tests/test_deploy_board.py
+@@ -58,8 +58,9 @@
+                      'uid': 0, 'processes': [], 'services': {u: {'ActiveState': 'inactive', 'UnitFileState': 'disabled'} for u in remote.UNITS}}
+         self.fail = None
+         self.validated = []
+-        for path in ('/etc/systemd/system', '/mnt/ssd', '/proc', '/etc'):
++        for path in ('/etc/systemd/system', '/mnt/ssd', '/proc', '/etc', '/opt'):
+             self.p(path).mkdir(parents=True, exist_ok=True)
++        self.p('/opt').chmod(0o755)
+         self.p('/etc/fstab').write_text('UUID=test /mnt/ssd ext4 defaults 0 2\n')
+ 
+     def disk_uuid(self, mount):
+@@ -214,10 +215,31 @@
+         self.assertEqual(self.s.info['services']['km3-core.service']['UnitFileState'], 'enabled')
+         self.assert_no_service_actions()
+ 
++    def test_release_never_chowns_code_or_dependencies_to_business_user(self):
++        # Distinct business uid exposes transient ownership even when tests run unprivileged.
++        business=(999,999);calls=[];real_chown=os.chown;real_fchown=os.fchown
++        def chown(path,uid,gid,*args,**kwargs):
++            calls.append((Path(path),uid,gid))
++            if (uid,gid)!=(business):real_chown(path,uid,gid,*args,**kwargs)
++        def fchown(fd,uid,gid):
++            if (uid,gid)!=(business):real_fchown(fd,uid,gid)
++        with patch.object(self.s,'owner',return_value=business),patch.object(os,'chown',side_effect=chown),patch.object(os,'fchown',side_effect=fchown):
++            self.apply()
++        payload_calls=[c for c in calls if any(p.startswith('.km3-stage-') for p in c[0].parts)]
++        self.assertTrue(payload_calls)
++        self.assertTrue(any(c[0].name==remote.CLEAR_ESTOP for c in payload_calls))
++        self.assertTrue(all((uid,gid)==(os.geteuid(),os.getegid()) for _,uid,gid in payload_calls))
++        release=self.s.p('/opt/km3/current').resolve()
++        for path in [release,*release.rglob('*')]:
++            with self.subTest(path=path.relative_to(release)):
++                self.assertEqual((path.stat().st_uid,path.stat().st_gid),(os.geteuid(),os.getegid()))
++                self.assertEqual(path.stat().st_mode & 0o022,0)
++                if path.is_dir():self.assertEqual(path.stat().st_mode & 0o777,0o755)
++
+     def test_unit_log_files_are_prepared_and_existing_contents_preserved(self):
+         self.apply()
+         directory = self.s.p('/data/km3/logs')
+-        self.assertEqual(directory.stat().st_mode & 0o777, 0o750)
++        self.assertEqual(directory.stat().st_mode & 0o777, 0o700)
+         for unit in remote.UNITS:
+             path = directory / (unit[:-len('.service')] + '.log')
+             self.assertTrue(path.is_file())
+@@ -468,6 +490,187 @@
+             remote.fcntl.flock(handle, remote.fcntl.LOCK_EX | remote.fcntl.LOCK_NB)
+             with self.assertRaisesRegex(remote.DeployError, '另一部署'):
+                 self.apply()
++
++
++class PreserveCanSystem(FakeSystem):
++    def __init__(self, root):
++        super().__init__(root)
++        self.info['can_state'] = {'can0': {'tx_packets': 0, 'flags': [], 'operstate': 'down'},
++                                  'can1': {'tx_packets': 0, 'flags': [], 'operstate': 'down'}}
++        self.fail_stop = False
++
++    def run(self, args, allowed=(0,), **kwargs):
++        if args[0] != 'systemctl' or args[1] == 'daemon-reload':
++            return super().run(args, allowed, **kwargs)
++        self.commands.append(args)
++        if self.fail_stop and args[1] == 'stop':
++            raise remote.DeployError('injected stop failure')
++        for unit in args[2:]:
++            detail = self.info['services'][unit]
++            if args[1] == 'stop':
++                detail['ActiveState'] = 'inactive'
++                detail['SubState'] = 'dead'
++                self.info['processes'] = [p for p in self.info['processes'] if p['pid'] != detail.get('MainPID')]
++                detail['MainPID'] = '0'
++            elif args[1] == 'start':
++                detail.update(ActiveState='active', SubState='running', MainPID=str(100 + remote.UNITS.index(unit)))
++                self.info['processes'].append({'pid': detail['MainPID'], 'exe': str(self.p('/opt/km3/current').resolve() / unit.removesuffix('.service'))})
++            elif args[1] in ('enable', 'disable'):
++                detail['UnitFileState'] = 'enabled' if args[1] == 'enable' else 'disabled'
++            else:
++                raise AssertionError('unexpected service mutation '+repr(args))
++        return subprocess.CompletedProcess(args, 0, '', '')
++
++
++class PreserveCanTests(unittest.TestCase):
++    def fixture(self):
++        tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup)
++        system = PreserveCanSystem(tmp.name); board = remote.Board(system)
++        blob = make_blob(); board.apply('/mnt/ssd', blob, remote.digest(blob))
++        config_path = system.p('/etc/km3/device.json')
++        config = json.loads(config_path.read_text())
++        config.update(schema_version=2, instances=[{'model': 'mock_thruster', 'bus': 'software-test'}])
++        config['network']['sync_enabled'] = False
++        config['bus']['mock'] = [{'logical': 'software-test', 'protocol': 'software', 'device': 'software:test'}]
++        config['security']['replay_state_file'] = '/data/km3/state/replay.json'
++        config['security']['estop_latch_file'] = '/data/km3/state/estop-latch.json'
++        config_path.write_text(json.dumps(config))
++        system.p('/data/km3/state').mkdir(mode=0o700)
++        system.p('/data/km3/state/replay.json').write_bytes(b'preserved replay journal')
++        system.p('/data/km3/state/estop-latch.json').write_bytes(b'persisted estop')
++        # Simulate the real M6 predecessor, which has no clear executable.
++        release = system.p('/opt/km3/releases/v1')
++        manifest = json.loads((release/'manifest.json').read_text())
++        del manifest['files'][remote.CLEAR_ESTOP]
++        (release/'manifest.json').write_text(json.dumps(manifest))
++        (release/remote.CLEAR_ESTOP).unlink()
++        for index, unit in enumerate(remote.UNITS):
++            detail = system.info['services'][unit]
++            detail.update(ActiveState='active', SubState='exited' if unit == 'km3-can.service' else 'running',
++                          UnitFileState='enabled', MainPID='0' if index == 0 else str(100+index))
++            if index:
++                system.info['processes'].append({'pid': detail['MainPID'], 'exe': str(release/unit.removesuffix('.service'))})
++        system.commands.clear()
++        return system, board
++
++    def apply(self, board):
++        blob = make_blob('v2')
++        with patch.object(remote.time, 'sleep'):
++            return board.apply('/mnt/ssd', blob, remote.digest(blob), activate=True, preserve_can_state=True)
++
++    def assert_can_untouched(self, system, before):
++        self.assertEqual(system.info['can_state'], before['can_state'])
++        self.assertEqual(system.info['services']['km3-can.service'], before['services']['km3-can.service'])
++        self.assertFalse(any('km3-can.service' in c for c in system.commands))
++        self.assertFalse(any(c[0] in ('ip', 'cansend', 'canopen') or any('setup_can' in a for a in c) for c in system.commands))
++
++    def test_upgrade_from_legacy_preserves_can_and_installs_root_controlled_clear(self):
++        system, board = self.fixture(); before = system.facts()
++        can_unit = system.p('/etc/systemd/system/km3-can.service').read_bytes()
++        receipt = self.apply(board)
++        self.assertEqual(receipt['exit_code'], 0)
++        self.assert_can_untouched(system, before)
++        self.assertEqual(system.p('/etc/systemd/system/km3-can.service').read_bytes(), can_unit)
++        self.assertNotIn('km3-can.service', receipt['backup_sha256'])
++        clear = system.p('/opt/km3/current').resolve()/remote.CLEAR_ESTOP
++        self.assertEqual((clear.stat().st_uid, clear.stat().st_gid, clear.stat().st_mode & 0o777), (os.geteuid(), os.getegid(), 0o755))
++        self.assertEqual(clear.parent.stat().st_uid, os.geteuid())
++        self.assertEqual(clear.parent.stat().st_mode & 0o777, 0o755)
++        logs = system.p('/data/km3/logs')
++        self.assertEqual((logs.stat().st_uid, logs.stat().st_gid, logs.stat().st_mode & 0o777), (*system.owner(), 0o700))
++        self.assertEqual(system.p('/data/km3/state/replay.json').read_bytes(), b'preserved replay journal')
++        self.assertEqual(system.p('/data/km3/state/estop-latch.json').read_bytes(), b'persisted estop')
++        self.assertFalse(any('--initialize-security-state' in c for c in system.commands))
++
++    def test_unsafe_can_or_nonactive_can_unit_refused_before_mutations(self):
++        for change in ('up', 'tx', 'inactive'):
++            with self.subTest(change=change):
++                system, board = self.fixture()
++                if change == 'up': system.info['can_state']['can0']['flags'] = ['UP']
++                if change == 'tx': system.info['can_state']['can0']['tx_packets'] = 1
++                if change == 'inactive': system.info['services']['km3-can.service']['ActiveState'] = 'inactive'
++                with self.assertRaises(remote.DeployError): self.apply(board)
++                self.assertEqual(system.commands, [])
++                self.assertEqual(os.readlink(system.p('/opt/km3/current')), 'releases/v1')
++
++    def test_failure_restores_metadata_but_never_restarts_legacy_rt_or_clears_state(self):
++        system, board = self.fixture(); before = system.facts()
++        log_dir = system.p('/data/km3/logs'); log_dir.chmod(0o750)
++        log = log_dir/'km3-core.log'; log.chmod(0o600); log.write_bytes(b'prior log')
++        original = [(p.stat().st_uid,p.stat().st_gid,p.stat().st_mode & 0o777) for p in (log_dir,log)]
++        def fail(phase):
++            if phase == '新服务已启动':
++                system.p('/data/km3/state/estop-latch.json').write_bytes(b'new persistent latch')
++                raise remote.DeployError('injected post-start failure')
++        system.failpoint = fail
++        with self.assertRaises(remote.DeployError) as caught: self.apply(board)
++        receipt = json.loads(str(caught.exception))
++        self.assertEqual(receipt['rollback_status'], 'partial')
++        self.assertIn('restart suppressed', receipt['rollback_safe_stop'])
++        self.assertEqual(os.readlink(system.p('/opt/km3/current')), 'releases/v1')
++        self.assertEqual([(p.stat().st_uid,p.stat().st_gid,p.stat().st_mode & 0o777) for p in (log_dir,log)], original)
++        self.assertEqual(log.read_bytes(), b'prior log')
++        self.assertEqual(receipt['log_metadata_before'][0]['mode'], 0o750)
++        self.assertEqual(system.info['services']['km3-rt-controller.service']['ActiveState'], 'inactive')
++        starts = [c for c in system.commands if c[:2] == ['systemctl','start']]
++        self.assertEqual(len(starts), 1)  # only the attempted NEW release, never after restoring old current
++        self.assert_can_untouched(system, before)
++        self.assertEqual(system.p('/data/km3/state/estop-latch.json').read_bytes(), b'new persistent latch')
++        self.assertEqual(system.p('/data/km3/state/replay.json').read_bytes(), b'preserved replay journal')
++
++    def test_stop_failure_reports_partial_without_can_actions_or_legacy_restart(self):
++        system, board = self.fixture(); before = system.facts(); system.fail_stop = True
++        with self.assertRaises(remote.DeployError) as caught: self.apply(board)
++        receipt = json.loads(str(caught.exception))
++        self.assertEqual(receipt['rollback_status'], 'partial')
++        self.assertTrue(any('injected stop failure' in e for e in receipt['cleanup_errors']))
++        self.assertFalse(any(c[:2] == ['systemctl','start'] for c in system.commands))
++        self.assert_can_untouched(system, before)
++        self.assertEqual(system.p('/data/km3/state/estop-latch.json').read_bytes(), b'persisted estop')
++
++    def test_first_missing_can_log_is_prepared_before_start_and_maintenance_is_passive(self):
++        import importlib.util
++        system, board = self.fixture()
++        log = system.p('/data/km3/logs/km3-can.log'); log.unlink()
++        module_spec = importlib.util.spec_from_file_location('can_log_deployment_fixture', local.REPO/'device/deploy/setup_can.py')
++        can = importlib.util.module_from_spec(module_spec); module_spec.loader.exec_module(can)
++        config = {'storage': {'data_root': str(system.p('/data/km3')), 'log_max_bytes': 64,
++                              'log_retention_days': 3, 'log_archive_max_bytes': 4096}}
++        config_path=system.p('/can-maintenance-config.json');config_path.write_text(json.dumps(config))
++        original_run = system.run; starts=[]
++        def run(args, allowed=(0,), **kwargs):
++            if args[:2] == ['systemctl','start']:
++                starts.append(args)
++                self.assertTrue(log.is_file())
++                self.assertEqual((log.stat().st_uid,log.stat().st_gid,log.stat().st_mode & 0o777), (*system.owner(),0o640))
++                self.assertEqual(log.parent.stat().st_mode & 0o777,0o700)
++                with patch.object(can.pwd,'getpwnam',return_value=type('Account',(),{'pw_uid':system.owner()[0]})()), \
++                     patch.object(can,'commands',side_effect=AssertionError('no CAN plan')), \
++                     patch.object(can,'check_interfaces',side_effect=AssertionError('no CAN interfaces')), \
++                     patch.object(can.subprocess,'run',side_effect=AssertionError('no CAN commands')):
++                    self.assertEqual(can.main(['--config',str(config_path),'--maintain-log-only']),0)
++            return original_run(args,allowed,**kwargs)
++        system.run=run
++        self.assertEqual(self.apply(board)['exit_code'],0)
++        self.assertEqual(len(starts),1)
++        self.assertFalse(any('km3-can.service' in c for c in system.commands))
++
++    def test_mode_requires_activation_and_cli_propagates_to_readonly_preflight(self):
++        system, board = self.fixture()
++        with self.assertRaisesRegex(remote.DeployError, '--activate'):
++            board.snapshot('/mnt/ssd', preserve_can_state=True)
++        calls=[]
++        class SSH:
++            def __init__(self, args): self.records=[]
++            def call(self, args, blob=b''):
++                calls.append(args)
++                return board.snapshot('/mnt/ssd', activate=True, preserve_can_state=True)
++        evidence=system.p('/client-evidence');evidence.mkdir()
++        with patch.object(local.tempfile,'mkdtemp',return_value=str(evidence)),contextlib.redirect_stdout(io.StringIO()):
++            rc=local.main(['--check','--activate','--preserve-can-state'],ssh_class=SSH)
++        self.assertEqual(rc,0)
++        self.assertEqual(calls,[['--data-source','/mnt/ssd','--activate','--preserve-can-state']])
++        self.assertEqual(system.commands,[])
+ 
+ 
+ class PackageTests(unittest.TestCase):
+@@ -499,6 +702,21 @@
+             (build / 'libpmp4010_velocity.so').unlink()
+             with self.assertRaisesRegex(remote.DeployError, '共享库缺失'):
+                 local.package(build, 'bad', {}, root / 'bad.tar.gz')
++
++    def test_clear_tool_is_required_and_requires_exact_executable_mode(self):
++        for change, message in ((lambda files: files.pop(remote.CLEAR_ESTOP), '必要产物'),
++                                (lambda files: files.update({remote.CLEAR_ESTOP: (elf(), 0o777)}), '执行权限')):
++            with self.subTest(message=message):
++                blob = make_blob(changes=change)
++                with self.assertRaisesRegex(remote.DeployError, message):
++                    remote.unpack(blob, remote.digest(blob))
++
++    def test_mutable_runtime_dependency_or_script_is_rejected(self):
++        for name in [remote.LIB,'launch_process.py','hwtools/hwtui/helper.py']:
++            with self.subTest(name=name):
++                blob=make_blob(changes=lambda files:files.update({name:(elf() if name==remote.LIB else b'# python',0o666)}))
++                with self.assertRaisesRegex(remote.DeployError,'权限'):
++                    remote.unpack(blob,remote.digest(blob))
+ 
+     def test_wrong_hash_arch_sanitizer_missing(self):
+         blob = make_blob()

@@ -1,0 +1,80 @@
+{
+  "new_tasks": [
+    {
+      "role": "worker complex implementation",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "fork_turns": "none",
+      "input_actual": "unknown",
+      "initial_estimate_upper_bound": 22000,
+      "expected_estimate_upper_bound": 160000
+    },
+    {
+      "role": "worker acceptance helper",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "fork_turns": "none",
+      "input_actual": "unknown",
+      "initial_estimate_upper_bound": 18000,
+      "expected_estimate_upper_bound": 135000
+    }
+  ],
+  "usage_source": "runtime not exposed; estimates from bounded packet and owned source, not measured",
+  "resolved_model": "unknown",
+  "resolved_effort": "unknown",
+  "independent_readonly_review": {
+    "role": "sentry",
+    "model": "gpt-6.1-terra",
+    "effort": "high",
+    "fork_turns": "none",
+    "last_token_usage_input_tokens": "unknown",
+    "initial_estimate_upper_bound": 16000,
+    "expected_estimate_upper_bound": 90000,
+    "estimate_source": "bounded new production diff and requested files, not runtime measured",
+    "strict_readonly_isolation": "not enforced by parent sandbox; task authorized read-only only",
+    "resolved_model": "unknown",
+    "resolved_effort": "unknown"
+  },
+  "driver_followup_review_fixes": {
+    "last_token_usage_input_tokens": "unknown",
+    "usage_source": "runtime not exposed",
+    "current_context_estimate_upper_bound": 160000,
+    "expected_context_estimate_upper_bound": 195000,
+    "source": "prior bounded packet/source/tests and messages, estimate not actual",
+    "resolved_model_effort": "unknown"
+  },
+  "acceptance_followup_j6": {
+    "last_token_usage_input_tokens": "unknown",
+    "usage_source": "runtime not exposed",
+    "current_context_estimate_upper_bound": 135000,
+    "expected_context_estimate_upper_bound": 160000,
+    "source": "prior bounded packet/helper/tests and 81-case receipts, estimate not actual",
+    "resolved_model_effort": "unknown"
+  },
+  "matrix_exact_execution": {
+    "role": "mechanical_worker",
+    "model_requested": "gpt-6-luna via exposed mechanical_worker role",
+    "effort_requested": "medium",
+    "fork_turns": "none",
+    "last_token_usage_input_tokens": "unknown",
+    "source": "runtime unavailable",
+    "initial_context_estimate_upper_bound": 10000,
+    "expected_context_estimate_upper_bound": 55000,
+    "estimate_source": "exact literal runner transformation and exact commands, not measured",
+    "resolved_model": "unknown",
+    "resolved_effort": "unknown",
+    "scope": "no diagnosis/retries, stop first failure; no hardware/source changes"
+  },
+  "new_report_author": {
+    "role": "light_worker",
+    "model_requested": "gpt-6.1-terra",
+    "effort_requested": "high",
+    "fork_turns": "none",
+    "last_token_usage_input_tokens": "unknown",
+    "initial_estimate_upper_bound": 13000,
+    "expected_estimate_upper_bound": 105000,
+    "source": "focused packet and limited docs/raw receipts, not measured",
+    "resolved_model": "unknown",
+    "resolved_effort": "unknown"
+  }
+}

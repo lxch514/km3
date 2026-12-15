@@ -1,0 +1,400 @@
+{
+  "status": "REAL_BOARD_READONLY_CAPTURE_EXECUTION_GATE_CLOSED",
+  "site_utc": "2026-11-08T10:47:53.178683+00:00",
+  "completed_utc": "2026-11-08T10:47:53.327303+00:00",
+  "identity": {
+    "serial": "f0f4bb9470d87104",
+    "os_boot_id": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3",
+    "architecture": "aarch64",
+    "euid": 0,
+    "device_monotonic_ns": 34966100406739
+  },
+  "source_records": {
+    "board-site-004.stdout": {
+      "sha256": "df2cfb5fa73148c2c19327553969a09ac816df883304827914fb2b1e9c69875e"
+    },
+    "board-units-002.stdout": {
+      "sha256": "da0022fbe74b444aca7778d4d16194e171b99b969f81351aea65afcee8475241"
+    }
+  },
+  "readonly_source_sha256": {
+    "board_site_readonly.py": "3f24f8d7e8d57cb2531737ae2eeaae671829cf2c0128672f4f1d7e0824eb2643",
+    "board_units_readonly.py": "2e5ec768db5a1290eb2350e66911dd0f170fbb592dd93d6036e925c5690ff12a"
+  },
+  "effective_rt": {
+    "execstart": [
+      "/opt/km3/current/km3-rt-controller",
+      "--config",
+      "/etc/km3/device.json",
+      "--require-config"
+    ],
+    "user": "km3",
+    "group": "km3",
+    "restart": "on-failure",
+    "restart_sec": 1,
+    "timeout_stop_sec": 90,
+    "propagation_fields_empty": [
+      "BindsTo",
+      "PartOf",
+      "BoundBy",
+      "ConsistsOf",
+      "PropagatesStopTo",
+      "StopPropagatedFrom"
+    ],
+    "Wants": [
+      "km3-can.service"
+    ],
+    "core_RT_dependency": "After ordering only; no Requires/BindsTo/PartOf"
+  },
+  "current": {
+    "path": "/opt/km3/current",
+    "metadata": {
+      "kind": "link",
+      "dev": 20,
+      "ino": 37077,
+      "nlink": 1,
+      "uid": 0,
+      "gid": 0,
+      "mode": 511,
+      "size": 30,
+      "mtime_ns": 1793952651851093365,
+      "ctime_ns": 1793952651851093365,
+      "xattrs": {},
+      "target": "releases/m5-framework-20261106"
+    },
+    "resolved": "/opt/km3/releases/m5-framework-20261106"
+  },
+  "config": {
+    "path": "/etc/km3/device.json",
+    "metadata": {
+      "kind": "file",
+      "dev": 20,
+      "ino": 37123,
+      "nlink": 1,
+      "uid": 0,
+      "gid": 999,
+      "mode": 416,
+      "size": 4246,
+      "mtime_ns": 1793952358653479839,
+      "ctime_ns": 1793952358654479848,
+      "xattrs": {},
+      "sha256": "054564a1c8e6799457e0039ce7c950d4cb37dcb6f35573aaa53476dd90120503"
+    },
+    "allowed": {
+      "schema_version": 2,
+      "device_id": "km3-test-17362708709642891524",
+      "bus.mock": [
+        {
+          "logical": "m5-software",
+          "device": "software:m5",
+          "protocol": "software"
+        }
+      ],
+      "network.sync_enabled": false,
+      "instances": [
+        {
+          "instance_id": 1,
+          "runtime_id": "thruster.left",
+          "inventory_id": "m5.thruster.left",
+          "model": "mock_thruster",
+          "bus": "m5-software",
+          "address": 1,
+          "limits": {
+            "max_percent": 80,
+            "max_climb_speed_mps": 1
+          },
+          "stop_policy_approved": true,
+          "max_age_ms": 1000,
+          "completion_basis": "feedback_reached"
+        },
+        {
+          "instance_id": 2,
+          "runtime_id": "climb.main",
+          "inventory_id": "m5.climb.main",
+          "model": "mock_climber",
+          "bus": "m5-software",
+          "address": 2,
+          "limits": {
+            "max_percent": 80,
+            "max_climb_speed_mps": 1
+          },
+          "stop_policy_approved": true,
+          "max_age_ms": 1000,
+          "completion_basis": "feedback_reached"
+        }
+      ],
+      "ipc": {
+        "command_endpoint": "ipc:///data/km3/ipc/command.sock",
+        "state_endpoint": "ipc:///data/km3/ipc/state.sock",
+        "video_endpoint": "ipc:///data/km3/ipc/video.sock"
+      },
+      "storage.data_root": "/data/km3",
+      "security.authorized_users_file": "/etc/km3/authorized_users.json"
+    }
+  },
+  "config_candidate_memory_only": {
+    "sha256": "a812b8363940074888a697b7aeddadab1266f06c748db4a63ca16e1b1af08c28",
+    "size": 4626,
+    "instance": {
+      "instance_id": 3,
+      "runtime_id": "c6.probe",
+      "inventory_id": "m6.c6.probe",
+      "model": "mock_c6_probe",
+      "bus": "m5-software",
+      "address": 3,
+      "limits": {
+        "max_percent": 60,
+        "max_climb_speed_mps": 0
+      },
+      "stop_policy_approved": true,
+      "max_age_ms": 1000,
+      "completion_basis": "feedback_reached"
+    },
+    "serialized_using": "JSON sort_keys=True indent=2 UTF-8 LF",
+    "bytes_emitted": false,
+    "files_written": 0
+  },
+  "public_trust": {
+    "path": "/etc/km3/authorized_users.json",
+    "metadata": {
+      "kind": "file",
+      "dev": 20,
+      "ino": 36991,
+      "nlink": 1,
+      "uid": 0,
+      "gid": 999,
+      "mode": 416,
+      "size": 284,
+      "mtime_ns": 1794132387709754729,
+      "ctime_ns": 1794132387712754760,
+      "xattrs": {},
+      "sha256": "c04b2266d5160f46c63151dfa713ea36d36efa6bc0bd5ea1f9d1f4885254c00b"
+    },
+    "json_type": "dict",
+    "top_level_count": 2,
+    "top_level_field_names": [
+      "keys",
+      "version"
+    ],
+    "key_count": 1,
+    "content_emitted": false
+  },
+  "services": {
+    "km3-rt-controller.service": {
+      "properties": {
+        "MainPID": "1207",
+        "Id": "km3-rt-controller.service",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "FragmentPath": "/etc/systemd/system/km3-rt-controller.service",
+        "DropInPaths": "/etc/systemd/system/km3-rt-controller.service.d/20-data-output.conf",
+        "UnitFileState": "enabled"
+      },
+      "public_files": {
+        "/etc/systemd/system/km3-rt-controller.service": {
+          "kind": "file",
+          "dev": 20,
+          "ino": 37073,
+          "nlink": 1,
+          "uid": 0,
+          "gid": 0,
+          "mode": 420,
+          "size": 1568,
+          "mtime_ns": 1793952651394089274,
+          "ctime_ns": 1793952651394089274,
+          "xattrs": {},
+          "sha256": "9985399c72568fc56598d25be4e385699035fc9763cb5cc1659d2f9e8f0b53d1"
+        },
+        "/etc/systemd/system/km3-rt-controller.service.d/20-data-output.conf": {
+          "kind": "file",
+          "dev": 20,
+          "ino": 103858,
+          "nlink": 1,
+          "uid": 0,
+          "gid": 0,
+          "mode": 420,
+          "size": 123,
+          "mtime_ns": 1794099359847007945,
+          "ctime_ns": 1794099359848007953,
+          "xattrs": {},
+          "sha256": "9ba6be4297a028b17f83f55d3baff4910e468480fc761529cd8294e738fc0e2c"
+        }
+      },
+      "process": {
+        "pid": 1207,
+        "exe": "/opt/km3/releases/m5-framework-20261106/km3-rt-controller",
+        "elf_sha256": "27461df8b4c35e4a6ee75bea400fc8e14585f5e6c0e02b87f13e2ab6af9a045a",
+        "starttime_ticks": 565
+      }
+    },
+    "km3-core.service": {
+      "properties": {
+        "MainPID": "5803",
+        "Id": "km3-core.service",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "FragmentPath": "/etc/systemd/system/km3-core.service",
+        "DropInPaths": "/etc/systemd/system/km3-core.service.d/20-data-output.conf",
+        "UnitFileState": "enabled"
+      },
+      "public_files": {
+        "/etc/systemd/system/km3-core.service": {
+          "kind": "file",
+          "dev": 20,
+          "ino": 37072,
+          "nlink": 1,
+          "uid": 0,
+          "gid": 0,
+          "mode": 420,
+          "size": 848,
+          "mtime_ns": 1793952651394089274,
+          "ctime_ns": 1793952651394089274,
+          "xattrs": {},
+          "sha256": "c36bb024c823b1e56bea132b000b0c9a267373909468635f34e0a5cb2ef765e9"
+        },
+        "/etc/systemd/system/km3-core.service.d/20-data-output.conf": {
+          "kind": "file",
+          "dev": 20,
+          "ino": 103860,
+          "nlink": 1,
+          "uid": 0,
+          "gid": 0,
+          "mode": 420,
+          "size": 114,
+          "mtime_ns": 1794099359849007961,
+          "ctime_ns": 1794099359850007969,
+          "xattrs": {},
+          "sha256": "980b4a126e69974033492987167ad5322b0bdee738b9e1dc0c0b72535f63a9cd"
+        }
+      },
+      "process": {
+        "pid": 5803,
+        "exe": "/opt/km3/releases/m5-framework-20261106/km3-core",
+        "elf_sha256": "b0d446ba0be5564877ef1e3bffa1f712cdc0745b6b84ba452af733569120d3c5",
+        "starttime_ticks": 3248192
+      }
+    },
+    "km3-video.service": {
+      "properties": {
+        "MainPID": "2221",
+        "Id": "km3-video.service",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "FragmentPath": "/etc/systemd/system/km3-video.service",
+        "DropInPaths": "/etc/systemd/system/km3-video.service.d/20-data-output.conf",
+        "UnitFileState": "enabled"
+      },
+      "public_files": {
+        "/etc/systemd/system/km3-video.service": {
+          "kind": "file",
+          "dev": 20,
+          "ino": 37074,
+          "nlink": 1,
+          "uid": 0,
+          "gid": 0,
+          "mode": 420,
+          "size": 446,
+          "mtime_ns": 1793952651394089274,
+          "ctime_ns": 1793952651394089274,
+          "xattrs": {},
+          "sha256": "b2cf3dc2f0b30d6a37d25d41dffd502e7c9a9df6ef6eaf8f51ec68fe3f7a68cf"
+        },
+        "/etc/systemd/system/km3-video.service.d/20-data-output.conf": {
+          "kind": "file",
+          "dev": 20,
+          "ino": 103862,
+          "nlink": 1,
+          "uid": 0,
+          "gid": 0,
+          "mode": 420,
+          "size": 115,
+          "mtime_ns": 1794099359850007969,
+          "ctime_ns": 1794099359852007985,
+          "xattrs": {},
+          "sha256": "b515d20490b527fe548f1b3e13d246da7ad0dbc9501c5266f3de52f10ddf4318"
+        }
+      },
+      "process": {
+        "pid": 2221,
+        "exe": "/opt/km3/releases/m5-framework-20261106/km3-video",
+        "elf_sha256": "b16c14d0f97c9c498ef3ee989a867137792c890bfeabdc5dfbb4f4a310a9833f",
+        "starttime_ticks": 1087
+      }
+    },
+    "km3-can.service": {
+      "properties": {
+        "MainPID": "0",
+        "Id": "km3-can.service",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "FragmentPath": "/etc/systemd/system/km3-can.service",
+        "DropInPaths": "/etc/systemd/system/km3-can.service.d/20-data-output.conf",
+        "UnitFileState": "enabled"
+      },
+      "public_files": {
+        "/etc/systemd/system/km3-can.service": {
+          "kind": "file",
+          "dev": 20,
+          "ino": 37071,
+          "nlink": 1,
+          "uid": 0,
+          "gid": 0,
+          "mode": 420,
+          "size": 396,
+          "mtime_ns": 1793952651394089274,
+          "ctime_ns": 1793952651394089274,
+          "xattrs": {},
+          "sha256": "6ead1debe9fd050f8258712a5ffa5be4bbdd11f8adba16c01d68cc46157fb0dc"
+        },
+        "/etc/systemd/system/km3-can.service.d/20-data-output.conf": {
+          "kind": "file",
+          "dev": 20,
+          "ino": 103856,
+          "nlink": 1,
+          "uid": 0,
+          "gid": 0,
+          "mode": 420,
+          "size": 113,
+          "mtime_ns": 1794099359844007920,
+          "ctime_ns": 1794099359847007945,
+          "xattrs": {},
+          "sha256": "e9d7ba400f749061a05ba460f35b521760ffee7e08cb67e6a97a80f2e553e744"
+        }
+      }
+    }
+  },
+  "release": {
+    "root": "/opt/km3/releases/m5-framework-20261106",
+    "payload_files": 35,
+    "tree_entries": 44,
+    "manifest_sha256": "ed40808a55289c283add72ce89ef8f7523bec8cb15fe2c94dc741e33981bd5d0",
+    "all_manifest_payloads_hash_verified": true,
+    "private_path_encounters": 0
+  },
+  "can_tx_packets": {
+    "can0": 0,
+    "can1": 0
+  },
+  "final_stability": {
+    "path_metadata_rechecked": 55,
+    "public_or_allowlisted_hashes_rechecked": 46,
+    "file_mtime_ctime_identity_and_content_stable": true,
+    "service_pid_starttime_elf_stable": true,
+    "os_boot_stable": true,
+    "can_tx_stable_zero": true,
+    "limitation": "Coherent bounded read interval, not an atomic filesystem snapshot or proof of later stability."
+  },
+  "private_material_content_read": false,
+  "remote_mutation_calls": 0,
+  "remote_rt_elf_runs": 0,
+  "limitations": [
+    "Metadata capture is not atomic or proof of later stability",
+    "No online phase1/2/3 acceptance",
+    "No original config bytes downloaded; backup must be made on board only after approved write gate",
+    "No actual ldd/config validator/stop/start/upload executed"
+  ]
+}

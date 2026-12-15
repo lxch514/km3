@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=8",
+    "root@47.102.210.95",
+    "python3 -c 'from pathlib import Path; p=Path('\"'\"'/root/rtmp/well-known/api.km3.robot.klnzz.com/.well-known/acme-challenge/km3-m5-867a570493a36172'\"'\"'); assert not p.exists(); p.write_text('\"'\"'f1e123b1ec7a0d893f50cf44f26af9460887fc9be3f5bfa0d05e4e660c6a3aa5'\"'\"'); p.chmod(0o644); print('\"'\"'HTTP01 own probe created'\"'\"')'"
+  ],
+  "started": "2026-11-06T07:52:38.401637+00:00",
+  "rc": 0,
+  "finished": "2026-11-06T07:52:39.015793+00:00"
+}

@@ -1,0 +1,51 @@
+{
+  "builds": [
+    {
+      "command": "cmake --build build-host --target test_config test_core_security test_core_admission test_ipc_core_shutdown km3-core-fixture km3-rt-controller -j4",
+      "rc": 0,
+      "log": "p1-device-build-initial.log"
+    },
+    {
+      "command": "cmake --build build-host --target test_config test_core_security test_core_admission test_ipc_core_shutdown km3-core-fixture km3-rt-controller -j4",
+      "rc": 0,
+      "log": "p1-device-build-second.log"
+    },
+    {
+      "command": "cmake --build build-host --target test_config test_core_admission -j4",
+      "rc": 0,
+      "log": "p1-device-build-fixture-fix.log"
+    }
+  ],
+  "final_targeted_tests": [
+    {
+      "command": [
+        "build-host/test_config"
+      ],
+      "rc": 0,
+      "elapsed_s": 0.033
+    },
+    {
+      "command": [
+        "build-host/test_core_security"
+      ],
+      "rc": 0,
+      "elapsed_s": 1.15
+    },
+    {
+      "command": [
+        "build-host/test_core_admission"
+      ],
+      "rc": 0,
+      "elapsed_s": 15.49
+    },
+    {
+      "command": [
+        "build-host/test_ipc_core_shutdown"
+      ],
+      "rc": 0,
+      "elapsed_s": 0.172
+    }
+  ],
+  "not_run": "100k benchmark not repeated; remote/hardware/deployment and final three-process/F4 interop are parent scope. Full final device host/ASan/TSan32 and four ARM64-target build completed with rc0; see final-matrix-commands-rc.json.",
+  "initial_failures": "test_config null runtime object erase and test_core_admission heartbeat missing valid metadata were fixture defects; raw failed logs retained; default notice initial invalid fixture ID also retained"
+}

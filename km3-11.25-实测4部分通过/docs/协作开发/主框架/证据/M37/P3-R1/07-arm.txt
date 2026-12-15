@@ -1,0 +1,900 @@
+
+DATE: 2026-11-17T11:48:15+08:00
+COMMAND: cmake -S device -B build-arm64 -DCMAKE_TOOLCHAIN_FILE=/home/zakiu/km3-worktrees/ts5009-lift/device/cmake/aarch64-linux-gnu.cmake -DCMAKE_BUILD_TYPE=Release -DKM3_SANITIZER=none
+-- km3 target pkg-config dirs: /usr/lib/aarch64-linux-gnu/pkgconfig:/usr/aarch64-linux-gnu/lib/pkgconfig:/usr/share/pkgconfig
+-- km3 host protoc: /usr/bin/protoc (3.12.4); target protobuf: 3.12.4
+-- km3 device configuration:
+--   build type    : Release
+--   protobuf      : TRUE
+--   zeromq        : TRUE
+--   spdlog        : 0
+--   sqlite3       : FALSE
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/zakiu/km3-worktrees/ts5009-lift/build-arm64
+RC: 0
+
+DATE: 2026-11-17T11:48:15+08:00
+COMMAND: cmake --build build-arm64 -j8
+Consolidate compiler generated dependencies of target km3_common
+Consolidate compiler generated dependencies of target km3_drv_zs_di0_r_10a_10_r_485
+Consolidate compiler generated dependencies of target km3_drv_mock_thruster
+Consolidate compiler generated dependencies of target km3_drv_mock_c6_probe
+Consolidate compiler generated dependencies of target km3_drv_ts5009_36b
+Consolidate compiler generated dependencies of target km3_drv_mock_climber
+Consolidate compiler generated dependencies of target pmp4010_velocity
+Consolidate compiler generated dependencies of target km3_proto
+[  1%] Built target km3_drv_mock_thruster
+[  1%] Built target km3_drv_mock_c6_probe
+[  3%] Built target km3_drv_zs_di0_r_10a_10_r_485
+[  2%] Built target km3_common
+[  3%] Building CXX object drivers/ts5009_36b/CMakeFiles/km3_drv_ts5009_36b.dir/driver/ts5009_36b_controller.cpp.o
+[  4%] Built target km3_drv_mock_climber
+[  5%] Built target pmp4010_velocity
+[  6%] Built target km3_proto
+Consolidate compiler generated dependencies of target test_driver_api
+Consolidate compiler generated dependencies of target km3_lift_protocol
+Consolidate compiler generated dependencies of target km3_ts5009_bench
+[  7%] Built target km3_lift_protocol
+[  8%] Built target test_driver_api
+Consolidate compiler generated dependencies of target test_error_code
+Consolidate compiler generated dependencies of target km3_l7p_offline_test_support
+Consolidate compiler generated dependencies of target km3_core
+Consolidate compiler generated dependencies of target km3_security
+[  9%] Built target test_error_code
+[ 11%] Built target km3_l7p_offline_test_support
+[ 11%] Building CXX object tools/ts5009_bench/CMakeFiles/km3_ts5009_bench.dir/ts5009_bench.cpp.o
+Consolidate compiler generated dependencies of target test_pmp4010_verified
+[ 13%] Built target km3_core
+Consolidate compiler generated dependencies of target km3_pmp4010_mock
+[ 14%] Building CXX object tools/ts5009_bench/CMakeFiles/km3_ts5009_bench.dir/__/__/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp.o
+Consolidate compiler generated dependencies of target test_pmp4010_velocity
+[ 15%] Built target km3_security
+[ 16%] Built target test_pmp4010_verified
+[ 19%] Built target km3_pmp4010_mock
+[ 20%] Built target test_pmp4010_velocity
+Consolidate compiler generated dependencies of target km3_ipc_proto
+Consolidate compiler generated dependencies of target km3_middleware
+Consolidate compiler generated dependencies of target km3_link
+Consolidate compiler generated dependencies of target km3_log_retention
+[ 21%] Built target km3_ipc_proto
+Consolidate compiler generated dependencies of target km3_lift_ipc
+[ 21%] Built target km3_middleware
+[ 22%] Built target km3_log_retention
+[ 23%] Built target km3_link
+[ 24%] Built target km3_lift_ipc
+Consolidate compiler generated dependencies of target test_stop_correlations
+Consolidate compiler generated dependencies of target test_clock
+Consolidate compiler generated dependencies of target test_spsc_ring
+Consolidate compiler generated dependencies of target test_pmp4010
+Consolidate compiler generated dependencies of target test_security
+[ 24%] Built target test_clock
+[ 25%] Built target test_spsc_ring
+[ 25%] Built target test_stop_correlations
+[ 26%] Built target test_pmp4010
+[ 26%] Built target test_security
+Consolidate compiler generated dependencies of target km3_lys
+Consolidate compiler generated dependencies of target test_pmp4010_linear
+Consolidate compiler generated dependencies of target test_port_modbus
+Consolidate compiler generated dependencies of target test_l7p
+[ 27%] Built target km3_lys
+[ 28%] Built target test_pmp4010_linear
+[ 29%] Built target test_l7p
+[ 29%] Built target test_port_modbus
+Consolidate compiler generated dependencies of target km3_hal
+Consolidate compiler generated dependencies of target km3_ipc
+Consolidate compiler generated dependencies of target km3_lift_helper_backend
+Consolidate compiler generated dependencies of target test_process_log
+[ 31%] Built target km3_hal
+Consolidate compiler generated dependencies of target km3_safety_journal
+[ 32%] Built target km3_lift_helper_backend
+[ 33%] Built target km3_ipc
+Consolidate compiler generated dependencies of target test_lys_shared_device
+[ 33%] Built target test_process_log
+[ 34%] Built target km3_safety_journal
+Consolidate compiler generated dependencies of target test_lys_can_device
+Consolidate compiler generated dependencies of target test_proto_contract
+[ 35%] Built target test_lys_can_device
+[ 35%] Built target test_lys_shared_device
+Consolidate compiler generated dependencies of target test_frame
+Consolidate compiler generated dependencies of target test_hal
+Consolidate compiler generated dependencies of target test_zs_di0_r_10a_10_r_485
+[ 36%] Built target test_proto_contract
+[ 37%] Built target test_frame
+[ 37%] Built target test_hal
+Consolidate compiler generated dependencies of target test_socketcan
+[ 39%] Built target test_zs_di0_r_10a_10_r_485
+[ 40%] Built target test_socketcan
+Consolidate compiler generated dependencies of target km3_canopen
+Consolidate compiler generated dependencies of target km3-lift-runtime-helper
+Consolidate compiler generated dependencies of target km3-lift-test-helper
+[ 41%] Built target km3_canopen
+Consolidate compiler generated dependencies of target km3_drv_p65max_s
+Consolidate compiler generated dependencies of target km3_drv_hydraulic_reference
+[ 42%] Built target km3-lift-runtime-helper
+Consolidate compiler generated dependencies of target km3_drv_jc102_rs485
+[ 43%] Built target km3-lift-test-helper
+[ 43%] Built target km3_drv_hydraulic_reference
+[ 44%] Built target km3_drv_p65max_s
+Consolidate compiler generated dependencies of target km3_drv_ks114_v100
+[ 45%] Built target km3_drv_jc102_rs485
+Consolidate compiler generated dependencies of target km3_drv_l7p
+Consolidate compiler generated dependencies of target km3_drv_nvvv_rs485
+Consolidate compiler generated dependencies of target km3_drv_sht30_rs485
+[ 46%] Built target km3_drv_ks114_v100
+[ 46%] Built target km3_drv_l7p
+Consolidate compiler generated dependencies of target km3_drv_wtgahrs02a_reference
+[ 46%] Built target km3_drv_sht30_rs485
+[ 47%] Built target km3_drv_nvvv_rs485
+Consolidate compiler generated dependencies of target km3_lift_bus
+Consolidate compiler generated dependencies of target km3_rt_control
+[ 47%] Built target km3_drv_wtgahrs02a_reference
+Consolidate compiler generated dependencies of target test_core_safety_journal
+Consolidate compiler generated dependencies of target test_rs485
+[ 48%] Built target test_core_safety_journal
+[ 48%] Built target km3_lift_bus
+[ 49%] Built target km3_rt_control
+[ 50%] Built target test_rs485
+Consolidate compiler generated dependencies of target test_pdo
+Consolidate compiler generated dependencies of target test_sync
+Consolidate compiler generated dependencies of target test_p65max_s
+Consolidate compiler generated dependencies of target test_hydraulic_reference
+[ 51%] Built target test_sync
+[ 51%] Built target test_pdo
+Consolidate compiler generated dependencies of target test_jc102_rs485
+Consolidate compiler generated dependencies of target test_ks114_v100
+[ 52%] Built target test_p65max_s
+[ 53%] Built target test_hydraulic_reference
+[ 54%] Built target test_jc102_rs485
+Consolidate compiler generated dependencies of target test_nvvv_rs485
+[ 55%] Built target test_ks114_v100
+Consolidate compiler generated dependencies of target test_wtgahrs02a_reference
+Consolidate compiler generated dependencies of target test_sht30_rs485
+Consolidate compiler generated dependencies of target km3_config
+[ 56%] Built target test_nvvv_rs485
+Consolidate compiler generated dependencies of target km3_lift_bench_runtime
+[ 56%] Built target km3_config
+[ 57%] Built target test_wtgahrs02a_reference
+[ 57%] Built target test_sht30_rs485
+[ 57%] Built target km3_lift_bench_runtime
+Consolidate compiler generated dependencies of target test_rt_pipeline_bridge
+Consolidate compiler generated dependencies of target km3_drv_pmp4010
+Consolidate compiler generated dependencies of target test_rt_control
+Consolidate compiler generated dependencies of target test_config
+[ 57%] Built target test_rt_pipeline_bridge
+[ 59%] Built target km3_drv_pmp4010
+[ 59%] Built target test_rt_control
+Consolidate compiler generated dependencies of target km3_command_security
+[ 60%] Built target test_config
+Consolidate compiler generated dependencies of target km3_lift_test_plant
+Consolidate compiler generated dependencies of target km3_lift_runtime_config
+[ 61%] Built target km3_command_security
+[ 61%] Built target km3_lift_test_plant
+Consolidate compiler generated dependencies of target km3_lift_bench
+[ 62%] Built target km3_lift_runtime_config
+Consolidate compiler generated dependencies of target km3-lift-pipeline-test-helper
+Consolidate compiler generated dependencies of target km3_video_catalog
+[ 64%] Built target km3_lift_bench
+[ 65%] Built target km3-lift-pipeline-test-helper
+Consolidate compiler generated dependencies of target km3-lift-p3g-test-helper
+[ 66%] Built target km3_video_catalog
+Consolidate compiler generated dependencies of target km3_device_core_runtime
+Consolidate compiler generated dependencies of target test_lift_runtime_config
+[ 67%] Built target km3-lift-p3g-test-helper
+[ 68%] Built target test_lift_runtime_config
+Consolidate compiler generated dependencies of target km3-lift-can-helper
+Consolidate compiler generated dependencies of target test_lift_bench
+Consolidate compiler generated dependencies of target test_lift_discovery
+[ 68%] Built target km3-lift-can-helper
+[ 69%] Built target km3_device_core_runtime
+Consolidate compiler generated dependencies of target test_lift_helper_ipc
+[ 69%] Built target test_lift_discovery
+[ 70%] Built target test_lift_bench
+Consolidate compiler generated dependencies of target test_lift_multi_transport
+[ 71%] Built target test_lift_helper_ipc
+Consolidate compiler generated dependencies of target test_lift_multi_runtime
+Consolidate compiler generated dependencies of target test_lift_multi_p65
+Consolidate compiler generated dependencies of target km3_lift_runtime
+Consolidate compiler generated dependencies of target km3-core
+[ 72%] Built target test_lift_multi_transport
+[ 72%] Built target test_lift_multi_runtime
+[ 73%] Built target test_lift_multi_p65
+[ 74%] Built target km3-core
+[ 75%] Built target km3_lift_runtime
+Consolidate compiler generated dependencies of target km3-video
+Consolidate compiler generated dependencies of target test_ipc_core_shutdown
+Consolidate compiler generated dependencies of target km3-core-fixture
+Consolidate compiler generated dependencies of target test_core_security
+Consolidate compiler generated dependencies of target test_lift_factory
+[ 75%] Built target test_ipc_core_shutdown
+[ 76%] Built target km3-video
+[ 77%] Built target km3-core-fixture
+[ 78%] Built target test_core_security
+[ 79%] Built target test_lift_factory
+Consolidate compiler generated dependencies of target test_lift_ipc
+[ 79%] Built target test_lift_ipc
+[ 80%] Linking CXX static library libkm3_drv_ts5009_36b.a
+[ 81%] Built target km3_drv_ts5009_36b
+Consolidate compiler generated dependencies of target test_ts5009_36b
+Consolidate compiler generated dependencies of target test_ts5009_36b_golden
+Consolidate compiler generated dependencies of target km3_driver_host
+Consolidate compiler generated dependencies of target test_ts5009_36b_controller
+[ 81%] Linking CXX executable test_ts5009_36b
+[ 81%] Building CXX object CMakeFiles/km3_driver_host.dir/generated/driver_registry.cpp.o
+[ 82%] Linking CXX executable test_ts5009_36b_golden
+[ 83%] Building CXX object drivers/ts5009_36b/tests/CMakeFiles/test_ts5009_36b_controller.dir/test_ts5009_36b_controller.cpp.o
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In function ‘{anonymous}::Parsed {anonymous}::Parse(const char*, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:113:29: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  113 |     parsed.bitrate = Integer(top, "bitrate", 1000000, 100000, 1000000);
+      |                      ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:196:35: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  196 |         node.jog_max_raw = Integer(row, "jog_max_raw", 18000, 1, KM3_TS5009_JOG_MAX_RAW);
+      |                            ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:198:20: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  198 |             Integer(row, "cumulative_max_raw", 4608000, 1, KM3_TS5009_TOTAL_MAX_RAW);
+      |             ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:199:37: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  199 |         node.jog_speed_dps = Integer(row, "jog_speed_dps", 3600, 1, KM3_TS5009_A4_MAX_DPS);
+      |                              ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘virtual km3::Status {anonymous}::MockPeer::Send(const km3::CanFrame&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:290:79: warning: conversion from ‘long unsigned int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  290 |                 for (unsigned i = 0; i < 7; ++i) response.data[1 + i] = value >> (i * 8);
+      |                                                                         ~~~~~~^~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:294:79: warning: conversion from ‘unsigned int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  294 |                 for (unsigned i = 0; i < 4; ++i) response.data[4 + i] = value >> (i * 8);
+      |                                                                         ~~~~~~^~~~~~~~~~
+[ 83%] Built target test_ts5009_36b_golden
+[ 83%] Built target test_ts5009_36b
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘int {anonymous}::Session::Refresh(unsigned int, bool, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:525:44: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  525 |         auto result = controller_->Refresh(node, full ? RefreshKind::Full : RefreshKind::Safety);
+      |                                            ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘int {anonymous}::Session::Action(unsigned int, unsigned int, int64_t, unsigned int, unsigned int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:689:47: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  689 |             result = controller_->RequestStop(node);
+      |                                               ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:693:39: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  693 |             result = controller_->Run(node);
+      |                                       ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:697:44: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  697 |             result = controller_->SetBrake(node, action == KM3_TS5009_BRAKE_APPLY
+      |                                            ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:706:58: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  706 |                 const auto state = controller_->Snapshot(node);
+      |                                                          ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:719:57: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  719 |             const auto snapshot = controller_->Snapshot(node);
+      |                                                         ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:726:45: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  726 |             result = controller_->SubmitJog(node, delta, speed);
+      |                                             ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘void {anonymous}::Session::Capture(unsigned int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:874:45: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  874 |         auto result = controller_->Snapshot(id);
+      |                                             ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp: In member function ‘virtual km3::Status {anonymous}::MockCan::Send(const km3::CanFrame&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:75:31: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+   75 |             reply.data[1] = m.temperature;
+      |                             ~~^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:88:31: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+   88 |             reply.data[1] = m.temperature;
+      |                             ~~^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:110:65: warning: conversion from ‘std::size_t’ {aka ‘long unsigned int’} to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  110 |             for (std::size_t i = 2; i < 8; ++i) reply.data[i] = i;
+      |                                                                 ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp: In function ‘void controller_profiles_are_per_node_and_never_union_known_states_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:767:62: warning: conversion from ‘int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  767 |         for (std::uint8_t raw : {0x00, 0x10, 0x20, 0x30, 0x40}) {
+      |                                                              ^
+[ 84%] Linking CXX static library libkm3_driver_host.a
+[ 84%] Built target km3_driver_host
+Consolidate compiler generated dependencies of target test_core_admission
+Consolidate compiler generated dependencies of target test_driver_host
+Consolidate compiler generated dependencies of target km3_rt_pipeline
+Consolidate compiler generated dependencies of target test_m13_offline_registration
+Consolidate compiler generated dependencies of target test_lift_runtime
+Consolidate compiler generated dependencies of target test_lift_adapter
+[ 84%] Linking CXX executable test_m13_offline_registration
+[ 85%] Built target km3_rt_pipeline
+[ 85%] Linking CXX executable test_driver_host
+[ 86%] Linking CXX executable test_core_admission
+[ 86%] Linking CXX executable test_lift_runtime
+[ 86%] Linking CXX executable test_lift_adapter
+Consolidate compiler generated dependencies of target km3-rt-controller
+[ 86%] Linking CXX executable km3-rt-controller
+[ 87%] Built target test_lift_adapter
+[ 88%] Built target test_m13_offline_registration
+[ 88%] Built target test_driver_host
+Consolidate compiler generated dependencies of target km3-clear-estop-latch
+[ 88%] Linking CXX executable km3-clear-estop-latch
+Consolidate compiler generated dependencies of target test_rt_pipeline
+Consolidate compiler generated dependencies of target test_estop_latch
+[ 90%] Linking CXX executable test_rt_pipeline
+[ 90%] Linking CXX executable test_estop_latch
+[ 90%] Built target test_lift_runtime
+Consolidate compiler generated dependencies of target test_rt_pipeline_lift
+[ 91%] Linking CXX executable test_rt_pipeline_lift
+[ 91%] Built target km3-clear-estop-latch
+[ 91%] Built target test_estop_latch
+Consolidate compiler generated dependencies of target km3_lift_p3g_fixture
+[ 92%] Built target km3_lift_p3g_fixture
+Consolidate compiler generated dependencies of target test_rt_pipeline_discipline
+[ 93%] Built target km3-rt-controller
+[ 93%] Linking CXX executable test_rt_pipeline_discipline
+Consolidate compiler generated dependencies of target test_lift_p3g_host
+Consolidate compiler generated dependencies of target test_lift_p3g_core
+[ 94%] Linking CXX executable test_lift_p3g_host
+[ 94%] Linking CXX executable test_lift_p3g_core
+[ 94%] Built target test_rt_pipeline
+Consolidate compiler generated dependencies of target test_lift_p3g_sdk
+[ 94%] Linking CXX executable test_lift_p3g_sdk
+[ 94%] Built target test_rt_pipeline_lift
+Consolidate compiler generated dependencies of target test_lift_p3g_sdo
+[ 94%] Built target test_core_admission
+[ 95%] Linking CXX executable test_lift_p3g_sdo
+Consolidate compiler generated dependencies of target test_lift_p3g_p65
+[ 95%] Linking CXX executable test_lift_p3g_p65
+[ 96%] Built target test_rt_pipeline_discipline
+Consolidate compiler generated dependencies of target test_rt_controller_startup
+[ 96%] Linking CXX executable test_rt_controller_startup
+[ 97%] Built target test_lift_p3g_host
+[ 97%] Built target test_lift_p3g_core
+[ 98%] Built target test_lift_p3g_sdk
+[ 99%] Built target test_rt_controller_startup
+[ 99%] Built target test_lift_p3g_sdo
+[ 99%] Built target test_lift_p3g_p65
+[ 99%] Linking CXX executable test_ts5009_36b_controller
+[ 99%] Built target test_ts5009_36b_controller
+[ 99%] Linking CXX shared library libkm3_ts5009_bench.so
+[100%] Built target km3_ts5009_bench
+RC: 0
+
+DATE: 2026-11-17T11:48:20+08:00
+COMMAND: readelf -h build-arm64/tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0
+ELF 头：
+  Magic：   7f 45 4c 46 02 01 01 03 00 00 00 00 00 00 00 00 
+  类别:                              ELF64
+  数据:                              2 补码，小端序 (little endian)
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - GNU
+  ABI 版本:                          0
+  类型:                              DYN (共享目标文件)
+  系统架构:                          AArch64
+  版本:                              0x1
+  入口点地址：               0x0
+  程序头起点：          64 (bytes into file)
+  Start of section headers:          376712 (bytes into file)
+  标志：             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         8
+  Size of section headers:           64 (bytes)
+  Number of section headers:         30
+  Section header string table index: 29
+RC: 0
+
+DATE: 2026-11-17T11:48:20+08:00
+COMMAND: readelf -d build-arm64/tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0
+
+Dynamic section at offset 0x48c20 contains 31 entries:
+  标记        类型                         名称/值
+ 0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libm.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             共享库：[libc.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[ld-linux-aarch64.so.1]
+ 0x000000000000000e (SONAME)             Library soname: [libkm3_ts5009_bench.so.1]
+ 0x000000000000000c (INIT)               0x11298
+ 0x000000000000000d (FINI)               0x3dc80
+ 0x0000000000000019 (INIT_ARRAY)         0x587a8
+ 0x000000000000001b (INIT_ARRAYSZ)       24 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x587c0
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x228
+ 0x0000000000000005 (STRTAB)             0x3940
+ 0x0000000000000006 (SYMTAB)             0xca0
+ 0x000000000000000a (STRSZ)              42565 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x58fe8
+ 0x0000000000000002 (PLTRELSZ)           7272 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0xf630
+ 0x000000006ffffef6 (TLSDESC_PLT)        0x125a0
+ 0x000000006ffffef7 (TLSDESC_GOT)        0x58fe0
+ 0x0000000000000007 (RELA)               0xe490
+ 0x0000000000000008 (RELASZ)             4512 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffe (VERNEED)            0xe340
+ 0x000000006fffffff (VERNEEDNUM)         5
+ 0x000000006ffffff0 (VERSYM)             0xdf86
+ 0x000000006ffffff9 (RELACOUNT)          38
+ 0x0000000000000000 (NULL)               0x0
+RC: 0
+
+DATE: 2026-11-17T11:48:20+08:00
+COMMAND: readelf --dyn-syms -W build-arm64/tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0
+
+Symbol table '.dynsym' contains 476 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000011298     0 SECTION LOCAL  DEFAULT    9 .init
+     2: 0000000000059988     0 SECTION LOCAL  DEFAULT   24 .data
+     3: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND socket@GLIBC_2.17 (2)
+     4: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND memcpy@GLIBC_2.17 (2)
+     5: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND send@GLIBC_2.17 (2)
+     6: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_@GLIBCXX_3.4 (3)
+     7: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSdD2Ev@GLIBCXX_3.4 (3)
+     8: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND _ZTVSt9basic_iosIcSt11char_traitsIcEE@GLIBCXX_3.4 (3)
+     9: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt13basic_filebufIcSt11char_traitsIcEE5closeEv@GLIBCXX_3.4 (3)
+    10: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNKSt12__basic_fileIcE7is_openEv@GLIBCXX_3.4 (3)
+    11: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNKSt10filesystem7__cxx114path16lexically_normalEv@GLIBCXX_3.4.26 (4)
+    12: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt10filesystem7__cxx114pathdVERKS1_@GLIBCXX_3.4.26 (4)
+    13: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEED1Ev@GLIBCXX_3.4.21 (5)
+    14: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNKSt10filesystem7__cxx114path5_List13_Impl_deleterclEPNS2_5_ImplE@GLIBCXX_3.4.26 (4)
+    15: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt10filesystem7__cxx114path5_ListC1Ev@GLIBCXX_3.4.26 (4)
+    16: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEPKc@GLIBCXX_3.4.21 (5)
+    17: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt8ios_baseC2Ev@GLIBCXX_3.4 (3)
+    18: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND llround@GLIBC_2.17 (6)
+    19: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_mutex_lock@GLIBC_2.17 (2)
+    20: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6resizeEmc@GLIBCXX_3.4.21 (5)
+    21: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strlen@GLIBC_2.17 (2)
+    22: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm@GLIBCXX_3.4.21 (5)
+    23: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt8ios_baseD2Ev@GLIBCXX_3.4 (3)
+    24: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __stack_chk_fail@GLIBC_2.17 (2)
+    25: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND _ZTTNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEEE@GLIBCXX_3.4.21 (5)
+    26: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt17__throw_bad_allocv@GLIBCXX_3.4 (3)
+    27: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt25__throw_bad_function_callv@GLIBCXX_3.4.14 (7)
+    28: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt13runtime_errorC1EPKc@GLIBCXX_3.4.21 (5)
+    29: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __cxa_begin_catch@CXXABI_1.3 (8)
+    30: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND __stack_chk_guard@GLIBC_2.17 (9)
+    31: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt13runtime_errorC1ERKS_@GLIBCXX_3.4.21 (5)
+    32: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __cxa_allocate_exception@CXXABI_1.3 (8)
+    33: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND memcmp@GLIBC_2.17 (2)
+    34: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt20__throw_length_errorPKc@GLIBCXX_3.4 (3)
+    35: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_@GLIBCXX_3.4.21 (5)
+    36: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND memset@GLIBC_2.17 (2)
+    37: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_mutex_unlock@GLIBC_2.17 (2)
+    38: 0000000000000000     0 FUNC    WEAK   DEFAULT  UND __cxa_finalize@GLIBC_2.17 (2)
+    39: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __snprintf_chk@GLIBC_2.17 (2)
+    40: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt28_Rb_tree_rebalance_for_erasePSt18_Rb_tree_node_baseRS_@GLIBCXX_3.4 (3)
+    41: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND setsockopt@GLIBC_2.17 (2)
+    42: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED1Ev@GLIBCXX_3.4.21 (5)
+    43: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND _ZTVSt15basic_streambufIcSt11char_traitsIcEE@GLIBCXX_3.4 (3)
+    44: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt10filesystem18create_directoriesERKNS_7__cxx114pathE@GLIBCXX_3.4.26 (4)
+    45: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt20__throw_system_errori@GLIBCXX_3.4.11 (10)
+    46: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9 (11)
+    47: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSo5flushEv@GLIBCXX_3.4 (3)
+    48: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base@GLIBCXX_3.4 (3)
+    49: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND _ZTVN10__cxxabiv117__class_type_infoE@CXXABI_1.3 (8)
+    50: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEEC1Ev@GLIBCXX_3.4.26 (4)
+    51: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt19__throw_logic_errorPKc@GLIBCXX_3.4 (3)
+    52: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __cxa_free_exception@CXXABI_1.3 (8)
+    53: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND _ZTTSt14basic_ofstreamIcSt11char_traitsIcEE@GLIBCXX_3.4 (3)
+    54: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEED1Ev@GLIBCXX_3.4.21 (5)
+    55: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt28__throw_bad_array_new_lengthv@GLIBCXX_3.4.29 (12)
+    56: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt10filesystem7__cxx114path14_M_split_cmptsEv@GLIBCXX_3.4.26 (4)
+    57: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9push_backEc@GLIBCXX_3.4.21 (5)
+    58: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt13basic_filebufIcSt11char_traitsIcEE4openEPKcSt13_Ios_Openmode@GLIBCXX_3.4 (3)
+    59: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND clock_gettime@GLIBC_2.17 (2)
+    60: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND recv@GLIBC_2.17 (2)
+    61: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND _ZTVNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEE@GLIBCXX_3.4.21 (5)
+    62: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _Znwm@GLIBCXX_3.4 (3)
+    63: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZdlPvm@CXXABI_1.3.9 (13)
+    64: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt13runtime_errorD1Ev@GLIBCXX_3.4 (3)
+    65: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND _ZTVNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEEE@GLIBCXX_3.4.21 (5)
+    66: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND gmtime_r@GLIBC_2.17 (2)
+    67: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt13basic_filebufIcSt11char_traitsIcEEC1Ev@GLIBCXX_3.4 (3)
+    68: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base@GLIBCXX_3.4 (3)
+    69: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND _ZTTNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEE@GLIBCXX_3.4.21 (5)
+    70: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __cxa_atexit@GLIBC_2.17 (2)
+    71: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@GLIBCXX_3.4.9 (11)
+    72: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNKSt5ctypeIcE13_M_widen_initEv@GLIBCXX_3.4.11 (10)
+    73: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base@GLIBCXX_3.4 (3)
+    74: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructEmc@GLIBCXX_3.4.21 (5)
+    75: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@GLIBCXX_3.4.21 (5)
+    76: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND memmove@GLIBC_2.17 (2)
+    77: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt16__throw_bad_castv@GLIBCXX_3.4 (3)
+    78: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND __libc_single_threaded@GLIBC_2.32 (14)
+    79: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND _ZTVN10__cxxabiv120__si_class_type_infoE@CXXABI_1.3 (8)
+    80: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __errno_location@GLIBC_2.17 (2)
+    81: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEcm@GLIBCXX_3.4.21 (5)
+    82: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt6chrono3_V212steady_clock3nowEv@GLIBCXX_3.4.19 (15)
+    83: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt9basic_iosIcSt11char_traitsIcEE4initEPSt15basic_streambufIcS1_E@GLIBCXX_3.4 (3)
+    84: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strtoll@GLIBC_2.17 (2)
+    85: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNKSt13runtime_error4whatEv@GLIBCXX_3.4 (3)
+    86: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5rfindEPKcmm@GLIBCXX_3.4.21 (5)
+    87: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND localeconv@GLIBC_2.17 (2)
+    88: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt6localeD1Ev@GLIBCXX_3.4 (3)
+    89: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __getauxval@GLIBC_2.17 (2)
+    90: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND close@GLIBC_2.17 (2)
+    91: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt20__throw_out_of_rangePKc@GLIBCXX_3.4 (3)
+    92: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strcmp@GLIBC_2.17 (2)
+    93: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __cxa_rethrow@CXXABI_1.3 (8)
+    94: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt14basic_ofstreamIcSt11char_traitsIcEED1Ev@GLIBCXX_3.4 (3)
+    95: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND _ZTVSt13basic_filebufIcSt11char_traitsIcEE@GLIBCXX_3.4 (3)
+    96: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm@GLIBCXX_3.4.21 (5)
+    97: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND _ZTVSt14basic_ofstreamIcSt11char_traitsIcEE@GLIBCXX_3.4 (3)
+    98: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt13basic_filebufIcSt11char_traitsIcEED1Ev@GLIBCXX_3.4 (3)
+    99: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strtoull@GLIBC_2.17 (2)
+   100: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm@GLIBCXX_3.4.21 (5)
+   101: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strftime@GLIBC_2.17 (2)
+   102: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND recvmsg@GLIBC_2.17 (2)
+   103: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNKSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEE3strEv@GLIBCXX_3.4.21 (5)
+   104: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt13runtime_errorC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@GLIBCXX_3.4.21 (5)
+   105: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __cxa_end_catch@CXXABI_1.3 (8)
+   106: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __gxx_personality_v0@CXXABI_1.3 (8)
+   107: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt16invalid_argumentD1Ev@GLIBCXX_3.4 (3)
+   108: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE17find_first_not_ofEPKcmm@GLIBCXX_3.4.21 (5)
+   109: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt9basic_iosIcSt11char_traitsIcEE5clearESt12_Ios_Iostate@GLIBCXX_3.4 (3)
+   110: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __cxa_throw@CXXABI_1.3 (8)
+   111: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND strtod@GLIBC_2.17 (2)
+   112: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSolsEi@GLIBCXX_3.4 (3)
+   113: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __cxa_thread_atexit@CXXABI_1.3.7 (16)
+   114: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND _ZTISt12out_of_range@GLIBCXX_3.4 (3)
+   115: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND pthread_self@GLIBC_2.17 (2)
+   116: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND poll@GLIBC_2.17 (2)
+   117: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_deregisterTMCloneTable
+   118: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNKSt10filesystem7__cxx114path18has_root_directoryEv@GLIBCXX_3.4.26 (4)
+   119: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _Unwind_Resume@GCC_3.0 (17)
+   120: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm@GLIBCXX_3.4.21 (5)
+   121: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND _ZTISt16invalid_argument@GLIBCXX_3.4 (3)
+   122: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND bind@GLIBC_2.17 (2)
+   123: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND sendto@GLIBC_2.17 (2)
+   124: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm@GLIBCXX_3.4.21 (5)
+   125: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt9exceptionD2Ev@GLIBCXX_3.4 (3)
+   126: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt12__basic_fileIcED1Ev@GLIBCXX_3.4 (3)
+   127: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND _ZTISt9exception@GLIBCXX_3.4 (3)
+   128: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND __gmon_start__
+   129: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt16invalid_argumentC1EPKc@GLIBCXX_3.4.21 (5)
+   130: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_registerTMCloneTable
+   131: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND clock_nanosleep@GLIBC_2.17 (2)
+   132: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt10filesystem7__cxx114path5_ListC1ERKS2_@GLIBCXX_3.4.26 (4)
+   133: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND if_nametoindex@GLIBC_2.17 (2)
+   134: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND _ZTISt13runtime_error@GLIBCXX_3.4 (3)
+   135: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND _ZTVNSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEEE@GLIBCXX_3.4.21 (5)
+   136: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZNSt6localeC1Ev@GLIBCXX_3.4 (3)
+   137: 00000000000589c8    56 OBJECT  WEAK   DEFAULT   20 _ZTVSt23_Sp_counted_ptr_inplaceIN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaIS9_ELN9__gnu_cxx12_Lock_policyE2EE
+   138: 0000000000058920    40 OBJECT  WEAK   DEFAULT   20 _ZTVN8nlohmann6detail16invalid_iteratorE
+   139: 00000000000409d0   200 OBJECT  UNIQUE DEFAULT   13 _ZZN8nlohmann6detail10serializerINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12dump_integerIlLi0EEEvT_E12digits_to_99
+   140: 0000000000024da0    52 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail11other_errorD2Ev
+   141: 0000000000029ff0   136 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail28json_sax_dom_callback_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEED1Ev
+   142: 0000000000033070    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA10_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   143: 0000000000058860    24 OBJECT  WEAK   DEFAULT   20 _ZTIN8nlohmann6detail10type_errorE
+   144: 000000000002ce60   688 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail28json_sax_dom_callback_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12handle_valueIRbEESt4pairIbPSE_EOT_b
+   145: 00000000000588b8    24 OBJECT  WEAK   DEFAULT   20 _ZTISt23_Sp_counted_ptr_inplaceIN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaIS9_ELN9__gnu_cxx12_Lock_policyE2EE
+   146: 0000000000032ec0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA5_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   147: 000000000003d980   400 FUNC    GLOBAL DEFAULT   11 _ZN3km313FormatRfc3339B5cxx11Em
+   148: 0000000000024fe0   160 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE15write_characterEc
+   149: 000000000003a120   172 FUNC    WEAK   DEFAULT   11 _ZN3km36ResultINS_7drivers10ts5009_36b12NodeSnapshotEE3ErrENS_9ErrorCodeE
+   150: 0000000000033010    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA11_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   151: 0000000000039860   776 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b10Controller3RunEh
+   152: 00000000000189c0  1012 FUNC    GLOBAL DEFAULT   11 km3_ts5009_bench_destroy
+   153: 00000000000284f0   848 FUNC    WEAK   DEFAULT   11 _ZN8nlohmanneqERKNS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEEESE_
+   154: 0000000000035fb0  3748 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail6parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEENS0_22iterator_input_adapterIPKcEEE18sax_parse_internalINS0_28json_sax_dom_callback_parserISE_EEEEbPT_
+   155: 0000000000040730    97 OBJECT  WEAK   DEFAULT   13 _ZTSN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE
+   156: 00000000000406d8    33 OBJECT  WEAK   DEFAULT   13 _ZTSN8nlohmann6detail12out_of_rangeE
+   157: 00000000000330d0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA12_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   158: 0000000000032dc0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA6_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   159: 00000000000385f0   984 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b10Controller8TransactERNS2_9NodeStateERKNS1_12OfflineFrameE
+   160: 00000000000588a0    24 OBJECT  WEAK   DEFAULT   20 _ZTIN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE
+   161: 0000000000026e80   300 FUNC    WEAK   DEFAULT   11 _ZNK8nlohmann6detail9iter_implIKNS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEEeqISG_LDnEEEbRKT_
+   162: 0000000000032d60    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA13_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   163: 00000000000588f8    40 OBJECT  WEAK   DEFAULT   20 _ZTVN8nlohmann6detail11parse_errorE
+   164: 0000000000025d10    16 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt10filesystem7__cxx114path5_List5_ImplENS3_13_Impl_deleterEED1Ev
+   165: 000000000003b384     8 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec10DecodeZeroERKNS1_12OfflineFrameE
+   166: 0000000000032e20    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA7_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   167: 00000000000412b8    16 OBJECT  UNIQUE DEFAULT   13 _ZZNSt19_Sp_make_shared_tag5_S_tiEvE5__tag
+   168: 00000000000266d0    28 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrIN3km310ICanDeviceESt14default_deleteIS1_EED2Ev
+   169: 0000000000058890    16 OBJECT  WEAK   DEFAULT   20 _ZTIN8nlohmann6detail23output_adapter_protocolIcEE
+   170: 000000000002a430   480 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail10serializerINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12dump_integerIhLi0EEEvT_
+   171: 0000000000058998    48 OBJECT  WEAK   DEFAULT   20 _ZTVN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE
+   172: 0000000000032ea0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA8_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   173: 0000000000037800     8 FUNC    WEAK   DEFAULT   11 _ZNK8nlohmann6detail9exception4whatEv
+   174: 000000000003a6b0   240 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec5SpeedEl
+   175: 0000000000024e60    64 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail9exceptionD0Ev
+   176: 0000000000039fd0   332 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b10Controller7RefreshEhNS1_11RefreshKindE
+   177: 0000000000058b70    24 OBJECT  WEAK   DEFAULT   20 _ZTIN3km315SocketCanDeviceE
+   178: 000000000002b7a0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRKS5_EEEPT_DpOT0_EUlPS5_E_ED1Ev
+   179: 000000000003aef0   240 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec9DecodePidERKNS1_12OfflineFrameE
+   180: 000000000003ac60   168 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec16OutputRpmToSpeedEd
+   181: 0000000000032e60    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA9_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   182: 0000000000024f20    64 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail11parse_errorD0Ev
+   183: 00000000000390e0   808 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b10Controller15RefreshInternalERNS2_9NodeStateENS1_11RefreshKindE
+   184: 0000000000038db0   196 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b10Controller7ReadOneERNS2_9NodeStateENS1_8ReadKindE
+   185: 0000000000034df0  4536 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail6parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEENS0_22iterator_input_adapterIPKcEEE18sax_parse_internalINS0_19json_sax_dom_parserISE_EEEEbPT_
+   186: 0000000000037840   444 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b10ControllerC2ERNS_10ICanDeviceENS1_16ControllerConfigEPDoFmvE
+   187: 00000000000278e0   328 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE9push_backEOSC_
+   188: 0000000000029ff0   136 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail28json_sax_dom_callback_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEED2Ev
+   189: 00000000000254d0   728 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail9dtoa_impl16grisu2_digit_genEPcRiS3_NS1_5diyfpES4_S4_
+   190: 00000000000588d0    40 OBJECT  WEAK   DEFAULT   20 _ZTVN8nlohmann6detail9exceptionE
+   191: 0000000000040670    32 OBJECT  WEAK   DEFAULT   13 _ZTSN8nlohmann6detail11parse_errorE
+   192: 0000000000026660   108 FUNC    WEAK   DEFAULT   11 _ZNSt11_Deque_baseIN3km38CanFrameESaIS1_EED1Ev
+   193: 000000000003d290   712 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDevice4OpenEv
+   194: 000000000003afe0   124 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec18DecodeAccelerationERKNS1_12OfflineFrameE
+   195: 000000000003d5d0   332 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorIN3km39CanFilterESaIS1_EEaSERKS3_
+   196: 0000000000058830    24 OBJECT  WEAK   DEFAULT   20 _ZTIN8nlohmann6detail11parse_errorE
+   197: 000000000002a190   340 FUNC    WEAK   DEFAULT   11 _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St9_IdentityIS5_ESt4lessIS5_ESaIS5_EE24_M_get_insert_unique_posERKS5_
+   198: 0000000000032500   848 FUNC    WEAK   DEFAULT   11 _ZNK8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE4dumpEicbNS_6detail15error_handler_tE
+   199: 0000000000039df0   340 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b10Controller11RequestStopEh
+   200: 0000000000025c80   144 FUNC    WEAK   DEFAULT   11 _ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_OS8_
+   201: 00000000000330d0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA12_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   202: 00000000000289e0  1912 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail6parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEENS0_22iterator_input_adapterIPKcEEE17exception_messageENS0_10lexer_baseISE_E10token_typeERKSA_
+   203: 0000000000032da0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRKPKcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   204: 000000000002f380   836 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEEC1ERKSC_
+   205: 0000000000040840   400 OBJECT  UNIQUE DEFAULT   13 _ZZN8nlohmann6detail10serializerINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE6decodeERhRjhE5utf8d
+   206: 000000000003d5b0    16 FUNC    WEAK   DEFAULT   11 _ZNK3km315SocketCanDevice6IsOpenEv
+   207: 0000000000037ce0    76 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b10Controller4FindEh
+   208: 000000000002b050   532 FUNC    WEAK   DEFAULT   11 _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS8_14adl_serializerESB_IhSaIhEEEEESt10_Select1stISG_ESt4lessIvESaISG_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorISG_ERS7_
+   209: 0000000000032d60    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA13_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   210: 0000000000025d10    16 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt10filesystem7__cxx114path5_List5_ImplENS3_13_Impl_deleterEED2Ev
+   211: 00000000000405a8    47 OBJECT  WEAK   DEFAULT   13 _ZTSSt11_Mutex_baseILN9__gnu_cxx12_Lock_policyE2EE
+   212: 0000000000026220   172 FUNC    WEAK   DEFAULT   11 _ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_
+   213: 000000000001f930   860 FUNC    GLOBAL DEFAULT   11 km3_ts5009_bench_snapshot_json
+   214: 00000000000394b4   936 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b10Controller9SubmitJogEhlj
+   215: 000000000003b2f0   148 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec11DecodeBrakeERKNS1_12OfflineFrameE
+   216: 0000000000032e80    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA14_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   217: 000000000002c370    68 FUNC    WEAK   DEFAULT   11 _ZNSt13_Bvector_baseISaIbEE13_M_deallocateEv
+   218: 000000000002e610   316 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail20get_arithmetic_valueINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEElLi0EEEvRKT_RT0_
+   219: 0000000000032ea0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA8_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   220: 0000000000027a30   560 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorISt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS6_ESaIS6_EESaISA_EE17_M_realloc_insertIJEEEvN9__gnu_cxx17__normal_iteratorIPSA_SC_EEDpOT_
+   221: 0000000000032b20   568 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorIN8nlohmann10basic_jsonISt3mapS_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES_IhSaIhEEEESaISC_EE17_M_realloc_insertIJRS8_EEEvN9__gnu_cxx17__normal_iteratorIPSC_SE_EEDpOT_
+   222: 000000000003b3d0   168 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDevice5CloseEv
+   223: 0000000000024c10    52 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail9exceptionD1Ev
+   224: 0000000000026330   108 FUNC    WEAK   DEFAULT   11 _ZNSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEED0Ev
+   225: 000000000002f1d0   352 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorIN8nlohmann10basic_jsonISt3mapS_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES_IhSaIhEEEESaISC_EE12emplace_backIJRbEEERSC_DpOT_
+   226: 0000000000027d90  1344 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorIN3km37drivers10ts5009_36b10NodeConfigESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_
+   227: 000000000003a9f0   204 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec5BrakeENS1_10BrakeStateE
+   228: 000000000002b7a0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRKS5_EEEPT_DpOT0_EUlPS5_E_ED2Ev
+   229: 0000000000033030    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA15_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   230: 000000000003bf60   928 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDevice16ParseLinkMessageEPKvmiRNS_17SocketCanLinkInfoE
+   231: 000000000002d660   780 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail28json_sax_dom_callback_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12handle_valueIRSA_EESt4pairIbPSE_EOT_b
+   232: 0000000000058848    24 OBJECT  WEAK   DEFAULT   20 _ZTIN8nlohmann6detail16invalid_iteratorE
+   233: 0000000000032e60    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA9_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   234: 0000000000024de0    52 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail11parse_errorD1Ev
+   235: 000000000002d970   684 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail28json_sax_dom_callback_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12handle_valueIRmEESt4pairIbPSE_EOT_b
+   236: 0000000000040cf8   201 OBJECT  UNIQUE DEFAULT   13 _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+   237: 0000000000058800    24 OBJECT  WEAK   DEFAULT   20 _ZTISt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE
+   238: 000000000003b180   168 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec17DecodeSingleAngleERKNS1_12OfflineFrameE
+   239: 0000000000033050    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA16_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   240: 000000000003ae60   140 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec13DecodeStatus2ERKNS1_12OfflineFrameE
+   241: 0000000000026660   108 FUNC    WEAK   DEFAULT   11 _ZNSt11_Deque_baseIN3km38CanFrameESaIS1_EED2Ev
+   242: 0000000000027620   696 FUNC    WEAK   DEFAULT   11 _ZNK8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE2atERKS8_
+   243: 0000000000038590    96 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b10Controller11AbortMotionERNS2_9NodeStateENS_9ErrorCodeENS1_11AbortReasonE
+   244: 0000000000024c60     8 FUNC    WEAK   DEFAULT   11 _ZNSt23_Sp_counted_ptr_inplaceIN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaIS9_ELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv
+   245: 0000000000024bb0     8 FUNC    WEAK   DEFAULT   11 _ZN3km310ICanDevice13SendConfirmedERKNS_8CanFrameEm
+   246: 000000000002d110   672 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail28json_sax_dom_callback_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12handle_valueIDnEESt4pairIbPSE_EOT_b
+   247: 0000000000030ba0   508 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail9dtoa_impl6grisu2IdEEvPcRiS4_T_
+   248: 000000000003b060   120 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec13DecodeEncoderERKNS1_12OfflineFrameE
+   249: 000000000003ab24   100 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec17WriteAccelerationEl
+   250: 00000000000234d4  5816 FUNC    GLOBAL DEFAULT   11 km3_ts5009_bench_create
+   251: 000000000002e4d0   316 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail20get_arithmetic_valueINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEmLi0EEEvRKT_RT0_
+   252: 000000000002b660   312 FUNC    WEAK   DEFAULT   11 _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS8_14adl_serializerESB_IhSaIhEEEEESt10_Select1stISG_ESt4lessIvESaISG_EE4findERS7_
+   253: 0000000000032da0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRKPKcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   254: 0000000000025a00   124 FUNC    WEAK   DEFAULT   11 _ZN3km37drivers10ts5009_36b10NodeConfigD1Ev
+   255: 0000000000039440   116 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b10Controller6ActionERKNS2_9NodeStateEb
+   256: 000000000003c474    68 FUNC    GLOBAL DEFAULT   11 _ZNK3km315SocketCanDevice5StatsEv
+   257: 000000000002a2f0   312 FUNC    WEAK   DEFAULT   11 _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St9_IdentityIS5_ESt4lessIS5_ESaIS5_EE16_M_insert_uniqueIS5_EESt4pairISt17_Rb_tree_iteratorIS5_EbEOT_
+   258: 0000000000058818    24 OBJECT  WEAK   DEFAULT   20 _ZTIN8nlohmann6detail9exceptionE
+   259: 0000000000026a80   840 FUNC    WEAK   DEFAULT   11 _ZSt11make_uniqueIN3km37drivers10ts5009_36b10ControllerEJRNS0_10ICanDeviceERNS2_16ControllerConfigEEENSt9_MakeUniqIT_E15__single_objectEDpOT0_
+   260: 000000000003c954   732 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDevice13SendConfirmedERKNS_8CanFrameEm
+   261: 00000000000389d0   284 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b10Controller11UpdateUnitsERNS2_9NodeStateE
+   262: 0000000000025dd0  1100 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail9exception4nameERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi
+   263: 0000000000032e80    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA14_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   264: 000000000003a994    84 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec3RunEv
+   265: 0000000000027c60   300 FUNC    WEAK   DEFAULT   11 _ZNSt8_Rb_treeIjjSt9_IdentityIjESt4lessIjESaIjEE16_M_insert_uniqueIjEESt4pairISt17_Rb_tree_iteratorIjEbEOT_
+   266: 000000000003c8b4   160 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDevice12ObserveErrorERK9can_frame
+   267: 0000000000024c10    52 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail9exceptionD2Ev
+   268: 000000000002ac60   100 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorIbSaIbEE9push_backEb
+   269: 00000000000262d0    96 FUNC    WEAK   DEFAULT   11 _ZNSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEED1Ev
+   270: 00000000000263a0   180 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorIN3km37drivers10ts5009_36b10NodeConfigESaIS3_EED1Ev
+   271: 000000000003d8e4   148 FUNC    GLOBAL DEFAULT   11 _ZN3km311WallClockUsEv
+   272: 000000000001f754   468 FUNC    GLOBAL DEFAULT   11 km3_ts5009_bench_refresh
+   273: 0000000000033030    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA15_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   274: 000000000002f880   748 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail28json_sax_dom_callback_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE3keyERSA_
+   275: 000000000003d054   564 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDevice10SetFiltersERKSt6vectorINS_9CanFilterESaIS2_EE
+   276: 0000000000024de0    52 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail11parse_errorD2Ev
+   277: 00000000000300f0  1532 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEEC2ESt16initializer_listINS_6detail8json_refISC_EEEbNSE_7value_tE
+   278: 00000000000330f0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA20_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   279: 0000000000033050    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA16_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   280: 0000000000024ea0    64 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail10type_errorD0Ev
+   281: 0000000000040798   162 OBJECT  WEAK   DEFAULT   13 _ZTSSt23_Sp_counted_ptr_inplaceIN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaIS9_ELN9__gnu_cxx12_Lock_policyE2EE
+   282: 00000000000254a0    40 FUNC    WEAK   DEFAULT   11 _ZNSt14_Function_baseD1Ev
+   283: 0000000000033150   288 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_
+   284: 0000000000024c70     8 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED0Ev
+   285: 0000000000036e60  1684 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail6parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEENS0_22iterator_input_adapterIPKcEEE5parseEbRSE_
+   286: 0000000000024cf0    48 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE16write_charactersEPKcm
+   287: 0000000000032de0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA17_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   288: 00000000000300f0  1532 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEEC1ESt16initializer_listINS_6detail8json_refISC_EEEbNSE_7value_tE
+   289: 0000000000014660   296 FUNC    GLOBAL DEFAULT   11 km3_ts5009_bench_last_error
+   290: 0000000000032850   412 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorIN8nlohmann10basic_jsonISt3mapS_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES_IhSaIhEEEESaISC_EE17_M_realloc_insertIJNS0_6detail7value_tEEEEvN9__gnu_cxx17__normal_iteratorIPSC_SE_EEDpOT_
+   291: 000000000002ac40    28 FUNC    WEAK   DEFAULT   11 _ZNSt12_Vector_baseIPN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEEESaISE_EED1Ev
+   292: 000000000002dc20   572 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail19json_sax_dom_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12handle_valueIRdEEPSE_OT_
+   293: 0000000000033380   472 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail5lexerINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEENS0_22iterator_input_adapterIPKcEEE13get_codepointEv
+   294: 00000000000308a0   428 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE9push_backERKSC_
+   295: 0000000000033130    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA18_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   296: 0000000000038020   244 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b10Controller9MakeCodecEh
+   297: 0000000000027270   160 FUNC    WEAK   DEFAULT   11 _ZNK8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE9type_nameEv
+   298: 000000000003abf4   100 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec15WriteZeroOffsetEt
+   299: 0000000000032ee0   292 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail20external_constructorILNS0_7value_tE3EE9constructINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES7_IhSaIhEEEEA5_cLi0EEEvRT_RKT0_
+   300: 0000000000040b60   200 OBJECT  UNIQUE DEFAULT   13 _ZZN8nlohmann6detail10serializerINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12dump_integerIhLi0EEEvT_E12digits_to_99
+   301: 0000000000025a00   124 FUNC    WEAK   DEFAULT   11 _ZN3km37drivers10ts5009_36b10NodeConfigD2Ev
+   302: 000000000003d720   296 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorI10can_filterSaIS0_EE17_M_realloc_insertIJS0_EEEvN9__gnu_cxx17__normal_iteratorIPS0_S2_EEDpOT_
+   303: 00000000000266f0   912 FUNC    WEAK   DEFAULT   11 _ZSt11make_uniqueIN3km315SocketCanDeviceEJRNS0_11BusEndpointEbEENSt9_MakeUniqIT_E15__single_objectEDpOT0_
+   304: 0000000000040690    37 OBJECT  WEAK   DEFAULT   13 _ZTSN8nlohmann6detail16invalid_iteratorE
+   305: 000000000002b270  1008 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEEixIKcEERSC_PT_
+   306: 000000000002aef0   340 FUNC    WEAK   DEFAULT   11 _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS8_14adl_serializerESB_IhSaIhEEEEESt10_Select1stISG_ESt4lessIvESaISG_EE24_M_get_insert_unique_posERS7_
+   307: 0000000000024fa0    64 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail12out_of_rangeD0Ev
+   308: 000000000003c300   372 FUNC    GLOBAL DEFAULT   11 _ZNK3km315SocketCanDevice11RefreshLinkEv
+   309: 000000000002fde0   344 FUNC    WEAK   DEFAULT   11 _ZNK8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE5valueISC_Li0EEET_RKS8_RKSE_
+   310: 000000000003c4c0   288 FUNC    GLOBAL DEFAULT   11 _ZNK3km315SocketCanDevice8StatusOfEv
+   311: 000000000002c690   960 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE5eraseINS_6detail9iter_implISC_EELi0EEET_SH_
+   312: 0000000000024c50     8 FUNC    WEAK   DEFAULT   11 _ZNSt23_Sp_counted_ptr_inplaceIN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaIS9_ELN9__gnu_cxx12_Lock_policyE2EED0Ev
+   313: 000000000003b5b4    40 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDeviceD0Ev
+   314: 00000000000262d0    96 FUNC    WEAK   DEFAULT   11 _ZNSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEED2Ev
+   315: 000000000002ca50   352 FUNC    WEAK   DEFAULT   11 _ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN8nlohmann10basic_jsonIS_St6vectorS5_blmdSaNS6_14adl_serializerES8_IhSaIhEEEESt4lessIvESaISt4pairIKS5_SC_EEEixERSG_
+   316: 00000000000263a0   180 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorIN3km37drivers10ts5009_36b10NodeConfigESaIS3_EED2Ev
+   317: 0000000000026460   176 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorISt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS6_ESaIS6_EESaISA_EED1Ev
+   318: 0000000000026510   324 FUNC    WEAK   DEFAULT   11 _ZNK8nlohmann6detail9iter_implIKNS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEEdeEv
+   319: 0000000000058878    24 OBJECT  WEAK   DEFAULT   20 _ZTIN8nlohmann6detail12out_of_rangeE
+   320: 000000000003ab90   100 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec14SetCurrentZeroEv
+   321: 0000000000038f70   360 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b10Controller14ObservedSafetyERKNS2_9NodeStateEbb
+   322: 0000000000030da0  5972 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail10serializerINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE4dumpERKSE_bbjj
+   323: 00000000000587e8    24 OBJECT  WEAK   DEFAULT   20 _ZTIN3km310ICanDeviceE
+   324: 0000000000024e20    52 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail10type_errorD1Ev
+   325: 00000000000330f0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA20_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   326: 0000000000039410    40 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b10Controller15AnyMotionActiveEv
+   327: 00000000000254a0    40 FUNC    WEAK   DEFAULT   11 _ZNSt14_Function_baseD2Ev
+   328: 0000000000024f60    64 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail16invalid_iteratorD0Ev
+   329: 000000000003d560     8 FUNC    WEAK   DEFAULT   11 _ZNK3km315SocketCanDevice11LogicalNameB5cxx11Ev
+   330: 0000000000024bd0     4 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED1Ev
+   331: 000000000003d580    44 FUNC    WEAK   DEFAULT   11 _ZNK3km315SocketCanDevice12CapabilitiesEv
+   332: 000000000003ad10   164 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec20OutputDegreesToAngleEd
+   333: 0000000000032de0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA17_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   334: 0000000000033090    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA21_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   335: 000000000003a310   124 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec7MatchesERKNS1_12OfflineFrameE
+   336: 0000000000040618    52 OBJECT  WEAK   DEFAULT   13 _ZTSSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE
+   337: 000000000003ba10   800 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDeviceC1ENS_11BusEndpointEb
+   338: 000000000003a464   368 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec4ReadENS1_8ReadKindE
+   339: 000000000002ac40    28 FUNC    WEAK   DEFAULT   11 _ZNSt12_Vector_baseIPN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEEESaISE_EED2Ev
+   340: 0000000000018db4   484 FUNC    GLOBAL DEFAULT   11 km3_ts5009_bench_close
+   341: 0000000000014650     8 FUNC    GLOBAL DEFAULT   11 km3_ts5009_bench_abi_version
+   342: 000000000002ed20   592 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail28json_sax_dom_callback_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12start_objectEm
+   343: 000000000002fb70   612 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail28json_sax_dom_callback_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE10end_objectEv
+   344: 0000000000030a50   328 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail20get_arithmetic_valueINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEdLi0EEEvRKT_RT0_
+   345: 00000000000330b0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA22_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   346: 0000000000033130    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA18_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   347: 00000000000405f0    15 OBJECT  WEAK   DEFAULT   13 _ZTSN3km37IDeviceE
+   348: 0000000000032d80    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA19_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   349: 0000000000029a60    28 FUNC    WEAK   DEFAULT   11 _ZNSt12_Vector_baseIN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEEESaISD_EED1Ev
+   350: 0000000000028840   416 FUNC    WEAK   DEFAULT   11 _ZNK8nlohmann6detail5lexerINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEENS0_22iterator_input_adapterIPKcEEE16get_token_stringEv
+   351: 0000000000040dc8  1264 OBJECT  UNIQUE DEFAULT   13 _ZZN8nlohmann6detail9dtoa_impl36get_cached_power_for_binary_exponentEiE13kCachedPowers
+   352: 000000000003d850   148 FUNC    GLOBAL DEFAULT   11 _ZN3km311MonotonicUsEv
+   353: 000000000002e750   288 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail9from_jsonINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEEEvRKT_RNSF_9boolean_tE
+   354: 00000000000587c8    16 OBJECT  WEAK   DEFAULT   20 _ZTISt11_Mutex_baseILN9__gnu_cxx12_Lock_policyE2EE
+   355: 0000000000058970    40 OBJECT  WEAK   DEFAULT   20 _ZTVN8nlohmann6detail12out_of_rangeE
+   356: 0000000000033110    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA23_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   357: 0000000000024d60    52 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail12out_of_rangeD1Ev
+   358: 000000000003bde0   380 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDevice6DecodeERK9can_frame
+   359: 000000000002a080   272 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE10json_valueC1ENS_6detail7value_tE
+   360: 000000000003a940    84 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec4StopEv
+   361: 000000000003c710   384 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDevice7SendRawERKNS_8CanFrameE
+   362: 0000000000037a00   736 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b10Controller8ValidateEv
+   363: 000000000002a610   672 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail10serializerINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12dump_integerImLi0EEEvT_
+   364: 0000000000025a80   252 FUNC    WEAK   DEFAULT   11 _ZN3km311BusEndpointD1Ev
+   365: 0000000000026dd0   172 FUNC    WEAK   DEFAULT   11 _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE10_M_releaseEv
+   366: 0000000000039b70   632 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b10Controller8SetBrakeEhNS1_10BrakeStateE
+   367: 0000000000029160  2292 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail11parse_error6createINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES5_IhSaIhEEEEEES1_iRKNS0_10position_tERKSB_RKT_
+   368: 0000000000029b60  1168 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE10json_value7destroyENS_6detail7value_tE
+   369: 0000000000058948    40 OBJECT  WEAK   DEFAULT   20 _ZTVN8nlohmann6detail10type_errorE
+   370: 0000000000024be0     4 FUNC    WEAK   DEFAULT   11 _ZNSt23_Sp_counted_ptr_inplaceIN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaIS9_ELN9__gnu_cxx12_Lock_policyE2EED1Ev
+   371: 000000000003b480   308 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDeviceD1Ev
+   372: 000000000002f380   836 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEEC2ERKSC_
+   373: 000000000002e2a0   556 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail19json_sax_dom_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12handle_valueIRmEEPSE_OT_
+   374: 000000000003c6d4    60 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDevice13RecordTxErrorENS_9ErrorCodeE
+   375: 0000000000026460   176 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorISt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS6_ESaIS6_EESaISA_EED2Ev
+   376: 0000000000025d20   168 FUNC    WEAK   DEFAULT   11 _ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_RKS8_
+   377: 000000000002acd0   532 FUNC    WEAK   DEFAULT   11 _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St9_IdentityIS5_ESt4lessIS5_ESaIS5_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS5_ERKS5_
+   378: 0000000000040700    47 OBJECT  WEAK   DEFAULT   13 _ZTSN8nlohmann6detail23output_adapter_protocolIcEE
+   379: 0000000000032e00    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA3_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   380: 0000000000024e20    52 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail10type_errorD2Ev
+   381: 0000000000024d20    52 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail16invalid_iteratorD1Ev
+   382: 000000000003cc30  1060 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDevice7ReceiveEi
+   383: 0000000000024bd0     4 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED2Ev
+   384: 00000000000344b0  2368 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail5lexerINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEENS0_22iterator_input_adapterIPKcEEE4scanEv
+   385: 0000000000041498    24 OBJECT  WEAK   DEFAULT   13 _ZTSN3km315SocketCanDeviceE
+   386: 0000000000033090    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA21_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   387: 0000000000033560   572 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail5lexerINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEENS0_22iterator_input_adapterIPKcEEE18next_byte_in_rangeESt16initializer_listIiE
+   388: 00000000000587d8    16 OBJECT  WEAK   DEFAULT   20 _ZTIN3km37IDeviceE
+   389: 0000000000024ee0    64 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail11other_errorD0Ev
+   390: 0000000000032e40    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA4_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   391: 000000000002f6d0   432 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail28json_sax_dom_callback_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE9end_arrayEv
+   392: 000000000003adb4   172 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec13DecodeStatus1ERKNS1_12OfflineFrameE
+   393: 000000000002e990   404 FUNC    WEAK   DEFAULT   11 _ZNK8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE5valueIS8_Li0EEET_RKS8_RKSE_
+   394: 000000000003b230   192 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec13DecodeStatus3ERKNS1_12OfflineFrameE
+   395: 00000000000257b0   592 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail9dtoa_impl13format_bufferEPciiii
+   396: 000000000002a8b0   912 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail10serializerINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12dump_integerIlLi0EEEvT_
+   397: 00000000000330b0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA22_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   398: 0000000000038e74   248 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b10Controller6HazardERKNS2_9NodeStateE
+   399: 0000000000038af0   700 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b10Controller6AcceptERNS2_9NodeStateERKNS_8CanFrameENS1_8ReadKindE
+   400: 000000000002cbb0   684 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail28json_sax_dom_callback_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12handle_valueIRdEESt4pairIbPSE_EOT_b
+   401: 0000000000024ba0     8 FUNC    WEAK   DEFAULT   11 _ZNK3km310ICanDevice22SupportsTxConfirmationEv
+   402: 000000000003c890    36 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDevice4SendERKNS_8CanFrameE
+   403: 000000000002e070   556 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail19json_sax_dom_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12handle_valueIRlEEPSE_OT_
+   404: 0000000000032d80    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA19_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   405: 0000000000029a60    28 FUNC    WEAK   DEFAULT   11 _ZNSt12_Vector_baseIN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEEESaISD_EED2Ev
+   406: 000000000003a390   212 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec5EmptyEh
+   407: 0000000000038114   796 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b10Controller13ResponseValidERKNS_8CanFrameERKNS1_12OfflineFrameERKNS1_10NodeConfigE
+   408: 0000000000033110    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA23_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   409: 0000000000024b90     8 FUNC    WEAK   DEFAULT   11 _ZNK3km310ICanDevice4KindEv
+   410: 0000000000024d60    52 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail12out_of_rangeD2Ev
+   411: 0000000000040600    19 OBJECT  WEAK   DEFAULT   13 _ZTSN3km310ICanDeviceE
+   412: 0000000000029a80   212 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorIN8nlohmann10basic_jsonISt3mapS_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES_IhSaIhEEEESaISC_EE7reserveEm
+   413: 000000000003d5c0     8 FUNC    WEAK   DEFAULT   11 _ZNK3km315SocketCanDevice22SupportsTxConfirmationEv
+   414: 000000000002eb30   180 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail20external_constructorILNS0_7value_tE3EE9constructINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES7_IhSaIhEEEEEEvRT_RKNSI_8string_tE
+   415: 0000000000026fb0   692 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail12out_of_range6createINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES5_IhSaIhEEEEEES1_iRKSB_RKT_
+   416: 0000000000025a80   252 FUNC    WEAK   DEFAULT   11 _ZN3km311BusEndpointD2Ev
+   417: 000000000002c3c0   708 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail28json_sax_dom_callback_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12handle_valueINS0_7value_tEEESt4pairIbPSE_EOT_b
+   418: 0000000000037840   444 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b10ControllerC1ERNS_10ICanDeviceENS1_16ControllerConfigEPDoFmvE
+   419: 0000000000024c80   112 FUNC    WEAK   DEFAULT   11 _ZNSt23_Sp_counted_ptr_inplaceIN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaIS9_ELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info
+   420: 0000000000024be0     4 FUNC    WEAK   DEFAULT   11 _ZNSt23_Sp_counted_ptr_inplaceIN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaIS9_ELN9__gnu_cxx12_Lock_policyE2EED2Ev
+   421: 0000000000037500   764 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE5parseIRPKcEESC_OT_St8functionIFbiNS_6detail13parse_event_tERSC_EEbb
+   422: 000000000003b480   308 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDeviceD2Ev
+   423: 0000000000038430   184 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b10Controller7IsolateERNS2_9NodeStateENS_9ErrorCodeENS1_11AbortReasonE
+   424: 000000000003a7a0   412 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec8PositionENS1_12PositionModeEljNS1_4SpinE
+   425: 00000000000282d0   536 FUNC    WEAK   DEFAULT   11 _ZNSt5dequeIN3km38CanFrameESaIS1_EE16_M_push_back_auxIJRKS1_EEEvDpOT_
+   426: 0000000000037d30    76 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b10Controller4FindEh
+   427: 000000000003ba10   800 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDeviceC2ENS_11BusEndpointEb
+   428: 000000000003b0e0   152 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec16DecodeMultiAngleERKNS1_12OfflineFrameE
+   429: 0000000000040a98   200 OBJECT  UNIQUE DEFAULT   13 _ZZN8nlohmann6detail10serializerINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12dump_integerImLi0EEEvT_E12digits_to_99
+   430: 000000000002b7c0  2984 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail10serializerINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12dump_escapedERKSA_b
+   431: 0000000000024bc0     8 FUNC    WEAK   DEFAULT   11 _ZNKSt5ctypeIcE8do_widenEc
+   432: 000000000002ebf0   296 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorIPN8nlohmann10basic_jsonISt3mapS_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES_IhSaIhEEEESaISD_EE17_M_realloc_insertIJRKSD_EEEvN9__gnu_cxx17__normal_iteratorIPSD_SF_EEDpOT_
+   433: 00000000000337a0  1304 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail5lexerINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEENS0_22iterator_input_adapterIPKcEEE11scan_numberEv
+   434: 000000000003c6c0    20 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDevice17RecoverFromBusOffEv
+   435: 0000000000032e00    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA3_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   436: 000000000003db10   196 FUNC    GLOBAL DEFAULT   11 _ZN3km319SleepUntilMonotonicEm
+   437: 0000000000024d20    52 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail16invalid_iteratorD2Ev
+   438: 0000000000040c28   201 OBJECT  UNIQUE DEFAULT   13 _ZZNSt8__detail18__to_chars_10_implImEEvPcjT_E8__digits
+   439: 000000000002e870   288 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail9from_jsonINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEEEvRKT_RNSF_8string_tE
+   440: 0000000000058b88   152 OBJECT  WEAK   DEFAULT   20 _ZTVN3km315SocketCanDeviceE
+   441: 00000000000406b8    31 OBJECT  WEAK   DEFAULT   13 _ZTSN8nlohmann6detail10type_errorE
+   442: 0000000000024da0    52 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail11other_errorD1Ev
+   443: 000000000003a1d0   312 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b14ValidateConfigERKNS1_13OfflineConfigE
+   444: 0000000000033070    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA10_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   445: 0000000000025b80   256 FUNC    WEAK   DEFAULT   11 _ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_S9_
+   446: 0000000000020d70   480 FUNC    GLOBAL DEFAULT   11 km3_ts5009_bench_action
+   447: 0000000000032e40    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA4_KcEEEPT_DpOT0_EUlPS5_E_ED2Ev
+   448: 000000000002ef70   600 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail28json_sax_dom_callback_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE11start_arrayEm
+   449: 00000000000405d8    24 OBJECT  WEAK   DEFAULT   13 _ZTSSt19_Sp_make_shared_tag
+   450: 0000000000032ec0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA5_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   451: 000000000003d570     8 FUNC    WEAK   DEFAULT   11 _ZNK3km315SocketCanDevice7BackendEv
+   452: 0000000000033010    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA11_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   453: 0000000000040650    29 OBJECT  WEAK   DEFAULT   13 _ZTSN8nlohmann6detail9exceptionE
+   454: 000000000003aac0   100 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec8WritePidENS1_7StorageERKNS1_3PidE
+   455: 000000000002de60   516 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail19json_sax_dom_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12handle_valueIDnEEPSE_OT_
+   456: 0000000000033270   272 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail5lexerINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEENS0_22iterator_input_adapterIPKcEEE3getEv
+   457: 0000000000032dc0    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA6_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   458: 00000000000384f0   160 FUNC    GLOBAL DEFAULT   11 _ZN3km37drivers10ts5009_36b10Controller8SendStopERNS2_9NodeStateE
+   459: 0000000000027310   692 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail10type_error6createINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES5_IhSaIhEEEEEES1_iRKSB_RKT_
+   460: 00000000000329f0   296 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorIPN8nlohmann10basic_jsonISt3mapS_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES_IhSaIhEEEESaISD_EE17_M_realloc_insertIJSD_EEEvN9__gnu_cxx17__normal_iteratorIPSD_SF_EEDpOT_
+   461: 000000000003a5d4   220 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b5Codec6TorqueEi
+   462: 000000000003dbd4   124 FUNC    GLOBAL DEFAULT   11 _ZN3km311WarmUpClockEv
+   463: 000000000003bd30   172 FUNC    GLOBAL DEFAULT   11 _ZN3km315SocketCanDevice6EncodeERKNS_8CanFrameER9can_frame
+   464: 0000000000032e20    20 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEZN8nlohmann10basic_jsonISt3mapSt6vectorS5_blmdSaNS6_14adl_serializerES9_IhSaIhEEE6createIS5_JRA7_KcEEEPT_DpOT0_EUlPS5_E_ED1Ev
+   465: 000000000002a080   272 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES2_IhSaIhEEE10json_valueC2ENS_6detail7value_tE
+   466: 00000000000266d0    28 FUNC    WEAK   DEFAULT   11 _ZNSt10unique_ptrIN3km310ICanDeviceESt14default_deleteIS1_EED1Ev
+   467: 0000000000039f44   140 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b10Controller8SnapshotEh
+   468: 0000000000033cc0  2028 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail5lexerINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEENS0_22iterator_input_adapterIPKcEEE11scan_stringEv
+   469: 0000000000025080   532 FUNC    WEAK   DEFAULT   11 _ZNSt7__cxx119to_stringEi
+   470: 000000000002d3b0   680 FUNC    WEAK   DEFAULT   11 _ZN8nlohmann6detail28json_sax_dom_callback_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE12handle_valueIRlEESt4pairIbPSE_EOT_b
+   471: 0000000000024bf0    24 FUNC    WEAK   DEFAULT   11 _ZNSt23_Sp_counted_ptr_inplaceIN8nlohmann6detail21output_string_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaIS9_ELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv
+   472: 000000000002f330    72 FUNC    WEAK   DEFAULT   11 _ZNSt12_Destroy_auxILb0EE9__destroyIPN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS2_14adl_serializerES5_IhSaIhEEEEEEvT_SH_
+   473: 00000000000252a0   508 FUNC    WEAK   DEFAULT   11 _ZNSt7__cxx119to_stringEm
+   474: 0000000000037d80    64 FUNC    GLOBAL DEFAULT   11 _ZNK3km37drivers10ts5009_36b10Controller6ConfigEh
+   475: 00000000000306f0   424 FUNC    WEAK   DEFAULT   11 _ZNSt6vectorIN8nlohmann10basic_jsonISt3mapS_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES_IhSaIhEEEESaISC_EE17_M_realloc_insertIJRKSC_EEEvN9__gnu_cxx17__normal_iteratorIPSC_SE_EEDpOT_
+RC: 0
+
+DATE: 2026-11-17T11:48:20+08:00
+COMMAND: sha256sum build-arm64/tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0
+c5a263a89736fff20a325918803bb3ea661daa6f23707eb039b3c5013b2881fa  build-arm64/tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0
+RC: 0

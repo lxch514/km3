@@ -1,0 +1,96 @@
+{
+  "schema": "km3-root-user-manual-A-zero080-acceptance-v1",
+  "root_accepted": true,
+  "accepted": true,
+  "scope": "FORMAL_G30_A_P256_SOFTWAREMOCK_ZERO_DEMONSTRATION_USER_INITIATED",
+  "command_id": "01a1bf1e-aa10-7148-9846-f5a965ac574d",
+  "command": {
+    "type": "thruster.set_output",
+    "params": {
+      "target_id": "thruster.left",
+      "output_percent": "0"
+    }
+  },
+  "actor": "USER manually confirmed0 andoneclick; no agentcommand in080",
+  "ui": {
+    "source_control_a_fresh": true,
+    "known_target": "thruster.left",
+    "known_command": "thruster.set_output",
+    "known_field_literal": "0",
+    "field_bounds": "[72,756][888,900]",
+    "visible_timeline": {
+      "command_id": "01a1bf1e-aa10-7148-9846-f5a965ac574d",
+      "steps": [
+        "1. 等待签名与派发",
+        "2. 已发出 · 等待 ACK",
+        "3. ACK · 已受理",
+        "4. RESULT · 反馈达到（按上报来源）",
+        "execution_state=confirmed · completion_basis=feedback_reached"
+      ],
+      "terminal_visible": true
+    },
+    "same_card_eok_visible": true,
+    "same_card_bounds": "[996,597][1884,1092]",
+    "ordered_ack_confirmed_feedback_eok_visible": true,
+    "excluded_historical_visible_ids": [],
+    "visible_history_body_bounds": [
+      "[960,406][1920,1092]"
+    ],
+    "timing": {
+      "manual_click_exact_timestamp_measured": false,
+      "window_lower_epoch": 1794207139.140669,
+      "window_lower_basis": "conservative previous065 no-send stop; agents065send0 and079readonly only; manual confirmation attributed to USER",
+      "window_upper_epoch": 1794208056.6627216,
+      "uuid7_time_is_app_generated_not_physical_click": true
+    },
+    "raw_ui_retained_or_hashed": false
+  },
+  "counter_delta": {
+    "driver_submit_count": 1,
+    "driver_dispatch_count": 1,
+    "stop_request_count": 2
+  },
+  "vps_pending": 0,
+  "new_vps_command_rows": 0,
+  "software_mock_instances": 2,
+  "can_tx_zero": true,
+  "sync_enabled": false,
+  "receipts": {
+    "actual-receipt.json": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-user-command080/actual-receipt.json",
+      "sha256": "d4a45e0805245249f7532d41e778fe7d1b8fa4dae56b4c5421b4e6f2bb9423d8"
+    },
+    "root-counter-observation001.json": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-user-command080/root-counter-observation001.json",
+      "sha256": "067c3262b07deb7aa392d4ba1828e88d412b37e971188e9667bf23b26a9d6319"
+    },
+    "independent001/measured-board.json": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-user-command080/independent001/measured-board.json",
+      "sha256": "9715023e2baecbb7aac9a8420621bd376ab8391524f84225fa4a52ae353d516e"
+    },
+    "independent001/measured-vps.json": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-user-command080/independent001/measured-vps.json",
+      "sha256": "0f77266409b79643884437c883b59fc75254fbb009467d3e7e7038e3764d27e3"
+    }
+  },
+  "baseline": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/precommand069/actual002/measured-board.json",
+    "sha256": "0ff1495d7c5a760141b141eed42becaf413af7a550e685da8441eb62fbe30602"
+  },
+  "agent065": {
+    "status": "failed before send",
+    "may_be_sent": false,
+    "receipt": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-a-command065/actual-receipt.json",
+      "sha256": "c19dcd73d2e6547bf2199b39dc44647aece59f296400e33e6dddce3063db9f09"
+    }
+  },
+  "limitations": [
+    "Exact user physical clicktime not measured",
+    "Beforecounterbaseline predates usertap; noagentcommandsintervened; correlateuserconfirmation+newAppUUID+currentruntime",
+    "ACK andRESULT ordered visibly inonecard, separate screenframe time notmeasured",
+    "Softwaremock feedback only; no physical actuator acceptance",
+    "oneHz/inflightUnknown not accepted bythisproof"
+  ],
+  "accepted_epoch": 1794208203.6906025
+}

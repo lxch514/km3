@@ -1,0 +1,41 @@
+{
+  "accepted_at_UTC": "2026-11-10T01:18:42.746458+00:00",
+  "head": "d1027211a5aa023da0dc06e8a484209f96610368",
+  "nineteen_already_covered_by_existing_pi_sync_commit": true,
+  "coverage_receipt": "/home/zakiu/km3-artifacts/M8/baseline-prep/receipt.json",
+  "worktree": "/tmp/km3-clean-20261110T010916Z",
+  "device": [
+    {
+      "profile": "host",
+      "rc": 0,
+      "test_count": 32,
+      "test_names_match_M7": true,
+      "duration_s": 48.16717863082886
+    },
+    {
+      "profile": "asan",
+      "rc": 0,
+      "test_count": 32,
+      "test_names_match_M7": true,
+      "duration_s": 63.88309359550476
+    },
+    {
+      "profile": "tsan",
+      "rc": 0,
+      "test_count": 32,
+      "test_names_match_M7": true,
+      "duration_s": 68.46578240394592
+    }
+  ],
+  "arm64_configure_build_rc": 0,
+  "server_ctest_count": 12,
+  "server_checks": 714,
+  "actual_process_interop_checks": 51,
+  "tools_tests": 305,
+  "Android_tests": 167,
+  "Android_skips": 1,
+  "seven_gates_rc": 0,
+  "clean_source_after_all_checks": true,
+  "temporary_worktree_removal": "next step before later stages",
+  "scope": "Only clean committed sources and installed dependencies; no dirty source/legacy evidence imports"
+}

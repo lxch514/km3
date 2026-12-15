@@ -1,0 +1,81 @@
+{
+  "runner_argv": [
+    "docs/协作开发/主框架/证据/M6/g30-trust-preparation/local_check.py"
+  ],
+  "runner_rc": 0,
+  "checks": [
+    "source report sha256",
+    "report key_id",
+    "decoded SPKI sha256",
+    "four command return codes",
+    "OpenSSL prime256v1",
+    "OpenSSL DER canonical byte equality",
+    "public_entry fingerprint and base64 equality"
+  ],
+  "assertion_groups": 7,
+  "failures": 0,
+  "commands": [
+    {
+      "argv": [
+        "sha256sum",
+        "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-device-bound-live-002/device-bound-keystore-public.json",
+        "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-trust-preparation/g30-public-spki.der"
+      ],
+      "rc": 0,
+      "stdout_base64": "N2FlZTVjZjBiM2NlZWIxMDY4MGIyYmFjYzRjMGZkYTBiZjYwZGY1MzU2OGU1OGZmOWUxODcyMjVjZmE0MWEzZiAgL2hvbWUvemFraXUva20zL2RvY3Mv5Y2P5L2c5byA5Y+RL+S4u+ahhuaeti/or4Hmja4vTTUvZzMwLWRldmljZS1ib3VuZC1saXZlLTAwMi9kZXZpY2UtYm91bmQta2V5c3RvcmUtcHVibGljLmpzb24KMDIyMWY5Nzk4ZDgzNDQ1ZThlMjZmNzFjMTEyNjQxZDZmYzFmZjM1ZjE0YzA0ODcyODY2ZWFkZTUwODRhNzZlOSAgL2hvbWUvemFraXUva20zL2RvY3Mv5Y2P5L2c5byA5Y+RL+S4u+ahhuaeti/or4Hmja4vTTYvZzMwLXRydXN0LXByZXBhcmF0aW9uL2czMC1wdWJsaWMtc3BraS5kZXIK",
+      "stderr_base64": "",
+      "stdout_text": "7aee5cf0b3ceeb10680b2bacc4c0fda0bf60df53568e58ff9e187225cfa41a3f  /home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-device-bound-live-002/device-bound-keystore-public.json\n0221f9798d83445e8e26f71c112641d6fc1ff35f14c04872866eade5084a76e9  /home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-trust-preparation/g30-public-spki.der\n",
+      "stderr_text": ""
+    },
+    {
+      "argv": [
+        "openssl",
+        "pkey",
+        "-pubin",
+        "-inform",
+        "DER",
+        "-in",
+        "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-trust-preparation/g30-public-spki.der",
+        "-text",
+        "-noout"
+      ],
+      "rc": 0,
+      "stdout_base64": "UHVibGljLUtleTogKDI1NiBiaXQpCnB1YjoKICAgIDA0OjU3OjlmOjFjOjdiOmQzOjViOjBiOjA4OjExOjM4OmJiOmZhOjQ1OmRkOgogICAgNTE6MWI6ZmU6N2M6MWU6YTU6MjA6NjI6ZmQ6OGE6YTM6ZjI6YWU6MmE6ZTM6CiAgICBmMjo3MjpjOTpjZDowMToyMDpiZDoyZDo1ODo0Nzo0MzozODo0Yzo5MzozMzoKICAgIGQyOjAxOjI0OjI4OmNjOmU2OjBhOmUyOjIzOjQyOjZlOjIyOmY5OmIyOjBjOgogICAgNGY6YTE6MGQ6ZTI6NDEKQVNOMSBPSUQ6IHByaW1lMjU2djEKTklTVCBDVVJWRTogUC0yNTYK",
+      "stderr_base64": "",
+      "stdout_text": "Public-Key: (256 bit)\npub:\n    04:57:9f:1c:7b:d3:5b:0b:08:11:38:bb:fa:45:dd:\n    51:1b:fe:7c:1e:a5:20:62:fd:8a:a3:f2:ae:2a:e3:\n    f2:72:c9:cd:01:20:bd:2d:58:47:43:38:4c:93:33:\n    d2:01:24:28:cc:e6:0a:e2:23:42:6e:22:f9:b2:0c:\n    4f:a1:0d:e2:41\nASN1 OID: prime256v1\nNIST CURVE: P-256\n",
+      "stderr_text": ""
+    },
+    {
+      "argv": [
+        "openssl",
+        "pkey",
+        "-pubin",
+        "-inform",
+        "DER",
+        "-in",
+        "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-trust-preparation/g30-public-spki.der",
+        "-outform",
+        "DER"
+      ],
+      "rc": 0,
+      "stdout_base64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEV58ce9NbCwgROLv6Rd1RG/58HqUgYv2Ko/KuKuPycsnNASC9LVhHQzhMkzPSASQozOYK4iNCbiL5sgxPoQ3iQQ==",
+      "stderr_base64": "",
+      "stdout_text": null,
+      "stderr_text": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-c",
+        "import json,sys; from pathlib import Path; sys.path.insert(0, 'tools'); from provision_user_key import public_entry; print(json.dumps(public_entry(Path(sys.argv[1])), sort_keys=True))",
+        "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-trust-preparation/g30-public-spki.der"
+      ],
+      "rc": 0,
+      "stdout_base64": "eyJrZXlfaWQiOiAiMDIyMWY5Nzk4ZDgzNDQ1ZThlMjZmNzFjMTEyNjQxZDZmYzFmZjM1ZjE0YzA0ODcyODY2ZWFkZTUwODRhNzZlOSIsICJzcGtpX2Rlcl9iYXNlNjQiOiAiTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFVjU4Y2U5TmJDd2dST0x2NlJkMVJHLzU4SHFVZ1l2MktvL0t1S3VQeWNzbk5BU0M5TFZoSFF6aE1relBTQVNRb3pPWUs0aU5DYmlMNXNneFBvUTNpUVE9PSJ9Cg==",
+      "stderr_base64": "",
+      "stdout_text": "{\"key_id\": \"0221f9798d83445e8e26f71c112641d6fc1ff35f14c04872866eade5084a76e9\", \"spki_der_base64\": \"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEV58ce9NbCwgROLv6Rd1RG/58HqUgYv2Ko/KuKuPycsnNASC9LVhHQzhMkzPSASQozOYK4iNCbiL5sgxPoQ3iQQ==\"}\n",
+      "stderr_text": ""
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "reviewed_script": "tools/testing/ts5009-bench-delivery/remote_probe.py",
+  "sha256": "094ba15a7a0c05b0cc8dbf50a150c941a68b9a42ebc0fe90ad0fd557cdd3a475",
+  "commit": "f5058b578a6f5d7b24709eb59cc40a12262a6846",
+  "method": "Root read exact directional-only diff from prior reviewed implementation and pure tests; no additional code changes",
+  "stage": "inventory",
+  "bitrate": 1000000,
+  "response_ids": {
+    "141": "141",
+    "143": "143"
+  },
+  "capture": [
+    "candump",
+    "-t",
+    "d",
+    "-x",
+    "can1"
+  ],
+  "acceptance": "Explicit RX only; standard classical DLC8; exact response ID and command. No direction/FD/RTR/extended/TX fallback. Preserve raw.",
+  "board_package": "can-utils 2020.11.0-1; OS-only help confirms -x supported",
+  "versioned_primary_source": "https://raw.githubusercontent.com/linux-can/can-utils/v2020.11.0/candump.c",
+  "reviewed_source_locations": "lines743-753: MSG_DONTROUTE→TX else RX, then fprint_long_canframe; no source quote copied",
+  "control_frames_allowed": [],
+  "read_payloads": [
+    "9A00000000000000",
+    "9C00000000000000",
+    "9000000000000000",
+    "9200000000000000",
+    "9400000000000000",
+    "8C10000000000000",
+    "3000000000000000",
+    "3300000000000000",
+    "3700000000000000"
+  ],
+  "ownership": "Root sole hardware executor; no other listeners allowed; source proof does not by itself authenticate late physical replies",
+  "next_hardware_execution": "Blocked until P3-R1 matrix accepted",
+  "date": "2026-11-17T11:38:53+08:00"
+}

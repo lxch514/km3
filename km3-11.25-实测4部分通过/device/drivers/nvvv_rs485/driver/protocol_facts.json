@@ -1,0 +1,67 @@
+{
+  "model": "nvvv_rs485",
+  "status": "unverified",
+  "production_factory": "blocked_EInvalidConfig",
+  "facts": [
+    {
+      "key": "读数",
+      "candidate": "FC04 input 0x0000..0x0009，共10个word",
+      "status": "unverified",
+      "cite": null,
+      "manual_page": null,
+      "source": {
+        "repository": "/home/zakiu/km2-x/cleaning-robot",
+        "head": "47507f360ddce542ea66eb14825de549cd720ba3",
+        "file": "drivers/power/include/power_config.h",
+        "line_start": 35,
+        "line_end": 58,
+        "sha256": "df1845f1e14a6b6b133e636f927b1aaee018819f76a6252fb578197c4c7756bb"
+      }
+    },
+    {
+      "key": "换算",
+      "candidate": "前三值为电压/电流/功率÷100，温度÷10；unsigned候选，不猜负温编码",
+      "status": "unverified",
+      "cite": null,
+      "manual_page": null,
+      "source": {
+        "repository": "/home/zakiu/km2-x/cleaning-robot",
+        "head": "47507f360ddce542ea66eb14825de549cd720ba3",
+        "file": "drivers/power/src/power_protocol.h",
+        "line_start": 135,
+        "line_end": 153,
+        "sha256": "de4a962e8e4988ba8a40c19e56dd0771b46e0dbbcc6c309560d911159ca6fdfb"
+      }
+    },
+    {
+      "key": "串口冲突",
+      "candidate": "NVVV 9600 8E1，与SHT30 8N1不同；不能同一串口会话混用",
+      "status": "unverified",
+      "cite": null,
+      "manual_page": null,
+      "source": {
+        "repository": "/home/zakiu/km2-x/cleaning-robot",
+        "head": "47507f360ddce542ea66eb14825de549cd720ba3",
+        "file": "drivers/power/README.md",
+        "line_start": 14,
+        "line_end": 21,
+        "sha256": "2dbadc5a62249cb5114717d4a4511960a652dfbb0637d70a38731bf47b240d3d"
+      }
+    },
+    {
+      "key": "周期",
+      "candidate": "相邻请求起点间隔至少50ms",
+      "status": "unverified",
+      "cite": null,
+      "manual_page": null,
+      "source": {
+        "repository": "/home/zakiu/km2-x/cleaning-robot",
+        "head": "47507f360ddce542ea66eb14825de549cd720ba3",
+        "file": "drivers/power/include/power_config.h",
+        "line_start": 86,
+        "line_end": 88,
+        "sha256": "df1845f1e14a6b6b133e636f927b1aaee018819f76a6252fb578197c4c7756bb"
+      }
+    }
+  ]
+}

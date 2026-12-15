@@ -1,0 +1,102 @@
+{
+  "version": "database-evidence/v1",
+  "object_ref": "database://km3-server-migrations/public/sessions",
+  "engine": "postgresql",
+  "source_id": "km3-server-migrations",
+  "database": "km3_migration_schema",
+  "namespace": "public",
+  "name": "sessions",
+  "kind": "base_table",
+  "columns": [
+    {
+      "ordinal": 1,
+      "name": "session_id",
+      "native_type": "character varying(64)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 2,
+      "name": "user_id",
+      "native_type": "bigint",
+      "canonical_type": "bigint",
+      "nullable": false
+    },
+    {
+      "ordinal": 3,
+      "name": "created_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false,
+      "default_expression": "now()"
+    },
+    {
+      "ordinal": 4,
+      "name": "expires_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false
+    },
+    {
+      "ordinal": 5,
+      "name": "revoked_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": true
+    },
+    {
+      "ordinal": 6,
+      "name": "client_ip",
+      "native_type": "inet",
+      "canonical_type": "inet",
+      "nullable": true
+    }
+  ],
+  "primary_key": {
+    "name": "sessions_pkey",
+    "columns": [
+      "session_id"
+    ]
+  },
+  "unique_constraints": [],
+  "foreign_keys": [
+    {
+      "name": "sessions_user_id_fkey",
+      "columns": [
+        "user_id"
+      ],
+      "referenced_object": "database://km3-server-migrations/public/users",
+      "referenced_columns": [
+        "id"
+      ],
+      "update_action": "no action",
+      "delete_action": "cascade"
+    }
+  ],
+  "checks": [],
+  "indexes": [
+    {
+      "name": "idx_sessions_user",
+      "unique": false,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "user_id"
+        }
+      ]
+    },
+    {
+      "name": "sessions_pkey",
+      "unique": true,
+      "primary": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "session_id"
+        }
+      ]
+    }
+  ]
+}

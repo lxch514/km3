@@ -1,0 +1,79 @@
+{
+  "time": "2026-11-18T10:04:20+08:00",
+  "guard_tokens": 240000,
+  "short_boundary_tokens": 272000,
+  "records": [
+    {
+      "task": "unified_native_motion",
+      "requested_role": "laborer via explicit worker route",
+      "requested_model": "gpt-6.1-sol",
+      "requested_effort": "high",
+      "fork_turns": "none",
+      "last_token_usage.input_tokens": "unknown",
+      "runtime_model": "unknown",
+      "runtime_effort": "unknown",
+      "estimated_input_upper_tokens": 90000,
+      "estimate_source": "focused task packet and bounded related followup, conservative estimate only",
+      "reason_for_worker_route": "exposed laborer role fixed to6.2 contrary user6.1-sol mapping",
+      "hardware_authorized_to_child": false
+    },
+    {
+      "task": "unified_motor_frontend",
+      "requested_role": "laborer via explicit worker route",
+      "requested_model": "gpt-6.1-sol",
+      "requested_effort": "high",
+      "fork_turns": "none",
+      "last_token_usage.input_tokens": "unknown",
+      "runtime_model": "unknown",
+      "runtime_effort": "unknown",
+      "estimated_input_upper_tokens": 190000,
+      "estimate_source": "focused task packet and bounded related followup, conservative estimate only",
+      "reason_for_worker_route": "exposed laborer role fixed to6.2 contrary user6.1-sol mapping",
+      "hardware_authorized_to_child": false
+    },
+    {
+      "task": "unified_delivery",
+      "requested_role": "laborer via explicit worker route",
+      "requested_model": "gpt-6.1-sol",
+      "requested_effort": "high",
+      "fork_turns": "none",
+      "last_token_usage.input_tokens": "unknown",
+      "runtime_model": "unknown",
+      "runtime_effort": "unknown",
+      "estimated_input_upper_tokens": 145000,
+      "estimate_source": "focused task packet and bounded related followup, conservative estimate only",
+      "reason_for_worker_route": "exposed laborer role fixed to6.2 contrary user6.1-sol mapping",
+      "hardware_authorized_to_child": false
+    },
+    {
+      "task": "unified_ab_preservation",
+      "requested_role": "laborer via explicit worker route",
+      "requested_model": "gpt-6.1-sol",
+      "requested_effort": "high",
+      "fork_turns": "none",
+      "last_token_usage.input_tokens": "unknown",
+      "runtime_model": "unknown",
+      "runtime_effort": "unknown",
+      "estimated_input_upper_tokens": 100000,
+      "estimate_source": "focused task packet and bounded related followup, conservative estimate only",
+      "reason_for_worker_route": "exposed laborer role fixed to6.2 contrary user6.1-sol mapping",
+      "hardware_authorized_to_child": false
+    }
+  ],
+  "followups": [
+    {
+      "task": "unified_ab_preservation",
+      "scope": "acceptance-only bounded readonly deployment orchestrator; no execution/hardware",
+      "requested_role": "laborer via explicit worker route",
+      "requested_model": "gpt-6.1-sol",
+      "requested_effort": "high",
+      "fork_turns": "reuse related helper context",
+      "last_token_usage_input_tokens": "unknown",
+      "runtime_model": "unknown",
+      "runtime_effort": "unknown",
+      "estimated_input_upper_tokens": 185000,
+      "estimate_source": "related bounded helper task and prior focused handoff; actual runtime usage unavailable",
+      "time_utc": "2026-11-18T02:52:47.367480+00:00"
+    }
+  ]
+}

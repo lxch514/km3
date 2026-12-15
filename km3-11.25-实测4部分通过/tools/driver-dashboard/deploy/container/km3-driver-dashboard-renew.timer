@@ -1,0 +1,11 @@
+[Unit]
+Description=检查 km3 独立证书续期
+
+[Timer]
+OnCalendar=*-*-* 03,15:20:00
+RandomizedDelaySec=45min
+Persistent=true
+Unit=km3-driver-dashboard-renew.service
+
+[Install]
+WantedBy=timers.target

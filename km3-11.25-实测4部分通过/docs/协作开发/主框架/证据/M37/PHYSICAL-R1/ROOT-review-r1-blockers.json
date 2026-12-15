@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-11-17T17:11:06+08:00",
+  "scope": "pre-hardware helper review, no control frames sent",
+  "reviewed_script_sha256": "f7d3a38e0266f4ce543afe8a4bd992d5830f5e20a786703ff2bd130dae37cd34",
+  "offline_rounds_initially_passed": {
+    "r1": 27,
+    "r2": 32,
+    "r3": 35,
+    "r4": 38
+  },
+  "blocking_findings": [
+    "STOP emission had fallible print/snapshot/clock prerequisites; active node must be stopped first, all STOP attempts before evidence",
+    "outermost real entry must guarantee os._exit even on flush/save/cleanup failure",
+    "capture process death or missing RX only checked at end; need per-call liveness and brake evidence gate before next motion",
+    "old matcher used >=2 last matches and arbitrary read row; must use exact two and bind independent sample under explicit single-reply contract",
+    "failed postcheck must never clear listener rows and pretend ownership verified"
+  ],
+  "root_extra_findings": [
+    "native SubmitJog target may use current position changed since helper read; use C++ target/delta and bounded drift, not exact old start assertion",
+    "RETURN_ORIGIN internal extra refresh can cross18000; planned margin/chunking must retain hard upper bound",
+    "readonly close code, close fresh samples and snapshot timestamp provenance should be recorded"
+  ],
+  "response": "author fixing helper and adding bounded negative tests; production frozen unchanged; second review awaits final script",
+  "protocol_evidence_limit": "No TX direction from loopback-off HAL and no protocol sequence; contract-conditional C++ write/read sequence + distinct RX + final fresh sample binding, never absolute proof against duplicate replacement"
+}

@@ -1,0 +1,186 @@
+{
+  "version": "database-evidence/v1",
+  "object_ref": "database://km3-server-migrations/public/devices",
+  "engine": "postgresql",
+  "source_id": "km3-server-migrations",
+  "database": "km3_migration_schema",
+  "namespace": "public",
+  "name": "devices",
+  "kind": "base_table",
+  "columns": [
+    {
+      "ordinal": 1,
+      "name": "id",
+      "native_type": "bigint",
+      "canonical_type": "bigint",
+      "nullable": false,
+      "default_expression": "nextval('devices_id_seq'::regclass)",
+      "serial": true
+    },
+    {
+      "ordinal": 2,
+      "name": "device_id",
+      "native_type": "character varying(50)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 3,
+      "name": "name",
+      "native_type": "character varying(100)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 4,
+      "name": "model",
+      "native_type": "character varying(50)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 5,
+      "name": "env_id",
+      "native_type": "smallint",
+      "canonical_type": "smallint",
+      "nullable": false
+    },
+    {
+      "ordinal": 6,
+      "name": "firmware_version",
+      "native_type": "character varying(20)",
+      "canonical_type": "character varying",
+      "nullable": true
+    },
+    {
+      "ordinal": 7,
+      "name": "status",
+      "native_type": "character varying(20)",
+      "canonical_type": "character varying",
+      "nullable": false,
+      "default_expression": "'offline'::character varying"
+    },
+    {
+      "ordinal": 8,
+      "name": "last_seen_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": true
+    },
+    {
+      "ordinal": 9,
+      "name": "location",
+      "native_type": "character varying(255)",
+      "canonical_type": "character varying",
+      "nullable": true
+    },
+    {
+      "ordinal": 10,
+      "name": "created_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false,
+      "default_expression": "now()"
+    },
+    {
+      "ordinal": 11,
+      "name": "updated_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false,
+      "default_expression": "now()"
+    },
+    {
+      "ordinal": 12,
+      "name": "state_json",
+      "native_type": "jsonb",
+      "canonical_type": "jsonb",
+      "nullable": false,
+      "default_expression": "'{}'::jsonb"
+    },
+    {
+      "ordinal": 13,
+      "name": "capabilities_json",
+      "native_type": "jsonb",
+      "canonical_type": "jsonb",
+      "nullable": false,
+      "default_expression": "'[]'::jsonb"
+    }
+  ],
+  "primary_key": {
+    "name": "devices_pkey",
+    "columns": [
+      "id"
+    ]
+  },
+  "unique_constraints": [
+    {
+      "name": "devices_device_id_key",
+      "columns": [
+        "device_id"
+      ]
+    }
+  ],
+  "foreign_keys": [
+    {
+      "name": "devices_env_id_fkey",
+      "columns": [
+        "env_id"
+      ],
+      "referenced_object": "database://km3-server-migrations/public/environments",
+      "referenced_columns": [
+        "id"
+      ],
+      "update_action": "no action",
+      "delete_action": "no action"
+    }
+  ],
+  "checks": [],
+  "indexes": [
+    {
+      "name": "devices_device_id_key",
+      "unique": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "device_id"
+        }
+      ]
+    },
+    {
+      "name": "devices_pkey",
+      "unique": true,
+      "primary": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "id"
+        }
+      ]
+    },
+    {
+      "name": "idx_devices_env",
+      "unique": false,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "env_id"
+        }
+      ]
+    },
+    {
+      "name": "idx_devices_status",
+      "unique": false,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "status"
+        }
+      ]
+    }
+  ]
+}

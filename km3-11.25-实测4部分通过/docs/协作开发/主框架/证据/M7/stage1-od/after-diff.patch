@@ -1,0 +1,26 @@
+diff --git a/device/drivers/pmp4010/driver/od_generated.hpp b/device/drivers/pmp4010/driver/od_generated.hpp
+index 881855e..90c7d23 100644
+--- a/device/drivers/pmp4010/driver/od_generated.hpp
++++ b/device/drivers/pmp4010/driver/od_generated.hpp
+@@ -2,7 +2,7 @@
+ //
+ // 型号：pmp4010（驱动代号 pmp4010，命名空间 km3::pmp4010）
+ // 来源：device/drivers/pmp4010/driver/od.json
+-// 来源 sha256：1cc28b19cf94349d83497af7c252a5fa68702af433df7fd7afd431b6cdfa6a6e
++// 来源 sha256：6fb20e791057179897ec9e6df0fca15a15e0d0960157817fb92270d52c4f7bbc
+ //
+ // 手改本文件会在 `python3 tools/hwdriver/gen-od.py --model pmp4010 --check`
+ // 下失败，进而让 CI 变红。要改常量请改 od.json 再重新生成。
+diff --git a/tools/hwtui/canopen_consts.py b/tools/hwtui/canopen_consts.py
+index 0168759..34266b8 100644
+--- a/tools/hwtui/canopen_consts.py
++++ b/tools/hwtui/canopen_consts.py
+@@ -3,7 +3,7 @@
+ #
+ # 型号：pmp4010（驱动代号 pmp4010）
+ # 来源：device/drivers/pmp4010/driver/od.json
+-# 来源 sha256：1cc28b19cf94349d83497af7c252a5fa68702af433df7fd7afd431b6cdfa6a6e
++# 来源 sha256：6fb20e791057179897ec9e6df0fca15a15e0d0960157817fb92270d52c4f7bbc
+ #
+ # 板端工具（tools/hwtui/）用的常量。**不要在这里手改**：
+ # 手改会在 `python3 tools/hwdriver/gen-od.py --model pmp4010 --check` 下失败，

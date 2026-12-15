@@ -1,0 +1,1091 @@
+[
+  {
+    "rows": 24,
+    "cols": 80,
+    "exit_code": 0,
+    "terminal_restored": true,
+    "steps": [
+      {
+        "step": "TS-only native millimetre cache ready without AB owner",
+        "passed": true
+      },
+      {
+        "step": "TS Run88 direct key",
+        "passed": true
+      },
+      {
+        "step": "direct brake 刹住",
+        "passed": true
+      },
+      {
+        "step": "brake toggle settled",
+        "passed": true
+      },
+      {
+        "step": "direct brake 释放",
+        "passed": true
+      },
+      {
+        "step": "brake toggle settled",
+        "passed": true
+      },
+      {
+        "step": "input locks motor identity across down",
+        "passed": true
+      },
+      {
+        "step": "STOP cancels Enter batch",
+        "passed": true
+      },
+      {
+        "step": "STOP confirmations before new motion",
+        "passed": true
+      },
+      {
+        "step": "STOP settles before new motion",
+        "passed": true
+      },
+      {
+        "step": "edit s",
+        "passed": true
+      },
+      {
+        "step": "commit s",
+        "passed": true
+      },
+      {
+        "step": "speed setting settled",
+        "passed": true
+      },
+      {
+        "step": "edit r",
+        "passed": true
+      },
+      {
+        "step": "commit r",
+        "passed": true
+      },
+      {
+        "step": "one native linear motion r",
+        "passed": true
+      },
+      {
+        "step": "native stable after r",
+        "passed": true
+      },
+      {
+        "step": "edit p",
+        "passed": true
+      },
+      {
+        "step": "commit p",
+        "passed": true
+      },
+      {
+        "step": "one native linear motion p",
+        "passed": true
+      },
+      {
+        "step": "native stable after p",
+        "passed": true
+      },
+      {
+        "step": "edit r",
+        "passed": true
+      },
+      {
+        "step": "commit r",
+        "passed": true
+      },
+      {
+        "step": "linear move submitted before stop",
+        "passed": true
+      },
+      {
+        "step": "native linear stop submitted",
+        "passed": true
+      },
+      {
+        "step": "native stop confirmations",
+        "passed": true
+      },
+      {
+        "step": "native stop settled",
+        "passed": true
+      },
+      {
+        "step": "TS group Run",
+        "passed": true
+      },
+      {
+        "step": "edit s",
+        "passed": true
+      },
+      {
+        "step": "commit s",
+        "passed": true
+      },
+      {
+        "step": "group speed setting settled",
+        "passed": true
+      },
+      {
+        "step": "edit r",
+        "passed": true
+      },
+      {
+        "step": "commit r",
+        "passed": true
+      },
+      {
+        "step": "TS group serial two-member submission",
+        "passed": true
+      },
+      {
+        "step": "TS group native stable",
+        "passed": true
+      },
+      {
+        "step": "edit p",
+        "passed": true
+      },
+      {
+        "step": "commit p",
+        "passed": true
+      },
+      {
+        "step": "explicit origin request 1",
+        "passed": true
+      },
+      {
+        "step": "explicit native origin return 1",
+        "passed": true
+      },
+      {
+        "step": "select return node 3",
+        "passed": true
+      },
+      {
+        "step": "edit p",
+        "passed": true
+      },
+      {
+        "step": "commit p",
+        "passed": true
+      },
+      {
+        "step": "explicit origin request 3",
+        "passed": true
+      },
+      {
+        "step": "explicit native origin return 3",
+        "passed": true
+      },
+      {
+        "step": "unified help",
+        "passed": true
+      },
+      {
+        "step": "help returns",
+        "passed": true
+      },
+      {
+        "step": "live resize",
+        "passed": true
+      }
+    ],
+    "ts_linear_motion": [
+      {
+        "absolute": 0,
+        "action": "linear_motion",
+        "action_seq": 6,
+        "error": 0,
+        "node_id": 1,
+        "observation_confirmed": true,
+        "quantized_position_mm": 0.04997833333333333,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4607427,
+        "requested_position_mm": 0.05,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 100573
+      },
+      {
+        "absolute": 1,
+        "action": "linear_motion",
+        "action_seq": 7,
+        "error": 0,
+        "node_id": 1,
+        "observation_confirmed": true,
+        "quantized_position_mm": 8.722222222222223,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4606854,
+        "requested_position_mm": 8.722222222222221,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 100000
+      },
+      {
+        "absolute": 0,
+        "action": "linear_motion",
+        "action_seq": 8,
+        "error": 0,
+        "node_id": 1,
+        "observation_confirmed": true,
+        "quantized_position_mm": 0.4999577777777778,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4601122,
+        "requested_position_mm": 0.5,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 105732
+      },
+      {
+        "absolute": 0,
+        "action": "linear_motion",
+        "action_seq": 12,
+        "error": 0,
+        "node_id": 1,
+        "observation_confirmed": true,
+        "quantized_position_mm": 0.04997833333333333,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4600549,
+        "requested_position_mm": 0.05,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 106305
+      },
+      {
+        "absolute": 0,
+        "action": "linear_motion",
+        "action_seq": 13,
+        "error": 0,
+        "node_id": 3,
+        "observation_confirmed": true,
+        "quantized_position_mm": 0.04997833333333333,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4599976,
+        "requested_position_mm": 0.05,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 100573
+      },
+      {
+        "absolute": 1,
+        "action": "linear_motion",
+        "action_seq": 14,
+        "error": 0,
+        "node_id": 1,
+        "observation_confirmed": true,
+        "quantized_position_mm": 8.722222222222223,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4593671,
+        "requested_position_mm": 8.722222222222221,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 100000
+      },
+      {
+        "absolute": 1,
+        "action": "linear_motion",
+        "action_seq": 15,
+        "error": 0,
+        "node_id": 3,
+        "observation_confirmed": true,
+        "quantized_position_mm": 8.722222222222223,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4593098,
+        "requested_position_mm": 8.722222222222221,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 100000
+      }
+    ],
+    "ts_exit": {
+      "bus_close_error": 0,
+      "nodes": [
+        {
+          "arrival_tolerance_raw": 100,
+          "brake_hold_confirmed": true,
+          "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+          "brake_restored": false,
+          "brake_write_needed": false,
+          "final_brake": "刹住",
+          "final_motor_state": "0x00",
+          "final_position_raw": 100000,
+          "initial_brake": "释放",
+          "initial_motor_state": "0x00",
+          "initial_position_raw": 100000,
+          "motor_state_restored": true,
+          "node_id": 1,
+          "observation_error": 0,
+          "physical_stop_observed": true,
+          "position_restored": true,
+          "stability_observation": "容差内稳定",
+          "stationary_speed_dps": 20,
+          "stop_error": 0,
+          "stop_sent": true
+        },
+        {
+          "arrival_tolerance_raw": 100,
+          "brake_hold_confirmed": true,
+          "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+          "brake_restored": false,
+          "brake_write_needed": false,
+          "final_brake": "刹住",
+          "final_motor_state": "0x30",
+          "final_position_raw": 100000,
+          "initial_brake": "释放",
+          "initial_motor_state": "0x30",
+          "initial_position_raw": 100000,
+          "motor_state_restored": true,
+          "node_id": 3,
+          "observation_error": 0,
+          "physical_stop_observed": true,
+          "position_restored": true,
+          "stability_observation": "容差内稳定",
+          "stationary_speed_dps": 20,
+          "stop_error": 0,
+          "stop_sent": true
+        }
+      ],
+      "notice": "发送不代表物理停止；恢复结果按各字段报告",
+      "readonly_zero_control_writes": false,
+      "result": 0
+    },
+    "raw_bytes": 48238
+  },
+  {
+    "rows": 20,
+    "cols": 60,
+    "exit_code": 0,
+    "terminal_restored": true,
+    "steps": [
+      {
+        "step": "TS-only native millimetre cache ready without AB owner",
+        "passed": true
+      },
+      {
+        "step": "TS Run88 direct key",
+        "passed": true
+      },
+      {
+        "step": "direct brake 刹住",
+        "passed": true
+      },
+      {
+        "step": "brake toggle settled",
+        "passed": true
+      },
+      {
+        "step": "direct brake 释放",
+        "passed": true
+      },
+      {
+        "step": "brake toggle settled",
+        "passed": true
+      },
+      {
+        "step": "input locks motor identity across down",
+        "passed": true
+      },
+      {
+        "step": "STOP cancels Enter batch",
+        "passed": true
+      },
+      {
+        "step": "STOP confirmations before new motion",
+        "passed": true
+      },
+      {
+        "step": "STOP settles before new motion",
+        "passed": true
+      },
+      {
+        "step": "edit s",
+        "passed": true
+      },
+      {
+        "step": "commit s",
+        "passed": true
+      },
+      {
+        "step": "speed setting settled",
+        "passed": true
+      },
+      {
+        "step": "edit r",
+        "passed": true
+      },
+      {
+        "step": "commit r",
+        "passed": true
+      },
+      {
+        "step": "one native linear motion r",
+        "passed": true
+      },
+      {
+        "step": "native stable after r",
+        "passed": true
+      },
+      {
+        "step": "edit p",
+        "passed": true
+      },
+      {
+        "step": "commit p",
+        "passed": true
+      },
+      {
+        "step": "one native linear motion p",
+        "passed": true
+      },
+      {
+        "step": "native stable after p",
+        "passed": true
+      },
+      {
+        "step": "edit r",
+        "passed": true
+      },
+      {
+        "step": "commit r",
+        "passed": true
+      },
+      {
+        "step": "linear move submitted before stop",
+        "passed": true
+      },
+      {
+        "step": "native linear stop submitted",
+        "passed": true
+      },
+      {
+        "step": "native stop confirmations",
+        "passed": true
+      },
+      {
+        "step": "native stop settled",
+        "passed": true
+      },
+      {
+        "step": "TS group Run",
+        "passed": true
+      },
+      {
+        "step": "edit s",
+        "passed": true
+      },
+      {
+        "step": "commit s",
+        "passed": true
+      },
+      {
+        "step": "group speed setting settled",
+        "passed": true
+      },
+      {
+        "step": "edit r",
+        "passed": true
+      },
+      {
+        "step": "commit r",
+        "passed": true
+      },
+      {
+        "step": "TS group serial two-member submission",
+        "passed": true
+      },
+      {
+        "step": "TS group native stable",
+        "passed": true
+      },
+      {
+        "step": "edit p",
+        "passed": true
+      },
+      {
+        "step": "commit p",
+        "passed": true
+      },
+      {
+        "step": "explicit origin request 1",
+        "passed": true
+      },
+      {
+        "step": "explicit native origin return 1",
+        "passed": true
+      },
+      {
+        "step": "select return node 3",
+        "passed": true
+      },
+      {
+        "step": "edit p",
+        "passed": true
+      },
+      {
+        "step": "commit p",
+        "passed": true
+      },
+      {
+        "step": "explicit origin request 3",
+        "passed": true
+      },
+      {
+        "step": "explicit native origin return 3",
+        "passed": true
+      },
+      {
+        "step": "unified help",
+        "passed": true
+      },
+      {
+        "step": "help returns",
+        "passed": true
+      },
+      {
+        "step": "live resize",
+        "passed": true
+      }
+    ],
+    "ts_linear_motion": [
+      {
+        "absolute": 0,
+        "action": "linear_motion",
+        "action_seq": 6,
+        "error": 0,
+        "node_id": 1,
+        "observation_confirmed": true,
+        "quantized_position_mm": 0.04997833333333333,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4607427,
+        "requested_position_mm": 0.05,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 100573
+      },
+      {
+        "absolute": 1,
+        "action": "linear_motion",
+        "action_seq": 7,
+        "error": 0,
+        "node_id": 1,
+        "observation_confirmed": true,
+        "quantized_position_mm": 8.722222222222223,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4606854,
+        "requested_position_mm": 8.722222222222221,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 100000
+      },
+      {
+        "absolute": 0,
+        "action": "linear_motion",
+        "action_seq": 8,
+        "error": 0,
+        "node_id": 1,
+        "observation_confirmed": true,
+        "quantized_position_mm": 0.4999577777777778,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4601122,
+        "requested_position_mm": 0.5,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 105732
+      },
+      {
+        "absolute": 0,
+        "action": "linear_motion",
+        "action_seq": 12,
+        "error": 0,
+        "node_id": 1,
+        "observation_confirmed": true,
+        "quantized_position_mm": 0.04997833333333333,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4600549,
+        "requested_position_mm": 0.05,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 106305
+      },
+      {
+        "absolute": 0,
+        "action": "linear_motion",
+        "action_seq": 13,
+        "error": 0,
+        "node_id": 3,
+        "observation_confirmed": true,
+        "quantized_position_mm": 0.04997833333333333,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4599976,
+        "requested_position_mm": 0.05,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 100573
+      },
+      {
+        "absolute": 1,
+        "action": "linear_motion",
+        "action_seq": 14,
+        "error": 0,
+        "node_id": 1,
+        "observation_confirmed": true,
+        "quantized_position_mm": 8.722222222222223,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4593671,
+        "requested_position_mm": 8.722222222222221,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 100000
+      },
+      {
+        "absolute": 1,
+        "action": "linear_motion",
+        "action_seq": 15,
+        "error": 0,
+        "node_id": 3,
+        "observation_confirmed": true,
+        "quantized_position_mm": 8.722222222222223,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4593098,
+        "requested_position_mm": 8.722222222222221,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 100000
+      }
+    ],
+    "ts_exit": {
+      "bus_close_error": 0,
+      "nodes": [
+        {
+          "arrival_tolerance_raw": 100,
+          "brake_hold_confirmed": true,
+          "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+          "brake_restored": false,
+          "brake_write_needed": false,
+          "final_brake": "刹住",
+          "final_motor_state": "0x00",
+          "final_position_raw": 100000,
+          "initial_brake": "释放",
+          "initial_motor_state": "0x00",
+          "initial_position_raw": 100000,
+          "motor_state_restored": true,
+          "node_id": 1,
+          "observation_error": 0,
+          "physical_stop_observed": true,
+          "position_restored": true,
+          "stability_observation": "容差内稳定",
+          "stationary_speed_dps": 20,
+          "stop_error": 0,
+          "stop_sent": true
+        },
+        {
+          "arrival_tolerance_raw": 100,
+          "brake_hold_confirmed": true,
+          "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+          "brake_restored": false,
+          "brake_write_needed": false,
+          "final_brake": "刹住",
+          "final_motor_state": "0x30",
+          "final_position_raw": 100000,
+          "initial_brake": "释放",
+          "initial_motor_state": "0x30",
+          "initial_position_raw": 100000,
+          "motor_state_restored": true,
+          "node_id": 3,
+          "observation_error": 0,
+          "physical_stop_observed": true,
+          "position_restored": true,
+          "stability_observation": "容差内稳定",
+          "stationary_speed_dps": 20,
+          "stop_error": 0,
+          "stop_sent": true
+        }
+      ],
+      "notice": "发送不代表物理停止；恢复结果按各字段报告",
+      "readonly_zero_control_writes": false,
+      "result": 0
+    },
+    "raw_bytes": 37127
+  },
+  {
+    "rows": 0,
+    "cols": 0,
+    "exit_code": 0,
+    "terminal_restored": true,
+    "steps": [
+      {
+        "step": "TS-only native millimetre cache ready without AB owner",
+        "passed": true
+      },
+      {
+        "step": "TS Run88 direct key",
+        "passed": true
+      },
+      {
+        "step": "direct brake 刹住",
+        "passed": true
+      },
+      {
+        "step": "brake toggle settled",
+        "passed": true
+      },
+      {
+        "step": "direct brake 释放",
+        "passed": true
+      },
+      {
+        "step": "brake toggle settled",
+        "passed": true
+      },
+      {
+        "step": "input locks motor identity across down",
+        "passed": true
+      },
+      {
+        "step": "STOP cancels Enter batch",
+        "passed": true
+      },
+      {
+        "step": "STOP confirmations before new motion",
+        "passed": true
+      },
+      {
+        "step": "STOP settles before new motion",
+        "passed": true
+      },
+      {
+        "step": "edit s",
+        "passed": true
+      },
+      {
+        "step": "commit s",
+        "passed": true
+      },
+      {
+        "step": "speed setting settled",
+        "passed": true
+      },
+      {
+        "step": "edit r",
+        "passed": true
+      },
+      {
+        "step": "commit r",
+        "passed": true
+      },
+      {
+        "step": "one native linear motion r",
+        "passed": true
+      },
+      {
+        "step": "native stable after r",
+        "passed": true
+      },
+      {
+        "step": "edit p",
+        "passed": true
+      },
+      {
+        "step": "commit p",
+        "passed": true
+      },
+      {
+        "step": "one native linear motion p",
+        "passed": true
+      },
+      {
+        "step": "native stable after p",
+        "passed": true
+      },
+      {
+        "step": "edit r",
+        "passed": true
+      },
+      {
+        "step": "commit r",
+        "passed": true
+      },
+      {
+        "step": "linear move submitted before stop",
+        "passed": true
+      },
+      {
+        "step": "native linear stop submitted",
+        "passed": true
+      },
+      {
+        "step": "native stop confirmations",
+        "passed": true
+      },
+      {
+        "step": "native stop settled",
+        "passed": true
+      },
+      {
+        "step": "TS group Run",
+        "passed": true
+      },
+      {
+        "step": "edit s",
+        "passed": true
+      },
+      {
+        "step": "commit s",
+        "passed": true
+      },
+      {
+        "step": "group speed setting settled",
+        "passed": true
+      },
+      {
+        "step": "edit r",
+        "passed": true
+      },
+      {
+        "step": "commit r",
+        "passed": true
+      },
+      {
+        "step": "TS group serial two-member submission",
+        "passed": true
+      },
+      {
+        "step": "TS group native stable",
+        "passed": true
+      },
+      {
+        "step": "edit p",
+        "passed": true
+      },
+      {
+        "step": "commit p",
+        "passed": true
+      },
+      {
+        "step": "explicit origin request 1",
+        "passed": true
+      },
+      {
+        "step": "explicit native origin return 1",
+        "passed": true
+      },
+      {
+        "step": "select return node 3",
+        "passed": true
+      },
+      {
+        "step": "edit p",
+        "passed": true
+      },
+      {
+        "step": "commit p",
+        "passed": true
+      },
+      {
+        "step": "explicit origin request 3",
+        "passed": true
+      },
+      {
+        "step": "explicit native origin return 3",
+        "passed": true
+      },
+      {
+        "step": "unified help",
+        "passed": true
+      },
+      {
+        "step": "help returns",
+        "passed": true
+      },
+      {
+        "step": "live resize",
+        "passed": true
+      }
+    ],
+    "ts_linear_motion": [
+      {
+        "absolute": 0,
+        "action": "linear_motion",
+        "action_seq": 6,
+        "error": 0,
+        "node_id": 1,
+        "observation_confirmed": true,
+        "quantized_position_mm": 0.04997833333333333,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4607427,
+        "requested_position_mm": 0.05,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 100573
+      },
+      {
+        "absolute": 1,
+        "action": "linear_motion",
+        "action_seq": 7,
+        "error": 0,
+        "node_id": 1,
+        "observation_confirmed": true,
+        "quantized_position_mm": 8.722222222222223,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4606854,
+        "requested_position_mm": 8.722222222222221,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 100000
+      },
+      {
+        "absolute": 0,
+        "action": "linear_motion",
+        "action_seq": 8,
+        "error": 0,
+        "node_id": 1,
+        "observation_confirmed": true,
+        "quantized_position_mm": 0.4999577777777778,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4601122,
+        "requested_position_mm": 0.5,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 105732
+      },
+      {
+        "absolute": 0,
+        "action": "linear_motion",
+        "action_seq": 12,
+        "error": 0,
+        "node_id": 1,
+        "observation_confirmed": true,
+        "quantized_position_mm": 0.04997833333333333,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4600549,
+        "requested_position_mm": 0.05,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 106305
+      },
+      {
+        "absolute": 0,
+        "action": "linear_motion",
+        "action_seq": 13,
+        "error": 0,
+        "node_id": 3,
+        "observation_confirmed": true,
+        "quantized_position_mm": 0.04997833333333333,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4599976,
+        "requested_position_mm": 0.05,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 100573
+      },
+      {
+        "absolute": 1,
+        "action": "linear_motion",
+        "action_seq": 14,
+        "error": 0,
+        "node_id": 1,
+        "observation_confirmed": true,
+        "quantized_position_mm": 8.722222222222223,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4593671,
+        "requested_position_mm": 8.722222222222221,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 100000
+      },
+      {
+        "absolute": 1,
+        "action": "linear_motion",
+        "action_seq": 15,
+        "error": 0,
+        "node_id": 3,
+        "observation_confirmed": true,
+        "quantized_position_mm": 8.722222222222223,
+        "quantized_speed_mm_s": 1.997388888888889,
+        "remaining_budget_raw": 4593098,
+        "requested_position_mm": 8.722222222222221,
+        "requested_speed_mm_s": 2.0,
+        "sent": true,
+        "source": "用户界面输入",
+        "target_raw": 100000
+      }
+    ],
+    "ts_exit": {
+      "bus_close_error": 0,
+      "nodes": [
+        {
+          "arrival_tolerance_raw": 100,
+          "brake_hold_confirmed": true,
+          "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+          "brake_restored": false,
+          "brake_write_needed": false,
+          "final_brake": "刹住",
+          "final_motor_state": "0x00",
+          "final_position_raw": 100000,
+          "initial_brake": "释放",
+          "initial_motor_state": "0x00",
+          "initial_position_raw": 100000,
+          "motor_state_restored": true,
+          "node_id": 1,
+          "observation_error": 0,
+          "physical_stop_observed": true,
+          "position_restored": true,
+          "stability_observation": "容差内稳定",
+          "stationary_speed_dps": 20,
+          "stop_error": 0,
+          "stop_sent": true
+        },
+        {
+          "arrival_tolerance_raw": 100,
+          "brake_hold_confirmed": true,
+          "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+          "brake_restored": false,
+          "brake_write_needed": false,
+          "final_brake": "刹住",
+          "final_motor_state": "0x30",
+          "final_position_raw": 100000,
+          "initial_brake": "释放",
+          "initial_motor_state": "0x30",
+          "initial_position_raw": 100000,
+          "motor_state_restored": true,
+          "node_id": 3,
+          "observation_error": 0,
+          "physical_stop_observed": true,
+          "position_restored": true,
+          "stability_observation": "容差内稳定",
+          "stationary_speed_dps": 20,
+          "stop_error": 0,
+          "stop_sent": true
+        }
+      ],
+      "notice": "发送不代表物理停止；恢复结果按各字段报告",
+      "readonly_zero_control_writes": false,
+      "result": 0
+    },
+    "raw_bytes": 48229
+  }
+]

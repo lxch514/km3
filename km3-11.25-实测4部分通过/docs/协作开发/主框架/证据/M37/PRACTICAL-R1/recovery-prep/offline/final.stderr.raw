@@ -1,0 +1,27 @@
+test_36000_distance_uses_three_settled_segments_and_unchanged_budgets (test_recovery.RecoveryTests) ... ok
+test_all_pending_pin_forms_refuse_before_real_OS_work (test_recovery.RecoveryTests) ... ok
+test_already_correct_pose_and_brakes_no_redundant_writes (test_recovery.RecoveryTests) ... ok
+test_blocking_brake_ACK_failure_stops_without_JOG (test_recovery.RecoveryTests) ... ok
+test_capture_loss_before_first_control_action_STOPs_and_forbids_JOG (test_recovery.RecoveryTests) ... ok
+test_control_stationary_but_active_preflight_forbids_action (test_recovery.RecoveryTests) ... ok
+test_current_applied_without_displacement_released_only_for_desired_state (test_recovery.RecoveryTests) ... ok
+test_failure_STOPs_before_clock_snapshot_print_evidence (test_recovery.RecoveryTests) ... ok
+test_fresh_known_pose_one_JOG_each_final_brake_and_noClose (test_recovery.RecoveryTests) ... ok
+test_global_and_cpp_remaining_budget_no_action (test_recovery.RecoveryTests) ... ok
+test_initial_moving_fault_unknown_or_disabled_zero_control_writes (test_recovery.RecoveryTests) ... ok
+test_monitor_fault_and_timeout_STOP_before_any_ordinary_IO (test_recovery.RecoveryTests) ... ok
+test_more_than_three_segments_refuses_without_action (test_recovery.RecoveryTests) ... ok
+test_negative36000_distance_also_JOG_only (test_recovery.RecoveryTests) ... ok
+test_no_success_if_other_node_changes_before_final_proof (test_recovery.RecoveryTests) ... ok
+test_node20s_deadline_even_between_settled_segments (test_recovery.RecoveryTests) ... ok
+test_outer_failure_STOPs_then_OS_exit_even_if_all_evidence_IO_fails (test_recovery.RecoveryTests) ... ok
+test_outside_observation_envelope_refuses_before_any_control_frame (test_recovery.RecoveryTests) ... ok
+test_planned_remaining_budget_refuses_before_first_JOG (test_recovery.RecoveryTests) ... ok
+test_real_success_and_failure_both_reach_explicit_OS_exit (test_recovery.RecoveryTests) ... ok
+test_release_only_when_needed_and_final_applied_restored (test_recovery.RecoveryTests) ... ok
+test_stale_fresh_monitor_stops_both_without_Close (test_recovery.RecoveryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.274s
+
+OK

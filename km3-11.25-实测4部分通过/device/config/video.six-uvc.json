@@ -1,0 +1,96 @@
+{
+  "_note": "T03 六路 UVC 台架样例，720p30、按物理端口绑定。机位变更时按探测结果核对 usb_port_path；同一条 480M 控制器上的几路要一起核算等时带宽（每控制器上限 3072 字节/微帧），同控制器 4 路时按设备实测分配包长：本台架 camera3 写 1024、其余三路写 512（合计 2560 ≤ 3072）。",
+  "device": {
+    "id": "km3"
+  },
+  "video": {
+    "stream": {
+      "rtsp_port": 8554,
+      "listen_port": 8096,
+      "bind_address": "",
+      "max_total_sessions": 6,
+      "max_sessions_per_camera": 1,
+      "session_ttl_ms": 1800000,
+      "first_frame_timeout_ms": 5000,
+      "queue_capacity": 8,
+      "queue_max_bytes": 524288,
+      "frame_max_age_ms": 250,
+      "rtsp_send_timeout_ms": 120,
+      "rtsp_send_buffer_bytes": 65536,
+      "catalog_valid_for_ms": 5000,
+      "uvc_payload": 1024
+    },
+    "cameras": [
+      {
+        "id": "camera1",
+        "label": "camera1",
+        "usb_port_path": "fc880000.usb:2:1.1",
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15
+      },
+      {
+        "id": "camera2",
+        "label": "camera2",
+        "usb_port_path": "fc880000.usb:2:1.2",
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15
+      },
+      {
+        "id": "camera3",
+        "label": "camera3",
+        "usb_port_path": "fc000000.usb:2:1.1",
+        "uvc_payload": 1024,
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15
+      },
+      {
+        "id": "camera4",
+        "label": "camera4",
+        "usb_port_path": "fc000000.usb:2:1.2",
+        "uvc_payload": 512,
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15
+      },
+      {
+        "id": "camera5",
+        "label": "camera5",
+        "usb_port_path": "fc000000.usb:2:1.3",
+        "uvc_payload": 512,
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15
+      },
+      {
+        "id": "camera6",
+        "label": "camera6",
+        "usb_port_path": "fc000000.usb:2:1.4",
+        "uvc_payload": 512,
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "uvc",
+        "gop": 15
+      }
+    ]
+  }
+}

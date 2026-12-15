@@ -1,0 +1,104 @@
+{
+  "scope": "Offline deterministic Python only; no CAN backend, hardware, SSH, or production matrix",
+  "runs": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M37/PHYSICAL-R1",
+        "-p",
+        "test_physical_acceptance.py",
+        "-v"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "started_utc": "2026-11-17T09:39:21.705517+00:00",
+      "ended_utc": "2026-11-17T09:39:23.003157+00:00",
+      "rc": 0,
+      "env": {
+        "PHYSICAL_OFFLINE_EVIDENCE": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/release-settle-r1-fixtures/original47-20261117T093921.705451Z"
+      },
+      "stdout": "offline-original47.stdout",
+      "stderr": "offline-original47.stderr",
+      "source_sha256": {
+        "physical_acceptance.py": "7b4cbd5aed1e7b22a56636bc9f9b489aa1c611a6e363c4ea2ab094db9c4489de",
+        "test_physical_acceptance.py": "e4ae7c6a0907ec76349e6b661d6d39938f5bb3a714c0c74509bf1e42f9e28073"
+      }
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M37/RELEASE-SETTLE-R1",
+        "-p",
+        "test_physical_acceptance.py",
+        "-v"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "started_utc": "2026-11-17T09:39:23.003380+00:00",
+      "ended_utc": "2026-11-17T09:39:25.301856+00:00",
+      "rc": 1,
+      "env": {
+        "PHYSICAL_OFFLINE_EVIDENCE": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/release-settle-r1-fixtures/release-settle-20261117T093923.003281Z"
+      },
+      "stdout": "offline-release-settle-attempt1.stdout",
+      "stderr": "offline-release-settle-attempt1.stderr",
+      "source_sha256": {
+        "physical_acceptance.py": "d6e7703a9f27d3d70fda2d9592ed25de193dbf876355ef2bcea9dce37328a6ea",
+        "test_physical_acceptance.py": "ef84864f502ab2f269e4a6f3cf2c2b247b45362db83b4a5aec23bb745ab30b26"
+      },
+      "failure_analysis": "One newly added stale-sample fixture retained a newer internal brake-preflight timestamp, not Runner-consumed timestamp; corrected fake to freeze at initial clock time. No helper change."
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M37/RELEASE-SETTLE-R1",
+        "-p",
+        "test_physical_acceptance.py",
+        "-v"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "started_utc": "2026-11-18T00:40:31.516239+00:00",
+      "ended_utc": "2026-11-18T00:40:33.725991+00:00",
+      "rc": 0,
+      "env": {
+        "PHYSICAL_OFFLINE_EVIDENCE": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/release-settle-r1-fixtures/release-settle-final-20261118T004031.516125Z"
+      },
+      "stdout": "offline-release-settle-final.stdout",
+      "stderr": "offline-release-settle-final.stderr",
+      "source_sha256": {
+        "physical_acceptance.py": "5985997b882fc2796a801de27f76f0b44417db0308107c74a5d49f3d35d02f72",
+        "test_physical_acceptance.py": "538e1903767601c1aefc5a19023bc63d0d4b1de8506c2bb61da9415b9d22106c"
+      }
+    }
+  ],
+  "structural_checks": {
+    "rc": 0,
+    "allowed_helper_changes": [
+      "new Runner.release_settle method",
+      "execute release stationary stable call replaced by release_settle",
+      "BOOT changed to Root-preflight 44c7e872-7254-494c-af3e-4f8b8bdc6eb1"
+    ],
+    "helper_ast_identical_after_reverting_allowed_changes": true,
+    "original47_test_methods_ast_identical": true,
+    "total_tests": 68,
+    "new_regression_tests": 21,
+    "frozen_original_sha256": {
+      "physical_acceptance.py": "7b4cbd5aed1e7b22a56636bc9f9b489aa1c611a6e363c4ea2ab094db9c4489de",
+      "test_physical_acceptance.py": "e4ae7c6a0907ec76349e6b661d6d39938f5bb3a714c0c74509bf1e42f9e28073"
+    },
+    "new_base_config_sha256": "c0f8017e2898dcd978314486336c3a0b8167f817dbe4df87fb01cabcaf428217"
+  }
+}

@@ -1,0 +1,435 @@
+{
+  "timestamp": "2026-11-17T16:29:22+08:00",
+  "source_sha": "d0d58565ca40067a57abba1c1978c58e04cd0286",
+  "host_unique_tests": 103,
+  "host_rows": [
+    {
+      "id": 1,
+      "name": "driver_host"
+    },
+    {
+      "id": 2,
+      "name": "rs485"
+    },
+    {
+      "id": 3,
+      "name": "core_security"
+    },
+    {
+      "id": 4,
+      "name": "core_safety_journal"
+    },
+    {
+      "id": 5,
+      "name": "ipc_core_shutdown"
+    },
+    {
+      "id": 6,
+      "name": "core_admission"
+    },
+    {
+      "id": 7,
+      "name": "rt_pipeline"
+    },
+    {
+      "id": 8,
+      "name": "estop_latch"
+    },
+    {
+      "id": 9,
+      "name": "stop_correlations"
+    },
+    {
+      "id": 10,
+      "name": "process_log"
+    },
+    {
+      "id": 11,
+      "name": "rt_pipeline_bridge"
+    },
+    {
+      "id": 12,
+      "name": "rt_pipeline_lift"
+    },
+    {
+      "id": 13,
+      "name": "lift_p3g_p65_reply30_oldmid"
+    },
+    {
+      "id": 14,
+      "name": "lift_p3g_p65_stale100"
+    },
+    {
+      "id": 15,
+      "name": "lift_p3g_estop_before_admit"
+    },
+    {
+      "id": 16,
+      "name": "lift_p3g_estop_after_admit"
+    },
+    {
+      "id": 17,
+      "name": "lift_p3g_b_enabled_restart"
+    },
+    {
+      "id": 18,
+      "name": "lift_p3g_aggregate_send_all_unknown"
+    },
+    {
+      "id": 19,
+      "name": "lift_p3g_sdo_cal_608f_1"
+    },
+    {
+      "id": 20,
+      "name": "lift_p3g_sdo_cal_608f_2"
+    },
+    {
+      "id": 21,
+      "name": "lift_p3g_sdo_cal_6091_1"
+    },
+    {
+      "id": 22,
+      "name": "lift_p3g_sdo_cal_6091_2"
+    },
+    {
+      "id": 23,
+      "name": "lift_p3g_pmmp_warning_history"
+    },
+    {
+      "id": 24,
+      "name": "lift_p3g_pmmp_startup_policy"
+    },
+    {
+      "id": 25,
+      "name": "lift_p3g_sdo_status_read"
+    },
+    {
+      "id": 26,
+      "name": "lift_p3g_sdo_position_read"
+    },
+    {
+      "id": 27,
+      "name": "lift_p3g_sdo_history_read"
+    },
+    {
+      "id": 28,
+      "name": "lift_p3g_sdo_anchor_write"
+    },
+    {
+      "id": 29,
+      "name": "lift_p3g_sdo_goal_write"
+    },
+    {
+      "id": 30,
+      "name": "lift_p3g_sdo_setpoint_control"
+    },
+    {
+      "id": 31,
+      "name": "lift_p3g_sdo_stop_write"
+    },
+    {
+      "id": 32,
+      "name": "lift_p3g_one_confirmed_three_fail"
+    },
+    {
+      "id": 33,
+      "name": "lift_p3g_core_mm_direct"
+    },
+    {
+      "id": 34,
+      "name": "lift_p3g_core_deg_direct"
+    },
+    {
+      "id": 35,
+      "name": "lift_p3g_host_pmmp_parameters"
+    },
+    {
+      "id": 36,
+      "name": "lift_p3g_host_p65_parameters"
+    },
+    {
+      "id": 37,
+      "name": "lift_p3g_core_security_rejects_dedup"
+    },
+    {
+      "id": 38,
+      "name": "lift_p3g_core_persist_revalidation_terminal"
+    },
+    {
+      "id": 39,
+      "name": "lift_p3g_core_direct_expiry"
+    },
+    {
+      "id": 40,
+      "name": "lift_p3g_core_cold_stops_clear"
+    },
+    {
+      "id": 41,
+      "name": "lift_p3g_sdk_open_hang"
+    },
+    {
+      "id": 42,
+      "name": "lift_p3g_sdk_send_hang"
+    },
+    {
+      "id": 43,
+      "name": "lift_p3g_sdk_recv_hang"
+    },
+    {
+      "id": 44,
+      "name": "lift_p3g_usb_disconnect_generation"
+    },
+    {
+      "id": 45,
+      "name": "rt_controller_startup"
+    },
+    {
+      "id": 46,
+      "name": "rt_pipeline_discipline"
+    },
+    {
+      "id": 47,
+      "name": "m13_offline_registration"
+    },
+    {
+      "id": 48,
+      "name": "lys_can_device"
+    },
+    {
+      "id": 49,
+      "name": "lys_shared_device"
+    },
+    {
+      "id": 50,
+      "name": "driver_api"
+    },
+    {
+      "id": 51,
+      "name": "proto_contract"
+    },
+    {
+      "id": 52,
+      "name": "spsc_ring"
+    },
+    {
+      "id": 53,
+      "name": "error_code"
+    },
+    {
+      "id": 54,
+      "name": "frame"
+    },
+    {
+      "id": 55,
+      "name": "config"
+    },
+    {
+      "id": 56,
+      "name": "lift_runtime_config"
+    },
+    {
+      "id": 57,
+      "name": "hal"
+    },
+    {
+      "id": 58,
+      "name": "socketcan"
+    },
+    {
+      "id": 59,
+      "name": "canopen_pdo"
+    },
+    {
+      "id": 60,
+      "name": "canopen_sync"
+    },
+    {
+      "id": 61,
+      "name": "sync_config_cli"
+    },
+    {
+      "id": 62,
+      "name": "clock"
+    },
+    {
+      "id": 63,
+      "name": "rt_control"
+    },
+    {
+      "id": 64,
+      "name": "security"
+    },
+    {
+      "id": 65,
+      "name": "p65max_s"
+    },
+    {
+      "id": 66,
+      "name": "hydraulic_reference"
+    },
+    {
+      "id": 67,
+      "name": "jc102_rs485"
+    },
+    {
+      "id": 68,
+      "name": "ks114_v100"
+    },
+    {
+      "id": 69,
+      "name": "nvvv_rs485"
+    },
+    {
+      "id": 70,
+      "name": "sht30_rs485"
+    },
+    {
+      "id": 71,
+      "name": "ts5009_36b_semantics"
+    },
+    {
+      "id": 72,
+      "name": "ts5009_36b_golden"
+    },
+    {
+      "id": 73,
+      "name": "ts5009_36b_controller"
+    },
+    {
+      "id": 74,
+      "name": "wtgahrs02a_reference"
+    },
+    {
+      "id": 75,
+      "name": "zs_di0_r_10a_10_r_485"
+    },
+    {
+      "id": 76,
+      "name": "lift_runtime"
+    },
+    {
+      "id": 77,
+      "name": "lift_adapter"
+    },
+    {
+      "id": 78,
+      "name": "lift_factory"
+    },
+    {
+      "id": 79,
+      "name": "lift_ipc"
+    },
+    {
+      "id": 80,
+      "name": "lift_bench_concurrency"
+    },
+    {
+      "id": 81,
+      "name": "lift_bench_helper_signals"
+    },
+    {
+      "id": 82,
+      "name": "lift_bench_helper_ipc"
+    },
+    {
+      "id": 83,
+      "name": "lift_bench_discovery"
+    },
+    {
+      "id": 84,
+      "name": "lift_bench_multi_transport"
+    },
+    {
+      "id": 85,
+      "name": "lift_bench_multi_p65"
+    },
+    {
+      "id": 86,
+      "name": "lift_bench_multi_runtime"
+    },
+    {
+      "id": 87,
+      "name": "ts5009_bench_abi"
+    },
+    {
+      "id": 88,
+      "name": "pmp4010_mock_contract"
+    },
+    {
+      "id": 89,
+      "name": "pmp4010_production_od_guard"
+    },
+    {
+      "id": 90,
+      "name": "pmp4010_verified_fixture"
+    },
+    {
+      "id": 91,
+      "name": "pmp4010_velocity_shared_vectors"
+    },
+    {
+      "id": 92,
+      "name": "pmp4010_protocol_generated_check"
+    },
+    {
+      "id": 93,
+      "name": "pmp4010_access_generated_check"
+    },
+    {
+      "id": 94,
+      "name": "pmp4010_linear_session"
+    },
+    {
+      "id": 95,
+      "name": "l7p_offline_pty_contract"
+    },
+    {
+      "id": 96,
+      "name": "port_modbus_pty_contract"
+    },
+    {
+      "id": 97,
+      "name": "lys_usb_identity"
+    },
+    {
+      "id": 98,
+      "name": "lys_usb_identity_early_foreign"
+    },
+    {
+      "id": 99,
+      "name": "lys_usb_identity_first_prepare_race"
+    },
+    {
+      "id": 100,
+      "name": "lys_usb_identity_sdk_prebound"
+    },
+    {
+      "id": 101,
+      "name": "lys_usb_identity_preexisting_global_usb"
+    },
+    {
+      "id": 102,
+      "name": "lys_usb_identity_missing_symbol"
+    },
+    {
+      "id": 103,
+      "name": "lys_shared_usb_identity"
+    }
+  ],
+  "controller_checks": 3525,
+  "abi_assertions": 571,
+  "python_tests": 43,
+  "python_skipped": 0,
+  "delivery_tests": 27,
+  "delivery_skipped": 0,
+  "pty_scenarios": 33,
+  "pty_terminal_restored": 33,
+  "pty_process_exit_codes": {
+    "0": 21,
+    "1": 3,
+    "129": 3,
+    "130": 3,
+    "143": 3
+  },
+  "tsan_arm_gates_package": "not yet complete; not accepted by this receipt"
+}

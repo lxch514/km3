@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>机械结构 · KM3</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#assembly">跳至机械模型</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="KM3 机械结构">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5 27 10v12l-11 6.5L5 22V10L16 3.5Z"/><path d="m5 10 11 6.5L27 10M16 16.5v12M10.5 6.75l11 6.5v6.5"/></svg>
+        <strong>KM3</strong><span class="brand-divider"></span><span>机械结构</span>
+      </div>
+      <div class="topbar-right">
+        <a class="revision" id="revision" aria-label="版本来源">ZZ07-Z00-00</a>
+        <a class="index-link" href="./reference.txt">Agent 索引 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="assembly">
+    <header class="sheet-head">
+      <div class="sheet-identity">
+        <p class="kicker"><span class="kicker-rule"></span><span id="model-id">ZZ07-Z00-00</span><span class="kicker-divider"></span>总装图</p>
+        <h1 id="model-title">墙面机器人</h1>
+        <p class="use-note">仅供内网参考，不用于生产或吊装。</p>
+      </div>
+      <div class="dimensions" id="dimensions" hidden>
+        <span class="dimensions-caption">总装包络 <span class="unit">mm</span></span>
+        <dl class="dimension-values">
+          <div><dt>宽 <code>X</code></dt><dd id="assembly-width">—</dd></div>
+          <div><dt>高 <code>Y</code></dt><dd id="assembly-height">—</dd></div>
+          <div><dt>深 <code>Z</code></dt><dd id="assembly-depth">—</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="viewer" id="model-viewer" tabindex="-1" aria-labelledby="viewer-title">
+        <header class="viewer-head">
+          <div class="viewer-heading">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4m-6-7h6m-3-3v6"/></svg>
+            <h2 id="viewer-title">模型视窗</h2>
+          </div>
+          <div class="viewer-meta">
+            <span id="display-mode" class="display-mode"><span class="mode-dot" aria-hidden="true"></span><span id="display-mode-text">静态预览</span></span>
+            <nav class="resource-links" aria-label="模型资料">
+              <a href="./assets/scene.json">场景 <span>JSON</span></a>
+              <a id="download-model" href="./assets/model.glb" download>下载 <span>GLB</span></a>
+            </nav>
+          </div>
+        </header>
+        <div class="mobile-catalog" id="mobile-catalog" hidden>
+          <a id="to-catalog" href="#catalog-heading">装配目录 <span aria-hidden="true">↓</span></a>
+          <span id="mobile-selection" aria-live="polite">当前：完整总装</span>
+        </div>
+        <div class="stage" id="stage" data-mode="static">
+          <div class="stage-art" id="stage-art">
+            <picture id="fallback-picture">
+              <img id="fallback-image" src="./assets/iso.webp" alt="墙面机器人总装的轴测静态图">
+            </picture>
+            <div class="render-target" id="render-target" hidden></div>
+            <div id="focus-point" class="focus-point" aria-hidden="true" hidden></div>
+          </div>
+          <div class="stage-heading">
+            <span class="stage-view" id="stage-view">轴测图</span>
+            <span class="stage-selection" id="stage-selection" aria-hidden="true">总装</span>
+            <span class="stage-orientation" id="stage-orientation" hidden></span>
+            <span class="stage-explosion" id="stage-explosion" hidden></span>
+          </div>
+          <div class="axis-corner" id="axis-corner" aria-hidden="true" hidden>
+            <svg class="axis" viewBox="0 0 96 86">
+              <circle cx="47" cy="43" r="28" class="axis-ring"/>
+              <g class="axis-x"><line id="axis-x-line" x1="47" y1="43"/><text id="axis-x-text">+X</text></g>
+              <g class="axis-y"><line id="axis-y-line" x1="47" y1="43"/><text id="axis-y-text">+Y</text></g>
+              <g class="axis-z"><line id="axis-z-line" x1="47" y1="43"/><text id="axis-z-text">+Z</text></g>
+              <circle cx="47" cy="43" r="2.5" class="axis-center"/>
+            </svg>
+          </div>
+          <p class="stage-notice" id="stage-notice" role="status" aria-live="polite" hidden></p>
+          <noscript><p class="stage-notice">当前为静态总装图。启用 JavaScript 才能旋转模型和定位模块。</p></noscript>
+        </div>
+        <div id="viewer-tools" class="viewer-tools" hidden>
+          <div class="tool-row">
+            <span class="tool-label" id="views-label">视角</span>
+            <div class="view-list" id="view-list" role="group" aria-labelledby="views-label"></div>
+          </div>
+          <div class="tool-row tool-row-actions" id="viewer-actions">
+            <div class="explosion-tools">
+              <button type="button" class="tool-button" id="toggle-explosion" aria-pressed="false" aria-describedby="explosion-note" disabled>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 8h4v4H8zM3 7V3h4m6 0h4v4M3 13v4h4m6 0h4v-4M3 3l3 3m11-3-3 3M3 17l3-3m11 3-3-3"/></svg><span>爆炸视图</span>
+              </button>
+              <div class="explosion-strength">
+                <label for="explosion-range">分离程度</label>
+                <input type="range" id="explosion-range" min="0" max="100" step="1" value="0" aria-valuetext="0%，原始装配" aria-describedby="explosion-note" disabled>
+                <output id="explosion-value" for="explosion-range" aria-hidden="true">0%</output>
+              </div>
+            </div>
+            <button type="button" class="tool-button" id="isolate-module" aria-pressed="false" disabled title="选中模块后可隔离查看">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4M7 7h6v6H7z"/></svg>隔离模块
+            </button>
+            <button type="button" class="tool-button" id="reset-view" title="将镜头恢复到默认轴测视角，保留模块和隔离状态" disabled>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9a6 6 0 1 1 1.6 5.3M4 4v5h5"/></svg>重置视角
+            </button>
+            <button type="button" class="tool-button" id="copy-link" title="复制选中模块、预设视角、隔离状态和分离程度的链接">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 12 4-4M7 14l-1 1a3 3 0 0 1-4-4l3-3a3 3 0 0 1 4 0m4-2 1-1a3 3 0 1 1 4 4l-3 3a3 3 0 0 1-4 0"/></svg>复制链接
+            </button>
+          </div>
+          <div class="viewer-help">
+            <p id="viewer-tip"></p>
+            <p id="explosion-note">爆炸视图仅分离模块，便于辨认安装层级，不代表拆装顺序、可动行程或安全边界。</p>
+            <p id="copy-status" class="copy-status" role="status" aria-live="polite" hidden></p>
+          </div>
+          <div class="share-manual" id="share-manual" hidden>
+            <label for="share-url">未能自动复制。请手动复制当前链接：</label>
+            <input type="text" inputmode="url" id="share-url" readonly>
+          </div>
+        </div>
+      </section>
+
+      <nav class="catalog" aria-labelledby="catalog-heading">
+        <header class="rail-heading">
+          <h2 id="catalog-heading" tabindex="-1">装配目录</h2>
+          <span id="module-count" class="catalog-count" hidden></span><a class="back-to-model" id="to-model" href="#model-viewer" hidden>返回模型 <span aria-hidden="true">↑</span></a>
+        </header>
+        <p id="catalog-state">模块列表从场景数据加载。</p>
+        <ul class="module-list" id="module-list" hidden></ul>
+        <noscript><p class="rail-note">可在<a href="./assets/scene.json">场景索引</a>中查看完整模块目录。</p></noscript>
+      </nav>
+
+      <aside class="inspector" aria-labelledby="inspector-heading">
+        <header class="rail-heading"><h2 id="inspector-heading">当前结构</h2></header>
+        <div class="inspector-body">
+          <p id="selection-code" class="selection-code"><span id="selection-swatch" aria-hidden="true"></span><span id="selection-code-text">总装</span></p>
+          <h3 id="selection-name">机械总装</h3>
+          <p id="selection-summary">在装配目录中选择模块，查看其结构说明和在总装中的位置。</p>
+          <dl class="module-dimensions" id="module-dimensions" hidden></dl>
+        </div>
+        <section class="axes-reference" aria-labelledby="axes-heading">
+          <h3 id="axes-heading">坐标方向</h3>
+          <dl>
+            <div><dt class="axis-label-x">+X</dt><dd>机体宽向</dd></div>
+            <div><dt class="axis-label-y">+Y</dt><dd>正立向上</dd></div>
+            <div><dt class="axis-label-z">+Z</dt><dd>贴墙面一侧</dd></div>
+          </dl>
+          <p class="hoist-note" id="hoist-note" hidden><button class="inline-action" type="button" id="hoist-jump">查看吊装机构</button><span>模型用于结构查看，不作为吊点或承载依据。</span></p>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="provenance">
+      <div class="source" id="source-info" hidden><span>版本来源</span><code id="source-file"></code><time id="export-time"></time></div>
+    </footer>
+  </main>
+</body>
+</html>

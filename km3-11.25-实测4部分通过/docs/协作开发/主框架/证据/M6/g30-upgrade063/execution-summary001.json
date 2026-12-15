@@ -1,0 +1,126 @@
+{
+  "status": "UPGRADED_MAIN_ONLY_PUBLIC_UID_POLICY_TEST_VERIFIED",
+  "entry_command": "python3 -B /home/zakiu/km3/tools/testing/g30-upgrade063/upgrade.py --execute --gate /home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-upgrade063/root-go001.json",
+  "entry_exit_code": 0,
+  "receipt": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-upgrade063/apply-001/receipt.json",
+    "sha256": "23980e0ece763a36b7c84d5ee34d7eaec075e2cd51238e6babcd8c20acbf32ea",
+    "bytes": 42584
+  },
+  "runner_sha256": "71c5f44dbf0f6c2866ab1a2b42da90b10f7589c1806b78cc45f5bb381049a1d1",
+  "helper_sha256": "6216986660fab22f3b6f4c1dd49b6fc188bbca07ffa67b21e058275bd36fff93",
+  "plan_sha256": "86061f4bde2a715a488a09f355e215b94a312012925308c9d1a8b2e90e007203",
+  "gate_sha256": "edd6dc0c321579bc34ba6f5ff35f8b321968525c78af56c895b7c5be439ef6da",
+  "before_pid": 22709,
+  "after_pid": 28215,
+  "before": {
+    "com.km3.console": {
+      "path": "/data/app/~~xiElB830lsb4RF_AuIrxqQ==/com.km3.console-H1v5e_Eudg9mPch6M7gMHg==/base.apk",
+      "sha256": "2d3560d2bf731a68e374672aa0eaa0199b8e1e76df823860aea0a461c5142bc0"
+    },
+    "com.km3.console.test": {
+      "path": "/data/app/~~s31pn3wqxWCU0W22UKGHiQ==/com.km3.console.test-OU9SEHA5lnN3o7B9SU3mKA==/base.apk",
+      "sha256": "844c38e047f468a8e84e0f7cd4ef91089e32283d7a98e9f962e563a13db252e4"
+    }
+  },
+  "after": {
+    "com.km3.console": {
+      "path": "/data/app/~~dGvi4LS9ixTgiuYNvFu4Kg==/com.km3.console-RujxCJaUbqDz22Jc9k41YA==/base.apk",
+      "sha256": "1147abb7c82f06daeca77b6fd1a325599e24e3b18c9c80794a31a29d58280d61"
+    },
+    "com.km3.console.test": {
+      "path": "/data/app/~~s31pn3wqxWCU0W22UKGHiQ==/com.km3.console.test-OU9SEHA5lnN3o7B9SU3mKA==/base.apk",
+      "sha256": "844c38e047f468a8e84e0f7cd4ef91089e32283d7a98e9f962e563a13db252e4"
+    }
+  },
+  "before_public": {
+    "exact_device": true,
+    "channel": "路径 B · 中转",
+    "fresh_0_to_2": true,
+    "settings_match": [
+      "settings-connect-timeout",
+      "settings-heartbeat",
+      "settings-heartbeat-timeout",
+      "settings-host",
+      "settings-port",
+      "settings-server",
+      "settings-stale",
+      "settings-timeout"
+    ],
+    "command_timeout_ms": 15000,
+    "existing_public_key_matches": true,
+    "password_absent": true
+  },
+  "after_public": {
+    "exact_device": true,
+    "channel": "路径 A · 直连",
+    "fresh_0_to_2": true,
+    "settings_match": [
+      "settings-connect-timeout",
+      "settings-heartbeat",
+      "settings-heartbeat-timeout",
+      "settings-host",
+      "settings-port",
+      "settings-server",
+      "settings-stale",
+      "settings-timeout"
+    ],
+    "command_timeout_ms": 15000,
+    "existing_public_key_matches": true,
+    "password_absent": true
+  },
+  "adb_calls": 83,
+  "install_events": [
+    {
+      "phase": "install_new_main_once",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "install",
+        "-r",
+        "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-upgrade063/artifacts/km3-console-trace056-v3-debug.apk"
+      ],
+      "started_utc": "2026-11-09T05:41:08.873410+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-09T05:41:11.224290+00:00"
+    }
+  ],
+  "start_events": [
+    {
+      "phase": "start_formal_main",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "-n",
+        "com.km3.console/.MainActivity"
+      ],
+      "started_utc": "2026-11-09T05:41:11.226421+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-09T05:41:12.482536+00:00"
+    }
+  ],
+  "privacy_latches": {},
+  "rollback": "SEPARATE_ROOT_SCOPE_ONLY",
+  "cleanup": "NEW_MAIN_RUNNING_ON_STATUS",
+  "raw_ui_or_dumpsys_saved": false,
+  "screenshots": 0,
+  "test_installs": 0,
+  "task_id": "NOT_RECORDED: foreground raw remained memory-only; no extra query issued",
+  "cleanup_status": "Successful upgraded main left on verified status page; no additional device cleanup/rollback; shared lock released by process exit; once marker preserved"
+}

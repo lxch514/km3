@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "started_utc": "2026-11-08T10:06:26.806318+00:00",
+  "ended_utc": "2026-11-08T10:06:31.987251+00:00",
+  "apply_attempts": 1,
+  "core_restart_attempts": 1,
+  "exact_key_id": "0221f9798d83445e8e26f71c112641d6fc1ff35f14c04872866eade5084a76e9",
+  "backup": "/etc/km3/authorized_users.json.before-1794132387710547153",
+  "before_sha256": "5cff4fb016c787cc89814c735ca9bd93eba3882a8c25af9040122eabf1f9b93d",
+  "after_sha256": "c04b2266d5160f46c63151dfa713ea36d36efa6bc0bd5ea1f9d1f4885254c00b",
+  "old_core_pid": 2220,
+  "new_core_pid": 5803,
+  "core_elf_sha256": "b0d446ba0be5564877ef1e3bffa1f712cdc0745b6b84ba452af733569120d3c5",
+  "config_sha256": "054564a1c8e6799457e0039ce7c950d4cb37dcb6f35573aaa53476dd90120503",
+  "other_services_unchanged": true,
+  "can_counters_unchanged": true,
+  "can_before": {
+    "can0": {
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0,
+      "tx_dropped": 0,
+      "rx_packets": 0
+    },
+    "can1": {
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0,
+      "tx_dropped": 0,
+      "rx_packets": 0
+    }
+  },
+  "can_after": {
+    "can0": {
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0,
+      "tx_dropped": 0,
+      "rx_packets": 0
+    },
+    "can1": {
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0,
+      "tx_dropped": 0,
+      "rx_packets": 0
+    }
+  },
+  "trust_only_expected_entry": true,
+  "core_loading_evidence": "New stable active core process, identical ELF and config path/hash, newly provisioned trust readable at configured path. No direct in-process key-count or signed command acceptance probe was run.",
+  "rollback_required": false,
+  "scope": "Public trust provision and core-only restart; no control command, ADB, board reboot, network or other service restart."
+}

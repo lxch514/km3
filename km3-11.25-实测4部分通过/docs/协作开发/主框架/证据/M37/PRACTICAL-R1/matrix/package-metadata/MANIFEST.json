@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "source_sha": "d58bd4cecd8095bbd56c9d5c830e7124d7809877",
+  "architecture": "aarch64",
+  "build_type": "Release",
+  "abi_version": 1,
+  "exports": [
+    "km3_ts5009_bench_abi_version",
+    "km3_ts5009_bench_action",
+    "km3_ts5009_bench_close",
+    "km3_ts5009_bench_create",
+    "km3_ts5009_bench_destroy",
+    "km3_ts5009_bench_last_error",
+    "km3_ts5009_bench_refresh",
+    "km3_ts5009_bench_snapshot_json"
+  ],
+  "system_dependencies": [
+    "ld-linux-aarch64.so.1",
+    "libc.so.6",
+    "libgcc_s.so.1",
+    "libm.so.6",
+    "libstdc++.so.6"
+  ],
+  "files": [
+    {
+      "path": "BUILD-RECEIPT.json",
+      "size": 263,
+      "sha256": "baa4bb9887f555217c3dbcb2f0c6e9eaa5a2bc0d2bed00944b7fe0b28f333de6"
+    },
+    {
+      "path": "config.template.json",
+      "size": 1913,
+      "sha256": "14be0989f513202188b98e1592e39d97a21a7a1dbaae278d385258d7cdfa857c"
+    },
+    {
+      "path": "include/ts5009_bench_c.h",
+      "size": 3038,
+      "sha256": "242795c4cbbf6c9d4c18f29d67a98294cb132261b4b3ca5ffaff0f58d81af435"
+    },
+    {
+      "path": "libkm3_ts5009_bench.so",
+      "size": 392672,
+      "sha256": "8c43979b42afc5a0a87f870c3845d2b4d626faeca1e9f8f742792dce81f2f9cd"
+    },
+    {
+      "path": "run.sh",
+      "size": 780,
+      "sha256": "5a4e56c412f29c33f0c00e7fbc89974541f95ecd3d6aa70c845eb7e2a04efe96"
+    },
+    {
+      "path": "tools/hwtui/tui.py",
+      "size": 58742,
+      "sha256": "8b9c5a06df76f420c6d4f7d0119f84867341166d55d1e9bb9220d2f16d6172f0"
+    },
+    {
+      "path": "tools/ts5009_bench/README.md",
+      "size": 7817,
+      "sha256": "b8789bca24e7c4bb4c03c6d8a39d5d16b51775934e57f5ea90af84466d7d37fb"
+    },
+    {
+      "path": "tools/ts5009_bench/__init__.py",
+      "size": 69,
+      "sha256": "347d13e2bd5bf08220410646def50d10b97def6692450036a9261d24f3d6af31"
+    },
+    {
+      "path": "tools/ts5009_bench/__main__.py",
+      "size": 7628,
+      "sha256": "05460ce6cfccf43d97bd4b503db64cf3e5cf41b34b6dab4a256393969ac3814b"
+    },
+    {
+      "path": "tools/ts5009_bench/abi.py",
+      "size": 4550,
+      "sha256": "9cfb5965660fb3a242b08fda2f225100c227c729027d4fbfa3678d5445f809ed"
+    },
+    {
+      "path": "tools/ts5009_bench/app.py",
+      "size": 23009,
+      "sha256": "00b6825edc53f9f38741c8fdc4cb8890c45328e690d0a9dbf1f76e5899bf05ce"
+    },
+    {
+      "path": "tools/ts5009_bench/config.example.json",
+      "size": 1913,
+      "sha256": "14be0989f513202188b98e1592e39d97a21a7a1dbaae278d385258d7cdfa857c"
+    },
+    {
+      "path": "tools/ts5009_bench/run.sh",
+      "size": 780,
+      "sha256": "5a4e56c412f29c33f0c00e7fbc89974541f95ecd3d6aa70c845eb7e2a04efe96"
+    }
+  ],
+  "deployment_directory": "/data/km3/hwtools/ts5009-bench-d58bd4cecd80",
+  "stable_link": "/data/km3/hwtools/ts5009-bench",
+  "log_root": "/data/km3/ts5009-lift",
+  "source_proof": "reviewed build receipt; ELF alone does not prove source SHA"
+}

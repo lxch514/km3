@@ -1,0 +1,96 @@
+{
+  "at_utc": "2026-11-06T06:00:09.005102+00:00",
+  "boundary": "Local dedicated test DB only; program creates its own backend connections and terminates only its own victim, creates no schemas/tables; no system library or package changed",
+  "environment_overrides": {
+    "KM3_TEST_PG_DSN": "host=/var/run/postgresql port=5432 dbname=km3_framework_test user=zakiu",
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+    "TSAN_OPTIONS": "halt_on_error=1"
+  },
+  "results": [
+    {
+      "name": "system",
+      "argv": [
+        "/tmp/km3-m3-pqxx-repro/system"
+      ],
+      "rc": 1,
+      "expected_rc": 1,
+      "passed": true,
+      "binary_sha256": "302810c5a7bb34a8adeae42b42f9c90a0a378f4f97aac05dcef79fdedc42798e",
+      "log": "system.log",
+      "linkage_log": "system-ldd.log"
+    },
+    {
+      "name": "native",
+      "argv": [
+        "/tmp/km3-m3-pqxx-repro/native"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "passed": true,
+      "binary_sha256": "f8bc47dfdf139b5cd16f42f303e79d2e0087d9c487a44af274bb349cdb91de23",
+      "log": "native.log",
+      "linkage_log": "native-ldd.log"
+    },
+    {
+      "name": "asan",
+      "argv": [
+        "/tmp/km3-m3-pqxx-repro/asan"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "passed": true,
+      "binary_sha256": "115c547f787982cbd0345614659277e77d677ed07f8bbbe9f9e08b8ecf05f9c2",
+      "log": "asan.log",
+      "linkage_log": "asan-ldd.log"
+    },
+    {
+      "name": "tsan",
+      "argv": [
+        "setarch",
+        "x86_64",
+        "-R",
+        "/tmp/km3-m3-pqxx-repro/tsan"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "passed": true,
+      "binary_sha256": "ca406a72c4df7b4fd26f81bd396c0733685d4048cc420b9fdf91b24a41cc71a4",
+      "log": "tsan.log",
+      "linkage_log": "tsan-ldd.log"
+    },
+    {
+      "name": "script-syntax",
+      "argv": [
+        "bash",
+        "-n",
+        "tools/build_pqxx_compat.sh"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "passed": true
+    },
+    {
+      "name": "script-default",
+      "argv": [
+        "bash",
+        "tools/build_pqxx_compat.sh"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "passed": true
+    },
+    {
+      "name": "script-help",
+      "argv": [
+        "bash",
+        "tools/build_pqxx_compat.sh",
+        "--help"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "passed": true
+    }
+  ],
+  "all_expected_results": true
+}

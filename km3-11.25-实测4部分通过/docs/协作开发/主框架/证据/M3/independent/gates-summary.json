@@ -1,0 +1,105 @@
+{
+  "status": "complete",
+  "checks": [
+    {
+      "name": "docs",
+      "argv": [
+        "bash",
+        "tools/check-docs.sh"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "matches_baseline_or_pass": true,
+      "started_utc": "2026-11-06T06:15:18.043965+00:00",
+      "finished_utc": "2026-11-06T06:15:19.059935+00:00",
+      "log": "docs.log"
+    },
+    {
+      "name": "deps",
+      "argv": [
+        "bash",
+        "tools/check-deps.sh"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "matches_baseline_or_pass": true,
+      "started_utc": "2026-11-06T06:15:19.060628+00:00",
+      "finished_utc": "2026-11-06T06:15:19.093556+00:00",
+      "log": "deps.log"
+    },
+    {
+      "name": "drivers",
+      "argv": [
+        "bash",
+        "tools/check-drivers.sh"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "matches_baseline_or_pass": true,
+      "started_utc": "2026-11-06T06:15:19.093909+00:00",
+      "finished_utc": "2026-11-06T06:15:19.308439+00:00",
+      "log": "drivers.log"
+    },
+    {
+      "name": "manual-citations",
+      "argv": [
+        "bash",
+        "tools/check-manual-citations.sh"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "matches_baseline_or_pass": true,
+      "started_utc": "2026-11-06T06:15:19.309538+00:00",
+      "finished_utc": "2026-11-06T06:15:19.474663+00:00",
+      "log": "manual-citations.log"
+    },
+    {
+      "name": "generator-od",
+      "argv": [
+        "python3",
+        "-I",
+        "tools/hwdriver/gen-od.py",
+        "--model",
+        "pmp4010",
+        "--check"
+      ],
+      "rc": 1,
+      "expected_rc": 1,
+      "matches_baseline_or_pass": true,
+      "started_utc": "2026-11-06T06:15:19.474821+00:00",
+      "finished_utc": "2026-11-06T06:15:19.506583+00:00",
+      "log": "generator-od.log"
+    },
+    {
+      "name": "generator-canopen",
+      "argv": [
+        "python3",
+        "-I",
+        "tools/hwdriver/gen-canopen.py",
+        "--check"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "matches_baseline_or_pass": true,
+      "started_utc": "2026-11-06T06:15:19.506818+00:00",
+      "finished_utc": "2026-11-06T06:15:19.538606+00:00",
+      "log": "generator-canopen.log"
+    },
+    {
+      "name": "generator-pmp-access",
+      "argv": [
+        "python3",
+        "-I",
+        "tools/hwdriver/gen-pmp4010-access.py",
+        "--check"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "matches_baseline_or_pass": true,
+      "started_utc": "2026-11-06T06:15:19.538845+00:00",
+      "finished_utc": "2026-11-06T06:15:19.570663+00:00",
+      "log": "generator-pmp-access.log"
+    }
+  ],
+  "all_expected": true
+}

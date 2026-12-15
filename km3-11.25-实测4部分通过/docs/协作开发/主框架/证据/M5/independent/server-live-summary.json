@@ -1,0 +1,386 @@
+{
+  "at_utc": "2026-11-06T07:58:50.500189+00:00",
+  "remote_checks_rc": 0,
+  "live": {
+    "old_site_container_go_snapshot_unchanged": true,
+    "snapshot": {
+      "sites": {
+        "dev.robot.klnzz.com": {
+          "status": 200,
+          "certificate_sha256": "b6c4bde50704b569c47365651a74a8ace18820287ad696f419e50eb8b465256a",
+          "location": null,
+          "tls": "TLSv1.3"
+        },
+        "staging.robot.klnzz.com": {
+          "status": 200,
+          "certificate_sha256": "5e4bc75f44cae7af9ad4082ec4cc68aeca4ede7f89460e05b33ccd77cf194ef9",
+          "location": null,
+          "tls": "TLSv1.3"
+        },
+        "prod.robot.klnzz.com": {
+          "status": 200,
+          "certificate_sha256": "11cd2b961466e92455b93748bab1e0a361570b735fbc04874087849dcb3e0259",
+          "location": null,
+          "tls": "TLSv1.3"
+        },
+        "admin.robot.klnzz.com": {
+          "status": 302,
+          "certificate_sha256": "4dcda76136651d768983dc2c1b13f22a5362f8707ed5ac0cb9aaa4aa38d607b3",
+          "location": "https://admin.robot.klnzz.com/admin",
+          "tls": "TLSv1.3"
+        },
+        "km3.robot.klnzz.com": {
+          "status": 200,
+          "certificate_sha256": "e98b3288bac16f6666435e48871c08bf1a1c0130dc723dab0778bb2e5c788497",
+          "location": null,
+          "tls": "TLSv1.3"
+        }
+      },
+      "containers": {
+        "/km3-driver-dashboard": {
+          "id": "b4bbb07d2f50ae2a812dca9a08c606be0f26f8f062247e52d91825b55a5cb0a9",
+          "started": "2026-11-06T02:29:24.145082741Z",
+          "running": true,
+          "restart_count": 0
+        },
+        "/km2-emqx-staging": {
+          "id": "e29a9ac60b8974d7d7a60cb42f569e6f8b81249e804b3eb2ccb4b59fdf698798",
+          "started": "2026-09-11T07:07:53.019933058Z",
+          "running": true,
+          "restart_count": 0
+        },
+        "/km2-emqx-prod": {
+          "id": "d708806d76d283705a8191dac5917d9de76f7e0e04ff802fbeaa604eabe97fc7",
+          "started": "2026-09-11T07:07:47.535182199Z",
+          "running": true,
+          "restart_count": 0
+        },
+        "/km2-emqx-dev": {
+          "id": "760fe0629503b6bb6d0c7aa64202ce68780e25d16b4a064b24b1201b520dc825",
+          "started": "2026-09-10T07:47:22.820119282Z",
+          "running": true,
+          "restart_count": 0
+        },
+        "/km2-emqx-identity-test": {
+          "id": "5b76d9a35f0fe25e4ad0e14b9956a39d77e4080f7c31fbf35de0fd3ab89b0ff5",
+          "started": "2026-07-21T01:50:35.244829402Z",
+          "running": true,
+          "restart_count": 0
+        },
+        "/rtmp-server": {
+          "id": "16f69366e548297a233ea94f6337be891a709c398a087976f682dcdad73b3b17",
+          "started": "2026-09-21T01:25:07.481403377Z",
+          "running": true,
+          "restart_count": 0
+        }
+      },
+      "native_services": {
+        "km2-server-dev.service": "MainPID=3613023\nNRestarts=0\nExecMainStartTimestampMonotonic=16396316093736\nActiveState=active\nSubState=running\n",
+        "km2-server-staging.service": "MainPID=1144517\nNRestarts=0\nExecMainStartTimestampMonotonic=15784680745467\nActiveState=active\nSubState=running\n",
+        "km2-server-prod.service": "MainPID=1145689\nNRestarts=0\nExecMainStartTimestampMonotonic=15784809924353\nActiveState=active\nSubState=running\n"
+      },
+      "nginx_sha256": "bf0d7f9cff4555ff399629ea77c5a68c43744e56c2cf919fb6fd9b468e239ea3",
+      "nginx_inode": 394925
+    },
+    "nginx_original_bytes_after_removing_exact_include_sha256": "ffd920eb8e466ff5e5f11ee671660e8441f5a665571fef21319d13015d491f6f",
+    "nginx_inode": 394925,
+    "config_server": {
+      "listen": "172.17.0.1",
+      "port": 18080,
+      "environment": "test",
+      "worker_threads": 4
+    },
+    "config_mode": "0o640",
+    "env_mode": "0o600",
+    "binary_sha256": "9d55e3371078c8f4d8448423ea3101c4b8ed7ad037a50426c1b26595ec64fb5a",
+    "current": "releases/m5-20261106",
+    "probes": [
+      {
+        "argv": [
+          "systemctl",
+          "show",
+          "km3-server.service",
+          "--property=ActiveState,SubState,MainPID,User,UnitFileState,NRestarts"
+        ],
+        "rc": 0,
+        "output": "MainPID=939795\nNRestarts=0\nUser=km3\nActiveState=active\nSubState=running\nUnitFileState=enabled\n"
+      },
+      {
+        "argv": [
+          "systemd-analyze",
+          "verify",
+          "/etc/systemd/system/km3-server.service"
+        ],
+        "rc": 0,
+        "output": "/lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.\n"
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-lntp",
+          "sport = :18080"
+        ],
+        "rc": 0,
+        "output": "LISTEN 0      4096   172.17.0.1:18080 0.0.0.0:* users:((\"km3-server\",pid=939795,fd=8))\n"
+      },
+      {
+        "argv": [
+          "runuser",
+          "-u",
+          "km3",
+          "--",
+          "psql",
+          "-X",
+          "-v",
+          "ON_ERROR_STOP=1",
+          "-P",
+          "pager=off",
+          "-d",
+          "km3",
+          "-c",
+          "SELECT count(*) AS users FROM users; SELECT version,sha256 FROM schema_migrations ORDER BY version;"
+        ],
+        "rc": 0,
+        "output": " users \n-------\n     0\n(1 row)\n\n version |                              sha256                              \n---------+------------------------------------------------------------------\n 0001    | a5b1b2a556ac28ffd9daf1d9625d1a9787a67fa2131b65ca1e43f3e57f90a15d\n 0002    | 85e3e9717df40a67e98ddf351afc231d021dbe352e5194b9e12d1bee2fb30e79\n(2 rows)\n\n"
+      },
+      {
+        "argv": [
+          "docker",
+          "ps",
+          "-a",
+          "--filter",
+          "label=km3.server.acme.run",
+          "--format",
+          "{{.ID}} {{.Names}}"
+        ],
+        "rc": 0,
+        "output": ""
+      }
+    ]
+  },
+  "public_https": [
+    {
+      "host": "api.km3.robot.klnzz.com",
+      "path": "/api/v1/healthz",
+      "requested_tls": "TLSv1_3",
+      "negotiated_tls": "TLSv1.3",
+      "peer": [
+        "47.102.210.95",
+        443
+      ],
+      "certificate_sha256": "cb14963a2fe3ed4813a4c962c62262c28c88461b0152f1d51d3ca276f6120853",
+      "SAN": [
+        [
+          "DNS",
+          "api.km3.robot.klnzz.com"
+        ]
+      ],
+      "notAfter": "Feb  4 06:58:29 2027 GMT",
+      "status": 200,
+      "location": null,
+      "body": {
+        "success": true,
+        "data": {
+          "status": "alive"
+        },
+        "error": null,
+        "ts": "2026-11-06T07:58:49Z"
+      }
+    },
+    {
+      "host": "api.km3.robot.klnzz.com",
+      "path": "/api/v1/readyz",
+      "requested_tls": "TLSv1_3",
+      "negotiated_tls": "TLSv1.3",
+      "peer": [
+        "47.102.210.95",
+        443
+      ],
+      "certificate_sha256": "cb14963a2fe3ed4813a4c962c62262c28c88461b0152f1d51d3ca276f6120853",
+      "SAN": [
+        [
+          "DNS",
+          "api.km3.robot.klnzz.com"
+        ]
+      ],
+      "notAfter": "Feb  4 06:58:29 2027 GMT",
+      "status": 200,
+      "location": null,
+      "body": {
+        "data": {
+          "status": "ready"
+        },
+        "error": null,
+        "success": true,
+        "ts": "2026-11-06T07:58:49.938Z"
+      }
+    },
+    {
+      "host": "api.km3.robot.klnzz.com",
+      "path": "/readyz",
+      "requested_tls": "TLSv1_3",
+      "negotiated_tls": "TLSv1.3",
+      "peer": [
+        "47.102.210.95",
+        443
+      ],
+      "certificate_sha256": "cb14963a2fe3ed4813a4c962c62262c28c88461b0152f1d51d3ca276f6120853",
+      "SAN": [
+        [
+          "DNS",
+          "api.km3.robot.klnzz.com"
+        ]
+      ],
+      "notAfter": "Feb  4 06:58:29 2027 GMT",
+      "status": 200,
+      "location": null,
+      "body": {
+        "data": {
+          "status": "ready"
+        },
+        "error": null,
+        "success": true,
+        "ts": "2026-11-06T07:58:49.998Z"
+      }
+    },
+    {
+      "host": "api.km3.robot.klnzz.com",
+      "path": "/api/v1/healthz",
+      "requested_tls": "TLSv1_2",
+      "negotiated_tls": "TLSv1.2",
+      "peer": [
+        "47.102.210.95",
+        443
+      ],
+      "certificate_sha256": "cb14963a2fe3ed4813a4c962c62262c28c88461b0152f1d51d3ca276f6120853",
+      "SAN": [
+        [
+          "DNS",
+          "api.km3.robot.klnzz.com"
+        ]
+      ],
+      "notAfter": "Feb  4 06:58:29 2027 GMT",
+      "status": 426,
+      "location": null
+    },
+    {
+      "host": "dev.robot.klnzz.com",
+      "path": "/",
+      "requested_tls": "TLSv1_3",
+      "negotiated_tls": "TLSv1.3",
+      "peer": [
+        "47.102.210.95",
+        443
+      ],
+      "certificate_sha256": "b6c4bde50704b569c47365651a74a8ace18820287ad696f419e50eb8b465256a",
+      "SAN": [
+        [
+          "DNS",
+          "dev.robot.klnzz.com"
+        ],
+        [
+          "DNS",
+          "www.dev.robot.klnzz.com"
+        ]
+      ],
+      "notAfter": "Dec 19 23:59:59 2026 GMT",
+      "status": 200,
+      "location": null
+    },
+    {
+      "host": "staging.robot.klnzz.com",
+      "path": "/",
+      "requested_tls": "TLSv1_3",
+      "negotiated_tls": "TLSv1.3",
+      "peer": [
+        "47.102.210.95",
+        443
+      ],
+      "certificate_sha256": "5e4bc75f44cae7af9ad4082ec4cc68aeca4ede7f89460e05b33ccd77cf194ef9",
+      "SAN": [
+        [
+          "DNS",
+          "staging.robot.klnzz.com"
+        ],
+        [
+          "DNS",
+          "www.staging.robot.klnzz.com"
+        ]
+      ],
+      "notAfter": "Dec 19 23:59:59 2026 GMT",
+      "status": 200,
+      "location": null
+    },
+    {
+      "host": "prod.robot.klnzz.com",
+      "path": "/",
+      "requested_tls": "TLSv1_3",
+      "negotiated_tls": "TLSv1.3",
+      "peer": [
+        "47.102.210.95",
+        443
+      ],
+      "certificate_sha256": "11cd2b961466e92455b93748bab1e0a361570b735fbc04874087849dcb3e0259",
+      "SAN": [
+        [
+          "DNS",
+          "prod.robot.klnzz.com"
+        ],
+        [
+          "DNS",
+          "www.prod.robot.klnzz.com"
+        ]
+      ],
+      "notAfter": "Dec 19 23:59:59 2026 GMT",
+      "status": 200,
+      "location": null
+    },
+    {
+      "host": "admin.robot.klnzz.com",
+      "path": "/",
+      "requested_tls": "TLSv1_3",
+      "negotiated_tls": "TLSv1.3",
+      "peer": [
+        "47.102.210.95",
+        443
+      ],
+      "certificate_sha256": "4dcda76136651d768983dc2c1b13f22a5362f8707ed5ac0cb9aaa4aa38d607b3",
+      "SAN": [
+        [
+          "DNS",
+          "admin.robot.klnzz.com"
+        ],
+        [
+          "DNS",
+          "www.admin.robot.klnzz.com"
+        ]
+      ],
+      "notAfter": "Dec 19 23:59:59 2026 GMT",
+      "status": 302,
+      "location": "https://admin.robot.klnzz.com/admin"
+    },
+    {
+      "host": "km3.robot.klnzz.com",
+      "path": "/",
+      "requested_tls": "TLSv1_3",
+      "negotiated_tls": "TLSv1.3",
+      "peer": [
+        "47.102.210.95",
+        443
+      ],
+      "certificate_sha256": "e98b3288bac16f6666435e48871c08bf1a1c0130dc723dab0778bb2e5c788497",
+      "SAN": [
+        [
+          "DNS",
+          "km3.robot.klnzz.com"
+        ]
+      ],
+      "notAfter": "Feb  2 06:10:50 2027 GMT",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "result": "all assertions passed",
+  "boundary": "Root independent read-only/systemd/config metadata, SQL SELECT and health readiness probes only; no admin created"
+}

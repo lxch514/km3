@@ -1,0 +1,19 @@
+--- a/src/connection_base.cxx
++++ b/src/connection_base.cxx
+@@ -100,10 +100,14 @@
+ 	internal::pq::PGresult *rhs,
+ 	const std::string &query)
+ {
++  // encoding_id() can throw before result has acquired the PGresult.
++  std::unique_ptr<internal::pq::PGresult, decltype(&PQclear)> owner{
++        rhs, &PQclear};
++  const auto encoding = internal::enc_group(encoding_id());
+   return gate::result_creation::create(
+-        rhs,
++        owner.release(),
+         query,
+-        internal::enc_group(encoding_id()));
++        encoding);
+ }
+ 
+ 

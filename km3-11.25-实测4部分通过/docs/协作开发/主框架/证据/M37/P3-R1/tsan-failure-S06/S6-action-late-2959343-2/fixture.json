@@ -1,0 +1,147 @@
+{
+  "acceleration": 3.0,
+  "action": true,
+  "calibration": [
+    12000,
+    2,
+    3,
+    5
+  ],
+  "cold": false,
+  "core": false,
+  "deceleration": 4.0,
+  "direction": 1,
+  "effective_instances": [
+    {
+      "channel": 1,
+      "enable_policy": 1,
+      "instance_id": 1,
+      "instance_max_age_us": 300000,
+      "model": 0,
+      "speed_mm_s": 2.0,
+      "stop_policy_approved": true
+    },
+    {
+      "channel": 1,
+      "enable_policy": 1,
+      "instance_id": 2,
+      "instance_max_age_us": 300000,
+      "model": 0,
+      "speed_mm_s": 2.0,
+      "stop_policy_approved": true
+    },
+    {
+      "channel": 1,
+      "enable_policy": 1,
+      "instance_id": 3,
+      "instance_max_age_us": 300000,
+      "model": 0,
+      "speed_mm_s": 2.0,
+      "stop_policy_approved": true
+    },
+    {
+      "channel": 1,
+      "enable_policy": 1,
+      "instance_id": 4,
+      "instance_max_age_us": 300000,
+      "model": 0,
+      "speed_mm_s": 2.0,
+      "stop_policy_approved": true
+    },
+    {
+      "channel": 0,
+      "enable_policy": 0,
+      "instance_id": 5,
+      "instance_max_age_us": 100000,
+      "model": 1,
+      "speed_mm_s": 0.0,
+      "stop_policy_approved": false
+    }
+  ],
+  "feedforward": 0.0,
+  "follow": true,
+  "four_pmmp": true,
+  "kd": 0.3,
+  "kp": 3.0,
+  "max_age_b": 100,
+  "node_banks": [
+    {
+      "calibration": [
+        12000,
+        2,
+        3,
+        5
+      ],
+      "error_register": 0,
+      "history": 0,
+      "position": 0,
+      "statusword": 64
+    },
+    {
+      "calibration": [
+        12000,
+        2,
+        3,
+        5
+      ],
+      "error_register": 0,
+      "history": 0,
+      "position": 0,
+      "statusword": 64
+    },
+    {
+      "calibration": [
+        12000,
+        2,
+        3,
+        5
+      ],
+      "error_register": 0,
+      "history": 0,
+      "position": 0,
+      "statusword": 64
+    },
+    {
+      "calibration": [
+        12000,
+        2,
+        3,
+        5
+      ],
+      "error_register": 0,
+      "history": 0,
+      "position": 0,
+      "statusword": 64
+    }
+  ],
+  "observe_sdk": true,
+  "p65_extension": {
+    "cold_rx": false,
+    "enabled": false,
+    "four_p65": false,
+    "hook_ordinal": 0,
+    "install_hooks": false,
+    "physical_hook": false,
+    "scenario": 0
+  },
+  "powered_mask": 1,
+  "runtime_config": {
+    "authorized_users_file": "/tmp/km3-p3g-a1-Fjtt0d/authorized-users.json",
+    "data_root": "/tmp/km3-p3g-a1-Fjtt0d",
+    "device_id": "p3g-test-1",
+    "device_key_file": "/tmp/km3-p3g-a1-Fjtt0d/device-key.json",
+    "direct_takeover_idle_ms": 30000,
+    "heartbeat_interval_ms": 5000,
+    "heartbeat_timeout_ms": 30000,
+    "iface_g30": "eth1",
+    "iface_uplink": "eth0",
+    "listen_address": "127.0.0.1",
+    "listen_port": 60113,
+    "recording_root": "/tmp/km3-p3g-a1-Fjtt0d/recordings",
+    "status_interval_ms": 1000,
+    "validator_code": "EOK",
+    "validator_ok": true
+  },
+  "speed": 2.0,
+  "torque": 2.0
+}

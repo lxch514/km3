@@ -1,0 +1,18 @@
+{
+  "label": "android-unit-online",
+  "command": [
+    "bash",
+    "/tmp/km3-mainframework-m0-android/gradlew",
+    "-p",
+    "/tmp/km3-mainframework-m0-android",
+    "--no-daemon",
+    "--max-workers=2",
+    "-Dorg.gradle.parallel=false",
+    "testDebugUnitTest"
+  ],
+  "display": "bash /tmp/km3-mainframework-m0-android/gradlew -p /tmp/km3-mainframework-m0-android --no-daemon --max-workers=2 -Dorg.gradle.parallel=false testDebugUnitTest",
+  "cwd": "/home/zakiu/km3",
+  "start_utc": "2026-11-06T02:52:26.835522+00:00",
+  "duration_seconds": 60.441,
+  "exit_code": 0
+}

@@ -1,0 +1,40 @@
+# 模板：人工核对独立应用路径、Node 26.13.0、账号和环境后再安装；本仓库不会安装服务。
+[Unit]
+Description=km3 硬件研发看板
+After=network.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=km3-driver-dashboard
+Group=km3-driver-dashboard
+WorkingDirectory=/opt/km3-driver-dashboard/current/apps/server
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/km3-driver-dashboard/driver-dashboard.env
+ExecStartPre=/usr/bin/test -s /var/lib/km3-driver-dashboard/dashboard.sqlite
+ExecStart=/opt/km3-driver-dashboard/node/bin/node dist/index.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGTERM
+UMask=0077
+StateDirectory=km3-driver-dashboard
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/km3-driver-dashboard
+
+[Install]
+WantedBy=multi-user.target

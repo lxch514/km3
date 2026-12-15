@@ -1,0 +1,125 @@
+{
+  "version": "database-evidence/v1",
+  "object_ref": "database://km3-server-migrations/public/user_invitations",
+  "engine": "postgresql",
+  "source_id": "km3-server-migrations",
+  "database": "km3_migration_schema",
+  "namespace": "public",
+  "name": "user_invitations",
+  "kind": "base_table",
+  "columns": [
+    {
+      "ordinal": 1,
+      "name": "id",
+      "native_type": "bigint",
+      "canonical_type": "bigint",
+      "nullable": false,
+      "default_expression": "nextval('user_invitations_id_seq'::regclass)",
+      "serial": true
+    },
+    {
+      "ordinal": 2,
+      "name": "email",
+      "native_type": "character varying(255)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 3,
+      "name": "role",
+      "native_type": "character varying(20)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 4,
+      "name": "token",
+      "native_type": "character varying(64)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 5,
+      "name": "invited_by",
+      "native_type": "bigint",
+      "canonical_type": "bigint",
+      "nullable": false
+    },
+    {
+      "ordinal": 6,
+      "name": "expires_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false
+    },
+    {
+      "ordinal": 7,
+      "name": "accepted_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": true
+    },
+    {
+      "ordinal": 8,
+      "name": "created_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false,
+      "default_expression": "now()"
+    }
+  ],
+  "primary_key": {
+    "name": "user_invitations_pkey",
+    "columns": [
+      "id"
+    ]
+  },
+  "unique_constraints": [
+    {
+      "name": "user_invitations_token_key",
+      "columns": [
+        "token"
+      ]
+    }
+  ],
+  "foreign_keys": [
+    {
+      "name": "user_invitations_invited_by_fkey",
+      "columns": [
+        "invited_by"
+      ],
+      "referenced_object": "database://km3-server-migrations/public/users",
+      "referenced_columns": [
+        "id"
+      ],
+      "update_action": "no action",
+      "delete_action": "no action"
+    }
+  ],
+  "checks": [],
+  "indexes": [
+    {
+      "name": "user_invitations_pkey",
+      "unique": true,
+      "primary": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "id"
+        }
+      ]
+    },
+    {
+      "name": "user_invitations_token_key",
+      "unique": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "token"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[Unit]
+Description=km3 video capture and encode
+After=km3-core.service
+RequiresMountsFor=/data
+
+[Service]
+Type=simple
+StandardOutput=append:/data/km3/logs/km3-video.log
+StandardError=inherit
+ExecStart=/usr/bin/python3 /opt/km3/current/launch_process.py --app km3-video --config /etc/km3/device.json
+Restart=on-failure
+RestartSec=3
+
+User=km3
+Group=km3
+# 视频与控制面做资源隔离：不与实时线程争大核
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/data
+
+[Install]
+WantedBy=multi-user.target

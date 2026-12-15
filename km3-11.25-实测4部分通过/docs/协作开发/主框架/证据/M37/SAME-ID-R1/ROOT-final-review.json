@@ -1,0 +1,163 @@
+{
+  "date": "2026-11-17T15:35:58.027540+08:00",
+  "base_head": "e3bb07a0b25498f14bf68ca6858bc71536d85e50",
+  "branch": "feat/ts5009-lift-drivers",
+  "software_sha": "79e0ef972bc76680faaaf8a2346e501dadc9b641",
+  "checks": [
+    {
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "rc": 0,
+      "stdout": "feat/ts5009-lift-drivers\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "rc": 0,
+      "stdout": "e3bb07a0b25498f14bf68ca6858bc71536d85e50\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "79e0ef972bc76680faaaf8a2346e501dadc9b641",
+        "--",
+        "device",
+        "common",
+        "tools"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD",
+        "--",
+        "docs/架构设计"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cmp",
+        "--",
+        "/home/zakiu/km3/docs/协作开发/主框架/M37-TS5009抬降驱动任务书-2026-11-17.md",
+        "docs/协作开发/主框架/M37-TS5009抬降驱动任务书-2026-11-17.md"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "tools/check-docs.sh"
+      ],
+      "rc": 0,
+      "stdout": "  markdown 引用：检查 184 处（其中 5 处含占位符、110 处来自 docs/硬件手册/ 下的文档，两者均豁免存在性）\n  仓库内路径引用：检查 304 处（其中 2 处位于 docs/硬件手册/ 内，按未投喂资料豁免）\n  CAN 写法歧义：检查 210 个文件，命中 0 处\n  tools 索引：磁盘 28 个脚本，表内 28 个，未列 0 个\n  systemd 单元：检查 4 个，问题 0 处\n  目录树：检查 90 项（单向：文档提到 -> 磁盘存在）\n结果：文档与仓库一致\n",
+      "stderr": ""
+    }
+  ],
+  "evidence_file_count_at_check": 391,
+  "evidence_no_pdf_or_compiled_artifacts": true,
+  "local_links": {
+    "checked": 245,
+    "external_skipped": 3,
+    "missing": [],
+    "initial_helper_failure": "existing directory link P0/ classified as file; first result retained in local-links-first.json; corrected for directory links"
+  },
+  "authored_markdown_diff_check": {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "--",
+      "docs/协作开发/主框架/M37-板上部署实测-2026-11-17.md",
+      "docs/协作开发/主框架/M37-进度台账.md",
+      "docs/协作开发/主框架/M37-待用户裁决清单.md",
+      "docs/协作开发/主框架/M37-PID暂缓续作验收-2026-11-17.md",
+      "docs/协作开发/主框架/M37-最终报告-2026-11-17.md",
+      "docs/硬件手册/TS5009-36B/README.md",
+      "docs/硬件手册/TS5009-36B/现场验收-2026-11-17.md"
+    ],
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "current_result": "both same-ID nodes and real deployed native readonly+Chinese once succeeded; motion skipped due applied brakes",
+  "independent_reviews": [
+    "ROOT-native-independent-review.json",
+    "ROOT-tui-independent-review.json"
+  ],
+  "delegation": {
+    "banner_docs_role": "light_worker",
+    "requested_model": "gpt-6.1-terra",
+    "requested_effort": "medium",
+    "latest_actual_input_tokens": "unknown",
+    "resolved_runtime_model": "unknown",
+    "resolved_runtime_effort": "unknown",
+    "conservative_context_estimate": "<180K; finite task packets and three markdown files; not measured"
+  },
+  "scope": "only M37 documentation and SAME-ID-R1 evidence in designated worktree; no source, architecture, main worktree writes, pushes or additional board operations during closeout",
+  "final_date": "2026-11-17T15:37:17+08:00",
+  "post_ledger_checks": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "docs/协作开发/主框架/M37-板上部署实测-2026-11-17.md",
+        "docs/协作开发/主框架/M37-进度台账.md",
+        "docs/协作开发/主框架/M37-待用户裁决清单.md",
+        "docs/协作开发/主框架/M37-PID暂缓续作验收-2026-11-17.md",
+        "docs/协作开发/主框架/M37-最终报告-2026-11-17.md",
+        "docs/硬件手册/TS5009-36B/README.md",
+        "docs/硬件手册/TS5009-36B/现场验收-2026-11-17.md"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "79e0ef972bc76680faaaf8a2346e501dadc9b641",
+        "--",
+        "device",
+        "common",
+        "tools"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "tools/check-docs.sh"
+      ],
+      "rc": 0,
+      "stdout": "  markdown 引用：检查 184 处（其中 5 处含占位符、110 处来自 docs/硬件手册/ 下的文档，两者均豁免存在性）\n  仓库内路径引用：检查 304 处（其中 2 处位于 docs/硬件手册/ 内，按未投喂资料豁免）\n  CAN 写法歧义：检查 210 个文件，命中 0 处\n  tools 索引：磁盘 28 个脚本，表内 28 个，未列 0 个\n  systemd 单元：检查 4 个，问题 0 处\n  目录树：检查 90 项（单向：文档提到 -> 磁盘存在）\n结果：文档与仓库一致\n",
+      "stderr": ""
+    }
+  ],
+  "evidence_file_count_at_final": 394
+}

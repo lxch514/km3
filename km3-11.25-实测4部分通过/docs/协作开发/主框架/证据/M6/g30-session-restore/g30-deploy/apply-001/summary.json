@@ -1,0 +1,36 @@
+{
+  "status": "UPGRADED_EXACT_PAIR_UID_POLICY_VERIFIED_APP_NOT_STARTED",
+  "observed_runner_process_rc": 0,
+  "receipt_sha256": "a5174dcda491f3c791e10011eee5ff2e9059faf6b25c72957e03741de66c13af",
+  "runner_sha256": "9285a3b06c24aa09b88e1e2a41bf0855345764d83b8c058e38da3948b363a4b7",
+  "plan_sha256": "6777da8ec70dd131b23755b1da90cb0053937c2a95bd935aa50513e8d4196dbd",
+  "commands": 54,
+  "local_commands": 4,
+  "adb_commands": 50,
+  "all_command_rc_zero": true,
+  "after": {
+    "com.km3.console": {
+      "path": "/data/app/~~1kU91eYogfXEQ7AvGTKkHw==/com.km3.console-3MdwwVvO3KP-pix7FC2l1A==/base.apk",
+      "sha256": "810a00d7015554474562665ad1773e0d6224f3197dcc8c53e7568ab9059bc967"
+    },
+    "com.km3.console.test": {
+      "path": "/data/app/~~ZMLXCavGj7HCzGs2ZUrcIA==/com.km3.console.test-2v2NWCGW3ynftO9PnhtMUQ==/base.apk",
+      "sha256": "493bf2748203f40bbce6831e4154a2d8b6932dfa9fb8e74361432d3dabe343c5"
+    }
+  },
+  "app_uid": "10140",
+  "shell_uid": "2000",
+  "policy_stat": "10140:600:regular file",
+  "policy_sha256": "3e4b699e50b4feb9bab72aebdc9119340d131d8756f2efa8dc222c8725af26a6",
+  "identity": {
+    "ro.boot.Board": "0",
+    "ro.build.fingerprint": "qti/lahaina/lahaina:14/UKQ1.230924.001/eng.sdroid.20260403.002005:user/test-keys",
+    "ro.build.version.sdk": "34",
+    "ro.product.cpu.abi": "arm64-v8a",
+    "ro.product.manufacturer": "QUALCOMM",
+    "ro.product.model": "Lahaina for arm64"
+  },
+  "rollback": "NOT_NEEDED",
+  "adb_state": "All worker ADB commands stopped after receipt completion; no App start/UI/capture/password/instrumentation was executed",
+  "handoff": "Fresh metadata sent to sibling g30_remote_login and root; next window controlled by root"
+}

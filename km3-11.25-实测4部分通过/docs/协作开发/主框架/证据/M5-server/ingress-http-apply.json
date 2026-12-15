@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=8",
+    "root@47.102.210.95",
+    "python3 /var/lib/km3-server-deploy/20261106T075137Z-ingress/server_ingress.py http --apply --stage /var/lib/km3-server-deploy/20261106T075137Z-ingress --listen 172.17.0.1 --port 18080"
+  ],
+  "started": "2026-11-06T07:51:39.947538+00:00",
+  "rc": 0,
+  "finished": "2026-11-06T07:51:40.739868+00:00"
+}

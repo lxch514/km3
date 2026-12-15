@@ -1,0 +1,96 @@
+{
+  "version": "database-evidence/v1",
+  "object_ref": "database://km3-server-migrations/public/user_device_access",
+  "engine": "postgresql",
+  "source_id": "km3-server-migrations",
+  "database": "km3_migration_schema",
+  "namespace": "public",
+  "name": "user_device_access",
+  "kind": "base_table",
+  "columns": [
+    {
+      "ordinal": 1,
+      "name": "user_id",
+      "native_type": "bigint",
+      "canonical_type": "bigint",
+      "nullable": false
+    },
+    {
+      "ordinal": 2,
+      "name": "device_id",
+      "native_type": "character varying(50)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 3,
+      "name": "scope",
+      "native_type": "character varying(20)",
+      "canonical_type": "character varying",
+      "nullable": false
+    }
+  ],
+  "primary_key": {
+    "name": "user_device_access_pkey",
+    "columns": [
+      "user_id",
+      "device_id",
+      "scope"
+    ]
+  },
+  "unique_constraints": [],
+  "foreign_keys": [
+    {
+      "name": "user_device_access_device_id_fkey",
+      "columns": [
+        "device_id"
+      ],
+      "referenced_object": "database://km3-server-migrations/public/devices",
+      "referenced_columns": [
+        "device_id"
+      ],
+      "update_action": "no action",
+      "delete_action": "cascade"
+    },
+    {
+      "name": "user_device_access_user_id_fkey",
+      "columns": [
+        "user_id"
+      ],
+      "referenced_object": "database://km3-server-migrations/public/users",
+      "referenced_columns": [
+        "id"
+      ],
+      "update_action": "no action",
+      "delete_action": "cascade"
+    }
+  ],
+  "checks": [
+    {
+      "name": "user_device_access_scope_check",
+      "expression": "CHECK (scope::text = ANY (ARRAY['view'::character varying, 'control'::character varying, 'estop'::character varying]::text[]))"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "user_device_access_pkey",
+      "unique": true,
+      "primary": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "user_id"
+        },
+        {
+          "position": 2,
+          "column": "device_id"
+        },
+        {
+          "position": 3,
+          "column": "scope"
+        }
+      ]
+    }
+  ]
+}

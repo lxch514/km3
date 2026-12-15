@@ -1,0 +1,91 @@
+command: sha256sum /home/zakiu/km3-artifacts/M36/P5/final-root-control003/ROOT-tsan-acceptance001.json /home/zakiu/km3-artifacts/M36/P5/final003/device/tsan/tsan-binary-bindings.json /home/zakiu/km3-artifacts/M36/resume-20261116-0846/tsan015-runtime-diagnosis001/runtime-control001/deps/zmq-prefix/lib/libzmq.so.5.2.4 /usr/lib/x86_64-linux-gnu/libtsan.so.2.0.0
+start: 2026-11-17T10:28:24.050868+08:00
+1569faf0ea84329bdd3b6dccb838e72386b54c6e0b276d8dd086d8e5db3e547f  /home/zakiu/km3-artifacts/M36/P5/final-root-control003/ROOT-tsan-acceptance001.json
+87a98f5af74e3b6ef5adce0790cdbf71d070b7af940f262b45c92e04865b77f3  /home/zakiu/km3-artifacts/M36/P5/final003/device/tsan/tsan-binary-bindings.json
+0a0284eee1c49874da296349e03184b959c56d3aef771c8c2a7d14a6c939b5b5  /home/zakiu/km3-artifacts/M36/resume-20261116-0846/tsan015-runtime-diagnosis001/runtime-control001/deps/zmq-prefix/lib/libzmq.so.5.2.4
+799ef930fae2168efc20041c9b2f9ac9e730101fe35fdcecbd2da622d3a0d16f  /usr/lib/x86_64-linux-gnu/libtsan.so.2.0.0
+rc: 0
+end: 2026-11-17T10:28:24.128433+08:00
+command: readelf -d /home/zakiu/km3-artifacts/M36/resume-20261116-0846/tsan015-runtime-diagnosis001/runtime-control001/deps/zmq-prefix/lib/libzmq.so.5.2.4
+start: 2026-11-17T10:28:24.128472+08:00
+
+Dynamic section at offset 0x1198c0 contains 31 entries:
+  标记        类型                         名称/值
+ 0x0000000000000001 (NEEDED)             共享库：[libtsan.so.2]
+ 0x0000000000000001 (NEEDED)             共享库：[libbsd.so.0]
+ 0x0000000000000001 (NEEDED)             共享库：[libsodium.so.23]
+ 0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libm.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             共享库：[libc.so.6]
+ 0x000000000000000e (SONAME)             Library soname: [libzmq.so.5]
+ 0x000000000000000c (INIT)               0x4a000
+ 0x000000000000000d (FINI)               0xef71c
+ 0x0000000000000019 (INIT_ARRAY)         0x1139a8
+ 0x000000000000001b (INIT_ARRAYSZ)       880 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x113d18
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x2f0
+ 0x0000000000000005 (STRTAB)             0x140d0
+ 0x0000000000000006 (SYMTAB)             0x4ff8
+ 0x000000000000000a (STRSZ)              106648 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x11b000
+ 0x0000000000000002 (PLTRELSZ)           29112 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x42898
+ 0x0000000000000007 (RELA)               0x2f710
+ 0x0000000000000008 (RELASZ)             78216 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffe (VERNEED)            0x2f580
+ 0x000000006fffffff (VERNEEDNUM)         4
+ 0x000000006ffffff0 (VERSYM)             0x2e168
+ 0x000000006ffffff9 (RELACOUNT)          152
+ 0x0000000000000000 (NULL)               0x0
+rc: 0
+end: 2026-11-17T10:28:24.186517+08:00
+command: nm -D /home/zakiu/km3-artifacts/M36/resume-20261116-0846/tsan015-runtime-diagnosis001/runtime-control001/deps/zmq-prefix/lib/libzmq.so.5.2.4 | grep -E "__tsan_(read|write|atomic)"
+start: 2026-11-17T10:28:24.186582+08:00
+                 U __tsan_atomic32_fetch_add
+                 U __tsan_atomic32_fetch_sub
+                 U __tsan_atomic32_load
+                 U __tsan_atomic32_store
+                 U __tsan_atomic64_compare_exchange_strong
+                 U __tsan_atomic64_exchange
+                 U __tsan_atomic64_store
+                 U __tsan_read1
+                 U __tsan_read16
+                 U __tsan_read2
+                 U __tsan_read4
+                 U __tsan_read8
+                 U __tsan_read_range
+                 U __tsan_write1
+                 U __tsan_write16
+                 U __tsan_write2
+                 U __tsan_write4
+                 U __tsan_write8
+                 U __tsan_write_range
+rc: 0
+end: 2026-11-17T10:28:24.197581+08:00
+command: nm -D /usr/lib/x86_64-linux-gnu/libtsan.so.2.0.0 | grep pthread_cond_clockwait
+start: 2026-11-17T10:28:24.197622+08:00
+00000000000663c0 T __interceptor_pthread_cond_clockwait
+00000000000663c0 W pthread_cond_clockwait
+rc: 0
+end: 2026-11-17T10:28:24.212158+08:00
+command: cat /home/zakiu/km3-artifacts/M36/resume-20261116-0846/tsan015-runtime-diagnosis001/runtime-control001/deps/zmq-prefix/lib/pkgconfig/libzmq.pc
+start: 2026-11-17T10:28:24.212206+08:00
+prefix=/home/zakiu/km3-artifacts/M36/resume-20261116-0846/tsan015-runtime-diagnosis001/runtime-control001/deps/zmq-prefix
+exec_prefix=/home/zakiu/km3-artifacts/M36/resume-20261116-0846/tsan015-runtime-diagnosis001/runtime-control001/deps/zmq-prefix
+libdir=/home/zakiu/km3-artifacts/M36/resume-20261116-0846/tsan015-runtime-diagnosis001/runtime-control001/deps/zmq-prefix/lib
+includedir=/home/zakiu/km3-artifacts/M36/resume-20261116-0846/tsan015-runtime-diagnosis001/runtime-control001/deps/zmq-prefix/include
+
+Name: libzmq
+Description: 0MQ c++ library
+Version: 4.3.4
+Libs: -L${libdir} -lzmq
+Libs.private: -lstdc++  -lrt
+Requires.private:  libbsd libsodium
+Cflags: -I${includedir} 
+rc: 0
+end: 2026-11-17T10:28:24.213905+08:00

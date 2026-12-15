@@ -1,0 +1,36 @@
+{
+  "retained_parent_first_failure": "../p1-validation/tools-python.log",
+  "attempts": [
+    {
+      "command": "python3 -m unittest discover -s tools/tests -p test_b5_nonce_replay.py -v",
+      "log": "target-b5-attempt001.log",
+      "exit_code": 1,
+      "result": "25 tests; one error: symlink source outside private ROOT rejected by unchanged guard"
+    },
+    {
+      "command": "python3 -m unittest tools.tests.test_account_login_check tools.tests.test_board_provision tools.tests.test_g30_bc_acceptance tools.tests.test_g30_ethernet_text tools.tests.test_g30_remote_login tools.tests.test_g30_static_eth_contrast -v",
+      "log": "target-other-attempt001.log",
+      "exit_code": 1,
+      "result": "existing test_deploy_board import needs tools/tests on PYTHONPATH; 91 tests loaded, one import error"
+    },
+    {
+      "command": "python3 -m unittest discover -s tools/tests -p test_b5_nonce_replay.py -v",
+      "log": "target-b5-attempt002.log",
+      "exit_code": 0,
+      "tests": 25
+    },
+    {
+      "command": "PYTHONPATH=tools/tests python3 -m unittest test_account_login_check test_board_provision test_g30_bc_acceptance test_g30_ethernet_text test_g30_remote_login test_g30_static_eth_contrast -v",
+      "log": "target-other-attempt002.log",
+      "exit_code": 0,
+      "tests": 107
+    },
+    {
+      "command": "python3 -m unittest discover -s tools/tests -v",
+      "log": "tools-python-attempt001.log",
+      "exit_code": 0,
+      "tests": 305
+    }
+  ],
+  "setup_note": "First redirect failed before any test ran because task evidence directory did not exist; directory created before first recorded test attempt."
+}

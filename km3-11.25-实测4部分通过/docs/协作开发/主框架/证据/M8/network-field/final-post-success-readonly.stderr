@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/data/km3-maintenance/m8-network-20261110-03/nm_restore_apply.py", line 120, in check_primary
+    require(selected==snapshot['addresses'][iface],'protected address changed '+iface)
+  File "/data/km3-maintenance/m8-network-20261110-03/nm_restore_design.py", line 17, in require
+    if not ok:raise ValueError(message)
+ValueError: protected address changed eth0

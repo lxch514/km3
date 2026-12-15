@@ -1,0 +1,650 @@
+[
+  {
+    "label": "gate-docs",
+    "command": [
+      "bash",
+      "tools/check-docs.sh"
+    ],
+    "display": "bash tools/check-docs.sh",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:48:49.481996+00:00",
+    "duration_seconds": 1.093,
+    "exit_code": 0
+  },
+  {
+    "label": "gate-deps",
+    "command": [
+      "bash",
+      "tools/check-deps.sh"
+    ],
+    "display": "bash tools/check-deps.sh",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:48:57.270063+00:00",
+    "duration_seconds": 0.016,
+    "exit_code": 0
+  },
+  {
+    "label": "gate-drivers",
+    "command": [
+      "bash",
+      "tools/check-drivers.sh"
+    ],
+    "display": "bash tools/check-drivers.sh",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:48:57.355561+00:00",
+    "duration_seconds": 0.029,
+    "exit_code": 0
+  },
+  {
+    "label": "gate-manual-citations",
+    "command": [
+      "bash",
+      "tools/check-manual-citations.sh"
+    ],
+    "display": "bash tools/check-manual-citations.sh",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:48:57.466740+00:00",
+    "duration_seconds": 0.123,
+    "exit_code": 0
+  },
+  {
+    "label": "generator-od",
+    "command": [
+      "python3",
+      "-I",
+      "tools/hwdriver/gen-od.py",
+      "--model",
+      "pmp4010",
+      "--check"
+    ],
+    "display": "python3 -I tools/hwdriver/gen-od.py --model pmp4010 --check",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:49:05.575458+00:00",
+    "duration_seconds": 0.019,
+    "exit_code": 1
+  },
+  {
+    "label": "generator-canopen",
+    "command": [
+      "python3",
+      "-I",
+      "tools/hwdriver/gen-canopen.py",
+      "--check"
+    ],
+    "display": "python3 -I tools/hwdriver/gen-canopen.py --check",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:49:05.681232+00:00",
+    "duration_seconds": 0.016,
+    "exit_code": 0
+  },
+  {
+    "label": "generator-access",
+    "command": [
+      "python3",
+      "-I",
+      "tools/hwdriver/gen-pmp4010-access.py",
+      "--check"
+    ],
+    "display": "python3 -I tools/hwdriver/gen-pmp4010-access.py --check",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:49:05.789786+00:00",
+    "duration_seconds": 0.023,
+    "exit_code": 0
+  },
+  {
+    "label": "device-none-config",
+    "command": [
+      "cmake",
+      "-S",
+      "device",
+      "-B",
+      "/tmp/km3-mainframework-m0-device-none",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DKM3_SANITIZER=none"
+    ],
+    "display": "cmake -S device -B /tmp/km3-mainframework-m0-device-none -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=none",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:49:05.910017+00:00",
+    "duration_seconds": 0.804,
+    "exit_code": 0
+  },
+  {
+    "label": "device-none-build",
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/km3-mainframework-m0-device-none",
+      "-j2"
+    ],
+    "display": "cmake --build /tmp/km3-mainframework-m0-device-none -j2",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:49:21.435210+00:00",
+    "duration_seconds": 5.858,
+    "exit_code": 0
+  },
+  {
+    "label": "device-none-ctest",
+    "command": [
+      "ctest",
+      "--test-dir",
+      "/tmp/km3-mainframework-m0-device-none",
+      "--output-on-failure",
+      "-j1"
+    ],
+    "display": "ctest --test-dir /tmp/km3-mainframework-m0-device-none --output-on-failure -j1",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:49:42.906797+00:00",
+    "duration_seconds": 11.582,
+    "exit_code": 0
+  },
+  {
+    "label": "python-tools",
+    "command": [
+      "python3",
+      "-I",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/tests",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "display": "python3 -I -m unittest discover -s tools/tests -p 'test_*.py' -v",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:49:44.053782+00:00",
+    "duration_seconds": 2.659,
+    "exit_code": 0
+  },
+  {
+    "label": "python-hwtui",
+    "command": [
+      "python3",
+      "-I",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/hwtui",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "display": "python3 -I -m unittest discover -s tools/hwtui -p 'test*.py' -v",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:49:54.511099+00:00",
+    "duration_seconds": 0.447,
+    "exit_code": 0
+  },
+  {
+    "label": "python-pmp4010",
+    "command": [
+      "env",
+      "PMP4010_VELOCITY_LIBRARY=/tmp/km3-mainframework-m0-device-none/libpmp4010_velocity.so",
+      "python3",
+      "-I",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "device/drivers/pmp4010/tools",
+      "-p",
+      "_test_*.py",
+      "-v"
+    ],
+    "display": "env PMP4010_VELOCITY_LIBRARY=/tmp/km3-mainframework-m0-device-none/libpmp4010_velocity.so python3 -I -m unittest discover -s device/drivers/pmp4010/tools -p '_test_*.py' -v",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:49:54.993188+00:00",
+    "duration_seconds": 49.343,
+    "exit_code": 0
+  },
+  {
+    "label": "device-asan-config",
+    "command": [
+      "cmake",
+      "-S",
+      "device",
+      "-B",
+      "/tmp/km3-mainframework-m0-device-asan",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DKM3_SANITIZER=address"
+    ],
+    "display": "cmake -S device -B /tmp/km3-mainframework-m0-device-asan -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=address",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:49:56.162798+00:00",
+    "duration_seconds": 0.558,
+    "exit_code": 0
+  },
+  {
+    "label": "device-asan-build",
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/km3-mainframework-m0-device-asan",
+      "-j2"
+    ],
+    "display": "cmake --build /tmp/km3-mainframework-m0-device-asan -j2",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:50:06.471817+00:00",
+    "duration_seconds": 10.152,
+    "exit_code": 0
+  },
+  {
+    "label": "android-unit",
+    "command": [
+      "bash",
+      "/tmp/km3-mainframework-m0-android/gradlew",
+      "-p",
+      "/tmp/km3-mainframework-m0-android",
+      "--offline",
+      "--no-daemon",
+      "--max-workers=2",
+      "-Dorg.gradle.parallel=false",
+      "testDebugUnitTest"
+    ],
+    "display": "bash /tmp/km3-mainframework-m0-android/gradlew -p /tmp/km3-mainframework-m0-android --offline --no-daemon --max-workers=2 -Dorg.gradle.parallel=false testDebugUnitTest",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:50:40.514050+00:00",
+    "duration_seconds": 6.955,
+    "exit_code": 1
+  },
+  {
+    "label": "device-tsan-config",
+    "command": [
+      "cmake",
+      "-S",
+      "device",
+      "-B",
+      "/tmp/km3-mainframework-m0-device-tsan",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DKM3_SANITIZER=thread"
+    ],
+    "display": "cmake -S device -B /tmp/km3-mainframework-m0-device-tsan -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=thread",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:50:41.660727+00:00",
+    "duration_seconds": 0.606,
+    "exit_code": 0
+  },
+  {
+    "label": "device-asan-ctest",
+    "command": [
+      "ctest",
+      "--test-dir",
+      "/tmp/km3-mainframework-m0-device-asan",
+      "--output-on-failure",
+      "-j1"
+    ],
+    "display": "ctest --test-dir /tmp/km3-mainframework-m0-device-asan --output-on-failure -j1",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:50:51.540841+00:00",
+    "duration_seconds": 12.223,
+    "exit_code": 0
+  },
+  {
+    "label": "device-tsan-build",
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/km3-mainframework-m0-device-tsan",
+      "-j2"
+    ],
+    "display": "cmake --build /tmp/km3-mainframework-m0-device-tsan -j2",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:51:01.232773+00:00",
+    "duration_seconds": 10.143,
+    "exit_code": 0
+  },
+  {
+    "label": "server-none-config",
+    "command": [
+      "cmake",
+      "-S",
+      "server",
+      "-B",
+      "/tmp/km3-mainframework-m0-server-none",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DKM3_SANITIZER=none"
+    ],
+    "display": "cmake -S server -B /tmp/km3-mainframework-m0-server-none -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=none",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:51:02.386270+00:00",
+    "duration_seconds": 0.316,
+    "exit_code": 0
+  },
+  {
+    "label": "standalone-none-config",
+    "command": [
+      "cmake",
+      "-S",
+      "tools/pmp4010_cpp_test",
+      "-B",
+      "/tmp/km3-mainframework-m0-pmp4010-none",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DPMP4010_SANITIZER=none"
+    ],
+    "display": "cmake -S tools/pmp4010_cpp_test -B /tmp/km3-mainframework-m0-pmp4010-none -DCMAKE_BUILD_TYPE=Debug -DPMP4010_SANITIZER=none",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:51:14.286207+00:00",
+    "duration_seconds": 0.281,
+    "exit_code": 0
+  },
+  {
+    "label": "device-tsan-ctest",
+    "command": [
+      "setarch",
+      "x86_64",
+      "-R",
+      "ctest",
+      "--test-dir",
+      "/tmp/km3-mainframework-m0-device-tsan",
+      "--output-on-failure",
+      "-j1"
+    ],
+    "display": "setarch x86_64 -R ctest --test-dir /tmp/km3-mainframework-m0-device-tsan --output-on-failure -j1",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:51:23.178443+00:00",
+    "duration_seconds": 12.253,
+    "exit_code": 0
+  },
+  {
+    "label": "server-none-build",
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/km3-mainframework-m0-server-none",
+      "-j2"
+    ],
+    "display": "cmake --build /tmp/km3-mainframework-m0-server-none -j2",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:51:24.360466+00:00",
+    "duration_seconds": 0.421,
+    "exit_code": 0
+  },
+  {
+    "label": "server-none-ctest",
+    "command": [
+      "ctest",
+      "--test-dir",
+      "/tmp/km3-mainframework-m0-server-none",
+      "--output-on-failure",
+      "-j1"
+    ],
+    "display": "ctest --test-dir /tmp/km3-mainframework-m0-server-none --output-on-failure -j1",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:51:37.754601+00:00",
+    "duration_seconds": 0.009,
+    "exit_code": 0
+  },
+  {
+    "label": "standalone-none-build",
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/km3-mainframework-m0-pmp4010-none",
+      "-j2"
+    ],
+    "display": "cmake --build /tmp/km3-mainframework-m0-pmp4010-none -j2",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:51:37.844202+00:00",
+    "duration_seconds": 2.441,
+    "exit_code": 0
+  },
+  {
+    "label": "python-dashboard-container",
+    "command": [
+      "python3",
+      "-I",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/driver-dashboard/deploy/container",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "display": "python3 -I -m unittest discover -s tools/driver-dashboard/deploy/container -p 'test_*.py' -v",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:51:38.988953+00:00",
+    "duration_seconds": 0.108,
+    "exit_code": 0
+  },
+  {
+    "label": "server-asan-config",
+    "command": [
+      "cmake",
+      "-S",
+      "server",
+      "-B",
+      "/tmp/km3-mainframework-m0-server-asan",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DKM3_SANITIZER=address"
+    ],
+    "display": "cmake -S server -B /tmp/km3-mainframework-m0-server-asan -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=address",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:51:54.715330+00:00",
+    "duration_seconds": 0.384,
+    "exit_code": 0
+  },
+  {
+    "label": "standalone-none-ctest",
+    "command": [
+      "ctest",
+      "--test-dir",
+      "/tmp/km3-mainframework-m0-pmp4010-none",
+      "--output-on-failure",
+      "-j1"
+    ],
+    "display": "ctest --test-dir /tmp/km3-mainframework-m0-pmp4010-none --output-on-failure -j1",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:52:05.150348+00:00",
+    "duration_seconds": 4.308,
+    "exit_code": 0
+  },
+  {
+    "label": "server-asan-build",
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/km3-mainframework-m0-server-asan",
+      "-j2"
+    ],
+    "display": "cmake --build /tmp/km3-mainframework-m0-server-asan -j2",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:52:06.303572+00:00",
+    "duration_seconds": 0.419,
+    "exit_code": 0
+  },
+  {
+    "label": "android-unit-online",
+    "command": [
+      "bash",
+      "/tmp/km3-mainframework-m0-android/gradlew",
+      "-p",
+      "/tmp/km3-mainframework-m0-android",
+      "--no-daemon",
+      "--max-workers=2",
+      "-Dorg.gradle.parallel=false",
+      "testDebugUnitTest"
+    ],
+    "display": "bash /tmp/km3-mainframework-m0-android/gradlew -p /tmp/km3-mainframework-m0-android --no-daemon --max-workers=2 -Dorg.gradle.parallel=false testDebugUnitTest",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:52:26.835522+00:00",
+    "duration_seconds": 60.441,
+    "exit_code": 0
+  },
+  {
+    "label": "server-asan-ctest",
+    "command": [
+      "ctest",
+      "--test-dir",
+      "/tmp/km3-mainframework-m0-server-asan",
+      "--output-on-failure",
+      "-j1"
+    ],
+    "display": "ctest --test-dir /tmp/km3-mainframework-m0-server-asan --output-on-failure -j1",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:52:27.987083+00:00",
+    "duration_seconds": 0.015,
+    "exit_code": 0
+  },
+  {
+    "label": "server-tsan-config",
+    "command": [
+      "cmake",
+      "-S",
+      "server",
+      "-B",
+      "/tmp/km3-mainframework-m0-server-tsan",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DKM3_SANITIZER=thread"
+    ],
+    "display": "cmake -S server -B /tmp/km3-mainframework-m0-server-tsan -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=thread",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:52:28.066810+00:00",
+    "duration_seconds": 0.316,
+    "exit_code": 0
+  },
+  {
+    "label": "server-tsan-build",
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/km3-mainframework-m0-server-tsan",
+      "-j2"
+    ],
+    "display": "cmake --build /tmp/km3-mainframework-m0-server-tsan -j2",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:52:50.782106+00:00",
+    "duration_seconds": 0.418,
+    "exit_code": 0
+  },
+  {
+    "label": "admin-web-unit",
+    "command": [
+      "node",
+      "/home/zakiu/km3/admin-web/node_modules/vitest/vitest.mjs",
+      "run",
+      "--root",
+      "/tmp/km3-mainframework-m0-admin-web",
+      "--maxWorkers=2",
+      "--minWorkers=1"
+    ],
+    "display": "node /home/zakiu/km3/admin-web/node_modules/vitest/vitest.mjs run --root /tmp/km3-mainframework-m0-admin-web --maxWorkers=2 --minWorkers=1",
+    "cwd": "/tmp/km3-mainframework-m0-admin-web",
+    "start_utc": "2026-11-06T02:53:05.306620+00:00",
+    "duration_seconds": 0.56,
+    "exit_code": 0
+  },
+  {
+    "label": "dashboard-unit",
+    "command": [
+      "/home/zakiu/km3/tools/driver-dashboard/node_modules/.bin/vp",
+      "test",
+      "--project",
+      "unit",
+      "--run",
+      "--maxWorkers=2"
+    ],
+    "display": "/home/zakiu/km3/tools/driver-dashboard/node_modules/.bin/vp test --project unit --run --maxWorkers=2",
+    "cwd": "/tmp/km3-mainframework-m0-dashboard",
+    "start_utc": "2026-11-06T02:53:05.907275+00:00",
+    "duration_seconds": 0.697,
+    "exit_code": 0
+  },
+  {
+    "label": "server-tsan-ctest",
+    "command": [
+      "setarch",
+      "x86_64",
+      "-R",
+      "ctest",
+      "--test-dir",
+      "/tmp/km3-mainframework-m0-server-tsan",
+      "--output-on-failure",
+      "-j1"
+    ],
+    "display": "setarch x86_64 -R ctest --test-dir /tmp/km3-mainframework-m0-server-tsan --output-on-failure -j1",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:53:06.638468+00:00",
+    "duration_seconds": 0.015,
+    "exit_code": 0
+  },
+  {
+    "label": "dashboard-integration",
+    "command": [
+      "/home/zakiu/km3/tools/driver-dashboard/node_modules/.bin/vp",
+      "test",
+      "--project",
+      "integration",
+      "--run",
+      "--maxWorkers=2"
+    ],
+    "display": "/home/zakiu/km3/tools/driver-dashboard/node_modules/.bin/vp test --project integration --run --maxWorkers=2",
+    "cwd": "/tmp/km3-mainframework-m0-dashboard",
+    "start_utc": "2026-11-06T02:53:22.668594+00:00",
+    "duration_seconds": 2.745,
+    "exit_code": 1
+  },
+  {
+    "label": "dashboard-e2e",
+    "command": [
+      "env",
+      "E2E_TEST_PORT=13240",
+      "/home/zakiu/km3/tools/driver-dashboard/apps/web/node_modules/.bin/playwright",
+      "test",
+      "--workers=2"
+    ],
+    "display": "env E2E_TEST_PORT=13240 /home/zakiu/km3/tools/driver-dashboard/apps/web/node_modules/.bin/playwright test --workers=2",
+    "cwd": "/tmp/km3-mainframework-m0-dashboard/apps/web",
+    "start_utc": "2026-11-06T02:53:40.150185+00:00",
+    "duration_seconds": 4.403,
+    "exit_code": 1
+  },
+  {
+    "label": "dashboard-integration-retry",
+    "command": [
+      "/home/zakiu/km3/tools/driver-dashboard/node_modules/.bin/vp",
+      "test",
+      "--project",
+      "integration",
+      "--run",
+      "--maxWorkers=2"
+    ],
+    "display": "/home/zakiu/km3/tools/driver-dashboard/node_modules/.bin/vp test --project integration --run --maxWorkers=2",
+    "cwd": "/tmp/km3-mainframework-m0-dashboard",
+    "start_utc": "2026-11-06T02:53:50.242738+00:00",
+    "duration_seconds": 3.452,
+    "exit_code": 1
+  },
+  {
+    "label": "dashboard-e2e-existing-browser",
+    "command": [
+      "env",
+      "E2E_TEST_PORT=13240",
+      "PLAYWRIGHT_CHROMIUM_EXECUTABLE=/home/zakiu/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell",
+      "/home/zakiu/km3/tools/driver-dashboard/apps/web/node_modules/.bin/playwright",
+      "test",
+      "--workers=2"
+    ],
+    "display": "env E2E_TEST_PORT=13240 PLAYWRIGHT_CHROMIUM_EXECUTABLE=/home/zakiu/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell /home/zakiu/km3/tools/driver-dashboard/apps/web/node_modules/.bin/playwright test --workers=2",
+    "cwd": "/tmp/km3-mainframework-m0-dashboard/apps/web",
+    "start_utc": "2026-11-06T02:54:13.397280+00:00",
+    "duration_seconds": 13.801,
+    "exit_code": 0
+  },
+  {
+    "label": "arm64-dependency-preflight",
+    "command": [
+      "python3",
+      "-c",
+      "import subprocess,pathlib,json; names=[\"libzmq3-dev:arm64\",\"libsodium-dev:arm64\",\"libssl-dev:arm64\",\"libprotobuf-dev:arm64\",\"protobuf-compiler\",\"g++-aarch64-linux-gnu\"]; r=subprocess.run([\"dpkg-query\",\"-W\",\"-f=${binary:Package} ${Status} ${Version}\\n\",*names],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT); print(r.stdout); roots=[pathlib.Path(\"/usr/aarch64-linux-gnu/lib\"),pathlib.Path(\"/usr/lib/aarch64-linux-gnu\")]; patterns=[\"libzmq.so*\",\"libsodium.so*\",\"libssl.so*\",\"libcrypto.so*\",\"libprotobuf.so*\"]; print(json.dumps({str(root):{pat:[str(p) for p in root.glob(pat)] for pat in patterns} for root in roots},indent=2)); print(\"dpkg_query_exit_code\",r.returncode)"
+    ],
+    "display": "python3 -c 'import subprocess,pathlib,json; names=[\"libzmq3-dev:arm64\",\"libsodium-dev:arm64\",\"libssl-dev:arm64\",\"libprotobuf-dev:arm64\",\"protobuf-compiler\",\"g++-aarch64-linux-gnu\"]; r=subprocess.run([\"dpkg-query\",\"-W\",\"-f=${binary:Package} ${Status} ${Version}\\n\",*names],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT); print(r.stdout); roots=[pathlib.Path(\"/usr/aarch64-linux-gnu/lib\"),pathlib.Path(\"/usr/lib/aarch64-linux-gnu\")]; patterns=[\"libzmq.so*\",\"libsodium.so*\",\"libssl.so*\",\"libcrypto.so*\",\"libprotobuf.so*\"]; print(json.dumps({str(root):{pat:[str(p) for p in root.glob(pat)] for pat in patterns} for root in roots},indent=2)); print(\"dpkg_query_exit_code\",r.returncode)'",
+    "cwd": "/home/zakiu/km3",
+    "start_utc": "2026-11-06T02:55:40.746369+00:00",
+    "duration_seconds": 0.047,
+    "exit_code": 0
+  }
+]

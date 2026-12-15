@@ -1,0 +1,53 @@
+syntax = "proto3";
+package km3.ipc;
+import "km3.proto";
+
+// Private local transport. External signed fields remain in the frozen Message.
+enum Channel { DIRECT = 0; RELAY = 1; }
+message ControlIntent {
+  Channel channel = 1;
+  bool active = 2;
+  uint64 now_mono_us = 3; // Same-host monotonic; receiver caps age/future values.
+}
+message Request {
+  string request_id = 1;
+  Channel channel = 2;
+  uint64 deadline_mono_us = 6; // Core projection of signed expiry; never reset by IPC.
+  uint64 acknowledged_safety_event_seq = 7;
+  string acknowledged_safety_boot_id = 8;
+  bool tunneled = 9;  // transport provenance, never derived from signed params
+  oneof body {
+    km3.protocol.Message message = 3;
+    ControlIntent intent = 4;
+    bool query_state = 5;
+  }
+}
+message Reply {
+  string request_id = 1;
+  km3.protocol.Message message = 2;
+  State state = 3; // Reliable query returns full safety journal, same as PUB.
+}
+message StopOutcome {
+  uint32 instance_id = 1;
+  string runtime_id = 2;
+  string execution_state = 3;
+  string completion_basis = 4;
+  string error_code = 5;
+  uint64 event_seq = 6;
+}
+message State {
+  km3.protocol.Message message = 1;
+  uint64 driver_submit_count = 2; // Actual Host Submit calls, not intended requests.
+  uint64 stop_request_count = 3; // Actual per-instance Host RequestStop calls.
+  uint64 sequence = 4;
+  repeated StopOutcome stop_outcomes = 5;
+  uint64 stop_unknown_count = 6;
+  uint64 safety_event_seq = 7;
+  repeated StopOutcome safety_events = 8; // Ordered, retained until durable core ACK.
+  uint64 safety_event_overflow_count = 9;
+  uint64 control_overflow_count = 10;
+  uint64 health_overflow_count = 11;
+  uint64 reply_backpressure_count = 12;
+  uint64 snapshot_overflow_count = 13;
+  uint64 driver_dispatch_count = 14;
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@driver-dashboard/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#src/*": "./src/*"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./hardware": "./src/hardware.ts"
+  },
+  "dependencies": {
+    "@driver-dashboard/auth": "workspace:*",
+    "@driver-dashboard/db": "workspace:*",
+    "@hono/zod-openapi": "catalog:",
+    "hono": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@driver-dashboard/config": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

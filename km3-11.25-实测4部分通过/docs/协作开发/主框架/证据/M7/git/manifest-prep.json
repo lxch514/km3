@@ -1,0 +1,94 @@
+{
+  "phase": "manifest review pending; no staging or commit authorized yet",
+  "summary": {
+    "phase": "PREP ONLY: no index mutation, no commits",
+    "time_utc": "2026-11-09T13:06:47.555515+00:00",
+    "head": "0ee1967df6ea3219554bd6bea321878f209b0201",
+    "branch": "feat/main-framework-20261109",
+    "index_empty": true,
+    "identity": {
+      "name": "pi-sync-bot",
+      "email": "pi-sync-bot@localhost"
+    },
+    "status_count": 5233,
+    "candidate_count": 1662,
+    "excluded_count": 3571,
+    "batches": {
+      "01-common-build": 11,
+      "02-device": 106,
+      "03-server": 33,
+      "04-android": 66,
+      "05-deploy-tools": 220,
+      "06-architecture-ops": 2,
+      "07-framework-reports-evidence": 1224
+    },
+    "exclusion_reasons": {
+      "M0-identical preexisting working-tree bytes": 33,
+      "mixed ownership whole-file exclusion; manual splitting required": 13,
+      "uncertain concurrent architecture change": 4,
+      "other owner or unknown ownership": 3232,
+      "literal-sensitive-name/private-key scan; conservative exclusion": 48,
+      "security-holds original path; owner classification pending": 123,
+      "nonregular or absent path; requires explicit review": 1,
+      "historical integration copies/outputs; not required by current source": 98,
+      "historical bounded experimental iteration; not production dependency": 19
+    },
+    "public_fixture_exceptions": {
+      "common/test_vectors/security-v1.json": "common/test_vectors/README.md documents deliberately public scalar 1 and Ed25519 00..1f, no field authorization"
+    },
+    "security_holds_count": 125,
+    "mixed_files": [
+      "android/README.md",
+      "device/config/device.json",
+      "device/include/km3/config.hpp",
+      "device/tests/test_config.cpp",
+      "docs/架构设计/README.md",
+      "docs/架构设计/实测基线.md",
+      "docs/架构设计/系统总体架构.md",
+      "docs/架构设计/设备端程序架构.md",
+      "docs/硬件手册/G30/README.md",
+      "tools/README.md",
+      "tools/deploy_board.py",
+      "tools/deploy_board_remote.py",
+      "tools/tests/test_deploy_board.py"
+    ],
+    "uncertain_concurrent_files": [
+      "docs/架构设计/前端程序架构.md",
+      "docs/架构设计/服务器端程序架构.md",
+      "docs/架构设计/管理端Web程序架构.md",
+      "docs/架构设计/通信协议规范.md"
+    ],
+    "manual_split_dependencies": [
+      "device/config/device.json and device/include/km3/config.hpp excluded: committed device sources may not compile/run from clean HEAD until human separates framework configuration changes",
+      "device/tests/test_config.cpp excluded: dirty-tree test coverage is not clean-commit reproducibility",
+      "tools/deploy_board.py, tools/deploy_board_remote.py and tools/tests/test_deploy_board.py excluded: deployment fixes remain dirty until human split",
+      "Protocol/architecture revisions remain dirty in excluded whole files; commits are not complete authoritative design snapshot"
+    ],
+    "source_freeze_required": true,
+    "guard_semantics": "regular file sha256 of bytes; symlink sha256 of link target text, no dereference; all excluded dirty paths preserved",
+    "route": {
+      "requested_role": "laborer",
+      "requested_model": "gpt-6.1-sol",
+      "requested_effort": "medium",
+      "input_usage": "unknown",
+      "estimate_source": "parent concise packet ~23K; not actual runtime metadata",
+      "resolved_model_effort": "unknown"
+    }
+  },
+  "external_manifest_sha256": {
+    "candidate-manifest.json": "091da6eaaca5f354505c0fc3f2fad056690f99afded21c3a49a336e592ffefec",
+    "excluded-manifest.json": "ad42b42bf81fe6708d5b3d54969dd156dc4288c65242ba83f167a6be940f3211",
+    "preservation-before.json": "ad42b42bf81fe6708d5b3d54969dd156dc4288c65242ba83f167a6be940f3211",
+    "review-summary.json": "275a0fe8f470961b871ca0c8c9b7e25e88227795624174f9acc5432af27af2f0",
+    "prepare.py": "dc3ab6f9ca84c84440f725f5e032362a0cd90345eae56de61eb79f1f6645ad1b",
+    "guard.py": "88dec20602e0d1ba065520704f5ae38e48edc031e11bdb328422d4e5374bea56"
+  },
+  "guard_preflight": {
+    "command": "python3 /home/zakiu/km3-artifacts/M7/git/guard.py preflight",
+    "rc": 0,
+    "candidate_count": 1662,
+    "preserved_count": 3571,
+    "errors": []
+  },
+  "next_step": "Parent reviews manifests; wait for source freeze and GO before any git add/commit. Refresh this new receipt into explicit report batch once approved."
+}

@@ -1,0 +1,5 @@
+{
+  "name": "25-archive-checksums",
+  "command": "python3 -c 'import tarfile,hashlib; p='\"'\"'build-ts5009-bench/m37-package-79e0ef972bc7-parameters-optional/ts5009-bench-79e0ef972bc7.tar.gz'\"'\"'; t=tarfile.open(p); e={m.name.removeprefix('\"'\"'./'\"'\"'):m for m in t.getmembers() if m.isfile()}; k=next(k for k in e if k.endswith('\"'\"'/SHA256SUMS'\"'\"')); prefix=k[:-10]; lines=t.extractfile(e[k]).read().decode().splitlines(); assert len(lines)==14; [(lambda h,n: print(n, '\"'\"'OK'\"'\"') if hashlib.sha256(t.extractfile(e[prefix+n.lstrip('\"'\"'*'\"'\"')]).read()).hexdigest()==h else (_ for _ in ()).throw(ValueError(n)))(*line.split(None,1)) for line in lines]'",
+  "rc": 0
+}

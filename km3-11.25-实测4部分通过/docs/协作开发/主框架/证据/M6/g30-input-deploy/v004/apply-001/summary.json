@@ -1,0 +1,45 @@
+{
+  "status": "UPGRADED_EXACT_PAIR_UID_POLICY_VERIFIED_APP_NOT_STARTED",
+  "observed_runner_process_rc": 0,
+  "receipt_sha256": "a3d9754b54ebbc8127f3f38f57c4376869595c95e884d39867cf9f9bc9cd572b",
+  "runner_sha256": "9285a3b06c24aa09b88e1e2a41bf0855345764d83b8c058e38da3948b363a4b7",
+  "plan_sha256": "9b5b7d5c9a73d6df3c39df168c073c36c23892b0f8a3feb826914e8528add53d",
+  "all_commands_rc0": true,
+  "commands": 54,
+  "local_commands": 4,
+  "adb_commands": 50,
+  "before": {
+    "com.km3.console": {
+      "path": "/data/app/~~_lLYmlKw1I7iYV-0Nfy8zA==/com.km3.console-uNyaATbYCntx5L8m8FrOJg==/base.apk",
+      "sha256": "0e7e0e6821e7d4140e6d8fd254ff89099f2cc822420a2a4cb3e208b8007e4323"
+    },
+    "com.km3.console.test": {
+      "path": "/data/app/~~h2JhXb00Y1m55DfK4X3yMg==/com.km3.console.test-qqT4bqqt1muJBcsqLdb4Fg==/base.apk",
+      "sha256": "0c3215cb1ccba31a49d7fe3f2bc47e3ea9dc2e6492424a449cb79ca3d9d9325c"
+    }
+  },
+  "after": {
+    "com.km3.console": {
+      "path": "/data/app/~~QviffncdK2_DAzabqT0-Rg==/com.km3.console-u1wtadUc86sOQOQHiRrqTA==/base.apk",
+      "sha256": "2aa11e9fe0921b8dca03ee4769cef1a4318e199367be2418fd2e940d52e86afa"
+    },
+    "com.km3.console.test": {
+      "path": "/data/app/~~EbiluWnt8DLyzCoZk-SbSQ==/com.km3.console.test--VWSR9Er6uGTb4qmEHfPNg==/base.apk",
+      "sha256": "e2d279ec4d64671e3fc987a82c2d3fc9bbef0600618f082a2ef6bbf2ede36026"
+    }
+  },
+  "shell_uid": "2000",
+  "app_uid": "10140",
+  "policy_stat": "10140:600:regular file",
+  "policy_sha256": "3e4b699e50b4feb9bab72aebdc9119340d131d8756f2efa8dc222c8725af26a6",
+  "identity": {
+    "ro.boot.Board": "0",
+    "ro.build.fingerprint": "qti/lahaina/lahaina:14/UKQ1.230924.001/eng.sdroid.20260403.002005:user/test-keys",
+    "ro.build.version.sdk": "34",
+    "ro.product.cpu.abi": "arm64-v8a",
+    "ro.product.manufacturer": "QUALCOMM",
+    "ro.product.model": "Lahaina for arm64"
+  },
+  "rollback": "NOT_NEEDED",
+  "adb_state": "ALL worker ADB stopped; no UI/Appstart/instrumentation/password executed"
+}

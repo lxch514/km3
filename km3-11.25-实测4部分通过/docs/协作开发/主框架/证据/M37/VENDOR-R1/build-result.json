@@ -1,0 +1,40 @@
+{
+  "compile": {
+    "command": [
+      "aarch64-linux-gnu-g++",
+      "-std=c++17",
+      "-O2",
+      "-pthread",
+      "mvd_motor.cpp",
+      "-o",
+      "mvd_motor"
+    ],
+    "cwd": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/m37-vendor-example-r1",
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "compiler_version": {
+    "command": [
+      "aarch64-linux-gnu-g++",
+      "--version"
+    ],
+    "cwd": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/m37-vendor-example-r1",
+    "rc": 0,
+    "stdout": "aarch64-linux-gnu-g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": ""
+  },
+  "readelf": {
+    "command": [
+      "aarch64-linux-gnu-readelf",
+      "-h",
+      "mvd_motor"
+    ],
+    "cwd": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/m37-vendor-example-r1",
+    "rc": 0,
+    "stdout": "ELF 头：\n  Magic：   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  类别:                              ELF64\n  数据:                              2 补码，小端序 (little endian)\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI 版本:                          0\n  类型:                              DYN (Position-Independent Executable file)\n  系统架构:                          AArch64\n  版本:                              0x1\n  入口点地址：               0x2e00\n  程序头起点：          64 (bytes into file)\n  Start of section headers:          74392 (bytes into file)\n  标志：             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         9\n  Size of section headers:           64 (bytes)\n  Number of section headers:         29\n  Section header string table index: 28\n",
+    "stderr": ""
+  },
+  "source_sha256": "7ce52c6009d64179a6db360abc0c8b777c12601d7e2bc25991717bdf76cc2035",
+  "binary_sha256": "6ef3f0fb68b10f8c359ceceb4fdaf0c9249012fd66480994f2d88aa121b3d1a5"
+}

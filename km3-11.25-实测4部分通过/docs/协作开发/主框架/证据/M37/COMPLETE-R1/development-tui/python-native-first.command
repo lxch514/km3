@@ -1,0 +1,1 @@
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=tools KM3_TS5009_TEST_LIBRARY="$PWD/build-host/tools/ts5009_bench/libkm3_ts5009_bench.so" python3 -m unittest discover -s tools/ts5009_bench/tests -p 'test_*.py' -v

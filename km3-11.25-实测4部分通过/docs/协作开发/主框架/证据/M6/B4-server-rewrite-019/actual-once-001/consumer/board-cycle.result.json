@@ -1,0 +1,228 @@
+{
+  "schema": "b4-server-rewrite-019/remote-result/v1",
+  "utc": "2026-11-09T01:21:05.467477+00:00",
+  "task": "board-cycle",
+  "source_template_sha256": "0292562d5690c7d7f283f97ab41561131e1f3332cfcfb9840f87e0d4284cde83",
+  "payload_sha256": "829dbef69deebe79a8bac6f7ba511b09db3a9737fc9b9ff8c776ebaa53addc12",
+  "steps": [
+    {
+      "utc": "2026-11-09T01:21:05.468490+00:00",
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-core.service",
+        "--property=ActiveState,SubState,MainPID,UnitFileState,NRestarts,ExecMainStartTimestampMonotonic,FragmentPath"
+      ],
+      "timeout_s": 3,
+      "source_template_sha256": "0292562d5690c7d7f283f97ab41561131e1f3332cfcfb9840f87e0d4284cde83",
+      "rc": 0,
+      "stdout": "MainPID=5803\nNRestarts=0\nExecMainStartTimestampMonotonic=32481926222\nActiveState=active\nSubState=running\nFragmentPath=/etc/systemd/system/km3-core.service\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-11-09T01:21:05.487132+00:00",
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-rt-controller.service",
+        "--property=ActiveState,SubState,MainPID,UnitFileState,NRestarts,ExecMainStartTimestampMonotonic,FragmentPath"
+      ],
+      "timeout_s": 3,
+      "source_template_sha256": "0292562d5690c7d7f283f97ab41561131e1f3332cfcfb9840f87e0d4284cde83",
+      "rc": 0,
+      "stdout": "MainPID=9878\nNRestarts=0\nExecMainStartTimestampMonotonic=75350504178\nActiveState=active\nSubState=running\nFragmentPath=/etc/systemd/system/km3-rt-controller.service\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-11-09T01:21:05.502943+00:00",
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-video.service",
+        "--property=ActiveState,SubState,MainPID,UnitFileState,NRestarts,ExecMainStartTimestampMonotonic,FragmentPath"
+      ],
+      "timeout_s": 3,
+      "source_template_sha256": "0292562d5690c7d7f283f97ab41561131e1f3332cfcfb9840f87e0d4284cde83",
+      "rc": 0,
+      "stdout": "MainPID=2221\nNRestarts=0\nExecMainStartTimestampMonotonic=10873399\nActiveState=active\nSubState=running\nFragmentPath=/etc/systemd/system/km3-video.service\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-11-09T01:21:05.511374+00:00",
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-can.service",
+        "--property=ActiveState,SubState,MainPID,UnitFileState,NRestarts,ExecMainStartTimestampMonotonic,FragmentPath"
+      ],
+      "timeout_s": 3,
+      "source_template_sha256": "0292562d5690c7d7f283f97ab41561131e1f3332cfcfb9840f87e0d4284cde83",
+      "rc": 0,
+      "stdout": "MainPID=0\nNRestarts=0\nExecMainStartTimestampMonotonic=5141898\nActiveState=active\nSubState=exited\nFragmentPath=/etc/systemd/system/km3-can.service\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-11-09T01:21:05.519754+00:00",
+      "argv": [
+        "systemctl",
+        "restart",
+        "km3-core.service"
+      ],
+      "timeout_s": 10,
+      "source_template_sha256": "0292562d5690c7d7f283f97ab41561131e1f3332cfcfb9840f87e0d4284cde83",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-11-09T01:21:05.552661+00:00",
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-core.service",
+        "--property=ActiveState,SubState,MainPID,UnitFileState,NRestarts,ExecMainStartTimestampMonotonic,FragmentPath"
+      ],
+      "timeout_s": 3,
+      "source_template_sha256": "0292562d5690c7d7f283f97ab41561131e1f3332cfcfb9840f87e0d4284cde83",
+      "rc": 0,
+      "stdout": "MainPID=11116\nNRestarts=0\nExecMainStartTimestampMonotonic=87358471337\nActiveState=active\nSubState=running\nFragmentPath=/etc/systemd/system/km3-core.service\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-11-09T01:21:05.568281+00:00",
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-rt-controller.service",
+        "--property=ActiveState,SubState,MainPID,UnitFileState,NRestarts,ExecMainStartTimestampMonotonic,FragmentPath"
+      ],
+      "timeout_s": 3,
+      "source_template_sha256": "0292562d5690c7d7f283f97ab41561131e1f3332cfcfb9840f87e0d4284cde83",
+      "rc": 0,
+      "stdout": "MainPID=9878\nNRestarts=0\nExecMainStartTimestampMonotonic=75350504178\nActiveState=active\nSubState=running\nFragmentPath=/etc/systemd/system/km3-rt-controller.service\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-11-09T01:21:05.581646+00:00",
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-video.service",
+        "--property=ActiveState,SubState,MainPID,UnitFileState,NRestarts,ExecMainStartTimestampMonotonic,FragmentPath"
+      ],
+      "timeout_s": 3,
+      "source_template_sha256": "0292562d5690c7d7f283f97ab41561131e1f3332cfcfb9840f87e0d4284cde83",
+      "rc": 0,
+      "stdout": "MainPID=2221\nNRestarts=0\nExecMainStartTimestampMonotonic=10873399\nActiveState=active\nSubState=running\nFragmentPath=/etc/systemd/system/km3-video.service\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-11-09T01:21:05.603240+00:00",
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-can.service",
+        "--property=ActiveState,SubState,MainPID,UnitFileState,NRestarts,ExecMainStartTimestampMonotonic,FragmentPath"
+      ],
+      "timeout_s": 3,
+      "source_template_sha256": "0292562d5690c7d7f283f97ab41561131e1f3332cfcfb9840f87e0d4284cde83",
+      "rc": 0,
+      "stdout": "MainPID=0\nNRestarts=0\nExecMainStartTimestampMonotonic=5141898\nActiveState=active\nSubState=exited\nFragmentPath=/etc/systemd/system/km3-can.service\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-11-09T01:21:05.615041+00:00",
+      "argv": [
+        "systemctl",
+        "is-active",
+        "km3-core.service"
+      ],
+      "timeout_s": 3,
+      "source_template_sha256": "0292562d5690c7d7f283f97ab41561131e1f3332cfcfb9840f87e0d4284cde83",
+      "rc": 0,
+      "stdout": "active\n",
+      "stderr": ""
+    }
+  ],
+  "ok": false,
+  "guard_before": {
+    "utc": "2026-11-09T01:21:05.519424+00:00",
+    "units": {
+      "km3-core.service": {
+        "properties": {
+          "MainPID": "5803",
+          "NRestarts": "0",
+          "ExecMainStartTimestampMonotonic": "32481926222",
+          "ActiveState": "active",
+          "SubState": "running",
+          "FragmentPath": "/etc/systemd/system/km3-core.service",
+          "UnitFileState": "enabled"
+        },
+        "fragment_sha256": "c36bb024c823b1e56bea132b000b0c9a267373909468635f34e0a5cb2ef765e9",
+        "elf_sha256": "b0d446ba0be5564877ef1e3bffa1f712cdc0745b6b84ba452af733569120d3c5",
+        "starttime_ticks": 3248192
+      },
+      "km3-rt-controller.service": {
+        "properties": {
+          "MainPID": "9878",
+          "NRestarts": "0",
+          "ExecMainStartTimestampMonotonic": "75350504178",
+          "ActiveState": "active",
+          "SubState": "running",
+          "FragmentPath": "/etc/systemd/system/km3-rt-controller.service",
+          "UnitFileState": "enabled"
+        },
+        "fragment_sha256": "9985399c72568fc56598d25be4e385699035fc9763cb5cc1659d2f9e8f0b53d1",
+        "elf_sha256": "cd8d63581e65a4f5f2c30ea4e050b75d81b76ec3b86837387e95311d46edaf32",
+        "starttime_ticks": 7535049
+      },
+      "km3-video.service": {
+        "properties": {
+          "MainPID": "2221",
+          "NRestarts": "0",
+          "ExecMainStartTimestampMonotonic": "10873399",
+          "ActiveState": "active",
+          "SubState": "running",
+          "FragmentPath": "/etc/systemd/system/km3-video.service",
+          "UnitFileState": "enabled"
+        },
+        "fragment_sha256": "b2cf3dc2f0b30d6a37d25d41dffd502e7c9a9df6ef6eaf8f51ec68fe3f7a68cf",
+        "elf_sha256": "b16c14d0f97c9c498ef3ee989a867137792c890bfeabdc5dfbb4f4a310a9833f",
+        "starttime_ticks": 1087
+      },
+      "km3-can.service": {
+        "properties": {
+          "MainPID": "0",
+          "NRestarts": "0",
+          "ExecMainStartTimestampMonotonic": "5141898",
+          "ActiveState": "active",
+          "SubState": "exited",
+          "FragmentPath": "/etc/systemd/system/km3-can.service",
+          "UnitFileState": "enabled"
+        },
+        "fragment_sha256": "6ead1debe9fd050f8258712a5ffa5be4bbdd11f8adba16c01d68cc46157fb0dc"
+      }
+    },
+    "memory_available_kib": 7390648,
+    "can": {
+      "can0": {
+        "tx_packets": 0,
+        "tx_bytes": 0,
+        "tx_errors": 0,
+        "tx_dropped": 0
+      },
+      "can1": {
+        "tx_packets": 0,
+        "tx_bytes": 0,
+        "tx_errors": 0,
+        "tx_dropped": 0
+      }
+    },
+    "config_sha256": "054564a1c8e6799457e0039ce7c950d4cb37dcb6f35573aaa53476dd90120503",
+    "trust_sha256": "c04b2266d5160f46c63151dfa713ea36d36efa6bc0bd5ea1f9d1f4885254c00b"
+  },
+  "marker": "/run/km3-b4-server-rewrite-019-e6a37a71-3f16-4c79-a099-0eb541763cce.once",
+  "original_core_active": true,
+  "error": "RuntimeError: original core identity after cycle",
+  "finished_utc": "2026-11-09T01:21:05.623139+00:00"
+}

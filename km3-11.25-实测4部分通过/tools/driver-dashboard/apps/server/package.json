@@ -1,0 +1,31 @@
+{
+  "name": "@driver-dashboard/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#src/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/index.ts",
+    "build": "vp pack",
+    "start": "node --env-file-if-exists=.env dist/index.mjs",
+    "db:migrate": "node --env-file-if-exists=.env src/migrate.ts",
+    "account:create": "node --env-file-if-exists=.env src/create-account.ts"
+  },
+  "dependencies": {
+    "@driver-dashboard/api": "workspace:*",
+    "@driver-dashboard/auth": "workspace:*",
+    "@driver-dashboard/db": "workspace:*",
+    "@hono/node-server": "catalog:",
+    "@t3-oss/env-core": "catalog:",
+    "hono": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@driver-dashboard/config": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

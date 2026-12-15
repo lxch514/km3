@@ -1,0 +1,4 @@
+# 六路 UVC 相机按设备身份授权，不用 chmod 666 /dev/bus/usb/*
+# 六颗相机同为 Realtek 0bda:2292；WiFi 模块 0bda:8179 不受影响。
+# km3-video 以 km3 用户运行，直读 UVC 需要这些节点的读写权限。
+SUBSYSTEM=="usb", ATTR{idVendor}=="0bda", ATTR{idProduct}=="2292", GROUP="video", MODE="0660"

@@ -1,0 +1,111 @@
+{
+  "before": "/data/km3/hwtools/lift-bench-3953d78e263b",
+  "after": "/data/km3/hwtools/lift-bench-55e2fc3afd41",
+  "verified_unchanged": [
+    "serial",
+    "boot",
+    "config",
+    "state",
+    "ts_state",
+    "ts_stable",
+    "protected",
+    "services"
+  ],
+  "existing_ts_state_sha256": "55ab5b856f2d324437297b76948b4d45ed02a08355258161bcc230f2ab96055d",
+  "saved_requested_mm": {
+    "1": {
+      "maximum": 100.0,
+      "minimum": -100.0
+    }
+  },
+  "old_session_processes": {
+    "before": [
+      "8370"
+    ],
+    "after": [
+      "8370"
+    ]
+  },
+  "can": {
+    "can0": {
+      "pre": {
+        "rx": {
+          "bytes": 0,
+          "packets": 0,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 0,
+          "packets": 0,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      },
+      "post": {
+        "rx": {
+          "bytes": 0,
+          "packets": 0,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 0,
+          "packets": 0,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      },
+      "state_before": "ERROR-ACTIVE",
+      "state_after": "ERROR-ACTIVE"
+    },
+    "can1": {
+      "pre": {
+        "rx": {
+          "bytes": 3258672,
+          "packets": 407334,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 0,
+          "packets": 407343,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      },
+      "post": {
+        "rx": {
+          "bytes": 3265968,
+          "packets": 408246,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 0,
+          "packets": 408255,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      },
+      "state_before": "ERROR-ACTIVE",
+      "state_after": "ERROR-ACTIVE"
+    }
+  }
+}

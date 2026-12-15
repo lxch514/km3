@@ -1,0 +1,67 @@
+{
+  "phase": "device-bound-exception-phase1-identity-local-preparation",
+  "authorization": "User explicitly approved no-attestation-chain exception ONLY for this G30, then continue M5/M6 after implementation/acceptance change; phase1 presently only test update and target-App hashed identity, pending root exact review.",
+  "artifacts": {
+    "driver": {
+      "path": "/home/zakiu/km3/tools/testing/g30_acceptance.py",
+      "sha256": "2fede2f65ba7935cd03f1e46501d64286165ba887ad593ae9b46b4240497aca3",
+      "bytes": 32908
+    },
+    "identity_test_source": {
+      "path": "/home/zakiu/km3/android/app/src/androidTest/java/com/km3/console/acceptance/DeviceIdentitySnapshotTest.kt",
+      "sha256": "08f85b5f87acbe75cc26a47fcda807174f4dc2d9706421f2aac482068abdac56",
+      "bytes": 2483
+    },
+    "identity_test_apk": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m5-g30-device-identity-001/app-debug-androidTest.apk",
+      "sha256": "17ae3495fa8ec0e0e46e274526343fe59b54c82149c9cf2d4612d963cb0aa194",
+      "bytes": 1043134
+    },
+    "main_immutable": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m4/app-debug.apk",
+      "sha256": "e2d1cf6f142ea4c82c9562c736e70df48e5f6da619ed0bd38e74cb8fe2e2b4d3",
+      "bytes": 22673508
+    },
+    "baseline_temp_state": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-temp-live-001/state.json",
+      "sha256": "0925d93732d5c4028cf58fca03290df2314c4bc0cc550781710e620952909722",
+      "bytes": 1054
+    }
+  },
+  "new_adb_commands_executed": 0,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "docs/协作开发/主框架/证据/M5/g30-identity-preparation/verify_identity_driver_locally.py"
+      ],
+      "rc": 0,
+      "tests": 27,
+      "failures": 0,
+      "log": "local-driver-checks.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/testing/g30_acceptance.py"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "tools/testing/g30_acceptance.py",
+        "docs/协作开发/主框架/证据/M5/g30-identity-preparation"
+      ],
+      "rc": 0
+    }
+  ],
+  "out_of_scope": "No final main APK update, no policy write, no key/alias/counter access or writes, no Repository/MainActivity, Ethernet/UI/login/control/trust/remote services.",
+  "cleanup": "Local stub-check temporary directories cleaned; public evidence and frozen APK retained. No new device action.",
+  "runtime_input_metadata": "unknown/unavailable; parent focused-context estimate approximately140K is conservative estimate, not actual input usage."
+}

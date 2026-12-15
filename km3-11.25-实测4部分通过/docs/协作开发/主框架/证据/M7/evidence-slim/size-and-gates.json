@@ -1,0 +1,39 @@
+{
+  "before": {
+    "argv": [
+      "du",
+      "-sk",
+      "docs/协作开发/主框架/证据"
+    ],
+    "rc": 0,
+    "stdout": "237570\t/home/zakiu/km3/docs/协作开发/主框架/证据\n"
+  },
+  "after": {
+    "argv": [
+      "du",
+      "-sk",
+      "docs/协作开发/主框架/证据"
+    ],
+    "rc": 0,
+    "stdout": "14028\tdocs/协作开发/主框架/证据\n",
+    "allocated_KiB": 14028,
+    "allocated_bytes": 14364672
+  },
+  "human": {
+    "argv": [
+      "du",
+      "-sh",
+      "docs/协作开发/主框架/证据"
+    ],
+    "rc": 0,
+    "stdout": "14M\tdocs/协作开发/主框架/证据\n"
+  },
+  "criterion": "allocated_KiB < 20480; final receipt size adds only a few KiB, final independent du below",
+  "archive_original_file_count": 11420,
+  "raw_archive_members": 11405,
+  "direct_artifacts": 15,
+  "known_host_files_preserved": 32,
+  "retained_nonM7_original_sha256_checks": 1235,
+  "check_docs_rc": 0,
+  "verification_rc": 0
+}

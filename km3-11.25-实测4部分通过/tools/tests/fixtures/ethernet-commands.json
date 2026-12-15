@@ -1,0 +1,87 @@
+[
+  {
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-s",
+      "192.168.0.199:1234",
+      "get-state"
+    ],
+    "rc": 0,
+    "elapsed_s": 0.001,
+    "stdout": "device\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-s",
+      "192.168.0.199:1234",
+      "shell",
+      "getprop",
+      "ro.product.model"
+    ],
+    "rc": 0,
+    "elapsed_s": 0.176,
+    "stdout": "Lahaina for arm64\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-s",
+      "192.168.0.199:1234",
+      "shell",
+      "getprop",
+      "ro.build.fingerprint"
+    ],
+    "rc": 0,
+    "elapsed_s": 0.049,
+    "stdout": "qti/lahaina/lahaina:14/UKQ1.230924.001/eng.sdroid.20260403.002005:user/test-keys\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-s",
+      "192.168.0.199:1234",
+      "shell",
+      "ip",
+      "addr",
+      "show",
+      "dev",
+      "eth0"
+    ],
+    "rc": 0,
+    "elapsed_s": 0.049,
+    "stdout": "12: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000\n    link/ether 82:76:14:40:87:fe brd ff:ff:ff:ff:ff:ff\n    inet6 fe80::31c6:3c21:64d8:5b3d/64 scope link stable-privacy \n       valid_lft forever preferred_lft forever\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-s",
+      "192.168.0.199:1234",
+      "shell",
+      "ifconfig",
+      "eth0"
+    ],
+    "rc": 0,
+    "elapsed_s": 0.053,
+    "stdout": "eth0      Link encap:Ethernet  HWaddr 82:76:14:40:87:fe  Driver r8152\n          inet6 addr: fe80::31c6:3c21:64d8:5b3d/64 Scope: Link\n          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1\n          RX packets:0 errors:0 dropped:0 overruns:0 frame:0 \n          TX packets:163 errors:0 dropped:0 overruns:0 carrier:0 \n          collisions:0 txqueuelen:1000 \n          RX bytes:0 TX bytes:38452 \n\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-s",
+      "192.168.0.199:1234",
+      "shell",
+      "dumpsys",
+      "ethernet"
+    ],
+    "rc": 0,
+    "elapsed_s": 0.084,
+    "stdout": "Current Ethernet state: \n  EthernetTracker\n  Ethernet State: enabled\n  Ethernet interface name filter: eth\\d\n  Interface used for tethering: eth0\n  Tethering interface mode: 1\n  Tethered interface requests: 0\n  Listeners: 2\n  IP Configurations:\n    eth0: IP assignment: DHCP\n    Proxy settings: NONE\n    \n  \n  Network Capabilities:\n  \n  EthernetNetworkFactory\n  Tracking interfaces:\n    eth0:EthernetNetworkFactory$NetworkInterfaceState{ iface: eth0, up: true, hwAddress: 82:76:14:40:87:fe, networkCapabilities: [ Transports: ETHERNET Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=100000Kbps LinkDnBandwidth>=100000Kbps Specifier: <EthernetNetworkSpecifier (eth0)> UnderlyingNetworks: Null], networkAgent: null, ipClient: android.net.connectivity.android.net.ip.IpClientManager@ec1bf53,linkProperties: {InterfaceName: eth0 LinkAddresses: [ fe80::31c6:3c21:64d8:5b3d/64 ] DnsAddresses: [ ] Domains: null MTU: 0 TcpBufferSizes: 524288,1048576,3145728,524288,1048576,2097152 Routes: [ fe80::/64 -> :: eth0 mtu 0 ]}}\nHandler:\n  EthernetServiceImplHandler (android.os.Handler) {dfbf090} @ 29761011\n  EthernetServiceImpl  Looper (EthernetServiceThread, tid 117) {6f17d89}\n  EthernetServiceImpl    (Total messages: 0, polling=true, quitting=false)\n",
+    "stderr": ""
+  }
+]

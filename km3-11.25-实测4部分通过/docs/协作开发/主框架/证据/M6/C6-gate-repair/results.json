@@ -1,0 +1,111 @@
+[
+  {
+    "name": "drivers",
+    "argv": [
+      "bash",
+      "tools/check-drivers.sh"
+    ],
+    "start_utc": "2026-11-08T01:46:25.015713+00:00",
+    "seconds": 0.186,
+    "rc": 0
+  },
+  {
+    "name": "od",
+    "argv": [
+      "python3",
+      "-I",
+      "tools/hwdriver/gen-od.py",
+      "--model",
+      "pmp4010",
+      "--check"
+    ],
+    "start_utc": "2026-11-08T01:46:25.202264+00:00",
+    "seconds": 0.028,
+    "rc": 1
+  },
+  {
+    "name": "host-configure",
+    "argv": [
+      "cmake",
+      "-S",
+      "tools/testing/c6-probe-acceptance",
+      "-B",
+      "/tmp/km3-c6-gate-host-003",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DKM3_SANITIZER=none"
+    ],
+    "start_utc": "2026-11-08T01:46:25.230806+00:00",
+    "seconds": 2.326,
+    "rc": 0
+  },
+  {
+    "name": "host-build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/tmp/km3-c6-gate-host-003",
+      "-j",
+      "2",
+      "--target",
+      "test_mock_c6_probe",
+      "test_driver_host",
+      "test_driver_api",
+      "test_config",
+      "test_rt_pipeline",
+      "test_rt_pipeline_bridge",
+      "test_rt_pipeline_discipline",
+      "test_proto_contract",
+      "test_sync"
+    ],
+    "start_utc": "2026-11-08T01:46:27.556724+00:00",
+    "seconds": 16.208,
+    "rc": 0
+  },
+  {
+    "name": "host-ctest",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/tmp/km3-c6-gate-host-003",
+      "--output-on-failure",
+      "-V",
+      "-R",
+      "^(mock_c6_probe|driver_host|driver_api|config|rt_pipeline|rt_pipeline_bridge|rt_pipeline_discipline|proto_contract|canopen_sync)$"
+    ],
+    "start_utc": "2026-11-08T01:46:43.765161+00:00",
+    "seconds": 9.006,
+    "rc": 0
+  },
+  {
+    "name": "arm-configure",
+    "argv": [
+      "cmake",
+      "-S",
+      "tools/testing/c6-probe-acceptance",
+      "-B",
+      "/tmp/km3-c6-gate-arm64-003",
+      "-DCMAKE_TOOLCHAIN_FILE=/home/zakiu/km3/device/cmake/aarch64-linux-gnu.cmake",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DKM3_SANITIZER=none"
+    ],
+    "start_utc": "2026-11-08T01:46:52.771191+00:00",
+    "seconds": 3.17,
+    "rc": 0
+  },
+  {
+    "name": "arm-build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/tmp/km3-c6-gate-arm64-003",
+      "-j",
+      "2",
+      "--target",
+      "km3-rt-controller",
+      "test_mock_c6_probe"
+    ],
+    "start_utc": "2026-11-08T01:46:55.941343+00:00",
+    "seconds": 11.226,
+    "rc": 0
+  }
+]

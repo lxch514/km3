@@ -1,0 +1,15 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "root@192.168.0.246",
+    "python3 -"
+  ],
+  "exit_code": 0,
+  "stdin_sha256": "d8b88cc7a927deba73dfaba15cc92e9843b28a22821f640a1262d2b3ae715f76"
+}

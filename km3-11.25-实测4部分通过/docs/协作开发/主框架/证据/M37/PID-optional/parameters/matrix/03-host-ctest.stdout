@@ -1,0 +1,96 @@
+Internal ctest changing into directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+UpdateCTestConfiguration  from :/home/zakiu/km3-worktrees/ts5009-lift/build-host/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/zakiu/km3-worktrees/ts5009-lift/build-host/DartConfiguration.tcl
+Test project /home/zakiu/km3-worktrees/ts5009-lift/build-host
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 71
+    Start 71: ts5009_36b_semantics
+
+71: Test command: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/ts5009_36b/tests/test_ts5009_36b
+71: Test timeout computed to be: 10000000
+71: running 12 test(s)
+71:   legacy_write_apis_are_always_rejected          ok
+71:   status_units_signs_faults_and_unknown_bits     ok
+71:   encoder_and_seven_byte_signed_angle_boundaries ok
+71:   config_drives_conversion_and_node_without_defaults ok
+71:   range_invalid_enum_and_malformed_frames_rejected ok
+71:   missing_stale_fault_last_good_and_timestamp_rules ok
+71:   all_frozen_actions_and_factory_are_unavailable_no_shutdown_writes ok
+71:   four_concurrent_instances_independent_state_and_capture ok
+71:   invalid_local_time_revokes_current_but_preserves_last_good ok
+71:   sequence_saturation_latches_fault_without_rollover_or_value_replacement ok
+71:   rejected_frames_preserve_all_last_good_observations ok
+71:   all_public_encodings_exclude_every_prohibited_command ok
+71: 
+71: 1052 check(s), 0 failure(s)
+1/4 Test #71: ts5009_36b_semantics .............   Passed    0.01 sec
+test 72
+    Start 72: ts5009_36b_golden
+
+72: Test command: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/ts5009_36b/tests/test_ts5009_36b_golden
+72: Test timeout computed to be: 10000000
+72: running 5 test(s)
+72:   golden_manufacturer_a4_and_correct_axis_units  ok
+72:   golden_four_actual_manufacturer_status1_responses ok
+72:   golden_manufacturer_a4_status_reply            ok
+72:   golden_seven_byte_angles_and_single_turn       ok
+72:   golden_brake_read_release_apply_and_stop       ok
+72: 
+72: 76 check(s), 0 failure(s)
+2/4 Test #72: ts5009_36b_golden ................   Passed    0.00 sec
+test 73
+    Start 73: ts5009_36b_controller
+
+73: Test command: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/ts5009_36b/tests/test_ts5009_36b_controller
+73: Test timeout computed to be: 10000000
+73: running 25 test(s)
+73:   controller_is_unique_owner_and_typed_config_is_validated ok
+73:   controller_full_readback_preserves_raw_and_computes_units_in_cpp ok
+73:   controller_parameter_silent_peers_full_refresh_and_actions_never_request_parameters ok
+73:   controller_default_and_evidence_gates_never_trust_same_id ok
+73:   controller_invalid_frames_echoes_and_wrong_commands_cannot_change_state ok
+73:   controller_timeout_latches_unknown_and_late_reply_is_never_reused ok
+73:   controller_reentrancy_is_rejected_without_nested_transactions ok
+73:   controller_known_unsafe_or_missing_preflight_has_zero_total_tx ok
+73:   controller_new_preflight_deterioration_has_zero_motion_tx ok
+73:   controller_jog_sends_new_safety_reads_then_a4_and_blocks_overlapping_nodes ok
+73:   controller_active_node_owns_refresh_until_stop_is_observed ok
+73:   controller_limits_reject_overflow_speed_soft_bounds_and_session_budget ok
+73:   controller_a4_timeout_sends_one_independent_stop_and_keeps_budget_and_unknown_motion ok
+73:   controller_a4_reply_danger_and_send_failure_stop_without_budget_refund ok
+73:   controller_readonly_full_read_timeouts_still_isolate_without_stop_or_retry ok
+73:   controller_receive_exceptions_after_a4_stop_and_preserve_original_failure ok
+73:   controller_readonly_receive_exception_isolates_without_stop_or_motion ok
+73:   controller_run_uncertain_send_or_readback_always_attempts_stop_and_isolates ok
+73:   controller_active_refresh_danger_or_timeout_immediately_stops_and_preserves_failure ok
+73:   controller_brake_write_taints_future_readback_and_run_uses_different_status_read ok
+73:   controller_profiles_are_per_node_and_never_union_known_states ok
+73:   controller_profile_evidence_and_identical_read_transport_proof_are_strict ok
+73:   controller_explicit_run_and_active_monitor_use_selected_profile ok
+73:   controller_zero_encoder_requires_explicit_transport_proven_read_opt_in ok
+73:   controller_identical_opt_in_never_bypasses_id_layout_range_or_control_checks ok
+73: 
+73: 1941 check(s), 0 failure(s)
+3/4 Test #73: ts5009_36b_controller ............   Passed    0.01 sec
+test 87
+    Start 87: ts5009_bench_abi
+
+87: Test command: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/ts5009_bench/test_ts5009_bench
+87: Test timeout computed to be: 10000000
+87: TS5009 C ABI assertions=310
+4/4 Test #87: ts5009_bench_abi .................   Passed    0.05 sec
+
+The following tests passed:
+	ts5009_36b_semantics
+	ts5009_36b_golden
+	ts5009_36b_controller
+	ts5009_bench_abi
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   0.07 sec

@@ -1,0 +1,9 @@
+# Allow only the reviewed Dockerfile and complete prebuilt server distribution.
+# Runtime material comes from a separate minimal verified named context.
+**
+!Dockerfile
+!.dockerignore
+!apps/
+!apps/server/
+!apps/server/dist/
+!apps/server/dist/**

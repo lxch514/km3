@@ -1,0 +1,18 @@
+{
+  "label": "server-tsan-ctest",
+  "command": [
+    "setarch",
+    "x86_64",
+    "-R",
+    "ctest",
+    "--test-dir",
+    "/tmp/km3-mainframework-m0-server-tsan",
+    "--output-on-failure",
+    "-j1"
+  ],
+  "display": "setarch x86_64 -R ctest --test-dir /tmp/km3-mainframework-m0-server-tsan --output-on-failure -j1",
+  "cwd": "/home/zakiu/km3",
+  "start_utc": "2026-11-06T02:53:06.638468+00:00",
+  "duration_seconds": 0.015,
+  "exit_code": 0
+}

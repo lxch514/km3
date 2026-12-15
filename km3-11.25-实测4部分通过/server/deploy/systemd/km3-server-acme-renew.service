@@ -1,0 +1,32 @@
+[Unit]
+Description=Renew only KM3 API certificate
+After=network-online.target docker.service km3-server.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+ExecStart=/usr/bin/python3 /opt/km3-server/maintenance/server_acme_renew.py --apply --site /etc/km3-server/maintenance-site.json
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0077
+RuntimeDirectory=km3-server-acme
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_FOWNER
+# Required site drop-in adds ONLY its exact certificate and challenge directories.
+# See tools/server-maintenance-site.example.json; no site-specific defaults here.
+ReadWritePaths=/var/lib/km3-server/acme /run/km3-server-acme
+MemoryMax=128M
+TasksMax=64
+TimeoutStartSec=15min

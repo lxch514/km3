@@ -1,0 +1,31 @@
+[
+  {
+    "argv": [
+      "dpkg-query",
+      "-S",
+      "/usr/lib/x86_64-linux-gnu/libgnutls.so.30.31.0"
+    ],
+    "rc": 0,
+    "stdout": "libgnutls30:amd64: /usr/lib/x86_64-linux-gnu/libgnutls.so.30.31.0\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "dpkg-query",
+      "-W",
+      "libgnutls30:amd64"
+    ],
+    "rc": 0,
+    "stdout": "libgnutls30:amd64\t3.7.3-4ubuntu1.9\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "md5sum",
+      "/usr/lib/x86_64-linux-gnu/libgnutls.so.30.31.0"
+    ],
+    "rc": 0,
+    "stdout": "06e37549297dd23b0b8335962efd9fd5  /usr/lib/x86_64-linux-gnu/libgnutls.so.30.31.0\n",
+    "stderr": ""
+  }
+]

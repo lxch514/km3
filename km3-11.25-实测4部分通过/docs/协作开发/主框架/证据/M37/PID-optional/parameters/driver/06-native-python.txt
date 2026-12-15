@@ -1,0 +1,18 @@
+KM3_TS5009_TEST_LIBRARY=/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/ts5009_bench/libkm3_ts5009_bench.so
+PYTHONPATH=tools
+resolved_library=/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0
+$ python3 -m unittest discover -s tools/ts5009_bench/tests -p test_native.py -v
+--- stdout ---
+
+--- stderr ---
+test_all_speed_and_raw_boundaries (test_native.NativeTests) ... ok
+test_origin_and_brake_unknown (test_native.NativeTests) ... ok
+test_per_node_profile_and_native_labels (test_native.NativeTests) ... ok
+test_raw_units_and_readonly_exit (test_native.NativeTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.042s
+
+OK
+
+rc=0

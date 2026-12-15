@@ -1,0 +1,41 @@
+{
+  "tests": {
+    "chunk_id": "f3bd77",
+    "wall_time_seconds": 0.012366769,
+    "exit_code": 0,
+    "original_token_count": 446,
+    "output": "test_filter_accepts_arp_syn_rst_vlan_and_rejects_irrelevant_packets (__main__.OfflineFilterTests) ... ok\ntest_invalid_or_missing_pcap_header_rejected (__main__.OfflineFilterTests) ... ok\ntest_persisted_capture_discards_tcp_body_but_retains_flags_and_vlan (__main__.OfflineFilterTests) ... ok\ntest_spawn_failure_after_dispatch_has_unknown_capture_completion (__main__.RemoteSupervisorTests) ... ok\ntest_stop_control_signals_only_own_capture_group_then_proves_terminal (__main__.RemoteSupervisorTests) ... ok\ntest_capture_missing_terminal_or_wrong_owned_pid_stays_unknown (__main__.SafetyTests) ... ok\ntest_capture_ready_requires_live_owned_pid_and_pcap_header_before_observer (__main__.SafetyTests) ... ok\ntest_capture_stop_only_uses_owned_existing_stdin_and_terminal_proof (__main__.SafetyTests) ... ok\ntest_capture_transport_wait_timeout_never_kills_ssh_or_claims_terminal (__main__.SafetyTests) ... ok\ntest_counter_read_failure_and_ifindex_change_preserve_unknown_without_retry (__main__.SafetyTests) ... ok\ntest_default_dryrun_zero_remote_io_and_preserves_old_markers (__main__.SafetyTests) ... ok\ntest_instrument_timeout_remains_unknown_after_owned_capture_terminal (__main__.SafetyTests) ... ok\ntest_new_approval_and_exact_sha_required_before_marker_or_runner (__main__.SafetyTests) ... ok\ntest_new_scenario_marker_blocks_repeated_execution (__main__.SafetyTests) ... ok\ntest_normal_one_observer_release_capture_terminal_counters_before_rollback (__main__.SafetyTests) ... ok\ntest_readiness_or_early_capture_failure_skips_instrument_and_restores_owned_state (__main__.SafetyTests) ... ok\ntest_unknown_capture_terminal_blocks_config_and_test_restore (__main__.SafetyTests) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.100s\n\nOK\n"
+  },
+  "dry_run": {
+    "chunk_id": "db3b8f",
+    "wall_time_seconds": 1.0184e-05,
+    "exit_code": 0,
+    "original_token_count": 48,
+    "output": "{\"mode\": \"LOCAL_ONLY_NEW_APPROVAL_REQUIRED\", \"plan_sha256\": \"367fdf23eccb3eeb1a059f1cfb250d37c10862e5538d68d9539c69307ef4dca2\", \"adb_calls\": 0, \"ssh_calls\": 0, \"sockets\": 0, \"mutations\": 0}\n"
+  },
+  "schema": "g30-static-arp-tcp-local-preparation-v1",
+  "utc": "2026-11-06T18:05:42.659339+00:00",
+  "plan_sha256": "367fdf23eccb3eeb1a059f1cfb250d37c10862e5538d68d9539c69307ef4dca2",
+  "sources_sha256": {
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-static-arp-tcp-preparation/run_once.py": "9097d94c1904d5e8355f90e87b2e415c76a6b8847a5cc4c3bba47942e9cfc598",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-static-arp-tcp-preparation/capture.py": "187a6ae1f40bb538a68686f860fa168d1c7a44465ac99bc4ed47650cb9e9e75b",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-static-arp-tcp-preparation/remote_capture.py": "4680028695f602dfbf1c91703f7fcf47f67344ab66bfa4259e53e9f998f25c1d",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-static-arp-tcp-preparation/test_preparation.py": "ef145d0f33e8ba0990f2f922e282d3fbc0305e61ba6571cecf92b0afedcc7000",
+    "/home/zakiu/km3/tools/testing/g30_static_eth_contrast.py": "59a51025bfea60e9f54a2650fd5599d4f006e9c91f95b059fc69d4ae4f9c21b4",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-static-eth-live-001/orchestrate_once.py": "a8754f82bdaaba1cb1e6eab9975b3a8432137de2c97c788202f44eca0eaf5ead",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-static-eth-live-001/prepare.py": "ad216f149d9260fd22747d77d403f0ab1997f2bf682eb76810cd00c237601177"
+  },
+  "new_user_approval_received": false,
+  "remote_io": {
+    "adb": 0,
+    "ssh": 0,
+    "sockets": 0,
+    "device_mutations": 0,
+    "captures": 0,
+    "installs": 0
+  },
+  "new_marker_present": false,
+  "attempt_output_present": false,
+  "old_marker_hashes_preserved": true,
+  "leftover_local_test_directories": []
+}

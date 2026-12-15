@@ -1,0 +1,6 @@
+{
+  "attempt1_rc": 1,
+  "reason": "git diff filenames quoted non-ASCII; parser expected literal paths",
+  "attempt2_rc": 0,
+  "fix": "git diff --name-only -z exact filename decoding"
+}

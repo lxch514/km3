@@ -1,0 +1,48 @@
+command: ['python3', 'tools/testing/ts5009-bench-delivery/field_probe.py', '--stage', 'probe', '--output', 'build-ts5009-bench/m37-field-probe-local']
+{
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "root@192.168.0.246",
+    "python3 - probe '{}' 1000000"
+  ],
+  "stage": "probe",
+  "remote_script_sha256": "92a6d13ddbbd0795e881453430bb2aa10f5efd6176675f529f7b3eb6191b7589",
+  "remote_log_root": "/data/km3/ts5009-lift",
+  "nodes": [
+    "141",
+    "143"
+  ],
+  "read_frames": [
+    "9A00000000000000",
+    "9C00000000000000",
+    "9000000000000000",
+    "9200000000000000",
+    "9400000000000000",
+    "8C10000000000000",
+    "3000000000000000",
+    "3300000000000000",
+    "3700000000000000"
+  ],
+  "probe_rates": [
+    1000000,
+    500000,
+    250000,
+    125000,
+    100000
+  ],
+  "probe_budget": "each node 3x9A, 200ms window, >=50ms spacing",
+  "switch_condition": "no valid response AND error counters grew",
+  "nonread_control_tx": 0,
+  "restoration": "finally restore initial can1 bitrate/sample-point/UP; no can0 changes",
+  "unknown_owner_policy": "record can1/any filters, stop for root review; never stop services/processes"
+}
+仅计划，未连接设备；请root审核remote_probe.py后执行
+
+rc: 0
+time: 2026-11-17T11:03:56+08:00

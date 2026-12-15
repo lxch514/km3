@@ -1,0 +1,21 @@
+[Unit]
+Description=续签 km3 独立 HTTPS 证书
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+UMask=0077
+ExecStart=/usr/bin/python3 /etc/km3-driver-dashboard/tools/km3-acme.py renew
+TimeoutStartSec=15min
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/km3-driver-dashboard/acme /root/rtmp/certs/km3.robot.klnzz.com /root/rtmp/well-known/km3.robot.klnzz.com /run/lock
+# 需要 root Docker socket 以运行受限 ACME 工具并仅 test/reload 旧 nginx。
+# 不可将该 socket 挂入后端；本服务脚本/配置 root 拥有且不可被服务账号修改。

@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "bus": "can-2",
+  "interface": "can1",
+  "nodes": [
+    {
+      "node_id": 1,
+      "role": "unassigned",
+      "side": "unspecified",
+      "reduction_ratio": 36,
+      "direction": 1,
+      "field_verified": {
+        "motor_state_profile": false,
+        "allow_identical_read_responses": true,
+        "brake_ack_contract_verified": false
+      },
+      "response_policy": "verified_same_id",
+      "response_evidence": "docs/协作开发/主框架/证据/M37/SAME-ID-R1/native/remote-evidence/candump.stdout.raw：141/143六项各有独立明确RX，同ID；ROOT-native-independent-review.json逐帧核对12项。",
+      "jog_max_raw": 18000,
+      "cumulative_max_raw": 4608000,
+      "jog_speed_dps": 3600,
+      "soft_min_raw": null,
+      "soft_max_raw": null,
+      "reply_timeout_ms": 200,
+      "max_preflight_age_ms": 1000,
+      "motor_state_profile": "pdf_00_10",
+      "state_profile_evidence": "PDF默认00开启/10关闭，当前读00；本节点状态切换未实测。",
+      "allow_identical_read_responses": true,
+      "rx_origin_evidence": "SAME-ID-R1/native与tui方向明确的物理RX，已独立12项匹配；真实台架HAL SocketCanDevice关闭CAN_RAW_LOOPBACK，不将本地TX当回包。",
+      "arrival_tolerance_raw": 100,
+      "brake_ack_contract_verified": false,
+      "brake_ack_evidence": ""
+    },
+    {
+      "node_id": 3,
+      "role": "unassigned",
+      "side": "unspecified",
+      "reduction_ratio": 36,
+      "direction": 1,
+      "field_verified": {
+        "motor_state_profile": false,
+        "allow_identical_read_responses": true,
+        "brake_ack_contract_verified": false
+      },
+      "response_policy": "verified_same_id",
+      "response_evidence": "docs/协作开发/主框架/证据/M37/SAME-ID-R1/native/remote-evidence/candump.stdout.raw：141/143六项各有独立明确RX，同ID；ROOT-native-independent-review.json逐帧核对12项。",
+      "jog_max_raw": 18000,
+      "cumulative_max_raw": 4608000,
+      "jog_speed_dps": 3600,
+      "soft_min_raw": null,
+      "soft_max_raw": null,
+      "reply_timeout_ms": 200,
+      "max_preflight_age_ms": 1000,
+      "motor_state_profile": "firmware_20_30",
+      "state_profile_evidence": "用户提供20关闭/30开启固件差异线索，当前只读30；实际版本与状态迁移未实测。",
+      "allow_identical_read_responses": true,
+      "rx_origin_evidence": "SAME-ID-R1/native与tui方向明确的物理RX，已独立12项匹配；真实台架HAL SocketCanDevice关闭CAN_RAW_LOOPBACK，不将本地TX当回包。",
+      "arrival_tolerance_raw": 100,
+      "brake_ack_contract_verified": false,
+      "brake_ack_evidence": ""
+    }
+  ],
+  "bitrate": 1000000,
+  "bitrate_source": "docs/协作开发/主框架/证据/M37/COMPLETE-R1/preflight/summary.json：本轮准确板身份/boot，can1 UP、1Mbps/.75、ERROR-ACTIVE、berr tx/rx=0，无未知can1/any监听；仅OS元数据，无CAN socket。",
+  "log_dir": "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PHYSICAL-R1/offline-final-fixtures/test_complete_two_nodes_order_midway_stop_and_exact_restoration/session-readonly"
+}

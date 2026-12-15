@@ -1,0 +1,36 @@
+{
+  "started_utc": "2026-11-08T08:07:08.033455+08:00",
+  "ended_utc": "2026-11-08T00:07:08.703221+00:00",
+  "rc": 0,
+  "expected_audits": [
+    [
+      "km3-auth-neg-0d44436a88df406db25f3d84702acdd2",
+      "unknown_device_key"
+    ],
+    [
+      "km3-test-17362708709642891524",
+      "signature_mismatch"
+    ]
+  ],
+  "observed_audits": [
+    [
+      "km3-auth-neg-0d44436a88df406db25f3d84702acdd2",
+      "unknown_device_key"
+    ],
+    [
+      "km3-test-17362708709642891524",
+      "signature_mismatch"
+    ]
+  ],
+  "board_status": "online",
+  "counts_before": {
+    "devices_count": 1,
+    "commands_count": 0,
+    "device_authenticated_count": 2
+  },
+  "counts_after": {
+    "devices_count": 1,
+    "commands_count": 0,
+    "device_authenticated_count": 2
+  }
+}

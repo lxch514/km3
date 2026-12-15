@@ -1,0 +1,33 @@
+device/CMakeLists.txt
+device/include/km3/config.hpp
+device/src/common/config.cpp
+device/config/device.json
+device/include/km3/core/command_processor.hpp
+device/src/core/command_processor.cpp
+device/src/core/security_state.cpp
+device/include/km3/core/runtime.hpp
+device/src/core/runtime.cpp
+device/include/km3/core/persistence_worker.hpp
+device/include/km3/core/stop_correlations.hpp
+device/include/km3/core/safety_journal.hpp
+device/src/core/safety_journal.cpp
+device/include/km3/middleware/estop_latch.hpp
+device/src/middleware/estop_latch.cpp
+device/src/middleware/runtime_pipeline.cpp
+device/include/km3/driver_host.hpp
+device/src/drivers/driver_host.cpp
+device/src/apps/rt-controller/main.cpp
+device/src/apps/rt-controller/clear_estop_latch.cpp
+device/src/video/catalog.cpp
+device/tests/test_core_security.cpp
+device/tests/test_core_safety_journal.cpp
+device/tests/test_core_admission.cpp
+device/tests/test_estop_latch.cpp
+device/tests/test_stop_correlations.cpp
+device/tests/test_rt_pipeline.cpp
+device/tests/test_driver_host.cpp
+device/tests/test_config.cpp
+
+Delegated log ownership integrated: device/src/core/log_retention.cpp, device/include/km3/core/log_retention.hpp, device/tests/test_process_log.cpp, device/deploy/setup_can.py, tools/tests/test_can_log.py. See sibling p0-log-rotation evidence.
+
+Mixed files excluded from commits: device/include/km3/config.hpp, device/config/device.json, device/tests/test_config.cpp. No staging or commits performed by this worker.

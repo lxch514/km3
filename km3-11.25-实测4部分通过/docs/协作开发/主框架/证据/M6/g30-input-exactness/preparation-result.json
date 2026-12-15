@@ -1,0 +1,63 @@
+{
+  "status": "INPUT004_LOCAL_BUILD_COMPLETE_LIVE_UNPROVEN",
+  "created_utc": "2026-11-08T05:09:13.502355+00:00",
+  "freeze_dir": "/tmp/km3-mainframework-release-artifacts/m5-g30-input-options-004",
+  "source_count": 73,
+  "source_manifest_sha256": "d3d53baf176aaa8422d4d2a7164bfd30f331833358bbb885c45d8fa3032201d0",
+  "source_changed_from_input003": [
+    "android/app/src/androidTest/java/com/km3/console/acceptance/LoginInputExactnessTest.kt",
+    "android/app/src/main/java/com/km3/console/ui/ConsoleApp.kt"
+  ],
+  "production_ui_sha256": "e1369da21329c40b80a50aa390ceed264b13a6c50aecb02f695df6d0892b8918",
+  "new_test_source_sha256": "5beeb7769011f9f7e538d8504b438c81be469f82618645797b880827e10dbc76",
+  "apks": {
+    "main": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m5-g30-input-options-004/app-debug.apk",
+      "sha256": "2aa11e9fe0921b8dca03ee4769cef1a4318e199367be2418fd2e940d52e86afa"
+    },
+    "test": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m5-g30-input-options-004/app-debug-androidTest.apk",
+      "sha256": "e2d279ec4d64671e3fc987a82c2d3fc9bbef0600618f082a2ef6bbf2ede36026"
+    }
+  },
+  "certificate_sha256": "9e76304b1179aefc9f81ad46dc8e4be1e7d05bab93c01b4312f5597f8605612b",
+  "policy_sha256": "3e4b699e50b4feb9bab72aebdc9119340d131d8756f2efa8dc222c8725af26a6",
+  "build_provenance": {
+    "full_build": "build-005.result.json",
+    "full_build_rc": 0
+  },
+  "unit_tests": {
+    "tests": 110,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "instrumentation": {
+    "class": "com.km3.console.acceptance.LoginInputExactnessTest",
+    "test_count": 3,
+    "input004_executed": false,
+    "prior_input002": {
+      "passed": 1,
+      "failed": 2
+    },
+    "prior_input003": {
+      "passed": 1,
+      "failed": 2
+    },
+    "public_password_sentinel_length": 106,
+    "full_public_sentinels_unchanged": true
+  },
+  "changes": [
+    "Only username keyboard hint Uri→Password; username visualTransformation remains default None, visible text.",
+    "Each fixture asserts username Password semantics absent, realpassword present, exactlyone Password node.",
+    "Pre-password disabled login located by unique production tag+Role.Button, not accessibility clickable. Stable rootgeometry+attached/shown/nonempty visible LocalView screenorigin checked; retainedbounds entirelyvisible.",
+    "Same actual per-character shell route, strict fullstrings/mask check, 106-character publicpassword sentinel, knownshownIME, ONEBACK/sleep0.8/retainedsystemtap and fakecallback exactonce."
+  ],
+  "known_limits": [
+    "Password input-type hint on visible account and geometry mapping require actualG30 fixture verification; build does not establish exact input.",
+    "Input002 and003 genuineaccount double-space→period failures retained; no password publicsentinel was injected in either priorrun.",
+    "Allthree004fixturetests pending separate root-reviewed deployment/testplans. Humancredentialworkflow remains withheld.",
+    "Historical174-source preC6 snapshot differs in five productionfiles; actualC6 phases pending newbaseline."
+  ],
+  "cleanup": "All ADB stopped since003run; priorfixtureclosed/PIDabsent/policyunchanged. Oldfreezes001002003/session and oldliveplans/dependencies preserved. Noactualcredentials/keys/control/network/hardware changes."
+}

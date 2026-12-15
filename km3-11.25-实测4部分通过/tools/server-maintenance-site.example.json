@@ -1,0 +1,15 @@
+{
+  "api_domain": "api.example.invalid",
+  "monitored_sites": {
+    "dev.example.invalid": 200,
+    "staging.example.invalid": 200,
+    "prod.example.invalid": 200,
+    "admin.example.invalid": 302,
+    "dashboard.example.invalid": 200
+  },
+  "expected_public_ipv4": "192.0.2.10",
+  "authoritative_nameservers": [
+    "ns1.example.invalid",
+    "ns2.example.invalid"
+  ]
+}

@@ -1,0 +1,1254 @@
+{
+  "phase": "supplemental classification for parent review; NO staging or commits",
+  "reviewed_files": [
+    {
+      "path": "android/app/src/test/java/com/km3/console/data/RepositoryTest.kt",
+      "sha256": "ab1e93753443cc6054bf090ba83c14f2e04d8532d01efd6612803eca8a7852e7",
+      "category": "synthetic JVM login fixture",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "revocationClearsBearerCapabilitiesAndInflightWhileExportNeverDispatches uses FakeGateway/FakeTransport/MemoryLocalStore; StateFixtures.kt FakeGateway.login creates a Session without authenticating credentials; test asserts input char array wiped",
+      "match_contexts": [
+        {
+          "line": 120,
+          "function": "revocationClearsBearerCapabilitiesAndInflightWhileExportNeverDispatches"
+        }
+      ]
+    },
+    {
+      "path": "android/app/src/test/java/com/km3/console/data/SessionRestoreTest.kt",
+      "sha256": "57ad95e2fa09f469740f754bc70919c16a9ecb4f0afd59dd328f146d1486307d",
+      "category": "synthetic JVM interceptor fixture",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Fixture.client uses an OkHttp interceptor that directly builds Response; Process uses temp DataStore, FakeTransport and FixtureSigner; loggedIn asserts input char array wiped; no real credential lookup",
+      "match_contexts": [
+        {
+          "line": 79,
+          "function": "loggedIn"
+        }
+      ]
+    },
+    {
+      "path": "docs/协作开发/主框架/证据/M6/B4-live-prep-005/keyboard-diagnostic002/receipt.json",
+      "sha256": "bb00a170fcafe5a2a338676f330cbc202aeca1f490cc64d94e791d0bfbfeacd9",
+      "category": "observed XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "All matching sensitive-named fields are boolean presence attributes from UI XML, not input contents",
+      "match_contexts": [
+        {
+          "line": 96,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 114,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 135,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 153,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 171,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 189,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 207,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 228,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 245,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 263,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 281,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 299,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 322,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 339,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 357,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 375,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 393,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 416,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 433,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 451,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 469,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 487,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 510,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 527,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 545,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 563,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 581,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 604,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 621,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 639,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 657,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 675,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 698,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 715,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 733,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 751,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 769,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 792,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 809,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 827,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 845,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 863,
+          "function": "(module/class or C++ fixture scope)"
+        }
+      ]
+    },
+    {
+      "path": "docs/协作开发/主框架/证据/M6/fiber-page-diag045/receipt.json",
+      "sha256": "ab327a78f1160ae478c388043fe7371964ad2ec965ca0001b22593a6d3da4b17",
+      "category": "diagnostic classification metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Each password-named value equals a constant classification emitted by fiber-page-diag045/diagnose.py inspect, never UI text",
+      "match_contexts": [
+        {
+          "line": 59,
+          "function": "(module/class or C++ fixture scope)"
+        }
+      ]
+    },
+    {
+      "path": "docs/协作开发/主框架/证据/M6/fiber-page-diag045/root-actual-acceptance001.json",
+      "sha256": "152076f7b62979975bc872ec68b54f98195f54d7c1ae48de5f7b62f99cbff30e",
+      "category": "diagnostic classification metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Each password-named value equals a constant classification emitted by fiber-page-diag045/diagnose.py inspect, never UI text",
+      "match_contexts": [
+        {
+          "line": 64,
+          "function": "(module/class or C++ fixture scope)"
+        }
+      ]
+    },
+    {
+      "path": "docs/协作开发/主框架/证据/M6/fiber-page-diag052/receipt.json",
+      "sha256": "2289cea098d7431914125db2f374d304d656027e1b57b2c8d52e7f4d547e5304",
+      "category": "diagnostic classification metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Each password-named value equals a constant classification emitted by fiber-page-diag045/diagnose.py inspect, never UI text",
+      "match_contexts": [
+        {
+          "line": 67,
+          "function": "(module/class or C++ fixture scope)"
+        }
+      ]
+    },
+    {
+      "path": "docs/协作开发/主框架/证据/M6/g30-input-exactness/live-v003/run-001/summary.json",
+      "sha256": "49da1da31ce687e0a366bd3dd1cfccbb088c72132cc8d17da4941c61f2d913bf",
+      "category": "unresolved historical evidence",
+      "proposed_action": "retain exclusion",
+      "proof": "Long password-named evidence string lacks sufficiently narrow origin proof; retain original path uncommitted; no production/test build dependency",
+      "match_contexts": [
+        {
+          "line": 29,
+          "function": "(module/class or C++ fixture scope)"
+        }
+      ]
+    },
+    {
+      "path": "docs/协作开发/主框架/证据/M6/g30-input-exactness/live-v004/run-001/summary.json",
+      "sha256": "8e0cf76a851148c03bc3300ebf8efe80eb2393f6429f692d4e16f32c85e90d41",
+      "category": "unresolved historical evidence",
+      "proposed_action": "retain exclusion",
+      "proof": "Long password-named evidence string lacks sufficiently narrow origin proof; retain original path uncommitted; no production/test build dependency",
+      "match_contexts": [
+        {
+          "line": 31,
+          "function": "(module/class or C++ fixture scope)"
+        }
+      ]
+    },
+    {
+      "path": "docs/协作开发/主框架/证据/M6/g30-input-exactness/live/run-001/summary.json",
+      "sha256": "d37f60c722f2e086c8d386f278062bd11c99ff55768f0e3780b17a70d1b7db96",
+      "category": "unresolved historical evidence",
+      "proposed_action": "retain exclusion",
+      "proof": "Long password-named evidence string lacks sufficiently narrow origin proof; retain original path uncommitted; no production/test build dependency",
+      "match_contexts": [
+        {
+          "line": 29,
+          "function": "(module/class or C++ fixture scope)"
+        }
+      ]
+    },
+    {
+      "path": "docs/协作开发/主框架/证据/M6/independent/G30-status-diagnostic001/actual-debug-001/result.json",
+      "sha256": "30e676148cbf4b89cc9013fa8e57b901f4e71e271cff526e5ac20bfe6853195c",
+      "category": "observed XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "All matching sensitive-named fields are boolean presence attributes from UI XML, not input contents",
+      "match_contexts": [
+        {
+          "line": 50,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 71,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 92,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 113,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 134,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 155,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 176,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 197,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 218,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 239,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 260,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 281,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 302,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 323,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 344,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 365,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 386,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 407,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 428,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 449,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 470,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 491,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 512,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 533,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 554,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 575,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 596,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 617,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 638,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 659,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 680,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 701,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 722,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 743,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 764,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 785,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 806,
+          "function": "(module/class or C++ fixture scope)"
+        }
+      ]
+    },
+    {
+      "path": "docs/协作开发/主框架/证据/M6/independent/G30-status-diagnostic001/actual-status-001/result.json",
+      "sha256": "000bcb67ef97d9444d5fdcb6b7c2f45571d57207f9f9e73f8486047be97cae01",
+      "category": "observed XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "All matching sensitive-named fields are boolean presence attributes from UI XML, not input contents",
+      "match_contexts": [
+        {
+          "line": 50,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 71,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 92,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 113,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 134,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 155,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 176,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 197,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 218,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 239,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 260,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 281,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 302,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 323,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 344,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 365,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 386,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 407,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 428,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 449,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 470,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 491,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 512,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 533,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 554,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 575,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 596,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 617,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 638,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 659,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 680,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 701,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 722,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 743,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 764,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 785,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 806,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 827,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 848,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 869,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 890,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 911,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 932,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 953,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 974,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 995,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 1016,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 1037,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 1058,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 1079,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 1100,
+          "function": "(module/class or C++ fixture scope)"
+        }
+      ]
+    },
+    {
+      "path": "server/tests/test_application_postgres.cpp",
+      "sha256": "711a50cc99c2073fa1c403e57969627d9cebc93daeb660196c5b257947373971",
+      "category": "synthetic temporary PostgreSQL fixture",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Login helper default is the identical literal passed to HashPassword in main; main creates fixture users in test-owned schema and drops schema at teardown",
+      "match_contexts": [
+        {
+          "line": 88,
+          "function": "(module/class or C++ fixture scope)"
+        }
+      ]
+    },
+    {
+      "path": "server/tests/test_server_config.cpp",
+      "sha256": "63cb43dfa4e0ed615cb36d411892bdb57b97de86d3cca7754107d543623c3946",
+      "category": "negative configuration fixture",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "RejectUnknownSecretsAndLegacyTls passes synthetic forbidden password property to LoadReject and asserts rejection; literal is never used as authentication",
+      "match_contexts": [
+        {
+          "line": 67,
+          "function": "(module/class or C++ fixture scope)"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/admin-password-reset/tests/fixture.cpp",
+      "sha256": "bc833c123620c083ed1ad5025c26cdb8b74119f6763ffc2ee84381ad165cdda6",
+      "category": "public database fixture sentinels",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "File explicitly declares credentials PUBLIC local fixture sentinels; main restricts fixture db/schema, creates test users using HashPassword and verifies reset isolation",
+      "match_contexts": [
+        {
+          "line": 9,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 10,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 11,
+          "function": "(module/class or C++ fixture scope)"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-a-command054/test_command054.py",
+      "sha256": "d7fdc67413aa554c570bf27690200b75005603c3a60fefbf99e89a59c6689c0b",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 7,
+          "function": "n"
+        },
+        {
+          "line": 45,
+          "function": "test_password_foreign_first"
+        },
+        {
+          "line": 104,
+          "function": "xml"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-a-command065/test_command065.py",
+      "sha256": "ae8e567c5e12cf9b8428e1f81820ebf12ec3b48201577cb1533f2658cabe7df6",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 7,
+          "function": "n"
+        },
+        {
+          "line": 46,
+          "function": "test_password_foreign_first"
+        },
+        {
+          "line": 111,
+          "function": "xml"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-app030/test_actual.py",
+      "sha256": "248a124d730b132ffb5bd848c25610f2574bd772880838fb1ab263e834d7e5cb",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 29,
+          "function": "test_focus_password_empty_from_ime_stops"
+        },
+        {
+          "line": 52,
+          "function": "test_password_ui_rc_failure_prevents_later_ops"
+        },
+        {
+          "line": 196,
+          "function": "process"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-app030/test_fiber_app.py",
+      "sha256": "c45b7a5332a2f268babf0ec91b679c55fd428717aaf8e70b3cabf7f48bac7a2b",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 47,
+          "function": "test_password_all_packages_empty_latches"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-continue049/test_continue049.py",
+      "sha256": "8a6d98364418078e75808baafd7dac8ae31366e9d07ba202c74ecc5fa0a2de25",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 84,
+          "function": "mutate"
+        },
+        {
+          "line": 93,
+          "function": "mutate"
+        },
+        {
+          "line": 167,
+          "function": "mutate"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-page-diag045/diagnose.py",
+      "sha256": "007e40332d095cb4364c00c2051c42b87edaea9e6df52a909ce1c183ee9fba23",
+      "category": "password-field state labels",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "inspect returns constant password-presence classification after U.password_node; it never stores password input text",
+      "match_contexts": [
+        {
+          "line": 27,
+          "function": "inspect"
+        },
+        {
+          "line": 32,
+          "function": "inspect"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-page-diag045/test_diagnose.py",
+      "sha256": "a23003e81c366f438eb1f6dba03e4ccb2701d5a6e0616da963221a879349eeb1",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 22,
+          "function": "test_password_any_package_empty_priority_no_fields_leak"
+        },
+        {
+          "line": 45,
+          "function": "test_zero_area_and_offscreen_anonymous_values_ignored_after_password_scan"
+        },
+        {
+          "line": 59,
+          "function": "test_password_first_xml_stops_remaining_two_commands"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-page-diag052/test_diagnose052.py",
+      "sha256": "67657d5c742d9b88a7bdcdf20814849f157949f17671102b0a76e50037c453f8",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 12,
+          "function": "xml"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-postsave060/test_postsave060.py",
+      "sha256": "56111b8b4d831a7cc6034fdc2442625640506c07b578f730867939de1d4cc4f5",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 42,
+          "function": "mutate"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-status064/initial-29/test_status064.py",
+      "sha256": "322da133fd2e0c216c571b69fb2ee7edcdf7e4f54846e4de2adceb46a74107cc",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 83,
+          "function": "test_password_any_package_before_rc_then_no_extraops"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-status064/test_status064.py",
+      "sha256": "d25aaad946641245df9e9e2731804ed0c003cbe07e2e831b6a5974ff4b345df6",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 83,
+          "function": "test_password_any_package_before_rc_then_no_extraops"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-status073/test_status073.py",
+      "sha256": "b33a7f5c1f62fb767d827c1427685882cb8cc5b87ddf75aff193a305d53ed5c9",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 83,
+          "function": "test_password_any_package_before_rc_then_no_extraops"
+        },
+        {
+          "line": 243,
+          "function": "test_password_precedes_expired_window_after_xml"
+        },
+        {
+          "line": 268,
+          "function": "owned"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-status074/test_seek074.py",
+      "sha256": "3e7527e5d9861a874fc17e2e04048b03b230c4f9ba64d238844058a56bcdb212",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 47,
+          "function": "test_password_latches_before_foreground_no_extraops"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-status074/test_status074.py",
+      "sha256": "e0275738841ffb9434a1e1f8682aee20b7da5692adf6db0c07a581603f846058",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 83,
+          "function": "test_password_any_package_before_rc_then_no_extraops"
+        },
+        {
+          "line": 243,
+          "function": "test_password_precedes_expired_window_after_xml"
+        },
+        {
+          "line": 268,
+          "function": "owned"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-status075/test_seek075.py",
+      "sha256": "796e428670274ec17b453bab422c62a24c09b004559d5f2f81045c33dc16b130",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 47,
+          "function": "test_password_latches_before_foreground_no_extraops"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-status075/test_status075.py",
+      "sha256": "133026aef3c10f494ebbc81e0462670b008d4f301d2d407ee130365eda3e6f97",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 83,
+          "function": "test_password_any_package_before_rc_then_no_extraops"
+        },
+        {
+          "line": 243,
+          "function": "test_password_precedes_expired_window_after_xml"
+        },
+        {
+          "line": 268,
+          "function": "owned"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-status078/test_status078.py",
+      "sha256": "edca0e7bec77600958b6fc8c556399c4d8198b99c540ab2238290e61ee191cb6",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 17,
+          "function": "n"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-status095/test_entry_control095.py",
+      "sha256": "fefe6bd6645d2a9765e70bf0014df444247c0b8bf1e694f12db21b1a405182a5",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 44,
+          "function": "test_foreign_and_password_latch_before_any_followup"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-status095/test_seek095.py",
+      "sha256": "87fd2c90b89768cf93194b373e392b9b390e788354b57dea8968d003355a7ffd",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 47,
+          "function": "test_password_latches_before_foreground_no_extraops"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-status095/test_status095.py",
+      "sha256": "1f7520964ed3b7bac1068895acf70c6a458c5d865f866f1c67312540094d381c",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 83,
+          "function": "test_password_any_package_before_rc_then_no_extraops"
+        },
+        {
+          "line": 243,
+          "function": "test_password_precedes_expired_window_after_xml"
+        },
+        {
+          "line": 268,
+          "function": "owned"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-unplug070/test_unplug070.py",
+      "sha256": "713bd94cb1463e670ed082c15b6a1c50f68d67da6e528109f61ffc958a25c18b",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 27,
+          "function": "node"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/fiber-unplug081/test_unplug081.py",
+      "sha256": "b7adeab1cf955e593c83edeb40d675710d7146f58a4c407a22a77de77d7e54ac",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 27,
+          "function": "node"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/final-estop-A091/test091.py",
+      "sha256": "6df79e444172d8a93babbb2e7dee9cdf27e4a164026a4ee33ceb129f76693671",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 7,
+          "function": "node"
+        },
+        {
+          "line": 115,
+          "function": "test_password_stops_all"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/final-estop-A098/test098.py",
+      "sha256": "ac979012567b83a6972a9502d11a740c327fa720455a38bda6ef52dff187dcbd",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 7,
+          "function": "node"
+        },
+        {
+          "line": 115,
+          "function": "test_password_stops_all"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/final-estop-preflight084/test084.py",
+      "sha256": "4ce29492563f2b1d891ff1a9f7e93876129056b9dc666f48cb2ce44051bd6278",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 35,
+          "function": "test_foreign_password_own_latch_only"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/final-estop-preflight085/test085.py",
+      "sha256": "064e63dd77df224e3a7508e758f893fecb173860028c6dd7ee874c773778f18b",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 37,
+          "function": "test_foreign_password_own_latch_only"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/final-estop071/test071.py",
+      "sha256": "4a67a6226a78cf51ea126d80f0b30ef63b5f09cc54f711684f455e64639a3275",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 9,
+          "function": "node"
+        },
+        {
+          "line": 54,
+          "function": "fake"
+        },
+        {
+          "line": 103,
+          "function": "test_password_foreign_before_app"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/g30-upgrade063/fixtures.py",
+      "sha256": "7f9f24fb7abcc2c0f5f3049654081c7b4246b5f3a30d1e9986c287e6101ebdb1",
+      "category": "synthetic XML boolean metadata",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "Per-file test/helper constructs ElementTree or raw XML with password visibility flag; hits are boolean attribute strings, not authentication input",
+      "match_contexts": [
+        {
+          "line": 65,
+          "function": "xml"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/g30_remote_login.py",
+      "sha256": "3265fde8e9e0d28b1bc4e72f3985f31956e707342e7119514445a7d87518d1a0",
+      "category": "UI field label",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "LABELS maps password field identifier to its displayed UI label; value is presentation text, no credential",
+      "match_contexts": [
+        {
+          "line": 27,
+          "function": "(module/class or C++ fixture scope)"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/verify_android_links.py",
+      "sha256": "095ff1a08c896adc954112acf4c35f67630e1e60c7ec4d1816fee72eda7fad84",
+      "category": "runtime-generated temporary test credential",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "main constructs password with os.urandom(24), provisions isolated Run test user/schema, FakeDevice and LocalTlsProxy; source contains only prefix, no generated credential",
+      "match_contexts": [
+        {
+          "line": 41,
+          "function": "main"
+        }
+      ]
+    },
+    {
+      "path": "tools/testing/verify_server_framework.py",
+      "sha256": "ec673e68e12d79ef9242f1507857c8a03aea2a6f2ad82861acbdf4a361e90772",
+      "category": "runtime-generated temporary test credential",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "run_postgres creates owned schema; password uses os.urandom(24); wrong-password constant only verifies 401; provisioned generated password is runtime data",
+      "match_contexts": [
+        {
+          "line": 188,
+          "function": "run_postgres"
+        },
+        {
+          "line": 233,
+          "function": "run_postgres"
+        }
+      ]
+    },
+    {
+      "path": "tools/tests/test_account_login_check.py",
+      "sha256": "6a068dc203998647efe38eb6a0ad37bb7d7c21261dcf5dd44b73fe88e34ff63b",
+      "category": "synthetic mocked HTTP input",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "test_request_http_errors_and_payload supplies local constant through mock.Mock opener; validates encoded payload against same local variable, without real HTTP",
+      "match_contexts": [
+        {
+          "line": 88,
+          "function": "test_request_http_errors_and_payload"
+        }
+      ]
+    },
+    {
+      "path": "tools/tests/test_g30_remote_login.py",
+      "sha256": "f6624d6c7958cc736e165c6ccd5a93758a1f788ff481d41527ade70bb90b4ced",
+      "category": "synthetic redaction sentinel",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "SECRET is assembled from source literals and injected by FakeADB/xml_view; tests assert complete sentinel absent from output; no credential source is accessed",
+      "match_contexts": [
+        {
+          "line": 22,
+          "function": "(module/class or C++ fixture scope)"
+        }
+      ]
+    },
+    {
+      "path": "tools/tests/test_m7_g30_field.py",
+      "sha256": "9bab1f43f87216073d8724f8d6d9baec20599ff2d6e86f801ac5f49eebae38a2",
+      "category": "synthetic redaction sentinel",
+      "proposed_action": "allow exact reviewed SHA",
+      "proof": "SECRET assembled from literals only; ui creates fake XML and test_all_sensitive_forms_stop_with_classification_only verifies classification/redaction of synthetic sensitive nodes",
+      "match_contexts": [
+        {
+          "line": 15,
+          "function": "(module/class or C++ fixture scope)"
+        },
+        {
+          "line": 77,
+          "function": "test_all_sensitive_forms_stop_with_classification_only"
+        }
+      ]
+    }
+  ],
+  "allowlist_external": "/home/zakiu/km3-artifacts/M7/git/fixture-provenance-allowlist.json",
+  "allowlist_sha256": "55c0d198a8bef8f134bd85d4d1fefc12eccc96cda38b72987492fb311a67d65a",
+  "original_125_holds_sha256_checked": 125,
+  "remaining_registered_source_omissions": "none from 48 additional literal-sensitive matches; mixed device/tests/test_config.cpp stays uncommitted for human split",
+  "nonregular_exclusion": "M6/g30-upgrade063/frozen-source81/android/app/src/main/proto is a symlink with target ../../../../device/proto in a historical frozen-source snapshot; not live android/app/src/main/proto; excluded from thin evidence commit",
+  "frozen_report_sha256": "ca0c465c3a359e67fb0cf0854aff8478b57dec09a010e06c47f60f041162f26c",
+  "preflight_command": "python3 /home/zakiu/km3-artifacts/M7/git/guard.py preflight",
+  "preflight_rc": 0,
+  "approval": "Parent GO still required"
+}

@@ -1,0 +1,51 @@
+{
+  "at_epoch": 1794287142.4161584,
+  "field_status": "COMPLETE_ACCEPTED",
+  "source_HEAD": "a48fe73bdc41f96bc51c74daf480d9bd927ea29c",
+  "deployments": {
+    "board": "m8-clear-20261110",
+    "server": "m8-clear-20261110",
+    "android_sha256": "4723a8911ed2c0498e3d9987c454c9cd71c74e2b8a23f5902afc2649946e8799"
+  },
+  "counts": {
+    "deployment_root_clear": 1,
+    "App_estop": 1,
+    "round1_request": 1,
+    "round1_confirm": 1,
+    "test_RT_restart": 1,
+    "round2_request": 1,
+    "round2_confirm": 1,
+    "signed_audit_records": 2,
+    "root_audit_records": 3
+  },
+  "round1": "round1-result.json",
+  "round2": "round2-result.json",
+  "cancellation": {
+    "original600budget_attempt": "rc1 retained",
+    "completed_root_reviewed_120budget_attempt": "rc0 before251.008884s",
+    "armed": false,
+    "disarmed": true,
+    "fired": false,
+    "writer": false,
+    "owned_units_jobs_timers": []
+  },
+  "final_health": {
+    "board": "live-57-final-board-health.log",
+    "server": "live-58-final-server-health.log",
+    "RT_path_C_readonly": "live-60-final-fresh-rt-state.log",
+    "G30_actual_APK_cert_UI": "live-61-final-installed-identity.log"
+  },
+  "limits": [
+    "software mocks only; no real actuator acceptance",
+    "internal Submit/dispatch counters UNMEASURED",
+    "disk running preserves original_reasons history; currentRTreasons empty",
+    "optional4Gautomaticcutover FAILED remainsTODO"
+  ],
+  "cleanup": {
+    "no_active_live_writer_or_work_session": true,
+    "origin_stages_backups_markers": "retained protected root directories",
+    "large_artifacts": "external only",
+    "no_commit_push": true,
+    "exclusive_live_owner": "RELEASED"
+  }
+}

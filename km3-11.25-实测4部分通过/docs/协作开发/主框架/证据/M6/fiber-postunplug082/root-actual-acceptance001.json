@@ -1,0 +1,81 @@
+{
+  "schema": "km3-root-physical-unplug082-acceptance-v1",
+  "root_accepted": true,
+  "accepted": true,
+  "measured_epoch": 1794209071.124545,
+  "scope": "PHYSICAL_UNPLUG_FRESH_A_BEFORE_AND_FRESH_B_AFTER_COMPOSITE",
+  "user_confirmation": "已拔",
+  "physical_click_exact_time_measured": false,
+  "before_A": {
+    "channel": "A",
+    "freshness": "FRESH",
+    "age_seconds": 0,
+    "age_kind": "SECONDS",
+    "observed_utc": "2026-11-09T07:19:30.474507+00:00",
+    "observed_monotonic": 1833134.537594186,
+    "task_id": 74,
+    "pid": 28215
+  },
+  "after_B_samples": [
+    {
+      "channel": "B",
+      "freshness": "FRESH",
+      "age_seconds": 0,
+      "age_kind": "SECONDS",
+      "observed_utc": "2026-11-09T07:24:17.248089+00:00",
+      "observed_monotonic": 1833421.311133896,
+      "task_id": 74,
+      "pid": 28215
+    },
+    {
+      "channel": "B",
+      "freshness": "FRESH",
+      "age_seconds": 0,
+      "age_kind": "SECONDS",
+      "observed_utc": "2026-11-09T07:24:20.844184+00:00",
+      "observed_monotonic": 1833424.907228071,
+      "task_id": 74,
+      "pid": 28215
+    },
+    {
+      "channel": "B",
+      "freshness": "FRESH",
+      "age_seconds": 0,
+      "age_kind": "SECONDS",
+      "observed_utc": "2026-11-09T07:24:24.470360+00:00",
+      "observed_monotonic": 1833428.533412615,
+      "task_id": 74,
+      "pid": 28215
+    }
+  ],
+  "final_confirmation": {
+    "channel": "B",
+    "freshness": "FRESH",
+    "age_seconds": 0,
+    "age_kind": "SECONDS",
+    "observed_utc": "2026-11-09T07:24:31.124545+00:00",
+    "observed_monotonic": 1833435.187588755,
+    "task_id": 74,
+    "pid": 28215
+  },
+  "post_identity_verified": true,
+  "source_sequence": "not extracted by082; increasing source sequences notclaimed",
+  "receipts": {
+    "before081": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-unplug081/unplug-receipt.json",
+      "sha256": "effd0ce4b0b0ed44852ffcf614d5796638292c13d7cd59ed7f2a4d45a426756d"
+    },
+    "after082": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-postunplug082/receipt.json",
+      "sha256": "b77d65837426726bc8a8e69cfcd3c4c518501108c9584f4af3888e0f02e15e66"
+    }
+  },
+  "transition_latency": "NOT_MEASURED; 081 expired before userreply; preservesfailure and gap",
+  "inflight_unknown": "physicalnotperformed; onlythisroundcomposite approved083",
+  "acceptance_change": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/inflight-decision083/user-approval001.json",
+    "sha256": "a283967e3ffc0727b4df58162add23d3582ba26de336217a3a1c9af7f3ce8e34"
+  },
+  "device_actions": 0,
+  "keep_unplugged": true
+}

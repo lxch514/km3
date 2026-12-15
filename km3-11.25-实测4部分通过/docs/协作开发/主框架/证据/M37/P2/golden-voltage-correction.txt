@@ -1,0 +1,13 @@
+M37 P2 golden voltage expected-value correction
+Timestamp: 2026-11-17T02:48:21.141302+00:00
+Failure retained: docs/协作开发/主框架/证据/M37/P2/03-host-test.txt
+Original failure: golden line57 voltage_centivolt expected mismatch; 76 checks, 1 failure; CTest rc8.
+Source raw: docs/硬件手册/TS5009-36B/协议/电机命令行相关指令-摘录.md#p2 line124
+  can0   142   [8]   9A 53 6E 09 00 00 10 08
+Layout source: docs/硬件手册/TS5009-36B/协议/电机CAN协议说明-V2.35-摘录.md#p5
+DATA[2..3] uint16 little-endian, 0.01 V/LSB.
+Independent arithmetic: 0x6E + (0x09 << 8) = 110 + 2304 = 2414 centivolts = 24.14 V.
+Previous expected 2350 centivolts would require wire bytes 2E 09, which differ from the manufacturer sample.
+Correction: third real 9A vector expected voltage 2350 -> 2414; raw bytes and equality assertion unchanged.
+Codec unchanged; no assertion removed or relaxed. Real and scratch golden files synchronized.
+Python independent conversion assertions rc0. No C++ build/test run by P2; P0 owns verification.

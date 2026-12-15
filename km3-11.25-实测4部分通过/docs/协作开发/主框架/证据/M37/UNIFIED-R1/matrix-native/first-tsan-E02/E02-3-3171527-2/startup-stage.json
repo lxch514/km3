@@ -1,0 +1,34 @@
+{
+  "before_core_mono_us": 2593132204486,
+  "boundary_ready_mono_us": 2593132180554,
+  "boundary_state": "message { type: STATUS_REPORT id: \"24000000-0000-4000-8000-000000000002\" ts_us: 1794968768138562 status { device_id: \"p3g-test-1\" mode: \"mock\" boot_id: \"24000000-0000-0000-0000-000000000001\" sample_seq: 3 sample_mono_us: 2593132201816 received_mono_us: 2593132201816 schema_version: 2 capabilities { protocol_version: \"1.0\" dictionary_version: 1 targets { target_id: \"lift.b1\" kind: \"lift\" supported_commands: CMD_SET_LIFT supported_commands: CMD_STOP ranges { parameter: \"position\" min_value: \"-10\" max_value: \"10\" unit: \"deg\" } feedback: \"feedback_reached\" available: true reason: \"hardware\" position_units: \"deg\" } } targets { target_id: \"lift.b1\" boot_id: \"24000000-0000-0000-0000-000000000001\" sample_seq: 3 sample_mono_us: 2593132192593 received_mono_us: 2593132192593 validity: VALIDITY_VALID max_age_ms: 100 error_code: \"EOK\" manufacturer_error: \"0\" measured { key: \"enabled\" value: \"false\" } measured { key: \"position_deg\" value: \"0.000000\" } measured { key: \"temperature_c\" value: \"25.000000\" } measured { key: \"voltage_v\" value: \"48.000000\" } valid_fields: \"measured.temperature_c\" valid_fields: \"measured.voltage_v\" valid_fields: \"measured.position_deg\" valid_fields: \"measured.enabled\" clock_domain: \"device_monotonic\" timestamp_source: TS_HOST_RECEIVE } validity: VALIDITY_VALID max_age_ms: 3000 clock_domain: \"device_monotonic\" estop_state_known: true estop_clear_supported: true estop_clear_blockers: \"lift.b1:no_stop_predicate\" } } sequence: 3",
+  "bypass_reason": "",
+  "cold": false,
+  "copied_bindings": [
+    {
+      "instance": 1,
+      "max_age_ms": 100,
+      "ready": true,
+      "received_mono_us": 2593132202666,
+      "sample_mono_us": 2593132202666,
+      "sample_seq": 4,
+      "validity": 1
+    },
+    {
+      "instance": 2,
+      "max_age_ms": 0,
+      "ready": false,
+      "received_mono_us": 0,
+      "sample_mono_us": 0,
+      "sample_seq": 0,
+      "validity": 0
+    }
+  ],
+  "core": true,
+  "deadline_mono_us": 2593134671189,
+  "elapsed_us": 33334,
+  "result": "ready",
+  "stage_mono_us": 2593132204485,
+  "staged": true,
+  "start_mono_us": 2593132171189
+}

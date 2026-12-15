@@ -1,0 +1,123 @@
+{
+  "time_utc": "2026-11-18T03:21:49.558503+00:00",
+  "source_sha": "ee6120c2bbd7b7249660cd035a3bedd996bb1acf",
+  "native_event_sequence": [
+    "created",
+    "refresh",
+    "refresh",
+    "closed"
+  ],
+  "native_log_sha256": "6f3c57734493bf825ebe03d43537601d52726b181ab35f922c3462690f96fada",
+  "hal_attempts": [
+    {
+      "node_id": 1,
+      "id": "0x141",
+      "hex": "9A 00 00 00 00 00 00 00",
+      "mono_us": 9812347359
+    },
+    {
+      "node_id": 1,
+      "id": "0x141",
+      "hex": "9C 00 00 00 00 00 00 00",
+      "mono_us": 9812347798
+    },
+    {
+      "node_id": 1,
+      "id": "0x141",
+      "hex": "8C 10 00 00 00 00 00 00",
+      "mono_us": 9812348281
+    },
+    {
+      "node_id": 1,
+      "id": "0x141",
+      "hex": "92 00 00 00 00 00 00 00",
+      "mono_us": 9812348781
+    },
+    {
+      "node_id": 1,
+      "id": "0x141",
+      "hex": "90 00 00 00 00 00 00 00",
+      "mono_us": 9812349280
+    },
+    {
+      "node_id": 1,
+      "id": "0x141",
+      "hex": "94 00 00 00 00 00 00 00",
+      "mono_us": 9812349776
+    },
+    {
+      "node_id": 3,
+      "id": "0x143",
+      "hex": "9A 00 00 00 00 00 00 00",
+      "mono_us": 9812354856
+    },
+    {
+      "node_id": 3,
+      "id": "0x143",
+      "hex": "9C 00 00 00 00 00 00 00",
+      "mono_us": 9812355286
+    },
+    {
+      "node_id": 3,
+      "id": "0x143",
+      "hex": "8C 10 00 00 00 00 00 00",
+      "mono_us": 9812355780
+    },
+    {
+      "node_id": 3,
+      "id": "0x143",
+      "hex": "92 00 00 00 00 00 00 00",
+      "mono_us": 9812356284
+    },
+    {
+      "node_id": 3,
+      "id": "0x143",
+      "hex": "90 00 00 00 00 00 00 00",
+      "mono_us": 9812356780
+    },
+    {
+      "node_id": 3,
+      "id": "0x143",
+      "hex": "94 00 00 00 00 00 00 00",
+      "mono_us": 9812357278
+    }
+  ],
+  "hal_attempts_not_wire_tx_timestamps": true,
+  "independent_physical_rx_matches": 12,
+  "readonly_close_zero_control_writes": true,
+  "controller_counts": [
+    12,
+    12
+  ],
+  "os_packet_deltas": [
+    12,
+    12
+  ],
+  "new_error_events": 0,
+  "can1_error_counter_before_after": [
+    90,
+    78
+  ],
+  "fresh_nodes": [
+    {
+      "node_id": 1,
+      "multi_angle_raw": -40040,
+      "speed_dps": 0,
+      "brake": "释放",
+      "motor_state_hex": "0x00",
+      "error_state": 0,
+      "output_degrees": -11.122222222222224
+    },
+    {
+      "node_id": 3,
+      "multi_angle_raw": 204317,
+      "speed_dps": 0,
+      "brake": "刹住",
+      "motor_state_hex": "0x30",
+      "error_state": 0,
+      "output_degrees": 56.75472222222223
+    }
+  ],
+  "new_motion_executed": false,
+  "new_motion_skip": "existing nonzero CAN TX error baseline; no interface/power reset; pending output-motion helper never executed"
+}

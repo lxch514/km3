@@ -1,0 +1,49 @@
+{
+  "partial": true,
+  "host": {
+    "unique_ids": 103,
+    "all_passed": true,
+    "all_command_rc_zero": true
+  },
+  "pty": {
+    "unique_scenarios": 21,
+    "all_terminal_restored": true
+  },
+  "pending": [
+    "final package review",
+    "field resume"
+  ],
+  "tsan_first": {
+    "total_unique_ids": 103,
+    "passed": 102,
+    "failed": [
+      {
+        "id": 26,
+        "name": "lift_p3g_sdo_position_read",
+        "passed": false,
+        "raw": " 26/103 Test  #26: lift_p3g_sdo_position_read ....................***Failed    2.86 sec"
+      }
+    ],
+    "ctest_rc": 8,
+    "not_accepted": true
+  },
+  "arm": {
+    "build_rc": 0,
+    "elf_architecture": "AArch64",
+    "sha256": "c5a263a89736fff20a325918803bb3ea661daa6f23707eb039b3c5013b2881fa",
+    "executed": false
+  },
+  "gates": {
+    "all_command_rc_zero": true
+  },
+  "parser_note": "Initial root parser expected whitespace before ***Failed and failed to count that row; corrected to parse every Test prefix independently of status spacing. Raw source not changed.",
+  "tsan_final": {
+    "unique_ids": 103,
+    "all_passed": true,
+    "all_command_rc_zero": true,
+    "first_failure_retained": "04-tsan.txt",
+    "unchanged_binary_verification": "10-tsan-unchanged-verification.txt",
+    "risk": "Existing health seqlock transient path observed; original first-failure internal state not conclusively replayed or repaired"
+  },
+  "formal_software_source": "91241e5ac2021035c1fd4cb43c79c9cb539a37f7"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "actual-install",
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "UserKnownHostsFile=/home/zakiu/km3/docs/协作开发/主框架/证据/M6/B4-live-prep-015/root-known-hosts-001",
+    "-o",
+    "ConnectTimeout=5",
+    "root@192.168.0.246",
+    "python3 -"
+  ],
+  "started_epoch": 1794228568.0758827,
+  "started_monotonic": 1852932.138922114,
+  "ended_monotonic": 1852932.558920355,
+  "elapsed": 0.4199985300656408,
+  "rc": 0,
+  "stdout": "ROOT0700_OEXCL_NOFOLLOW_FSYNC_SHA_OK de36662db0b55d135fef24b425f3507ae02b9fd590cfea8bf1ad0be6d28d8f11\n",
+  "stderr": ""
+}

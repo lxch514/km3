@@ -1,0 +1,30 @@
+[Unit]
+Description=km3 core (network, config, log, ota, collector)
+After=network-online.target km3-rt-controller.service
+Wants=network-online.target
+# 数据盘未挂载时拒绝启动，而不是悄悄写根分区
+RequiresMountsFor=/data
+
+    # 重启限速。**必须放在 [Unit]**：systemd 229 起这两个键从 [Service]
+    # 迁到 [Unit]，放错节只会打印 "Unknown key name ... ignoring" 并静默忽略，
+    # 表现为故障时被无限快速重启拖住（systemd-analyze verify 实测）。
+    StartLimitIntervalSec=60
+    StartLimitBurst=5
+
+[Service]
+Type=simple
+StandardOutput=append:/data/km3/logs/km3-core.log
+StandardError=inherit
+ExecStart=/usr/bin/python3 /opt/km3/current/launch_process.py --app km3-core --config /etc/km3/device.json
+Restart=on-failure
+RestartSec=3
+
+User=km3
+Group=km3
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/data
+
+[Install]
+WantedBy=multi-user.target

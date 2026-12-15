@@ -1,0 +1,101 @@
+{
+  "schema": "km3-inflight-unknown-acceptance-decision083-v1",
+  "prepared_epoch": 1794209076.4830759,
+  "status": "USER_DECISION_PENDING_NO_CRITERION_CHANGED",
+  "original_requirement": "physical unplug while command is in flight must display result unknown",
+  "actual080": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-user-command080/root-actual-acceptance001.json",
+    "sha256": "1667bad17112b16fccf1790cb56bc0efb68141478fae83c9c489f85ccb2347ea"
+  },
+  "actual_boundary": "manualzero completed ACK/RESULT before userphysicalunplug, thus not an inflightUnknown experiment",
+  "frozen_source81": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/app-status-trace056/integrated-v3-001/source81-frozen.json",
+    "sha256": "80a67e1245aa5ef1fa62c0379bb6d0fb2f25252ad18f770c08f3dd6149d675e5"
+  },
+  "sources": [
+    {
+      "path": "/home/zakiu/km3/android/app/src/main/java/com/km3/console/router/CommandRouter.kt",
+      "sha256": "3f9e03150cfb0805cba183f02bf6ebff41a35b0f45ef9f4ced9bcb4d34b497a3"
+    },
+    {
+      "path": "/home/zakiu/km3/device/src/drivers/driver_host.cpp",
+      "sha256": "df8509cfac5d487129ae02f9f3ad0505b34fcedd897baaa26db691e6c9bf0d98"
+    },
+    {
+      "path": "/home/zakiu/km3/device/drivers/mock_thruster/driver/mock_thruster_driver.cpp",
+      "sha256": "423d14e1b66571bef13acc4f35d1a7a4016c11d272d3ca03500e1a6eb7839d70"
+    },
+    {
+      "path": "/home/zakiu/km3/device/drivers/mock_climber/driver/mock_climber_driver.cpp",
+      "sha256": "65165ada268a77e2dfeef76912ed2510e919b0d9eb686dac953543aa52a0c426"
+    }
+  ],
+  "local_unit_evidence": [
+    {
+      "suite": "CommandRouterTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-11-09T05:27:01",
+      "testcase_names": [
+        "preparationPermitCannotCrossSwitchDuringSigning",
+        "switchMarksUnknownNeverResendsAndLateResultResolves",
+        "serverQueuedIsNotAckAndAckRejectionIsTerminal",
+        "ackAndResultSameTickPreserveOrderedTimelineAndRawUnknown",
+        "contradictoryResultNeverPromotesToKnownOutcomeAndProperResultCanResolve",
+        "queueRevalidatesImmediatelyBeforeDispatchAndHistoryPrecedesWrite",
+        "resultDeadlineIsFifteenSecondsAndOfflineStopFailsTruthfully",
+        "realRelaySentAckedAndCompletedSameFramePreserveAck",
+        "lateAcceptedAndRejectedAckRemainEvidenceWithoutClearingUnknown",
+        "queuedWriteIsCancelledOnDeviceOrAuthorityChange",
+        "stopBypassesNormalWriteQueueAndRetainsSignedObject",
+        "emergencyStopDoesNotWaitForOptionalHistoryJournal"
+      ],
+      "receipt": {
+        "path": "/home/zakiu/km3/android/app/build/test-results/testDebugUnitTest/TEST-com.km3.console.router.CommandRouterTest.xml",
+        "sha256": "0476793bfa5f8e0ebffa93f1e6f0c7c03e8b7fbd737e254638e55208a61e9d69"
+      }
+    },
+    {
+      "suite": "CommandRouterServerStateTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-11-09T05:27:01",
+      "testcase_names": [
+        "disconnectKeepsUnknownThroughLatePlaceholderAndAckThenLateConfirmedResolvesWithoutRetry",
+        "nonterminalPlaceholderDoesNotBypassFifteenSecondTimeoutOrResolveLateAck",
+        "terminalInvalidCompletionBasisRemainsUnknownUntilValidConfirmation",
+        "terminalFailedExecutionAndRejectedStatusesRemainTerminal",
+        "unrecognizedServerStatusCannotPromoteEmbeddedResult",
+        "trueTerminalUnknownRetainsRawResultAndCanLaterResolve",
+        "everyNonterminalStatusIgnoresBothUnknownAndConfirmedEmbeddedResults",
+        "wrongLinkCannotSupplyAckOrResultForRelayCommand",
+        "emergencyPendingPlaceholderThenAckedThenCompletedPreservesAckAndSendsExactlyOnce",
+        "completedBeforeLatePendingAckedAndDuplicateResultsCannotRegressAcrossEitherLink"
+      ],
+      "receipt": {
+        "path": "/home/zakiu/km3/android/app/build/test-results/testDebugUnitTest/TEST-com.km3.console.router.CommandRouterServerStateTest.xml",
+        "sha256": "3fae70a81c6b710a7ff05b55d68b410d0241fdd93004c017522ce0b9cde737ac"
+      }
+    }
+  ],
+  "unit_total": 22,
+  "physical_inflight_unknown_tested": false,
+  "options": [
+    {
+      "choice": "ACCEPT_COMPOSITE_ONLY_THIS_SOFTWAREMOCK_ROUND",
+      "behavior": "physical A/B fallback plus existing22frozenrouter tests forUnknown/noresend/lateoriginalresult; explicitlyretainphysicalinflightgap",
+      "cost": "waives literalphysicalinflightdisplayproof onlythisround; doesnotprovefullhardwaretiming"
+    },
+    {
+      "choice": "KEEP_ORIGINAL_PHYSICAL_REQUIREMENT",
+      "behavior": "prepare isolatedtemporaryAstreamproxy thatholdsoneRESULT whilepassingACK/status; onezero commandthenphysicalpull; restoreandverify original8888 endpoints",
+      "cost": "additionalfixture/design/portcheck/build/deploy/rollback review and physical cycle; no runtime signing/watchdog reductions permitted"
+    }
+  ],
+  "decision_required_by": "original attachment section6.10 design conflicts/acceptance changes requireuserchoice",
+  "final_estop_not_started": true
+}

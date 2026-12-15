@@ -1,0 +1,98 @@
+{
+  "schema": "km3-root-final-A098-acceptance-v1",
+  "root_accepted": true,
+  "accepted": true,
+  "measured_epoch": 1794212550.674939,
+  "scope": "FORMAL_G30_SINGLE_A_ESTOP_TWO_SOFTWARE_MOCKS",
+  "command_id": "01a1bf66-a865-7675-8b08-1bfe8d493d58",
+  "ui_ordered_ACK_RESULT_confirmed_feedback_EOK": true,
+  "counter_comparison": {
+    "before_last": {
+      "boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "2",
+      "driver_submit_count": "2",
+      "message_ts_us": "1794212534645802",
+      "observed_mono_us": "112627567449",
+      "observed_wall_us": "1794212534646000",
+      "received_mono_us": "112627567301",
+      "sample_mono_us": "112627567301",
+      "sample_seq": "74345",
+      "sequence": "74345",
+      "stop_request_count": "6"
+    },
+    "after_first": {
+      "boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "2",
+      "driver_submit_count": "2",
+      "message_ts_us": "1794212542650392",
+      "observed_mono_us": "112635572178",
+      "observed_wall_us": "1794212542650731",
+      "received_mono_us": "112635571899",
+      "sample_mono_us": "112635571899",
+      "sample_seq": "74362",
+      "sequence": "74362",
+      "stop_request_count": "8"
+    },
+    "delta": {
+      "driver_submit_count": 0,
+      "driver_dispatch_count": 0,
+      "stop_request_count": 2
+    },
+    "nominal_expected": {
+      "driver_submit_count": 0,
+      "driver_dispatch_count": 0,
+      "stop_request_count": 2
+    },
+    "nominal_match": true,
+    "units": "RT epoch cumulative requests/dispatches; before-last to after-first passive sample",
+    "extra_stops": "Any delta other than nominal fails this isolated acceptance; watchdog is a source possibility, not an attribution."
+  },
+  "can_tx_zero": true,
+  "raw_bcm_zero": true,
+  "runtime_unchanged": true,
+  "vps_newrows": 0,
+  "vps_pending": 0,
+  "actual_transport_calls": 49,
+  "all_exit0": true,
+  "ESTOP_taps": 1,
+  "ordinary_commands": 0,
+  "no_reset_clear_retry_cleanup": true,
+  "old071_and091_failures_preserved": true,
+  "physical_actuator_acceptance": false,
+  "receipts": {
+    "actual": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop-A098/A-actual001/result.json",
+      "sha256": "fb2d4d041c0d7b1f47a3d7fd8d91b3b0d8377c6851516955d7229bc490776c6d"
+    },
+    "issued": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop-A098/A-issued.json",
+      "sha256": "a04c715c15b795198027cee84af35fcee348904389abe4eea3337f4cad5b7b4c"
+    },
+    "board_before": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop-A098/A-actual001/board-1.json",
+      "sha256": "f9826f0d6310fb8051915140a464e2eee2dec249ce16c553e501c194b8f131d8"
+    },
+    "board_after": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop-A098/A-actual001/board-2.json",
+      "sha256": "bd17f791bf2ab36005f56f37120d74c493173fc62a67bb49e0d1743da7394254"
+    },
+    "vps_before": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop-A098/A-actual001/vps-1.json",
+      "sha256": "3598e2a8cdd856fcb51948859b72570262fd915c168346bbfd6aa5cba4d8efe8"
+    },
+    "sql_after": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop-A098/A-actual001/correlation-2.json",
+      "sha256": "3ad4425d74469d4c4ac8c91d8f122d9d7740178783ab3261a2aabc06369c6486"
+    },
+    "prior_no_send_failure": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop-A091/A-actual001/result.json",
+      "sha256": "1e10b70a39bd6234d9507b9d8864e854e4e88345f52a23284e167d658cb16096"
+    },
+    "clock_bounds": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/clock-bound097/receipt.json",
+      "sha256": "4afea0a2f1f9bf2cdabd7d156a7148a645e5ec135e1cc75c1ab15af346fc034d"
+    }
+  }
+}

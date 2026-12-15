@@ -1,0 +1,108 @@
+{
+  "version": "database-evidence/v1",
+  "object_ref": "database://km3-server-migrations/public/device_logs",
+  "engine": "postgresql",
+  "source_id": "km3-server-migrations",
+  "database": "km3_migration_schema",
+  "namespace": "public",
+  "name": "device_logs",
+  "kind": "base_table",
+  "columns": [
+    {
+      "ordinal": 1,
+      "name": "id",
+      "native_type": "bigint",
+      "canonical_type": "bigint",
+      "nullable": false,
+      "default_expression": "nextval('device_logs_id_seq'::regclass)",
+      "serial": true
+    },
+    {
+      "ordinal": 2,
+      "name": "device_id",
+      "native_type": "character varying(50)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 3,
+      "name": "ts",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false
+    },
+    {
+      "ordinal": 4,
+      "name": "level",
+      "native_type": "smallint",
+      "canonical_type": "smallint",
+      "nullable": false
+    },
+    {
+      "ordinal": 5,
+      "name": "module",
+      "native_type": "character varying(40)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 6,
+      "name": "message",
+      "native_type": "text",
+      "canonical_type": "text",
+      "nullable": false
+    },
+    {
+      "ordinal": 7,
+      "name": "fields",
+      "native_type": "jsonb",
+      "canonical_type": "jsonb",
+      "nullable": true
+    },
+    {
+      "ordinal": 8,
+      "name": "trace_id",
+      "native_type": "uuid",
+      "canonical_type": "uuid",
+      "nullable": true
+    }
+  ],
+  "primary_key": {
+    "name": "device_logs_pkey",
+    "columns": [
+      "id"
+    ]
+  },
+  "unique_constraints": [],
+  "foreign_keys": [],
+  "checks": [],
+  "indexes": [
+    {
+      "name": "device_logs_pkey",
+      "unique": true,
+      "primary": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "id"
+        }
+      ]
+    },
+    {
+      "name": "idx_logs_device_ts",
+      "unique": false,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "device_id"
+        },
+        {
+          "position": 2,
+          "column": "ts"
+        }
+      ]
+    }
+  ]
+}

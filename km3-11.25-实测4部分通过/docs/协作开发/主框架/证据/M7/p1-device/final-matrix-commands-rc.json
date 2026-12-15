@@ -1,0 +1,138 @@
+[
+  {
+    "label": "preflight-clear-test_core_security",
+    "command": [
+      "build-host/test_core_security"
+    ],
+    "environment_overrides": {},
+    "rc": 0,
+    "elapsed_s": 1.384,
+    "log": "preflight-clear-test_core_security.log"
+  },
+  {
+    "label": "preflight-clear-test_core_admission",
+    "command": [
+      "build-host/test_core_admission"
+    ],
+    "environment_overrides": {},
+    "rc": 0,
+    "elapsed_s": 15.498,
+    "log": "preflight-clear-test_core_admission.log"
+  },
+  {
+    "label": "preflight-clear-test_ipc_core_shutdown",
+    "command": [
+      "build-host/test_ipc_core_shutdown"
+    ],
+    "environment_overrides": {},
+    "rc": 0,
+    "elapsed_s": 0.171,
+    "log": "preflight-clear-test_ipc_core_shutdown.log"
+  },
+  {
+    "label": "final-host-build",
+    "command": [
+      "cmake",
+      "--build",
+      "build-host",
+      "-j4"
+    ],
+    "environment_overrides": {},
+    "rc": 0,
+    "elapsed_s": 4.731,
+    "log": "final-host-build.log"
+  },
+  {
+    "label": "final-host-raw32",
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build-host",
+      "--output-on-failure",
+      "-V"
+    ],
+    "environment_overrides": {},
+    "rc": 0,
+    "elapsed_s": 48.148,
+    "log": "final-host-raw32.log"
+  },
+  {
+    "label": "final-asan-build",
+    "command": [
+      "cmake",
+      "--build",
+      "build-asan",
+      "-j4"
+    ],
+    "environment_overrides": {},
+    "rc": 0,
+    "elapsed_s": 62.203,
+    "log": "final-asan-build.log"
+  },
+  {
+    "label": "final-asan-raw32",
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build-asan",
+      "--output-on-failure",
+      "-V"
+    ],
+    "environment_overrides": {
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1"
+    },
+    "rc": 0,
+    "elapsed_s": 65.603,
+    "log": "final-asan-raw32.log"
+  },
+  {
+    "label": "final-tsan-build",
+    "command": [
+      "cmake",
+      "--build",
+      "build-tsan",
+      "-j4"
+    ],
+    "environment_overrides": {},
+    "rc": 0,
+    "elapsed_s": 52.235,
+    "log": "final-tsan-build.log"
+  },
+  {
+    "label": "final-tsan-raw32",
+    "command": [
+      "setarch",
+      "x86_64",
+      "-R",
+      "ctest",
+      "--test-dir",
+      "build-tsan",
+      "--output-on-failure",
+      "-V"
+    ],
+    "environment_overrides": {
+      "LD_LIBRARY_PATH": "/tmp/km3-m2-libzmq-4.3.4-tsan-r-build/lib"
+    },
+    "rc": 0,
+    "elapsed_s": 70.022,
+    "log": "final-tsan-raw32.log"
+  },
+  {
+    "label": "final-arm64-build",
+    "command": [
+      "cmake",
+      "--build",
+      "build-arm64",
+      "--target",
+      "km3-core",
+      "km3-rt-controller",
+      "km3-video",
+      "km3-clear-estop-latch",
+      "-j4"
+    ],
+    "environment_overrides": {},
+    "rc": 0,
+    "elapsed_s": 41.642,
+    "log": "final-arm64-build.log"
+  }
+]

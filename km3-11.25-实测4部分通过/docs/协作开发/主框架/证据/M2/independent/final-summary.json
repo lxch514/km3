@@ -1,0 +1,39 @@
+{
+  "process_summary": {
+    "passed": 27,
+    "failed": 0,
+    "pending": 3,
+    "assertions": 176,
+    "fixture_directory": "/tmp/km3-m2-fixture-1a65hvei",
+    "cleanup": {
+      "all_child_processes_exited": true,
+      "cloud_thread_exited": true,
+      "g30_heartbeat_threads_exited": true,
+      "temporary_private_keys_removed": [
+        "/tmp/km3-m2-fixture-1a65hvei/device.ed25519",
+        "/tmp/km3-m2-fixture-1a65hvei/cloud/localhost-server-key.pem"
+      ]
+    },
+    "core_identity": "test-only offline TrustedKeys fixture; production root-owned positive trust chain not exercised",
+    "evidence_level": "host mock processes + production self-owned-trust-file refusal; no board, actuator, Android or M3 server acceptance"
+  },
+  "child_exit_codes": {
+    "security-init": 0,
+    "production-self-owned-key-negative": 2,
+    "rt": 0,
+    "core": 0,
+    "video": 0,
+    "core-restart": 0,
+    "rt-single-pending": 0,
+    "core-single-pending": 0,
+    "rt-isolated-unconfirmed": 0,
+    "core-isolated-unconfirmed": 0
+  },
+  "remaining_child_pids": [],
+  "android_junit": {
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

@@ -1,0 +1,56 @@
+--- 074-normalized-to075
++++ 075-final
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""075: retain the failed prior window, then one owned-stack UI measurement. Closed by default."""
++"""075: export already closed window2 without ending it; one fresh owned-stack trace."""
+ import argparse,datetime,fcntl,hashlib,importlib.util,json,os,re,subprocess,sys,time
+ from pathlib import Path
+ sys.dont_write_bytecode=True
+@@ -105,15 +105,16 @@
+         need(read_current(self.path)==self.raw,'GATE_DRIFT')
+         need(p['status']=='READY_ROOT_REVIEWED' and p['bindings'] is not None,'PLAN_CLOSED')
+         need(set(g)=={'schema','scope','issued_epoch','root_accepted','exclusive_adb_window','pins','bindings','allow_about_unlock'},'GATE_SCHEMA')
+-        need(g['schema']=='km3-fiber-status075-root-v1' and g['scope']=='RECOVER_064_THEN_ONE_A_TRACE_OWNED_BACK_SOURCE_DEBUG_SEEK_NO_CONTROL_NO_SAVE' and g['root_accepted'] is True and g['exclusive_adb_window'] is True,'ROOT_GATE')
++        need(g['schema']=='km3-fiber-status075-root-v1' and g['scope']=='ONE_FRESH_A_TRACE_FROM_CLOSED074_OWNED_BACK_NO_CONTROL_NO_SAVE' and g['root_accepted'] is True and g['exclusive_adb_window'] is True,'ROOT_GATE')
+         need(type(g['issued_epoch']) in (int,float) and 0<=time.time()-g['issued_epoch']<=360,'GATE_AGE')
+         need(g['allow_about_unlock'] is False and g['bindings']==p['bindings'],'GATE_BINDINGS')
+         freeze=json.loads((HERE/'freeze.json').read_text());expected={str(HERE/k):h for k,h in freeze['files'].items()};expected[str(HERE/'freeze.json')]=sha(HERE/'freeze.json');expected.update(p['dependencies'])
+         need(g['pins']==expected,'PIN_SET')
+         for path,h in expected.items():need(re.fullmatch('[a-f0-9]{64}',h) is not None and sha(path)==h,'PIN_DRIFT')
+-        b=p['bindings'];need(set(b)=={'source_manifest','main_apk','test_apk','pid','uid','task_id','upgrade_receipt','failure064_receipt','failure073_receipt'},'BINDING_SCHEMA');need(type(b['pid']) is int and b['pid']>0 and b['pid']==28215 and b['uid']==10140 and b['task_id']==74,'PID_UID')
+-        for k in ('main_apk','test_apk','upgrade_receipt','source_manifest','failure064_receipt','failure073_receipt'):
++        b=p['bindings'];need(set(b)=={'source_manifest','main_apk','test_apk','pid','uid','task_id','upgrade_receipt','failure064_receipt','failure073_receipt','receipt074','closed_trace074'},'BINDING_SCHEMA');need(type(b['pid']) is int and b['pid']>0 and b['pid']==28215 and b['uid']==10140 and b['task_id']==74,'PID_UID')
++        for k in ('main_apk','test_apk','upgrade_receipt','source_manifest','failure064_receipt','failure073_receipt','receipt074','closed_trace074'):
+             row=b[k];need(set(row)=={'path','sha256'} and sha(row['path'])==row['sha256'],'ARTIFACT_PIN')
++        need(b['receipt074']['sha256']=='b6c2c32737e610c3644e3e532b897642013165f0847fb285f7f4e6b777fd55e2' and b['closed_trace074']['sha256']=='9d4083a7abaf9239bad0e8faf86b936c86cc2f01d31256cd30ac41d821ad7876','ARTIFACT_PIN')
+         need(b['failure073_receipt']['sha256']=='7a1b438bd67e7b5d8d736702291d9e7e8ee4e9d294d9c3597906ff63ccd8f1a2','ARTIFACT_PIN')
+         need(b['failure064_receipt']['sha256']=='ccdd4dd968fce861f8d80dbc25afc0590c366c27942a06fe736526d2babba5d2','ARTIFACT_PIN')
+         need(b['source_manifest']['sha256']=='80a67e1245aa5ef1fa62c0379bb6d0fb2f25252ad18f770c08f3dd6149d675e5','FINAL_MANIFEST_PIN')
+@@ -154,9 +155,9 @@
+             if kind=='back':need(args==BACK and self.phase=='OWNED_BACK' and self.owned_status_push and self.old_retained and self.counts['begin']==1 and self.counts['end']==0,'OWNED_BACK_GUARD')
+             self.counts['calls']+=1;need(self.counts['calls']<=180,'CALL_BUDGET')
+             if kind:self.counts[kind]+=1;need(self.counts[kind]<=self.g.p['budgets'][kind],'ACTION_BUDGET')
+-            U.listener();event={'phase':self.phase,'argv':self.prefix+list(args),'kind':kind or 'public-read','rc':None,'started_utc':U.utc(),'ended_utc':None,'raw_saved_or_hashed':False,'window_elapsed_ms_start':self.elapsed(),'window_elapsed_ms_end':None};self.events.append(event)
++            U.listener();event={'phase':self.phase,'argv':self.prefix+list(args),'kind':kind or 'public-read','rc':None,'started_utc':U.utc(),'started_epoch':time.time(),'ended_utc':None,'ended_epoch':None,'raw_saved_or_hashed':False,'window_elapsed_ms_start':self.elapsed(),'window_elapsed_ms_end':None};self.events.append(event)
+             self.failure='TRANSPORT_FAILURE'
+-            q=self.process(event['argv'],capture_output=True,timeout=10);event['ended_utc']=U.utc();event['rc']=q.returncode;event['window_elapsed_ms_end']=self.elapsed()
++            q=self.process(event['argv'],capture_output=True,timeout=10);event['ended_utc']=U.utc();event['ended_epoch']=time.time();event['rc']=q.returncode;event['window_elapsed_ms_end']=self.elapsed()
+             need(len(q.stdout)<=2*1024*1024 and len(q.stderr)<=8192,'OUTPUT_CAP');raw=q.stdout.decode('utf8')
+             # Every package gets PASSWORD inspection before rc, foreground, identity, or another call.
+             if args==XML:
+@@ -251,11 +252,13 @@
+         return public_export(body)
+     def recover_old(self):
+         need(self.counts['begin']==0,'OLD_NOT_RETAINED');self.open_debug()
+-        self.phase='OLD_END';self.trace_button('old_end','结束观测')
++        # 074 ended window2: export that closed snapshot; never emit another old-end.
+         self.phase='OLD_EXPORT';v=self.export_window(old=True)
+         self.old_trace=v;self.retain_old(v);self.old_retained=True
+         need(v['active'] is False and v['window_end_ms'] is not None,'OLD_WINDOW_NOT_CLOSED')
+         need(v['trace_uuid'] is not None and v['window_id']>0,'OLD_WINDOW_UNAVAILABLE')
++        prior=loads(read_current(self.g.b['closed_trace074']['path']).decode('utf8'));schema(prior)
++        need(prior['active'] is False and prior['window_id']==v['window_id']==2 and prior['trace_uuid']==v['trace_uuid'] and prior['window_end_ms']==v['window_end_ms'],'WINDOW_ID_RELATION')
+     def push_owned_status(self):
+         r,n,page,body=self.tree();need(page=='debug' and self.old_retained and self.counts['begin']==1,'OWNED_STATUS_PUSH')
+         xy=U.Runner.navigation_target(object.__new__(U.Runner),r,n,'状态');need(xy is not False,'OWNED_STATUS_PUSH');self.action(xy,'navigation')

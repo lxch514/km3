@@ -1,0 +1,21 @@
+{"serial": "f0f4bb9470d87104", "boot": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3", "config_sha256": "44aaeaa2d7c7f3728cb2d93d18ce4f888dcaace73a0ebebfc89da4360f1f50c6"}
+{"argv": ["systemctl", "show", "km3-rt-controller", "km3-core", "km3-video", "km3-can", "-p", "ActiveState", "-p", "UnitFileState", "-p", "MainPID"], "rc": 0, "stdout": "MainPID=17251\nActiveState=active\nUnitFileState=enabled\n\nMainPID=16975\nActiveState=active\nUnitFileState=enabled\n\nMainPID=16976\nActiveState=active\nUnitFileState=enabled\n\nMainPID=0\nActiveState=active\nUnitFileState=enabled\n", "stderr": ""}
+{"argv": ["systemctl", "is-active", "km3-m8-network-rollback-20261110-02.timer"], "rc": 3, "stdout": "inactive\n", "stderr": ""}
+{"argv": ["systemctl", "list-timers", "--all", "--no-legend", "km3-m8-network-rollback-20261110-02.timer"], "rc": 0, "stdout": "", "stderr": ""}
+{"argv": ["ip", "-j", "-4", "addr", "show", "dev", "eth0"], "rc": 0, "stdout": "[{\"ifindex\":4,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.0.246\",\"prefixlen\":23,\"broadcast\":\"192.168.1.255\",\"scope\":\"global\",\"dynamic\":true,\"noprefixroute\":true,\"label\":\"eth0\",\"valid_life_time\":210817,\"preferred_life_time\":210817}]}]\n", "stderr": ""}
+{"argv": ["ip", "-j", "-4", "addr", "show", "dev", "eth1"], "rc": 0, "stdout": "[{\"ifindex\":5,\"ifname\":\"eth1\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.144.10\",\"prefixlen\":24,\"broadcast\":\"192.168.144.255\",\"scope\":\"global\",\"noprefixroute\":true,\"label\":\"eth1\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n", "stderr": ""}
+{"argv": ["ip", "-j", "-4", "addr", "show", "dev", "usb0"], "rc": 0, "stdout": "[]\n", "stderr": ""}
+{"argv": ["ip", "-j", "-4", "route", "show", "default"], "rc": 0, "stdout": "[{\"dst\":\"default\",\"gateway\":\"192.168.1.1\",\"dev\":\"eth0\",\"protocol\":\"dhcp\",\"metric\":100,\"flags\":[]}]\n", "stderr": ""}
+{"argv": ["ip", "-j", "route", "get", "192.168.1.131"], "rc": 0, "stdout": "[{\"dst\":\"192.168.1.131\",\"dev\":\"eth0\",\"prefsrc\":\"192.168.0.246\",\"flags\":[],\"uid\":0,\"cache\":[]}]\n", "stderr": ""}
+{"argv": ["nmcli", "-g", "GENERAL.CON-UUID", "device", "show", "eth0"], "rc": 0, "stdout": "dd5206f4-843a-358a-8794-8a26b7268285\n", "stderr": ""}
+{"path": "/etc/NetworkManager/system-connections/km3-backup-uplink.nmconnection", "exists": false, "symlink": false}
+{"path": "/etc/udev/rules.d/99-km3-backup-uplink.rules", "exists": false, "symlink": false}
+{"path": "/data/km3-maintenance/m8-network-20261110-02/rollback.json", "exists": true, "symlink": false}
+{"sync_enabled": false, "can": {"can0": {"flags": "0x40080", "tx_packets": "0"}, "can1": {"flags": "0x40080", "tx_packets": "0"}}}
+{"mmcli_rc": 0, "modem": {"device": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3", "primary-port": "ttyUSB2", "state": "registered", "power-state": "on"}, "registration-state": "home"}
+{"parent": "/etc/NetworkManager/system-connections", "mode": "0o40755", "uid": 0, "gid": 0, "symlink": false}
+{"parent": "/etc/NetworkManager", "mode": "0o40755", "uid": 0, "gid": 0, "symlink": false}
+{"parent": "/etc", "mode": "0o40755", "uid": 0, "gid": 0, "symlink": false}
+{"parent": "/", "mode": "0o40755", "uid": 0, "gid": 0, "symlink": false}
+{"parent": "/etc/udev/rules.d", "mode": "0o40775", "uid": 1001, "gid": 1001, "symlink": false}
+{"parent": "/etc/udev", "mode": "0o40755", "uid": 0, "gid": 0, "symlink": false}

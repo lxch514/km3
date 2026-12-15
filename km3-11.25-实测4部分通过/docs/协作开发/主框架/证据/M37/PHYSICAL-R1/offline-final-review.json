@@ -1,0 +1,21 @@
+{
+  "files": {
+    "physical_acceptance.py": {
+      "sha256": "7b4cbd5aed1e7b22a56636bc9f9b489aa1c611a6e363c4ea2ab094db9c4489de",
+      "bytes": 54516,
+      "syntax": "ast.parse passed"
+    },
+    "test_physical_acceptance.py": {
+      "sha256": "e4ae7c6a0907ec76349e6b661d6d39938f5bb3a714c0c74509bf1e42f9e28073",
+      "bytes": 37467,
+      "syntax": "ast.parse passed"
+    }
+  },
+  "unittest_command": "PYTHONDONTWRITEBYTECODE=1 PHYSICAL_OFFLINE_EVIDENCE=<worktree>/docs/协作开发/主框架/证据/M37/PHYSICAL-R1/offline-final-fixtures python3 -m unittest discover -s docs/协作开发/主框架/证据/M37/PHYSICAL-R1 -p test_physical_acceptance.py -v",
+  "unittest_rc": 0,
+  "tests": 47,
+  "physical_hardware_executed": false,
+  "real_can_sent": false,
+  "scope": "offline runner/fake only",
+  "remaining": "Root independent review and sole real execution"
+}

@@ -1,0 +1,363 @@
+{
+  "date": "2026-11-17T15:31:55.587620+08:00",
+  "software_sha": "79e0ef972bc76680faaaf8a2346e501dadc9b641",
+  "cli_rc": 0,
+  "rendered_rows": 24,
+  "mode": "real native readonly once Chinese snapshot; board interactive key/motion paths not exercised",
+  "physical_RX_matches": [
+    {
+      "node_id": 1,
+      "code": "9A",
+      "line": 1,
+      "hex": "9A 1D 60 09 00 00 00 00"
+    },
+    {
+      "node_id": 1,
+      "code": "9C",
+      "line": 2,
+      "hex": "9C 1D 01 00 00 00 C1 F5"
+    },
+    {
+      "node_id": 1,
+      "code": "8C",
+      "line": 3,
+      "hex": "8C 00 00 00 00 00 00 00"
+    },
+    {
+      "node_id": 1,
+      "code": "92",
+      "line": 4,
+      "hex": "92 63 35 FF FF FF FF FF"
+    },
+    {
+      "node_id": 1,
+      "code": "90",
+      "line": 5,
+      "hex": "90 00 A3 72 A3 72 00 00"
+    },
+    {
+      "node_id": 1,
+      "code": "94",
+      "line": 6,
+      "hex": "94 00 00 00 E2 FB 12 00"
+    },
+    {
+      "node_id": 3,
+      "code": "9A",
+      "line": 7,
+      "hex": "9A 1E 5A 09 00 00 30 00"
+    },
+    {
+      "node_id": 3,
+      "code": "9C",
+      "line": 8,
+      "hex": "9C 1E 00 00 00 00 59 28"
+    },
+    {
+      "node_id": 3,
+      "code": "8C",
+      "line": 9,
+      "hex": "8C 00 00 00 00 00 00 00"
+    },
+    {
+      "node_id": 3,
+      "code": "92",
+      "line": 10,
+      "hex": "92 F3 1D 03 00 00 00 00"
+    },
+    {
+      "node_id": 3,
+      "code": "90",
+      "line": 11,
+      "hex": "90 00 00 00 ED D7 D7 D7"
+    },
+    {
+      "node_id": 3,
+      "code": "94",
+      "line": 12,
+      "hex": "94 00 00 00 F3 1D 03 00"
+    }
+  ],
+  "tx_audit_read_requests": 12,
+  "independent_scalar_checks": 40,
+  "checks": [
+    {
+      "field": "node1.temperature_c",
+      "actual": 29,
+      "expected": 29,
+      "passed": true
+    },
+    {
+      "field": "node1.voltage_v",
+      "actual": 24.0,
+      "expected": 24.0,
+      "passed": true
+    },
+    {
+      "field": "node1.bus_current_a",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "field": "node1.motor_state",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "field": "node1.error_state",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "field": "node1.status2_temperature_c",
+      "actual": 29,
+      "expected": 29,
+      "passed": true
+    },
+    {
+      "field": "node1.iq_raw",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "field": "node1.iq_a",
+      "actual": 0.01611328125,
+      "expected": 0.01611328125,
+      "passed": true
+    },
+    {
+      "field": "node1.speed_dps",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "field": "node1.multi_angle_raw",
+      "actual": -51869,
+      "expected": -51869,
+      "passed": true
+    },
+    {
+      "field": "node1.motor_degrees",
+      "actual": -518.69,
+      "expected": -518.69,
+      "passed": true
+    },
+    {
+      "field": "node1.output_degrees",
+      "actual": -14.408055555555556,
+      "expected": -14.408055555555556,
+      "passed": true
+    },
+    {
+      "field": "node1.single_angle_raw",
+      "actual": 1244130,
+      "expected": 1244130,
+      "passed": true
+    },
+    {
+      "field": "node1.single_motor_degrees",
+      "actual": 12441.300000000001,
+      "expected": 12441.300000000001,
+      "passed": true
+    },
+    {
+      "field": "node1.single_output_degrees",
+      "actual": 345.5916666666667,
+      "expected": 345.5916666666667,
+      "passed": true
+    },
+    {
+      "field": "node1.brake",
+      "actual": "刹住",
+      "expected": "刹住",
+      "passed": true
+    },
+    {
+      "field": "node1.encoder.position",
+      "actual": 29347,
+      "expected": 29347,
+      "passed": true
+    },
+    {
+      "field": "node1.encoder.raw",
+      "actual": 29347,
+      "expected": 29347,
+      "passed": true
+    },
+    {
+      "field": "node1.encoder.offset",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "field": "node1.9A_matches_previous_native",
+      "actual": "9a1d600900000000",
+      "expected": "9a1d600900000000",
+      "passed": true
+    },
+    {
+      "field": "node3.temperature_c",
+      "actual": 30,
+      "expected": 30,
+      "passed": true
+    },
+    {
+      "field": "node3.voltage_v",
+      "actual": 23.94,
+      "expected": 23.94,
+      "passed": true
+    },
+    {
+      "field": "node3.bus_current_a",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "field": "node3.motor_state",
+      "actual": 48,
+      "expected": 48,
+      "passed": true
+    },
+    {
+      "field": "node3.error_state",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "field": "node3.status2_temperature_c",
+      "actual": 30,
+      "expected": 30,
+      "passed": true
+    },
+    {
+      "field": "node3.iq_raw",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "field": "node3.iq_a",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "field": "node3.speed_dps",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "field": "node3.multi_angle_raw",
+      "actual": 204275,
+      "expected": 204275,
+      "passed": true
+    },
+    {
+      "field": "node3.motor_degrees",
+      "actual": 2042.75,
+      "expected": 2042.75,
+      "passed": true
+    },
+    {
+      "field": "node3.output_degrees",
+      "actual": 56.74305555555556,
+      "expected": 56.74305555555556,
+      "passed": true
+    },
+    {
+      "field": "node3.single_angle_raw",
+      "actual": 204275,
+      "expected": 204275,
+      "passed": true
+    },
+    {
+      "field": "node3.single_motor_degrees",
+      "actual": 2042.75,
+      "expected": 2042.75,
+      "passed": true
+    },
+    {
+      "field": "node3.single_output_degrees",
+      "actual": 56.74305555555556,
+      "expected": 56.74305555555556,
+      "passed": true
+    },
+    {
+      "field": "node3.brake",
+      "actual": "刹住",
+      "expected": "刹住",
+      "passed": true
+    },
+    {
+      "field": "node3.encoder.position",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "field": "node3.encoder.raw",
+      "actual": 55277,
+      "expected": 55277,
+      "passed": true
+    },
+    {
+      "field": "node3.encoder.offset",
+      "actual": 55255,
+      "expected": 55255,
+      "passed": true
+    },
+    {
+      "field": "node3.9A_matches_previous_native",
+      "actual": "9a1e5a0900003000",
+      "expected": "9a1e5a0900003000",
+      "passed": true
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": 1,
+      "temperature_c": 29,
+      "voltage_v": 24.0,
+      "iq_raw": 1,
+      "speed_dps": 0,
+      "error_state": 0,
+      "brake": "刹住",
+      "multi_angle_raw": -51869
+    },
+    {
+      "node_id": 3,
+      "temperature_c": 30,
+      "voltage_v": 23.94,
+      "iq_raw": 0,
+      "speed_dps": 0,
+      "error_state": 0,
+      "brake": "刹住",
+      "multi_angle_raw": 204275
+    }
+  ],
+  "readonly_close_zero_control_writes": true,
+  "can0_full_unchanged": true,
+  "protected_unchanged": true,
+  "can1_non_statistics_unchanged": true,
+  "can1_state": "ERROR-ACTIVE",
+  "can1_berr": {
+    "tx": 0,
+    "rx": 0
+  },
+  "final_tx_rx": [
+    73,
+    118
+  ],
+  "no_listeners": true,
+  "j1": "both brakes applied; J2-J7 skipped; no automatic release",
+  "transfer_note": "first scp remote /. rejected; corrected directory copy rc0 without rerunning CAN; both transfer receipts retained"
+}

@@ -1,0 +1,67 @@
+{
+  "model": "sht30_rs485",
+  "status": "unverified",
+  "production_factory": "blocked_EInvalidConfig",
+  "facts": [
+    {
+      "key": "读数",
+      "candidate": "FC04 input 0x0000温度 + 0x0001湿度，count=2",
+      "status": "unverified",
+      "cite": null,
+      "manual_page": null,
+      "source": {
+        "repository": "/home/zakiu/km2-x/cleaning-robot",
+        "head": "47507f360ddce542ea66eb14825de549cd720ba3",
+        "file": "drivers/temperature/include/temperature_config.h",
+        "line_start": 27,
+        "line_end": 30,
+        "sha256": "20429ddf906f115c63f24301b383d9aba8c4d35482f33900493eaa5f0ec23b5d"
+      }
+    },
+    {
+      "key": "换算",
+      "candidate": "温度raw<10000时/10，否则-(raw-10000)/10；湿度/10",
+      "status": "unverified",
+      "cite": null,
+      "manual_page": null,
+      "source": {
+        "repository": "/home/zakiu/km2-x/cleaning-robot",
+        "head": "47507f360ddce542ea66eb14825de549cd720ba3",
+        "file": "drivers/temperature/src/temperature.cpp",
+        "line_start": 487,
+        "line_end": 499,
+        "sha256": "53daf56fc44fe38990fde4426fb0dab29332d96be2188e2015a8b409733e4eb1"
+      }
+    },
+    {
+      "key": "串口",
+      "candidate": "文档给出9600 8N1；这是模块资料派生文本，不是芯片通用协议",
+      "status": "unverified",
+      "cite": null,
+      "manual_page": null,
+      "source": {
+        "repository": "/home/zakiu/km2-x/cleaning-robot",
+        "head": "47507f360ddce542ea66eb14825de549cd720ba3",
+        "file": "drivers/temperature/docs/temp.md",
+        "line_start": 89,
+        "line_end": 106,
+        "sha256": "fd0143abe64b36d186931165b59602f1503e85ff7c521ef3746791a1c43969a2"
+      }
+    },
+    {
+      "key": "配置经验",
+      "candidate": "地址0x000A与波特率0x000B写后重新上电；本任务不提供写入",
+      "status": "unverified",
+      "cite": null,
+      "manual_page": null,
+      "source": {
+        "repository": "/home/zakiu/km2-x/cleaning-robot",
+        "head": "47507f360ddce542ea66eb14825de549cd720ba3",
+        "file": "drivers/temperature/include/temperature_config.h",
+        "line_start": 32,
+        "line_end": 36,
+        "sha256": "20429ddf906f115c63f24301b383d9aba8c4d35482f33900493eaa5f0ec23b5d"
+      }
+    }
+  ]
+}

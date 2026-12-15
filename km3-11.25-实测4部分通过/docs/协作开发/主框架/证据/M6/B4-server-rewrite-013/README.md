@@ -1,0 +1,7 @@
+# B4 rewrite013 — CLOSED local source
+
+013 derives from frozen012 and binds preparation011 source8 in the unchanged outer source30 set. The original003→accepted011→012→013 consumer `orchestrator.py`, `public_input.py` and `remote_runtime.py` are exact stage/schema/module aliases only; `algorithm-lineage.json` proves the composed lineage. Source77, native13 SQLONLY0→0.0 rewrite, core-only one cycle, EUNAUTHORIZED and six IPC zero deltas remain unchanged. Historical successful007 and RT timestamp-fixed release/ELFcd8d63581e65a4f5f2c30ea4e050b75d81b76ec3b86837387e95311d46edaf32 remain pinned; no RT upgrade is required.
+
+A future root-gated run still requires a separate fresh formal sign-only envelope and once authorization. No actual gates, known_hosts, root proofs/provenance, consumed markers or historical remote outputs are copied. No actual external calls, SQL writes, production edits, deployment, hardware actions or B5/provider helper changes occur in this delivery.
+
+See ../B4-live-prep-011/README.md and OPERATOR.md for new source Status recognition, formal checkbox/navigation classification, complete source content actions and `complete-from-status` with root-authored prior009 Save plus prior010 Status proofs. Local validation is28 commands/382 tests, including all315 predecessor cases; raw records, failures/retries, exact source diffs and8/30 freeze are retained. Actual Settings AFTER8/Debug geometry, signing/bridge,013 rewrite and restoration remain pending separate authorized field stages.

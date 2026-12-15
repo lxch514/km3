@@ -1,0 +1,94 @@
+{
+  "schema": "km3-fiber-status095-execution-summary-v1",
+  "status": "STOPPED_NO_RETRY_BEFORE_TRACE",
+  "process_exit_code": 2,
+  "failure_code": "SCROLL_NO_PROGRESS",
+  "stop_event": {
+    "code": "SCROLL_NO_PROGRESS",
+    "phase": "OLD_RECOVERY",
+    "window_elapsed_ms": null,
+    "total_elapsed_ms": 32189.341,
+    "device_call_count": 52,
+    "observed_utc": "2026-11-09T08:25:19.255831+00:00"
+  },
+  "started_utc": "2026-11-09T08:24:47.100292+00:00",
+  "last_device_operation_ended_utc": "2026-11-09T08:25:19.248612+00:00",
+  "transport_calls": 52,
+  "all_transport_rc0": true,
+  "phase_counts": {
+    "OLD_RECOVERY": 33,
+    "PRE_IDENTITY": 19
+  },
+  "counts": {
+    "calls": 52,
+    "navigation": 1,
+    "scroll": 5,
+    "about": 0,
+    "begin": 0,
+    "end": 0,
+    "export": 0,
+    "old_end": 0,
+    "old_export": 0,
+    "back": 0
+  },
+  "begin_end_export_oldexport_back_all_zero": true,
+  "actual_receipt_sha256": "3c368a9a572bc000fd04d516fedfa4bc27a584ec28c75cc0ca471f655bcda9c2",
+  "gate_sha256": "0cb6593bc589d3e61764939204a0c93cb9b5a5c44d69e5b33811844613d4f5c5",
+  "frozen_tool_sha256": "dd5944d32183e44f1cb53fa796d9cc7c457c37b4bb16eddb01e859311b3c6dc1",
+  "trace_retained": false,
+  "old_forensic_retained": false,
+  "last_source_page_inference": "Settings strict tree passed before source-based signature repeated; UI raw not retained, no broader cause inferred",
+  "seek_predicates": [
+    {
+      "attempt": 0,
+      "about_visible": false,
+      "debug_present": false,
+      "debug_contained": false,
+      "logout_contained": false
+    },
+    {
+      "attempt": 1,
+      "about_visible": false,
+      "debug_present": false,
+      "debug_contained": false,
+      "logout_contained": false
+    },
+    {
+      "attempt": 2,
+      "about_visible": false,
+      "debug_present": false,
+      "debug_contained": false,
+      "logout_contained": false
+    },
+    {
+      "attempt": 3,
+      "about_visible": false,
+      "debug_present": false,
+      "debug_contained": false,
+      "logout_contained": false
+    },
+    {
+      "attempt": 4,
+      "about_visible": false,
+      "debug_present": false,
+      "debug_contained": false,
+      "logout_contained": false
+    },
+    {
+      "attempt": 5,
+      "about_visible": false,
+      "debug_present": false,
+      "debug_contained": false,
+      "logout_contained": false
+    }
+  ],
+  "final_foreground_task": {
+    "component": "com.km3.console/com.km3.console.MainActivity",
+    "task_id": 74
+  },
+  "no_operations_after_stop": true,
+  "no_retry": true,
+  "raw_ui_saved_or_hashed": false,
+  "cleanup": "NO_DEVICE_CLEANUP",
+  "acceptance": "No new trace captured; 074 receive/Repository partial acceptance and Compose failure unchanged; no fullCompose1Hz acceptance"
+}

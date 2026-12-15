@@ -1,0 +1,1 @@
+sed -n "550,595p" device/tools/ts5009_bench/ts5009_bench.cpp; sed -n "1000,1055p" device/tools/ts5009_bench/ts5009_bench.cpp; sed -n "240,355p" device/tools/ts5009_bench/tests/test_bench.cpp; git status --short

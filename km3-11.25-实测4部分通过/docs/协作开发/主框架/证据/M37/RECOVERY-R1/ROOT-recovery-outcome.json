@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-17T14:39:21+08:00",
+  "can1_down_up_counts": [
+    1,
+    1
+  ],
+  "recovery_success": true,
+  "recovery_before": {
+    "state": "ERROR-PASSIVE",
+    "tx_error": 128
+  },
+  "recovery_after": {
+    "state": "ERROR-ACTIVE",
+    "tx_error": 0
+  },
+  "native_retest_exit_code": 1,
+  "native_error": "ECommandTimeout 2004 at first 141/9A",
+  "application_send_attempts": 1,
+  "physical_send_attempts": "unknown: kernel/controller retries not counted",
+  "received_frames": 0,
+  "valid_samples": 0,
+  "node3": "not queried",
+  "final_can1_state": "ERROR-PASSIVE",
+  "final_tx_error": 128,
+  "final_xstats": {
+    "restarts": 0,
+    "bus_error": 0,
+    "arbitration_lost": 0,
+    "error_warning": 2,
+    "error_passive": 2,
+    "bus_off": 0
+  },
+  "successful_tx_rx_packets": [
+    45,
+    88
+  ],
+  "readonly_close_result": 0,
+  "control_frames": 0,
+  "pid_parameter_reads": 0,
+  "motion_raw": 0,
+  "can0_unchanged": true,
+  "protected_unchanged": true,
+  "no_can1_any_listeners": true,
+  "diagnosis": "controller error cleared, then reoccurred on first read; cause of transmission error not established",
+  "motor_fault_clear_9B": "not sent: no measured motor errorState",
+  "after_failure": "only fetched evidence; no new CAN sockets or frames, no second reset",
+  "timing": "bitrate1000000/sample_point0.75 unchanged",
+  "software": "79e0ef972bc76680faaaf8a2346e501dadc9b641 unchanged"
+}

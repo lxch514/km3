@@ -1,0 +1,4 @@
+{"argv": ["systemctl", "stop", "km3-m8-network-rollback-20261110-02.timer"], "rc": 0, "stdout": "", "stderr": ""}
+{"argv": ["systemctl", "is-active", "km3-m8-network-rollback-20261110-02.timer"], "rc": 3, "stdout": "inactive\n", "stderr": ""}
+{"argv": ["systemctl", "list-timers", "--all", "--no-legend", "km3-m8-network-rollback-20261110-02.timer"], "rc": 0, "stdout": "", "stderr": ""}
+OWNED_TIMER_STOPPED_INACTIVE_ZERO_QUEUED

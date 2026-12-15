@@ -1,0 +1,198 @@
+{
+  "device": {
+    "id": "km3-REPLACE-001",
+    "name": "km3 robot",
+    "model": "km3"
+  },
+  "network": {
+    "server_url": "",
+    "iface_uplink": "eth0",
+    "iface_g30": "eth1",
+    "heartbeat_interval_ms": 5000,
+    "sync_period_us": 4000,
+    "sync_cob_id": 128,
+    "watchdog_direct_us": 500000,
+    "watchdog_relay_us": 3000000,
+    "listen_address": "",
+    "listen_port": 0,
+    "direct_allowed_peers": [],
+    "server_ca_file": "",
+    "heartbeat_timeout_ms": 30000,
+    "status_interval_ms": 1000,
+    "sync_enabled": false
+  },
+  "command": {
+    "timeout_max_ms": 60000,
+    "future_skew_ms": 30000
+  },
+  "storage": {
+    "data_root": "/data",
+    "log_retention_days": 30,
+    "log_max_bytes": 1048576,
+    "log_archive_max_bytes": 67108864,
+    "sensor_data_retention_days": 30,
+    "recording_enabled": false,
+    "recording_root": "/data/recordings"
+  },
+  "bus": {
+    "rs485": [
+      {
+        "logical": "rs485-1",
+        "device": "/dev/ttyS3",
+        "baudrate": 115200
+      },
+      {
+        "logical": "rs485-2",
+        "device": "/dev/ttyS5",
+        "baudrate": 115200
+      }
+    ],
+    "rs485_usb": [
+      {
+        "logical": "usb-rs485-1",
+        "device": "/dev/ttyUSB0",
+        "baudrate": 9600
+      },
+      {
+        "logical": "usb-rs485-2",
+        "device": "/dev/ttyUSB1",
+        "baudrate": 9600
+      },
+      {
+        "logical": "usb-rs485-3",
+        "device": "/dev/ttyUSB2",
+        "baudrate": 9600
+      },
+      {
+        "logical": "usb-rs485-4",
+        "device": "/dev/ttyUSB3",
+        "baudrate": 9600
+      }
+    ],
+    "can": [
+      {
+        "logical": "can-1",
+        "iface": "can0",
+        "bitrate": 500000,
+        "protocol": "raw"
+      },
+      {
+        "logical": "can-2",
+        "iface": "can1",
+        "bitrate": 1000000,
+        "protocol": "canopen"
+      }
+    ],
+    "usb_can": [
+      {
+        "logical": "usb-can-1",
+        "device": "lys:usb-can-1",
+        "transport": "lys",
+        "device_type": 41,
+        "channel": 0,
+        "serial": "",
+        "bitrate": 1000000,
+        "data_bitrate": 5000000,
+        "brs": true,
+        "protocol": "canfd",
+        "_note": "2026-11-11 用户更正 M13 前提：一块 USBCANFD-2 的物理 1 口，默认 SDK channel 0；口号映射待现场回执确认。库存标识非生产工厂接线，ISO CAN FD。"
+      },
+      {
+        "logical": "usb-can-2",
+        "device": "lys:usb-can-2",
+        "transport": "lys",
+        "device_type": 41,
+        "channel": 1,
+        "serial": "",
+        "bitrate": 1000000,
+        "protocol": "canopen",
+        "_note": "2026-11-11 用户更正 M13 前提：同一块 USBCANFD-2 的物理 2 口，默认 SDK channel 1；口号映射待现场回执确认。库存标识非生产工厂接线。"
+      }
+    ],
+    "mock": [
+      {
+        "logical": "simulation",
+        "device": "software:simulation",
+        "protocol": "software"
+      }
+    ]
+  },
+  "video": {
+    "cameras": [],
+    "_note": "分辨率、帧率、格式、路数均未定案；实测 6 路摄像头当前未接入"
+  },
+  "time": {
+    "ntp_servers": [
+      "ntp.aliyun.com"
+    ],
+    "require_sync_before_signed_ops": true
+  },
+  "schema_version": 2,
+  "ipc": {
+    "command_endpoint": "",
+    "state_endpoint": "",
+    "video_endpoint": ""
+  },
+  "security": {
+    "authorized_users_file": "",
+    "device_key_file": "",
+    "replay_state_file": "",
+    "estop_latch_file": "",
+    "replay_max_records": 1024,
+    "replay_max_bytes": 1048576,
+    "replay_expiry_skew_ms": 30000
+  },
+  "runtime": {
+    "rt_priority": 90,
+    "rt_cpus": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "boundary_cpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "require_realtime": true
+  },
+  "drivers": {
+    "queue_capacity": 32,
+    "max_pending": 128
+  },
+  "instances": [
+    {
+      "instance_id": 1,
+      "runtime_id": "thruster.left",
+      "inventory_id": "example.thruster.left",
+      "model": "mock_thruster",
+      "bus": "simulation",
+      "address": 1,
+      "limits": {
+        "max_percent": 80,
+        "max_climb_speed_mps": 1
+      },
+      "stop_policy_approved": true,
+      "max_age_ms": 1000,
+      "completion_basis": "feedback_reached"
+    },
+    {
+      "instance_id": 2,
+      "runtime_id": "climb.main",
+      "inventory_id": "example.climb.main",
+      "model": "mock_climber",
+      "bus": "simulation",
+      "address": 2,
+      "limits": {
+        "max_percent": 80,
+        "max_climb_speed_mps": 1
+      },
+      "stop_policy_approved": true,
+      "max_age_ms": 1000,
+      "completion_basis": "feedback_reached"
+    }
+  ],
+  "_note_m2": "只绑定软件mock；物理端点清单保留不打开。网络/安全/IPC留空应拒绝运行；M5仅patch实板配置不可整份覆盖。模拟限值不代表硬件安全范围，ttyS5映射仍待硬件负责人确认。"
+}

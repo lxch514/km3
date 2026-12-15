@@ -1,0 +1,159 @@
+--- before/coordinator.py
++++ after/coordinator.py
+@@ -60,25 +60,71 @@
+ """
+  remote(BOARD,['python3','-c',code],input=json.dumps(contents))
+ 
++def validate_uplink(ips, health):
++ b.need(ips==['47.102.210.95'],'PUBLIC_IP_UNEXPECTED')
++ b.need(health.get('rc')==0 and health.get('stdout')=='200','USB0_HEALTH_NOT_EXACT_200')
++
++def collector_snapshot(label):
++ code="""import pathlib,json,subprocess,time,hashlib,stat
++p=pathlib.Path('/data/km3-maintenance/m8-cutover-20261110-01/collector.jsonl')
++s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_uid==s.st_gid==0 and s.st_nlink==1 and not p.is_symlink()
++r=subprocess.run(['systemctl','show','km3-m8-cutover-collector-20261110-01.service','-p','ActiveState','-p','SubState','-p','Result','-p','ExecMainStatus','-p','ExecMainStartTimestampMonotonic'],capture_output=True,text=True)
++assert r.returncode==0
++state=dict(x.split('=',1) for x in r.stdout.splitlines() if '=' in x)
++raw=p.read_bytes();now=time.monotonic_ns()
++print(json.dumps({'unit':state,'unit_show_rc':r.returncode,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'data':raw.decode(),'remote_monotonic_ns':now,'elapsed_seconds':(now-int(state['ExecMainStartTimestampMonotonic'])*1000)/1e9}))
++"""
++ r=remote(BOARD,['python3','-c',code]);v=json.loads(r['stdout'])
++ raw=v['data'].encode();b.need(hashlib.sha256(raw).hexdigest()==v['sha256'] and len(raw)==v['bytes'],'COLLECTOR_SNAPSHOT_HASH')
++ v['partial']=v['unit'].get('ActiveState') in ['active','activating','deactivating']
++ with (OUT/('collector-'+label+'.json')).open('x') as f:json.dump(v,f)
++ emit({'collector_snapshot':label,'partial':v['partial'],'sha256':v['sha256'],'bytes':v['bytes'],'unit':v['unit'],'elapsed_seconds':v['elapsed_seconds']})
++ return v
++
++def finalize_collector():
++ first=collector_snapshot('initial')
++ if first['partial']:
++  # Only waits; never stop a running collector to manufacture a complete window.
++  remaining=max(0,min(243,243-first['elapsed_seconds']))
++  while remaining>0:
++   step=min(15,remaining);time.sleep(step);remaining-=step
++   emit({'collector_final_wait_remaining_seconds':remaining})
++ final=collector_snapshot('final')
++ b.need(not final['partial'],'COLLECTOR_STILL_ACTIVE_AFTER_HARD_BOUND')
++ rows=[json.loads(line) for line in final['data'].splitlines()]
++ emit({'collector_final_complete_snapshot':True,'sample_count':len(rows),'observed_span_seconds':(rows[-1]['monotonic_ns']-rows[0]['monotonic_ns'])/1e9 if rows else None,'full_240s_claimed':False,'unit':final['unit'],'sha256':final['sha256']})
++ return final
++
+ def cleanup_unconsumed():
+  # Used only before disconnect request was ever sent. Cannot reconnect or reset anything.
+- code="""import pathlib,subprocess
++ code="""import pathlib,subprocess,json
+ p=pathlib.Path('/data/km3-maintenance/m8-cutover-20261110-01')
+ assert not (p/'disconnect-consumed.json').exists()
++results=[]
+ for u in ['km3-m8-cutover-collector-20261110-01.service','km3-m8-eth0-reconnect-20261110-01.timer']:
+  r=subprocess.run(['systemctl','stop',u],capture_output=True,text=True)
+- print(u,r.returncode)
++ results.append({'unit':u,'stop_rc':r.returncode})
++for v in results:
++ r=subprocess.run(['systemctl','show',v['unit'],'-p','ActiveState','--value'],capture_output=True,text=True)
++ v.update(show_rc=r.returncode,active_state=r.stdout.strip())
++r=subprocess.run(['systemctl','list-jobs','--no-legend','--no-pager'],capture_output=True,text=True)
++owned=['km3-m8-cutover-collector-20261110-01.service','km3-m8-eth0-reconnect-20261110-01.timer','km3-m8-eth0-reconnect-20261110-01.service']
++owned_jobs=[line for line in r.stdout.splitlines() if any(u in line.split() for u in owned)]
++print(json.dumps({'cleanup':results,'list_jobs_rc':r.returncode,'owned_jobs':owned_jobs}))
++assert all(v['stop_rc']==0 and v['show_rc']==0 and v['active_state']=='inactive' for v in results) and r.returncode==0 and not owned_jobs
+ """
+- remote(BOARD,['python3','-c',code],check=False)
++ r=remote(BOARD,['python3','-c',code],check=False)
++ emit({'preconsume_cleanup_confirmed':r['rc']==0,'cleanup_rc':r['rc']})
++ return r['rc']==0
+ 
+ def run():
+  global LOG
+  LOG=(OUT/'live-coordinator.jsonl').open('x')
+  remote(BOARD,['python3','-c',(ROOT/'board_cutover.py').read_text().replace("if __name__=='__main__': main()","print(json.dumps(preflight()))")])
+  check_owned_absent();public_ui()
+- remote(BOARD,['curl','--silent','--show-error','--fail','--noproxy','*','--tlsv1.3','--interface','usb0','--max-time','15','--output','/dev/null','--write-out','%{http_code}','https://api.km3.robot.klnzz.com/api/v1/healthz'])
++ health=remote(BOARD,['curl','--silent','--show-error','--fail','--noproxy','*','--tlsv1.3','--interface','usb0','--max-time','15','--output','/dev/null','--write-out','%{http_code}','https://api.km3.robot.klnzz.com/api/v1/healthz'])
+  ips=sorted({x[4][0] for x in socket.getaddrinfo('api.km3.robot.klnzz.com',443,socket.AF_INET,socket.SOCK_STREAM)})
+- b.need('47.102.210.95' in ips,'PUBLIC_IP_UNEXPECTED');emit({'resolved_server_ipv4':ips})
++ validate_uplink(ips,health);emit({'resolved_server_ipv4':ips})
+  stage(ips)
+  obsout=(OUT/'vps-observer.jsonl').open('x');obserr=(OUT/'vps-observer.stderr').open('x')
+  obs=subprocess.Popen(VPS+['python3 -'],stdin=subprocess.PIPE,stdout=obsout,stderr=obserr,text=True)
+@@ -119,17 +165,19 @@
+   if not recovered:
+    emit({'STOP_ALL_BOARD_OPERATIONS':True,'onsite_recovery_required':True});return 2
+   # Transfer only own public collection/one-shot receipt. No trust/config/private reads.
+-  remote(BOARD,['cat',str(b.STAGE/'collector.jsonl')])
++  finalize_collector()
+   remote(BOARD,['cat',str(b.STAGE/'disconnect-consumed.json')],check=False)
+   remote(BOARD,['systemctl','show',b.TIMER+'.timer',b.TIMER+'.service','-p','ActiveState','-p','SubState','-p','Result','-p','ExecMainStatus'])
+   public_ui();emit({'recovered':True,'cleanup_requires_root_acceptance':True,'public_edge_source':'UNPROVEN'})
+   return 0
+  finally:
+   # Do not cancel an armed recovery timer after uncertain SSH outcome.
+-  if staged and not attempted:cleanup_unconsumed()
++  cleanup_ok=True
++  if staged and not attempted:cleanup_ok=cleanup_unconsumed()
+   try:obs.wait(timeout=max(1,250-(time.monotonic()-start)))
+   except subprocess.TimeoutExpired:obs.terminate();obs.wait(timeout=5)
+-  obsout.close();obserr.close();emit({'observer_rc':obs.returncode})
++  obsout.close();obserr.close();emit({'observer_rc':obs.returncode,'observer_hard_cap_exit':obs.returncode==124,'preconsume_cleanup_confirmed':cleanup_ok if not attempted else 'NOT_APPLICABLE_ATTEMPTED_TIMER_PRESERVED'})
++  b.need(cleanup_ok,'PRECONSUME_CLEANUP_UNCONFIRMED')
+ 
+ def freeze_verify():
+  m=json.loads((ROOT/'frozen-manifest.json').read_text())
+--- before/test_cutover.py
++++ after/test_cutover.py
+@@ -47,18 +47,50 @@
+  def test_cleanup_exact_owned_and_consumed_refusal(self):
+   import coordinator as c,tempfile,pathlib,types
+   captured=[]
+-  def remote(host,args,**kw):captured.append(args[-1])
++  def remote(host,args,**kw):captured.append(args[-1]);return {'rc':0}
+   original=c.remote;c.remote=remote
+   try:c.cleanup_unconsumed()
+   finally:c.remote=original
+   code=captured[0]
+   with tempfile.TemporaryDirectory() as raw:
+    p=pathlib.Path(raw);calls=[]
+-   fake=types.SimpleNamespace(run=lambda args,**kw:(calls.append(args) or types.SimpleNamespace(returncode=0)))
++   fake=types.SimpleNamespace(run=lambda args,**kw:(calls.append(args) or types.SimpleNamespace(returncode=0,stdout='inactive\n' if args[1]=='show' else '')))
+    # Execute the reviewed cleanup code against a local temp only, never systemctl.
+-   code=code.replace('import pathlib,subprocess','import pathlib').replace(str(b.STAGE),raw)
++   code=code.replace('import pathlib,subprocess,json','import pathlib,json').replace(str(b.STAGE),raw)
+    exec(code,{'subprocess':fake})
+-   self.assertEqual(calls,[['systemctl','stop',b.COLLECTOR+'.service'],['systemctl','stop',b.TIMER+'.timer']])
++   self.assertEqual(calls[:2],[['systemctl','stop',b.COLLECTOR+'.service'],['systemctl','stop',b.TIMER+'.timer']])
++   self.assertEqual(calls[2:],[['systemctl','show',b.COLLECTOR+'.service','-p','ActiveState','--value'],['systemctl','show',b.TIMER+'.timer','-p','ActiveState','--value'],['systemctl','list-jobs','--no-legend','--no-pager']])
+    calls.clear();(p/'disconnect-consumed.json').write_text('{}')
+    with self.assertRaises(AssertionError):exec(code,{'subprocess':fake})
+    self.assertEqual(calls,[])
++
++ def test_ip_and_http_exact(self):
++  import coordinator as c
++  c.validate_uplink(['47.102.210.95'],{'rc':0,'stdout':'200'})
++  for ips,health in [(['47.102.210.95','1.1.1.1'],{'rc':0,'stdout':'200'}),(['47.102.210.95'],{'rc':0,'stdout':'301'}),(['47.102.210.95'],{'rc':0,'stdout':'200\n'}),(['47.102.210.95'],{'rc':22,'stdout':'200'})]:
++   with self.assertRaises(ValueError):c.validate_uplink(ips,health)
++ def test_cleanup_failure_retained(self):
++  import coordinator as c,tempfile,types
++  captured=[];original=c.remote
++  c.remote=lambda host,args,**kw: (captured.append(args[-1]) or {'rc':1})
++  try:self.assertFalse(c.cleanup_unconsumed())
++  finally:c.remote=original
++  with tempfile.TemporaryDirectory() as raw:
++   calls=[]
++   def run(args,**kw):
++    calls.append(args)
++    return types.SimpleNamespace(returncode=1 if args[1]=='stop' else 0,stdout='inactive' if args[1]=='show' else '')
++   code=captured[0].replace('import pathlib,subprocess,json','import pathlib,json').replace(str(b.STAGE),raw)
++   with self.assertRaises(AssertionError):exec(code,{'subprocess':types.SimpleNamespace(run=run)})
++   self.assertEqual(len(calls),5)
++ def test_collector_wait_and_final_snapshot(self):
++  import coordinator as c
++  saved=(c.collector_snapshot,c.time.sleep,c.emit);labels=[];waits=[];events=[]
++  def snap(label):
++   labels.append(label)
++   return {'partial':label=='initial','elapsed_seconds':220,'data':'{"monotonic_ns":1}\n{"monotonic_ns":240000000001}\n','unit':{'ActiveState':'active' if label=='initial' else 'failed','Result':'timeout'},'sha256':'fixed'}
++  c.collector_snapshot=snap;c.time.sleep=waits.append;c.emit=events.append
++  try:c.finalize_collector()
++  finally:c.collector_snapshot,c.time.sleep,c.emit=saved
++  self.assertEqual(labels,['initial','final']);self.assertEqual(sum(waits),23);self.assertTrue(all(x<=15 for x in waits))
++  self.assertFalse(events[-1]['full_240s_claimed']);self.assertEqual(events[-1]['unit']['Result'],'timeout')

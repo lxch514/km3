@@ -1,0 +1,59 @@
+{
+  "matrix": {
+    "argv": [
+      "python3",
+      "tools/testing/verify_android_links.py",
+      "--binary",
+      "/tmp/km3-m3-transport-final-none/km3-server",
+      "--output",
+      "/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M4/independent/real-links-run",
+      "--gradle-args",
+      "--no-daemon",
+      "--console=plain",
+      "--max-workers=2",
+      ":app:testDebugUnitTest",
+      ":app:assembleDebug",
+      ":app:assembleRelease",
+      ":app:assembleDebugAndroidTest",
+      ":app:lintDebug"
+    ],
+    "cwd": "/home/zakiu/km3",
+    "environment": {
+      "JAVA_HOME": "/usr/lib/jvm/java-17-openjdk-amd64"
+    },
+    "rc": 0,
+    "started_utc": "2026-11-06T07:08:44.872793+00:00",
+    "finished_utc": "2026-11-06T07:09:01.084694+00:00"
+  },
+  "junit": {
+    "tests": 74,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "source_files": 65,
+  "source_drift": [],
+  "apks": [
+    {
+      "path": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 22673508,
+      "sha256": "e2d1cf6f142ea4c82c9562c736e70df48e5f6da619ed0bd38e74cb8fe2e2b4d3"
+    },
+    {
+      "path": "android/app/build/outputs/apk/release/app-release-unsigned.apk",
+      "bytes": 2444413,
+      "sha256": "6d58514066d740fb2563dd6e75008bfafd60a62c8a46178c273db7f2369dfb21"
+    },
+    {
+      "path": "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "bytes": 1024841,
+      "sha256": "2205ee3eddf1fb45c9cc2bd9ea6d5a825d5b7487b4d24e8d92b48604c813094b"
+    }
+  ],
+  "fixture_cleanup": "complete",
+  "lint_counts": {
+    "Warning": 5
+  },
+  "instrumentation_cases_run": 0,
+  "actual_visual_verified": false
+}

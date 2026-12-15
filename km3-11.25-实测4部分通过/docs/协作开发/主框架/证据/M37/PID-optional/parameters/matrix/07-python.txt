@@ -1,0 +1,10 @@
+{
+  "name": "07-python",
+  "command": "python3 -m unittest discover -s tools/ts5009_bench/tests -p 'test_*.py' -v",
+  "environment": {
+    "PYTHONPATH": "tools",
+    "KM3_TS5009_TEST_LIBRARY": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/libkm3_ts5009_bench.so"
+  },
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "rc": 0
+}

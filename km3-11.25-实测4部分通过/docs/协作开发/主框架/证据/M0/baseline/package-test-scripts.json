@@ -1,0 +1,41 @@
+{
+  "admin-web/package.json": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint src tests --ext .ts,.vue",
+    "test:unit": "vitest run",
+    "preview": "vite preview",
+    "typecheck:dts": "vite build --mode development >/dev/null && vue-tsc --noEmit"
+  },
+  "tools/driver-dashboard/package.json": {
+    "dev": "vp run -r --parallel dev",
+    "build": "vp run --filter @driver-dashboard/web build && vp run --filter @driver-dashboard/server build",
+    "start": "vp run --filter @driver-dashboard/server start",
+    "account:create": "vp run --filter @driver-dashboard/server account:create",
+    "test:unit": "vp test --project unit",
+    "test:api": "vp test --project integration",
+    "qa:acceptance": "vpx qa/acceptance.ts",
+    "ready": "vp check && vp run knip && vp test && vp run test:e2e && vp run build",
+    "prepare": "vp config --no-hooks --no-agent",
+    "db:generate": "vp run --filter @driver-dashboard/db db:generate",
+    "db:migrate": "vp run --filter @driver-dashboard/server db:migrate",
+    "db:studio": "vp run --filter @driver-dashboard/db db:studio",
+    "test:e2e": "vp run --filter @driver-dashboard/web test:e2e",
+    "knip": "knip"
+  },
+  "tools/driver-dashboard/apps/web/package.json": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "test:e2e": "playwright test"
+  },
+  "tools/driver-dashboard/apps/server/package.json": {
+    "dev": "node --watch --env-file-if-exists=.env src/index.ts",
+    "build": "vp pack",
+    "start": "node --env-file-if-exists=.env dist/index.mjs",
+    "db:migrate": "node --env-file-if-exists=.env src/migrate.ts",
+    "account:create": "node --env-file-if-exists=.env src/create-account.ts"
+  },
+  "tools/driver-dashboard/packages/api/package.json": {}
+}

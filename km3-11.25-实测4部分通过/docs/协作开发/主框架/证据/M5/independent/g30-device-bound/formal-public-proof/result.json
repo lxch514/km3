@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "checks": [
+    "P256 named EC public key",
+    "SPKI canonical bytes",
+    "full formal key_id matches SPKI SHA256",
+    "proof32",
+    "canonical DER signature",
+    "independent cryptography verify",
+    "tampered proof rejected",
+    "tampered signature rejected",
+    "App processUID10140",
+    "formal alias retained and new observed",
+    "TEE size origin nonexport observations",
+    "durable sequence observed increment two",
+    "approved explicit waiver honest",
+    "challenge not fabricated",
+    "trust not written",
+    "exact unit plus build binding",
+    "exactly1 public certificate, not attestation",
+    "certificate public key equals formal SPKI",
+    "report equals raw output",
+    "actual formal JUnit1 passed",
+    "47 adb calls rc0 explicitserial",
+    "formal called exactlyonce in freshattempt",
+    "only test APK updated",
+    "independent OpenSSL verify"
+  ],
+  "assertions": 24,
+  "failures": 0,
+  "key_id": "0221f9798d83445e8e26f71c112641d6fc1ff35f14c04872866eade5084a76e9",
+  "public_report_sha256": "7aee5cf0b3ceeb10680b2bacc4c0fda0bf60df53568e58ff9e187225cfa41a3f",
+  "openssl": {
+    "argv": [
+      "openssl",
+      "dgst",
+      "-sha256",
+      "-verify",
+      "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/independent/g30-device-bound/formal-public-proof/public-key.pem",
+      "-signature",
+      "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/independent/g30-device-bound/formal-public-proof/signature.der",
+      "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/independent/g30-device-bound/formal-public-proof/proof.bin"
+    ],
+    "rc": 0,
+    "stdout": "Verified OK\n"
+  },
+  "original_attestation_requirement_passed": false,
+  "user_approved_unit_specific_key_conditions_observed": true,
+  "trust_written": false,
+  "limit": "Signature/key_id/certificate public-key match independently verified. TEE/origin/nonexportability/counter/retention are reviewed in-process observations; no hardware attestation claimed. Manual actual App full fingerprint comparison still required.",
+  "adb_command_scope": "command-001 through command-047 only; later Ethernet commands048-055 are separate and do not change original formal proof"
+}

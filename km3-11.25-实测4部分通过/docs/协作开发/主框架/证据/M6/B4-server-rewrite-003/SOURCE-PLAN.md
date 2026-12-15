@@ -1,0 +1,27 @@
+# B4 server rewrite 003 — LOCALONLY source plan
+
+Status: actual ADB / SSH / DB / network / service / signing CLOSED. This directory prepares a separate, new command and sequence. It neither consumes the expired positive command nor changes production source. No live run is claimed.
+
+## Architecture and evidence
+
+`storage.cpp:70-84` reads `signed_envelope` as `CommandRecord.envelope`. `application.cpp:211-246` calls `MarkSent`, binds the attempt to the authenticated connection's random `source`, then sends that exact string. `DeviceOpen` creates a new UUID source. Successful native Ed25519 device authentication calls `PendingCommands` at `application.cpp:786-790`. A queued SQL row on an already authenticated connection does not itself trigger dispatch. `DeviceMessage` only accepts events from the current authenticated device connection; `ApplyDeviceEvent` checks command/device and retrieves the matching source-bound attempt; `RecordAck` changes attempt 1 and the command to failed on rejection.
+
+One new formal G30 public envelope is independently verified. In one VPS transaction insert its original text into a unique queued row, user_id NULL / attempts 0; update only that row's `signed_envelope` output string `0` → `0.0`, with the original signature unchanged; return both byte strings and hashes. `command_data` stays the original JSON. Commit once. A single KM3-core cycle makes the original native core reauthenticate and the unmodified server naturally read the row. Preserve failed row, attempt and audit. There is no SQL rollback after committed delivery and no automatic retry, resign, reconnect, second cycle or delete.
+
+The minimum equivalent payload evidence is DB exact UTF-8 readback + root-attested exact deployed server ELF/source provenance + native source-bound attempt 1 and authenticated-device ACK accepted=false/EUNAUTHORIZED. This is not a wire capture. DB `failed` alone, a local simulation, or modifying only `command_data` is insufficient. Need successful original double verification and altered signature failure, unchanged signature/nine-field comparison, deadline equality, exactly one source UUID attempt, non-null acked_at, no RESULT, no other queued row, and passive IPC zero submit/dispatch/stop increments across stable post-cycle RT identity.
+
+Correction to older candidate prose: current `Application::Submit` and `CommandService::Submit` parse the envelope and authorize user access but do not themselves call `VerifyCommand`. We do not rely on a claim that HTTP submission performs P256 verification. This experiment deliberately uses the authoritative database string and native new authentication trigger.
+
+## Local consumer and gate
+
+`orchestrator.py` defaults to local rendering. A separately reviewed future `--execute` entry exists for the fixed SSH/DB/core-cycle flow and requires the exact fresh root gate. It has never been invoked against actual targets in this preparation. Preparation binds a future fresh root site receipt, public envelope/SPKI, source hashes, short root gate, unique experiment identifier, exact output bytes and two disabled remote stdin programs. The public key is pinned to SHA256 0221f9798d83445e8e26f71c112641d6fc1ff35f14c04872866eade5084a76e9. The root gate is an explicit authorization statement and hash binding, not cryptographic authority or a substitute for authorization review.
+
+Future remote programs have fixed operations only. VPS program runs fixed local-socket `runuser -u km3 -- psql` transactions and exact per-command read-only queries, with statement/lock timeout. Board program checks original core/RT unit identity, boot/serial, ELF/config/trust/unit hashes, mock/SYNC=false attestations, free memory >=300 MiB, and original core active. It samples the existing public observer, cycles only the exact KM3 core unit once, samples again, preserves all step UTC/rc/stdout/stderr/source SHA. It never changes config/trust/unit/ELF/RT/video/CAN/KM2. Root must independently ensure the KM2 no-interference guard and source provenance. Unexpected core inactive gets at most one recovery `start` of the same original unit in finally; no second restart.
+
+One O_EXCL marker per remote host prevents repeating the operation, and root orchestrator consumes separate local O_EXCL preflight/consume markers. The preflight is performed once before signing; consume cannot repeat it. Dry-run generated programs carry an explicit closed flag even when supplied an approved gate. Distributed DB commit and board cycle cannot be an ACID atomic transaction; “atomic” means fixed once-only state machine with durable evidence and explicit partial/unknown states. An interrupted SSH can leave an unknown remote outcome. Never resume or retry the consumed experiment. Keep the row and audit.
+
+## Preconditions for future independent execution gate
+
+Root supplies C6-restored fresh site receipt, exact board paths/unit names/observer args and safe identity checks, original core service snapshot and runtime SHA, unchanged RT identity and memory, fresh current server ELF/source provenance, strict known_hosts targets, DB baseline total and zero pending. No old PID/RT epoch is hardcoded. No credentials/token/private key/cmdline/env are accepted or read. The sign-only UI belongs to the separate worker.
+
+Actual invocation remains closed until root reviews generated exact source/stdin hashes and issues a separate short-lived gate. Since generated programs are not yet executed, no live outcome or cleanup is asserted.

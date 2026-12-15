@@ -1,0 +1,73 @@
+$ ctest --test-dir build-host -V --output-on-failure -R ^ts5009_ # rc=0
+71: 1052 check(s), 0 failure(s)
+72: 76 check(s), 0 failure(s)
+73: 4188 check(s), 0 failure(s)
+88: TS5009 C ABI assertions=1486
+100% tests passed, 0 tests failed out of 4
+
+$ setarch "$(uname -m)" -R ctest --test-dir build-tsan -V --output-on-failure -R ^ts5009_\(36b_controller\|bench_abi\)$ # rc=0
+73: 4188 check(s), 0 failure(s)
+88: TS5009 C ABI assertions=1486
+100% tests passed, 0 tests failed out of 2
+
+$ cmake --build build-arm64 -j8 --target km3_ts5009_bench # rc=0
+[ 50%] Linking CXX shared library ../libkm3_ts5009_bench.so
+[100%] Built target km3_ts5009_bench
+
+First Python suite # rc=1, failed P65MAX-S native-only debug test; did not modify that test
+FAIL: test_native_debug_factory_policy_and_two_motor_target (test_debug_mode.NativeDebugTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/lift_bench/tests/test_debug_mode.py", line 240, in test_native_debug_factory_policy_and_two_motor_target
+    self.assertEqual((native.requested_target_deg, native.target_sent, native.kp), (200, 1, kp))
+AssertionError: Tuples differ: (200.0, 0, 450.0) != (200, 1, 450)
+
+First differing element 1:
+0
+1
+
+- (200.0, 0, 450.0)
+?     --  ^     --
+
++ (200, 1, 450)
+?       ^
+
+
+----------------------------------------------------------------------
+Ran 470 tests in 33.585s
+
+FAILED (failures=1)
+
+p65-first-failure-retry # unittest exit 0
+Ran 1 test in 0.519s
+OK
+
+lift-python-retry # unittest exit 0
+Ran 470 tests in 32.848s
+OK
+
+ts-python # unittest exit 0
+Ran 61 tests in 0.404s
+OK
+
+lift-delivery # unittest exit 0
+Ran 43 tests in 1.008s
+OK
+
+ts-delivery # unittest exit 0
+Ran 29 tests in 0.023s
+OK
+
+Package and state-preserving migration # rc=0
+633f78c9844700e2866224a02908963dfc6e2b8c6384dd3f4f42800d9e25d5c0  build-ts5009-bench/unified-persistent-range/migration-plan.json
+4e8378d9c8faae2de2fcb7ae5c80e86390a31cbcdf325177b6c414313fb2ce4c  build-ts5009-bench/unified-persistent-range/lift-bench-3953d78e263b.tar.gz
+
+Board preflight, guard and mock # rc=0
+preflight 0
+guard 0
+can0 same full state: True
+can0 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+can1 same full state: True
+can1 CAN controller state ERROR-WARNING -> ERROR-WARNING
+ARM TS-only range edit/restart mock sessions: 2
+spaced sections at [7, 14, 19, 22, 25] old running PID(s) before/after [] []

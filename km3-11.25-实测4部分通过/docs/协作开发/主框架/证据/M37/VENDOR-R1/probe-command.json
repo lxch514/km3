@@ -1,0 +1,15 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "root@192.168.0.246",
+    "python3 - /data/km3/ts5009-lift/20261117T064647.042469Z-vendor-binary/mvd_motor 6ef3f0fb68b10f8c359ceceb4fdaf0c9249012fd66480994f2d88aa121b3d1a5"
+  ],
+  "stdin_sha256": "51d7ccee6d6178407b90a7b63e1cc80875430e9a4534b345fde0b4574def575f",
+  "exit_code": 1
+}

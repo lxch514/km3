@@ -1,0 +1,120 @@
+{
+  "_note": [
+    "仅schema示例，非出厂默认，不能直接部署。serial、USB物理身份、通道、powered_joint_ids全通道通电清点和共同私有ownership_directory须现场核定。",
+    "全部位移/方向/范围/容差/8mm每转/速度/ramp/Kp/Kd/2Nm只是本机测试示例值，未标定、未批准，不能当产品默认或负载安全值。",
+    "stop_policy_approved须硬件负责人明确批准，缺省false；enable_policy缺省disabled。配置抬降后estop.clear仍被no_stop_predicate拒绝。",
+    "当前v2不支持首次失能观察授权；allow_initial_disable_probe=true在HAL前拒绝。P65无自然新鲜反馈时持续Missing/不可控。",
+    "P3b只完成纯配置桥，真实factory/owner、观察策略、运动与停止实现和硬件验收仍待P3d/e/f/g。"
+  ],
+  "bus": {
+    "usb_can": [
+      {
+        "logical": "lift.b",
+        "device": "lys:b",
+        "transport": "lys",
+        "device_type": 41,
+        "channel": 0,
+        "serial": "REPLACE-WITH-VERIFIED-SERIAL",
+        "identity_policy": "serial",
+        "ownership_directory": "/data/km3/lys-ownership",
+        "bitrate": 1000000,
+        "data_bitrate": 5000000,
+        "brs": true,
+        "protocol": "canfd",
+        "powered_joint_ids": [
+          1
+        ]
+      },
+      {
+        "logical": "lift.a",
+        "device": "lys:a",
+        "transport": "lys",
+        "device_type": 41,
+        "channel": 1,
+        "serial": "REPLACE-WITH-VERIFIED-SERIAL",
+        "identity_policy": "serial",
+        "ownership_directory": "/data/km3/lys-ownership",
+        "bitrate": 1000000,
+        "data_bitrate": 0,
+        "brs": false,
+        "protocol": "canopen"
+      }
+    ]
+  },
+  "instances": [
+    {
+      "instance_id": 1,
+      "runtime_id": "lift.a1",
+      "inventory_id": "REPLACE-VERIFIED-A1",
+      "model": "pmp4010",
+      "bus": "lift.a",
+      "address": 1,
+      "max_age_ms": 300,
+      "limits": {
+        "max_percent": 100,
+        "max_climb_speed_mps": 1
+      },
+      "completion_basis": "feedback_reached",
+      "stop_policy_approved": false,
+      "model_options": {
+        "lift": {
+          "reduction_ratio": 1.0,
+          "direction": 1,
+          "mm": {
+            "range_min": -10.0,
+            "range_max": 10.0,
+            "tolerance": 0.1
+          },
+          "runtime": {
+            "enable_policy": "disabled",
+            "allow_initial_disable_probe": false,
+            "pmmp": {
+              "mm_per_motor_rev": 8.0,
+              "speed_mm_s": 2.0,
+              "acceleration_mm_s2": 3.0,
+              "deceleration_mm_s2": 4.0,
+              "sdo_timeout_ms": 50
+            }
+          }
+        }
+      }
+    },
+    {
+      "instance_id": 2,
+      "runtime_id": "lift.b1",
+      "inventory_id": "REPLACE-VERIFIED-B1",
+      "model": "p65max_s",
+      "bus": "lift.b",
+      "address": 1,
+      "max_age_ms": 100,
+      "limits": {
+        "max_percent": 100,
+        "max_climb_speed_mps": 1
+      },
+      "completion_basis": "feedback_reached",
+      "stop_policy_approved": false,
+      "model_options": {
+        "lift": {
+          "reduction_ratio": 1.0,
+          "direction": 1,
+          "deg": {
+            "range_min": -10.0,
+            "range_max": 10.0,
+            "tolerance": 0.1
+          },
+          "runtime": {
+            "enable_policy": "disabled",
+            "allow_initial_disable_probe": false,
+            "p65": {
+              "kp": 3.0,
+              "kd": 0.3,
+              "torque_limit_nm": 2.0,
+              "feedforward_nm": 0.0,
+              "arrival_timeout_ms": 30000
+            }
+          }
+        }
+      }
+    }
+  ]
+}

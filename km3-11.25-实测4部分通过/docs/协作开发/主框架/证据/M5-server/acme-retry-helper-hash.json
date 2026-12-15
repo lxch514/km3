@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=8",
+    "root@47.102.210.95",
+    "python3 -c 'from pathlib import Path; import hashlib; assert hashlib.sha256(Path('\"'\"'/var/lib/km3-server-deploy/20261106T075137Z-ingress/server_ingress.py'\"'\"').read_bytes()).hexdigest()=='\"'\"'353f7837048f71f008cf0beee8956f8d46824f76599ad3d6ceb01dc0ed180131'\"'\"'; print('\"'\"'approved ingress helper exact SHA verified'\"'\"')'"
+  ],
+  "started": "2026-11-06T07:56:43.934823+00:00",
+  "rc": 0,
+  "finished": "2026-11-06T07:56:44.276639+00:00"
+}

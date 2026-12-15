@@ -1,0 +1,614 @@
+{
+  "session": "20261119T004115.347448Z-2602",
+  "observed_at": "2026-11-19T08:42:25+08:00",
+  "repower": "用户报告已对电机重新上电",
+  "read_method": "仅读既有台架日志和设置，不新开电机会话",
+  "release": "lift-bench-19ada82676c4",
+  "source_sha": "19ada82676c4f0fae91fda07189b5cf325664a61",
+  "first": {
+    "events_through_first_complete_sample": [
+      "refresh",
+      "refresh",
+      "refresh"
+    ],
+    "last_refresh_node": 4,
+    "tx_count": 18,
+    "rx_count": 18,
+    "nodes": [
+      {
+        "node_id": 1,
+        "request_id_hex": "0x141",
+        "motor_state_hex": "0x00",
+        "motor_enabled": true,
+        "device_fault": false,
+        "isolated": false,
+        "brake": "刹住",
+        "physical_position_mm": 0.0013083333333333334,
+        "multi_angle_raw": 15,
+        "output_speed_mm_s": 0.0,
+        "last_error": 0,
+        "range_requested_min_mm": -100.0,
+        "range_requested_max_mm": 100.0,
+        "encoder": {
+          "offset": 0,
+          "position": 46500,
+          "raw": 46500
+        },
+        "session_zero_raw": null,
+        "samples": {
+          "0x9A": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "9A 1B 60 09 00 00 00 00",
+            "id": 321,
+            "id_hex": "0x141",
+            "received_mono_us": 58913024,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x9C": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "9C 1B 04 00 00 00 00 00",
+            "id": 321,
+            "id_hex": "0x141",
+            "received_mono_us": 58913509,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x8C": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "8C 00 00 00 00 00 00 00",
+            "id": 321,
+            "id_hex": "0x141",
+            "received_mono_us": 58914015,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x90": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "90 00 A4 B5 A4 B5 00 00",
+            "id": 321,
+            "id_hex": "0x141",
+            "received_mono_us": 58915015,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x92": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "92 0F 00 00 00 00 00 00",
+            "id": 321,
+            "id_hex": "0x141",
+            "received_mono_us": 58914513,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x94": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "94 00 00 00 0F 00 00 00",
+            "id": 321,
+            "id_hex": "0x141",
+            "received_mono_us": 58915513,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          }
+        }
+      },
+      {
+        "node_id": 3,
+        "request_id_hex": "0x143",
+        "motor_state_hex": "0x30",
+        "motor_enabled": true,
+        "device_fault": false,
+        "isolated": false,
+        "brake": "刹住",
+        "physical_position_mm": 0.0016572222222222223,
+        "multi_angle_raw": 19,
+        "output_speed_mm_s": 0.0,
+        "last_error": 0,
+        "range_requested_min_mm": -100.0,
+        "range_requested_max_mm": 100.0,
+        "encoder": {
+          "offset": 65021,
+          "position": 0,
+          "raw": 64855
+        },
+        "session_zero_raw": null,
+        "samples": {
+          "0x9A": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "9A 1B 5A 09 00 00 30 00",
+            "id": 323,
+            "id_hex": "0x143",
+            "received_mono_us": 58948953,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x9C": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "9C 1B 01 00 00 00 00 00",
+            "id": 323,
+            "id_hex": "0x143",
+            "received_mono_us": 58949447,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x8C": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "8C 00 00 00 00 00 00 00",
+            "id": 323,
+            "id_hex": "0x143",
+            "received_mono_us": 58949948,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x90": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "90 00 00 00 57 FD FD FD",
+            "id": 323,
+            "id_hex": "0x143",
+            "received_mono_us": 58950943,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x92": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "92 13 00 00 00 00 00 00",
+            "id": 323,
+            "id_hex": "0x143",
+            "received_mono_us": 58950449,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x94": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "94 00 00 00 13 00 00 00",
+            "id": 323,
+            "id_hex": "0x143",
+            "received_mono_us": 58951446,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          }
+        }
+      },
+      {
+        "node_id": 4,
+        "request_id_hex": "0x144",
+        "motor_state_hex": "0x30",
+        "motor_enabled": true,
+        "device_fault": false,
+        "isolated": false,
+        "brake": "刹住",
+        "physical_position_mm": 0.0003488888888888889,
+        "multi_angle_raw": 4,
+        "output_speed_mm_s": 0.0,
+        "last_error": 0,
+        "range_requested_min_mm": -100.0,
+        "range_requested_max_mm": 100.0,
+        "encoder": {
+          "offset": 4112,
+          "position": 0,
+          "raw": 4205
+        },
+        "session_zero_raw": null,
+        "samples": {
+          "0x9A": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "9A 1B 64 09 00 00 30 00",
+            "id": 324,
+            "id_hex": "0x144",
+            "received_mono_us": 58974529,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x9C": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "9C 1B FF FF 00 00 00 00",
+            "id": 324,
+            "id_hex": "0x144",
+            "received_mono_us": 58975034,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x8C": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "8C 00 00 00 00 00 00 00",
+            "id": 324,
+            "id_hex": "0x144",
+            "received_mono_us": 58975534,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x90": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "90 00 00 00 6D 10 10 10",
+            "id": 324,
+            "id_hex": "0x144",
+            "received_mono_us": 58976524,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x92": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "92 04 00 00 00 00 00 00",
+            "id": 324,
+            "id_hex": "0x144",
+            "received_mono_us": 58976046,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x94": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "94 00 00 00 04 00 00 00",
+            "id": 324,
+            "id_hex": "0x144",
+            "received_mono_us": 58977028,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          }
+        }
+      }
+    ]
+  },
+  "latest": {
+    "tx_count": 8976,
+    "rx_count": 8976,
+    "nodes": [
+      {
+        "node_id": 1,
+        "request_id_hex": "0x141",
+        "motor_state_hex": "0x00",
+        "motor_enabled": true,
+        "device_fault": false,
+        "isolated": false,
+        "brake": "刹住",
+        "physical_position_mm": 0.0012211111111111112,
+        "multi_angle_raw": 14,
+        "output_speed_mm_s": 0.0,
+        "last_error": 0,
+        "range_requested_min_mm": -100.0,
+        "range_requested_max_mm": 100.0,
+        "encoder": {
+          "offset": 0,
+          "position": 46499,
+          "raw": 46499
+        },
+        "session_zero_raw": null,
+        "samples": {
+          "0x9A": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "9A 1B 60 09 00 00 00 00",
+            "id": 321,
+            "id_hex": "0x141",
+            "received_mono_us": 126829605,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x9C": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "9C 1B 03 00 00 00 00 00",
+            "id": 321,
+            "id_hex": "0x141",
+            "received_mono_us": 126830096,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x8C": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "8C 00 00 00 00 00 00 00",
+            "id": 321,
+            "id_hex": "0x141",
+            "received_mono_us": 126830588,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x90": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "90 00 A3 B5 A3 B5 00 00",
+            "id": 321,
+            "id_hex": "0x141",
+            "received_mono_us": 126831581,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x92": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "92 0E 00 00 00 00 00 00",
+            "id": 321,
+            "id_hex": "0x141",
+            "received_mono_us": 126831096,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x94": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "94 00 00 00 0E 00 00 00",
+            "id": 321,
+            "id_hex": "0x141",
+            "received_mono_us": 126832095,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          }
+        }
+      },
+      {
+        "node_id": 3,
+        "request_id_hex": "0x143",
+        "motor_state_hex": "0x30",
+        "motor_enabled": true,
+        "device_fault": false,
+        "isolated": false,
+        "brake": "刹住",
+        "physical_position_mm": 0.0016572222222222223,
+        "multi_angle_raw": 19,
+        "output_speed_mm_s": 0.0,
+        "last_error": 0,
+        "range_requested_min_mm": -100.0,
+        "range_requested_max_mm": 100.0,
+        "encoder": {
+          "offset": 65021,
+          "position": 0,
+          "raw": 64855
+        },
+        "session_zero_raw": null,
+        "samples": {
+          "0x9A": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "9A 1B 5A 09 00 00 30 00",
+            "id": 323,
+            "id_hex": "0x143",
+            "received_mono_us": 126838820,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x9C": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "9C 1B 00 00 00 00 00 00",
+            "id": 323,
+            "id_hex": "0x143",
+            "received_mono_us": 126839316,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x8C": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "8C 00 00 00 00 00 00 00",
+            "id": 323,
+            "id_hex": "0x143",
+            "received_mono_us": 126839816,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x90": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "90 00 00 00 57 FD FD FD",
+            "id": 323,
+            "id_hex": "0x143",
+            "received_mono_us": 126840813,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x92": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "92 13 00 00 00 00 00 00",
+            "id": 323,
+            "id_hex": "0x143",
+            "received_mono_us": 126840317,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x94": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "94 00 00 00 13 00 00 00",
+            "id": 323,
+            "id_hex": "0x143",
+            "received_mono_us": 126841316,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          }
+        }
+      },
+      {
+        "node_id": 4,
+        "request_id_hex": "0x144",
+        "motor_state_hex": "0x30",
+        "motor_enabled": true,
+        "device_fault": false,
+        "isolated": false,
+        "brake": "刹住",
+        "physical_position_mm": 0.0003488888888888889,
+        "multi_angle_raw": 4,
+        "output_speed_mm_s": 0.0,
+        "last_error": 0,
+        "range_requested_min_mm": -100.0,
+        "range_requested_max_mm": 100.0,
+        "encoder": {
+          "offset": 4112,
+          "position": 0,
+          "raw": 4205
+        },
+        "session_zero_raw": null,
+        "samples": {
+          "0x9A": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "9A 1B 65 09 00 00 30 00",
+            "id": 324,
+            "id_hex": "0x144",
+            "received_mono_us": 126712624,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x9C": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "9C 1B 00 00 00 00 00 00",
+            "id": 324,
+            "id_hex": "0x144",
+            "received_mono_us": 126713138,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x8C": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "8C 00 00 00 00 00 00 00",
+            "id": 324,
+            "id_hex": "0x144",
+            "received_mono_us": 126713625,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x90": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "90 00 00 00 6D 10 10 10",
+            "id": 324,
+            "id_hex": "0x144",
+            "received_mono_us": 126714619,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x92": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "92 04 00 00 00 00 00 00",
+            "id": 324,
+            "id_hex": "0x144",
+            "received_mono_us": 126714125,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          },
+          "0x94": {
+            "dlc": 8,
+            "extended": false,
+            "fd": false,
+            "hex": "94 00 00 00 04 00 00 00",
+            "id": 324,
+            "id_hex": "0x144",
+            "received_mono_us": 126715124,
+            "remote": false,
+            "retained_raw_is_current": true,
+            "valid": true
+          }
+        }
+      }
+    ]
+  },
+  "saved_settings": {
+    "1": {
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "speed_mm_s": 30.0
+    },
+    "3": {
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "speed_mm_s": 30.0
+    },
+    "4": {
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "speed_mm_s": 30.0
+    }
+  },
+  "settings_sha256": "75c5051fc05807606024e7b70ac0ee2c03b2382df8302b84013699611fccb3a2"
+}

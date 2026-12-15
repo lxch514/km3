@@ -1,0 +1,104 @@
+test_3938_transient_is_recorded_without_python_ratio_abort (test_physical_acceptance.AcceptanceTests) ... ok
+test_B1_apply_failure_no_second_node_no_automatic_release (test_physical_acceptance.AcceptanceTests) ... ok
+test_TX_echo_never_substitutes_physical_RX (test_physical_acceptance.AcceptanceTests) ... ok
+test_all_four_package_pins_are_hard_checked (test_physical_acceptance.AcceptanceTests) ... ok
+test_brake_ack_not_confirmed_stop_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_brake_apply_with_active_motion_even_at11_forbids_write (test_physical_acceptance.AcceptanceTests) ... ok
+test_brake_sample_timestamp_not_bound_rejects_capture (test_physical_acceptance.AcceptanceTests) ... ok
+test_brake_write_failure_no_restore (test_physical_acceptance.AcceptanceTests) ... ok
+test_capture_guard_dead_after_release_STOPS_before_any_jog (test_physical_acceptance.AcceptanceTests) ... ok
+test_capture_guard_dead_before_release_forbids_motion_and_STOPs_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_close_fresh_samples_bind_both_nodes_with_empty_args (test_physical_acceptance.AcceptanceTests) ... ok
+test_complete_two_nodes_order_midway_stop_and_exact_restoration (test_physical_acceptance.AcceptanceTests) ... ok
+test_cpp_internal_preflight_one_raw_drift_uses_native_start (test_physical_acceptance.AcceptanceTests) ... ok
+test_cpp_node_budget_before_A4 (test_physical_acceptance.AcceptanceTests) ... ok
+test_cumulative_node_budget_before_A4 (test_physical_acceptance.AcceptanceTests) ... ok
+test_direction_capture_matches_six_distinct_readonly_samples (test_physical_acceptance.AcceptanceTests) ... ok
+test_direction_capture_requires_separate_brake_ACK_and_read (test_physical_acceptance.AcceptanceTests) ... ok
+test_disabled_skip_readonly_end_no88_no_control_session (test_physical_acceptance.AcceptanceTests) ... ok
+test_emergency_STOPs_precede_any_snapshot_clock_or_evidence (test_physical_acceptance.AcceptanceTests) ... ok
+test_emergency_stop_even_when_pure_snapshot_fails (test_physical_acceptance.AcceptanceTests) ... ok
+test_explicit_real_gate_before_any_OS_command (test_physical_acceptance.AcceptanceTests) ... ok
+test_explicit_strict_zero_stationary_config_is_retained (test_physical_acceptance.AcceptanceTests) ... ok
+test_external_deadline_stop_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_extra_brake_RX_rejected_not_pick_last_two (test_physical_acceptance.AcceptanceTests) ... ok
+test_first_emergency_STOP_failure_still_attempts_second_node (test_physical_acceptance.AcceptanceTests) ... ok
+test_followon_J4_same18000_raw_at3600_speed_and_observed2747_overshoot (test_physical_acceptance.AcceptanceTests) ... ok
+test_forbidden_tx_audit_rejected (test_physical_acceptance.AcceptanceTests) ... ok
+test_incremental_brake_extra_or_missing_RX_STOPS_before_motion (test_physical_acceptance.AcceptanceTests) ... ok
+test_initial_error_whole_round_zero_writes_no_control_session (test_physical_acceptance.AcceptanceTests) ... ok
+test_initial_nonzero_speed_whole_round_zero_writes (test_physical_acceptance.AcceptanceTests) ... ok
+test_initial_refresh_timeout_zero_write_close_and_no_reopen (test_physical_acceptance.AcceptanceTests) ... ok
+test_initial_released_no_redundant_release_B1_both_directions_restore (test_physical_acceptance.AcceptanceTests) ... ok
+test_initial_unknown_without_other_fault_skips_whole_control (test_physical_acceptance.AcceptanceTests) ... ok
+test_j6_first_fresh20_past_target_unverified_continues (test_physical_acceptance.AcceptanceTests) ... ok
+test_j6_first_fresh_at_target_unverified_continues_both_nodes (test_physical_acceptance.AcceptanceTests) ... ok
+test_j6_midway_captured_coasts_to_target_unverified_continues (test_physical_acceptance.AcceptanceTests) ... ok
+test_mixed_initial_brakes_restore_original_each (test_physical_acceptance.AcceptanceTests) ... ok
+test_movement_plus_minus20_speed_and100_raw_pair_can_finish (test_physical_acceptance.AcceptanceTests) ... ok
+test_negative_two_segment_return (test_physical_acceptance.AcceptanceTests) ... ok
+test_outer_exit_reached_even_when_cleanup_save_sync_and_stdout_fail (test_physical_acceptance.AcceptanceTests) ... ERROR
+test_pending_pins_never_authorize_real_execution (test_physical_acceptance.AcceptanceTests) ... ok
+test_position_outside_soft_envelope_STOP_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_position_transient101_overshoot_inside_soft_envelope_continues (test_physical_acceptance.AcceptanceTests) ... ok
+test_readonly_to_control_four_raw_shift_uses_cpp_captured_origin (test_physical_acceptance.AcceptanceTests) ... ok
+test_release101_immediately_STOP_only_without_A4 (test_physical_acceptance.AcceptanceTests) ... ok
+test_release51_immediately_STOP_only_without_A4 (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_11dps_plus4_then_two_zero_samples_proceeds (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_Safety_timeout_immediate_STOP_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_brake_applied_immediate_STOP_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_drift_stop_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_error_state_immediate_STOP_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_exact50_and_negative50_can_settle (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_isolation_immediate_STOP_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_late_second_zero_cannot_pass (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_negative100_and_pair_drift100_boundary_can_settle (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_negative101_immediately_STOP_only_without_A4 (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_negative51_immediately_STOP_only_without_A4 (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_origin_drift100_boundary_can_settle (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_persistent11_two_fresh_samples_pass_tolerance (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_sleep_deadline_prevents_another_refresh (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_small_positive_negative_transients_keep_observing (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_stale_speed_sample_immediate_STOP_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_temperature80_immediate_STOP_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_two_zeros_more_than100_apart_need_another_pair (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_zero_pair_must_be_adjacent (test_physical_acceptance.AcceptanceTests) ... ok
+test_release_zero_pair_uses_fresh_speed_sample_interval (test_physical_acceptance.AcceptanceTests) ... ok
+test_return18000_uses_planned17900_margin_no_extra_within100 (test_physical_acceptance.AcceptanceTests) ... ok
+test_return_active_motion_with_small_feedback_forbids_recovery (test_physical_acceptance.AcceptanceTests) ... ok
+test_return_negative36000_exact_boundary_three_segments (test_physical_acceptance.AcceptanceTests) ... ok
+test_return_outside36000_envelope_rejected_no_move (test_physical_acceptance.AcceptanceTests) ... ok
+test_return_positive36000_exact_boundary_three_settled_segments (test_physical_acceptance.AcceptanceTests) ... ok
+test_return_tolerance100_has_no_extra_movement (test_physical_acceptance.AcceptanceTests) ... ok
+test_return_whole_distance_exceeds_remaining_budget_rejected_before_move (test_physical_acceptance.AcceptanceTests) ... ok
+test_sampling_requires_distinct_two_observations_and_cpp_inactive (test_physical_acceptance.AcceptanceTests) ... ok
+test_second_return_segment3601_now_within_single_budget (test_physical_acceptance.AcceptanceTests) ... ok
+test_second_return_segment_exact3600 (test_physical_acceptance.AcceptanceTests) ... ok
+test_signal_stop_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_single_limit_rejected_before_A4 (test_physical_acceptance.AcceptanceTests) ... ok
+test_single_refresh_timeout_stops_both_no_close_no_second_node (test_physical_acceptance.AcceptanceTests) ... ok
+test_speed_limit_rejected_before_A4 (test_physical_acceptance.AcceptanceTests) ... ok
+test_stable11_through_all_phases_needs_no_zero_frame (test_physical_acceptance.AcceptanceTests) ... ok
+test_stale_sample_stop_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_temperature80_stop_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_temperature_jump11_stop_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_total_budget_before_A4 (test_physical_acceptance.AcceptanceTests) ... ok
+test_true_cpp_fault_STOP_only_without_followup_IO_or_Close (test_physical_acceptance.AcceptanceTests) ... ok
+test_two_segment_return_max_first_second_under3600 (test_physical_acceptance.AcceptanceTests) ... ok
+
+======================================================================
+ERROR: test_outer_exit_reached_even_when_cleanup_save_sync_and_stdout_fail (test_physical_acceptance.AcceptanceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PRACTICAL-R1/acceptance-final/test_physical_acceptance.py", line 946, in test_outer_exit_reached_even_when_cleanup_save_sync_and_stdout_fail
+    result=p.main(['--source-sha',p.SOURCE_SHA,'--execute-real'],exit_fn=exits.append)
+  File "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PRACTICAL-R1/acceptance-final/physical_acceptance.py", line 1120, in main
+    require(all(re.fullmatch(r'[0-9a-f]{64}', value) for value in (LIB_SHA, MANIFEST_SHA, CONFIG_SHA)) and
+  File "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PRACTICAL-R1/acceptance-final/physical_acceptance.py", line 50, in require
+    raise AcceptanceError(message)
+physical_acceptance.AcceptanceError: pending or mismatched frozen package/install pins
+
+----------------------------------------------------------------------
+Ran 87 tests in 4.177s
+
+FAILED (errors=1)

@@ -1,0 +1,31 @@
+{
+  "schema": "km3-fiber-static-dry-run-local-summary-v1",
+  "actual_attempts": 1,
+  "actual_writes": 0,
+  "exit_code": 1,
+  "status": "CLOSED_NO_PLAN",
+  "tool_sha256": "e048e91a9cd31f06b20c6cca44ae6fe544d40ac377dab46fb8c0ca7bc0c51274",
+  "spec_sha256": "4705c1461d710e620247bb5ced278012f78149d1f99325804ec346e678dd705c",
+  "proof_file_sha256": "57cf8ccef7446803321f59d1bba0e578adcdef40a92e0beb595ea5c996910d3f",
+  "output_sha256": "19992519df7245d5f5d58bd69df3f62fcdbba4d92900e7332bef815f8bc2018a",
+  "transport_sha256": "e2893c2aa9352cf548982d04eba5bc76d3ca6b3ffafaa1fcfbc40f9f5bb5f478",
+  "reason": "strict root-owned ancestor guard rejected /opt/km3/releases/rt-report-time-baseline-008-20261108",
+  "completed_stages": [
+    "local tool/spec/proof/known_hosts hashes",
+    "VPS proof schema and freshness",
+    "serial/OS boot",
+    "four configuration file hashes/metadata",
+    "candidate construction",
+    "NTP synchronized"
+  ],
+  "uncompleted": [
+    "runtime identity collection",
+    "FD metadata",
+    "CAN",
+    "passive observer",
+    "plan hash",
+    "after file hashes"
+  ],
+  "remote_artifacts_created": false,
+  "retries": 0
+}

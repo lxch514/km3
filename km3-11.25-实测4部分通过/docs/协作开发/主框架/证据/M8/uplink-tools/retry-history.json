@@ -1,0 +1,42 @@
+{
+  "note": "Transient development failures below were returned by tool calls; complete final raw suite output is retained separately.",
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tools/tests -p test_backup_uplink.py -v",
+  "attempts": [
+    {
+      "tests": 16,
+      "rc": 1,
+      "failures": 1,
+      "errors": 2,
+      "cause": "Synthetic root fixture directories inherited group-write umask; fixed fixture permissions while retaining real mode checks."
+    },
+    {
+      "tests": 16,
+      "rc": 0
+    },
+    {
+      "tests": 27,
+      "rc": 1,
+      "errors": 3,
+      "cause": "Accidentally imported an existing TestCase into discovery; changed to module import. Existing dry-run path mapper exposed new parent check on an already mapped config path; parent check limited to newly owned backup paths. Plan permission keys changed to explicit logical names."
+    },
+    {
+      "tests": 18,
+      "rc": 1,
+      "failures": 2,
+      "cause": "Full fake board omitted expected watchdog systemctl stop operation; completed fake runner."
+    },
+    {
+      "tests": 18,
+      "rc": 0
+    },
+    {
+      "tests": 22,
+      "rc": 0
+    }
+  ],
+  "review_corrections": [
+    "Package manifest binds helper hash and embedded -I probe proves exact source identity.",
+    "Watchdog stops writer and command tree before restoring files.",
+    "Timer arm/verification failure exits before any managed-file restore/write; full fake-board inode/mtime proof added."
+  ]
+}

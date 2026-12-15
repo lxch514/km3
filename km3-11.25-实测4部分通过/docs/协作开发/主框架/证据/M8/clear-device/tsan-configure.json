@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "cmake",
+    "-S",
+    "device",
+    "-B",
+    "/home/zakiu/km3-artifacts/M8/clear-device/build-tsan",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DKM3_SANITIZER=thread",
+    "-DKM3_BUILD_TESTS=ON",
+    "-DKM3_ENABLE_PROTO=ON",
+    "-DKM3_DRV_MODEL=pmp4010",
+    "-DCMAKE_BUILD_RPATH=/tmp/km3-m2-libzmq-4.3.4-tsan-r-build/lib"
+  ],
+  "cwd": "/home/zakiu/km3",
+  "env_overrides": {},
+  "rc": 0,
+  "start": 1794282451.092137,
+  "end": 1794282453.1488101,
+  "duration": 2.056673765182495
+}

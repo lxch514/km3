@@ -1,0 +1,255 @@
+{
+  "method": "Root offline analysis from raw RX according to factory layout; not board C ABI validation or independent calibration",
+  "results": [
+    {
+      "node": "141",
+      "request": "9A00000000000000",
+      "responses": [
+        {
+          "origin": "RX",
+          "id": "141",
+          "hex": "9A1C600900000000"
+        }
+      ],
+      "decoded": {
+        "temperature_c": 28,
+        "voltage_v": 24.0,
+        "bus_current_a": 0.0,
+        "motorState": "0x0",
+        "errorState": "0x0"
+      }
+    },
+    {
+      "node": "141",
+      "request": "9C00000000000000",
+      "responses": [
+        {
+          "origin": "RX",
+          "id": "141",
+          "hex": "9C1C02000000C1F5"
+        }
+      ],
+      "decoded": {
+        "temperature_c": 28,
+        "iq_raw": 2,
+        "iq_a": 0.0322265625,
+        "speed_dps": 0,
+        "encoder": 62913
+      }
+    },
+    {
+      "node": "141",
+      "request": "9000000000000000",
+      "responses": [
+        {
+          "origin": "RX",
+          "id": "141",
+          "hex": "9000A072A0720000"
+        }
+      ],
+      "decoded": {
+        "position": 29344,
+        "raw": 29344,
+        "offset": 0
+      }
+    },
+    {
+      "node": "141",
+      "request": "9200000000000000",
+      "responses": [
+        {
+          "origin": "RX",
+          "id": "141",
+          "hex": "926235FFFFFFFFFF"
+        }
+      ],
+      "decoded": {
+        "multi_angle_raw": -51870
+      }
+    },
+    {
+      "node": "141",
+      "request": "9400000000000000",
+      "responses": [
+        {
+          "origin": "RX",
+          "id": "141",
+          "hex": "94000000E1FB1200"
+        }
+      ],
+      "decoded": {
+        "single_angle_raw": 1244129,
+        "ratio_field_verified": false
+      }
+    },
+    {
+      "node": "141",
+      "request": "8C10000000000000",
+      "responses": [
+        {
+          "origin": "RX",
+          "id": "141",
+          "hex": "8C00000000000000"
+        }
+      ],
+      "decoded": {
+        "brake_state_raw": "0x0",
+        "brake": "刹住"
+      }
+    },
+    {
+      "node": "141",
+      "request": "3000000000000000",
+      "responses": [
+        {
+          "origin": "RX",
+          "id": "141",
+          "hex": "30006464281E3232"
+        }
+      ],
+      "decoded": {
+        "pid_bytes": [
+          100,
+          100,
+          40,
+          30,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "node": "141",
+      "request": "3300000000000000",
+      "responses": [
+        {
+          "origin": "RX",
+          "id": "141",
+          "hex": "3300000000000000"
+        }
+      ],
+      "decoded": {
+        "acceleration_dps2": 0
+      }
+    },
+    {
+      "node": "141",
+      "request": "3700000000000000",
+      "responses": [
+        {
+          "origin": "RX",
+          "id": "141",
+          "hex": "37000000E8030000"
+        }
+      ],
+      "decoded": {
+        "uninterpreted_raw": "37000000E8030000",
+        "meaning": "只记录是否回复，不解释扭矩布局或单位"
+      }
+    },
+    {
+      "node": "143",
+      "request": "9A00000000000000",
+      "responses": [
+        {
+          "origin": "RX",
+          "id": "143",
+          "hex": "9A1D5A0900003000"
+        }
+      ],
+      "decoded": {
+        "temperature_c": 29,
+        "voltage_v": 23.94,
+        "bus_current_a": 0.0,
+        "motorState": "0x30",
+        "errorState": "0x0"
+      }
+    },
+    {
+      "node": "143",
+      "request": "9C00000000000000",
+      "responses": [
+        {
+          "origin": "RX",
+          "id": "143",
+          "hex": "9C1D000000005928"
+        }
+      ],
+      "decoded": {
+        "temperature_c": 29,
+        "iq_raw": 0,
+        "iq_a": 0.0,
+        "speed_dps": 0,
+        "encoder": 10329
+      }
+    },
+    {
+      "node": "143",
+      "request": "9000000000000000",
+      "responses": [
+        {
+          "origin": "RX",
+          "id": "143",
+          "hex": "90000000EAD7D7D7"
+        }
+      ],
+      "decoded": {
+        "position": 0,
+        "raw": 55274,
+        "offset": 55255
+      }
+    },
+    {
+      "node": "143",
+      "request": "9200000000000000",
+      "responses": [
+        {
+          "origin": "RX",
+          "id": "143",
+          "hex": "92F21D0300000000"
+        }
+      ],
+      "decoded": {
+        "multi_angle_raw": 204274
+      }
+    },
+    {
+      "node": "143",
+      "request": "9400000000000000",
+      "responses": [
+        {
+          "origin": "RX",
+          "id": "143",
+          "hex": "94000000F21D0300"
+        }
+      ],
+      "decoded": {
+        "single_angle_raw": 204274,
+        "ratio_field_verified": false
+      }
+    },
+    {
+      "node": "143",
+      "request": "8C10000000000000",
+      "responses": [
+        {
+          "origin": "RX",
+          "id": "143",
+          "hex": "8C00000000000000"
+        }
+      ],
+      "decoded": {
+        "brake_state_raw": "0x0",
+        "brake": "刹住"
+      }
+    },
+    {
+      "node": "143",
+      "request": "3000000000000000",
+      "responses": [],
+      "decoded": {
+        "status": "200ms无匹配RX，停止；不能证明无限期无回复"
+      }
+    }
+  ]
+}

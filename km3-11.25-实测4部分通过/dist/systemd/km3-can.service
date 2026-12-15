@@ -1,0 +1,53 @@
+# /etc/systemd/system/km3-can.service
+[Unit]
+Description=km3 CAN interface setup
+# DefaultDependencies=no：CAN 必须在实时控制进程之前就绪，不能等常规启动完成
+DefaultDependencies=no
+Before=km3-rt-controller.service
+After=sysinit.target
+Wants=sysinit.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+
+# 默认值在前、现场配置在后：systemd 同名变量后者覆盖前者，反过来会让 can.env 失效
+Environment=CAN_BITRATE=500000
+# 值含空格必须加引号，否则第二个接口被静默丢弃
+Environment="CAN_IFACES=can0 can1"
+# 现场参数放最后，优先级最高
+EnvironmentFile=-/etc/km3/can.env
+
+# 逐接口拉起 CAN，并处理两件上电阶段必须做的事：
+#   1) 等接口出现。SPI-CAN 是内建驱动，内核探测完成时间不固定（实测 can0 于 5.96s 注册，
+#      本单元 6.95s 执行，只剩不到 1s 余量）。抢在探测前会走"接口不存在"分支，
+#      CAN 从此不被配置，风机上电永远不会使能。这里先有界等待最多 20s，全部出现后再统一配置。
+#   2) bus-off 自愈。单元是一次性执行的，跑完就不再管；总线掉一次后控制器停在 bus-off，
+#      没有任何东西会把它拉回来，现场表现为"风机突然一直不动，必须手动 ip link"。
+#      restart-ms 交给内核在 bus-off 后自动重启控制器，不依赖本单元再跑一遍。
+# 接口最终仍不存在时返回非 0：km3-rt-controller 用的是 Wants=（不是 Requires=），
+# 不会因此起不来，但失败状态必须可见，不能像原来那样"跳过"却报成功。
+ExecStart=/bin/sh -c 'rc=0; \
+  n=0; \
+  while [ $n -lt 80 ]; do \
+    missing=""; \
+    for i in $CAN_IFACES; do ip link show "$i" >/dev/null 2>&1 || missing="$missing $i"; done; \
+    [ -z "$missing" ] && break; \
+    n=$((n + 1)); sleep 0.25; \
+  done; \
+  for i in $CAN_IFACES; do \
+    if ip link show "$i" >/dev/null 2>&1; then \
+      ip link set "$i" down 2>/dev/null || true; \
+      ip link set "$i" type can bitrate "$CAN_BITRATE" restart-ms 100 \
+        && ip link set "$i" up \
+        && echo "[km3-can] $i up @ ${CAN_BITRATE}bps restart-ms=100" \
+        || { echo "[km3-can] $i 配置失败" >&2; rc=1; }; \
+    else \
+      echo "[km3-can] 等待 20s 后接口 $i 仍不存在" >&2; rc=1; \
+    fi; \
+  done; \
+  exit $rc'
+ExecStop=/bin/sh -c 'for i in $CAN_IFACES; do ip link set "$i" down 2>/dev/null || true; done'
+
+[Install]
+WantedBy=basic.target

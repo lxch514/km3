@@ -1,0 +1,138 @@
+{
+  "version": "database-evidence/v1",
+  "object_ref": "database://km3-server-migrations/public/command_attempts",
+  "engine": "postgresql",
+  "source_id": "km3-server-migrations",
+  "database": "km3_migration_schema",
+  "namespace": "public",
+  "name": "command_attempts",
+  "kind": "base_table",
+  "columns": [
+    {
+      "ordinal": 1,
+      "name": "command_id",
+      "native_type": "uuid",
+      "canonical_type": "uuid",
+      "nullable": false
+    },
+    {
+      "ordinal": 2,
+      "name": "attempt",
+      "native_type": "integer",
+      "canonical_type": "integer",
+      "nullable": false
+    },
+    {
+      "ordinal": 3,
+      "name": "source",
+      "native_type": "character varying(40)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 4,
+      "name": "sent_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false,
+      "default_expression": "now()"
+    },
+    {
+      "ordinal": 5,
+      "name": "ack_accepted",
+      "native_type": "boolean",
+      "canonical_type": "boolean",
+      "nullable": true
+    },
+    {
+      "ordinal": 6,
+      "name": "acked_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": true
+    },
+    {
+      "ordinal": 7,
+      "name": "error_code",
+      "native_type": "character varying(80)",
+      "canonical_type": "character varying",
+      "nullable": true
+    },
+    {
+      "ordinal": 8,
+      "name": "error_message",
+      "native_type": "text",
+      "canonical_type": "text",
+      "nullable": true
+    }
+  ],
+  "primary_key": {
+    "name": "command_attempts_pkey",
+    "columns": [
+      "command_id",
+      "attempt"
+    ]
+  },
+  "unique_constraints": [
+    {
+      "name": "command_attempts_command_id_source_key",
+      "columns": [
+        "command_id",
+        "source"
+      ]
+    }
+  ],
+  "foreign_keys": [
+    {
+      "name": "command_attempts_command_id_fkey",
+      "columns": [
+        "command_id"
+      ],
+      "referenced_object": "database://km3-server-migrations/public/device_commands",
+      "referenced_columns": [
+        "command_id"
+      ],
+      "update_action": "no action",
+      "delete_action": "no action"
+    }
+  ],
+  "checks": [
+    {
+      "name": "command_attempts_attempt_check",
+      "expression": "CHECK (attempt \u003e 0)"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "command_attempts_command_id_source_key",
+      "unique": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "command_id"
+        },
+        {
+          "position": 2,
+          "column": "source"
+        }
+      ]
+    },
+    {
+      "name": "command_attempts_pkey",
+      "unique": true,
+      "primary": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "command_id"
+        },
+        {
+          "position": 2,
+          "column": "attempt"
+        }
+      ]
+    }
+  ]
+}

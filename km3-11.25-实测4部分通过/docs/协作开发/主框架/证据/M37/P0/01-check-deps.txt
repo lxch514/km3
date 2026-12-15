@@ -1,0 +1,27 @@
+command: tools/check-deps.sh
+start: 2026-11-17T09:31:37.230891+08:00
+  LYS SDK exact four-file SHA256 allowlist OK
+  install-deps.sh 提供 27 个包
+  CMake 共需要 16 个依赖
+
+    Boost            OK  (libboost-all-dev)
+    OpenSSL          OK  (libssl-dev)
+    PkgConfig        OK  (pkg-config)
+    PostgreSQL       OK  (libpq-dev)
+    Python3          OK  (python3)
+    SQLite3          OK  (libsqlite3-dev)
+    Threads          OK  (build-essential)
+    fmt              OK  (libfmt-dev)
+    libcrypto        OK  (libssl-dev)
+    libpq            OK  (libpq-dev)
+    libsodium        OK  (libsodium-dev)
+    libssl           OK  (libssl-dev)
+    libzmq           OK  (libzmq3-dev)
+    nlohmann_json    OK  (nlohmann-json3-dev)
+    protobuf         OK  (libprotobuf-dev)
+    spdlog           OK  (libspdlog-dev)
+
+结果：install-deps.sh 覆盖全部 CMake 依赖
+
+rc: 0
+end: 2026-11-17T09:31:37.252507+08:00

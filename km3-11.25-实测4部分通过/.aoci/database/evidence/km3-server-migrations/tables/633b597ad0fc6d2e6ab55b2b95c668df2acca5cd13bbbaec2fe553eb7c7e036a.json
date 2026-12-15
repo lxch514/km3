@@ -1,0 +1,232 @@
+{
+  "version": "database-evidence/v1",
+  "object_ref": "database://km3-server-migrations/public/device_commands",
+  "engine": "postgresql",
+  "source_id": "km3-server-migrations",
+  "database": "km3_migration_schema",
+  "namespace": "public",
+  "name": "device_commands",
+  "kind": "base_table",
+  "columns": [
+    {
+      "ordinal": 1,
+      "name": "id",
+      "native_type": "bigint",
+      "canonical_type": "bigint",
+      "nullable": false,
+      "default_expression": "nextval('device_commands_id_seq'::regclass)",
+      "serial": true
+    },
+    {
+      "ordinal": 2,
+      "name": "command_id",
+      "native_type": "uuid",
+      "canonical_type": "uuid",
+      "nullable": false
+    },
+    {
+      "ordinal": 3,
+      "name": "device_id",
+      "native_type": "character varying(50)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 4,
+      "name": "user_id",
+      "native_type": "bigint",
+      "canonical_type": "bigint",
+      "nullable": true
+    },
+    {
+      "ordinal": 5,
+      "name": "command_type",
+      "native_type": "character varying(50)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 6,
+      "name": "command_data",
+      "native_type": "jsonb",
+      "canonical_type": "jsonb",
+      "nullable": false
+    },
+    {
+      "ordinal": 7,
+      "name": "priority",
+      "native_type": "smallint",
+      "canonical_type": "smallint",
+      "nullable": false,
+      "default_expression": "5"
+    },
+    {
+      "ordinal": 8,
+      "name": "status",
+      "native_type": "character varying(20)",
+      "canonical_type": "character varying",
+      "nullable": false,
+      "default_expression": "'pending'::character varying"
+    },
+    {
+      "ordinal": 9,
+      "name": "timeout_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false
+    },
+    {
+      "ordinal": 10,
+      "name": "created_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false,
+      "default_expression": "now()"
+    },
+    {
+      "ordinal": 11,
+      "name": "sent_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": true
+    },
+    {
+      "ordinal": 12,
+      "name": "acked_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": true
+    },
+    {
+      "ordinal": 13,
+      "name": "completed_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": true
+    },
+    {
+      "ordinal": 14,
+      "name": "result",
+      "native_type": "jsonb",
+      "canonical_type": "jsonb",
+      "nullable": true
+    },
+    {
+      "ordinal": 15,
+      "name": "error_code",
+      "native_type": "character varying(40)",
+      "canonical_type": "character varying",
+      "nullable": true
+    },
+    {
+      "ordinal": 16,
+      "name": "error_message",
+      "native_type": "text",
+      "canonical_type": "text",
+      "nullable": true
+    },
+    {
+      "ordinal": 17,
+      "name": "signed_envelope",
+      "native_type": "text",
+      "canonical_type": "text",
+      "nullable": true
+    },
+    {
+      "ordinal": 18,
+      "name": "attempts",
+      "native_type": "integer",
+      "canonical_type": "integer",
+      "nullable": false,
+      "default_expression": "0"
+    },
+    {
+      "ordinal": 19,
+      "name": "result_received_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": true
+    }
+  ],
+  "primary_key": {
+    "name": "device_commands_pkey",
+    "columns": [
+      "id"
+    ]
+  },
+  "unique_constraints": [
+    {
+      "name": "device_commands_command_id_key",
+      "columns": [
+        "command_id"
+      ]
+    }
+  ],
+  "foreign_keys": [
+    {
+      "name": "device_commands_user_id_fkey",
+      "columns": [
+        "user_id"
+      ],
+      "referenced_object": "database://km3-server-migrations/public/users",
+      "referenced_columns": [
+        "id"
+      ],
+      "update_action": "no action",
+      "delete_action": "no action"
+    }
+  ],
+  "checks": [],
+  "indexes": [
+    {
+      "name": "device_commands_command_id_key",
+      "unique": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "command_id"
+        }
+      ]
+    },
+    {
+      "name": "device_commands_pkey",
+      "unique": true,
+      "primary": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "id"
+        }
+      ]
+    },
+    {
+      "name": "idx_cmd_device_status",
+      "unique": false,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "device_id"
+        },
+        {
+          "position": 2,
+          "column": "status"
+        }
+      ]
+    },
+    {
+      "name": "idx_cmd_timeout",
+      "unique": false,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "timeout_at"
+        }
+      ],
+      "predicate": "status::text = ANY (ARRAY['pending'::character varying, 'queued'::character varying, 'sent'::character varying, 'acked'::character varying]::text[])"
+    }
+  ]
+}

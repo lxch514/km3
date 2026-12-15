@@ -1,0 +1,125 @@
+{
+  "time": "2026-11-18T09:18:39.517967+08:00",
+  "source_sha": "d58bd4cecd8095bbd56c9d5c830e7124d7809877",
+  "attempt": "actual",
+  "success": false,
+  "electrical_success": false,
+  "failure": "AcceptanceError: fresh position outside temporary soft envelope",
+  "native_audit_occurrences": 137,
+  "unique_hal_tx_attempts": 133,
+  "physical_rx": 133,
+  "pairwise_node_and_command_match": true,
+  "command_counts": {
+    "0x9a": 30,
+    "0x9c": 30,
+    "0x8c": 30,
+    "0x92": 30,
+    "0x90": 4,
+    "0x94": 4,
+    "0xa4": 3,
+    "0x81": 2
+  },
+  "a4_frames": [
+    {
+      "id": "0x141",
+      "hex": "A4 00 10 0E 9B 71 FF FF",
+      "speed_dps": 3600,
+      "target_raw": -36453
+    },
+    {
+      "id": "0x141",
+      "hex": "A4 00 10 0E 85 63 FF FF",
+      "speed_dps": 3600,
+      "target_raw": -40059
+    },
+    {
+      "id": "0x141",
+      "hex": "A4 00 50 46 CC A9 FF FF",
+      "speed_dps": 18000,
+      "target_raw": -22068
+    }
+  ],
+  "checks": [
+    {
+      "check": "initial Released; no redundant release",
+      "passed": true,
+      "node_id": 1
+    },
+    {
+      "check": "release settle",
+      "passed": true,
+      "node_id": 1,
+      "observations": 2,
+      "elapsed_ns": 68461525,
+      "first_raw": -40053,
+      "second_raw": -40053,
+      "stable_pair_interval_ns": 59229000
+    },
+    {
+      "check": "J1 tolerance stable",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -40053,
+      "second_raw": -40053,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "J2",
+      "passed": true,
+      "status": "passed",
+      "node_id": 1,
+      "preflight_start_raw": -40053,
+      "start_raw": -40053,
+      "target_raw": -36453,
+      "final_raw": -36355,
+      "target_error_raw": 98,
+      "observations": 5,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "not applicable"
+    },
+    {
+      "check": "J3",
+      "passed": true,
+      "status": "passed",
+      "node_id": 1,
+      "preflight_start_raw": -36377,
+      "start_raw": -36397,
+      "target_raw": -40059,
+      "final_raw": -40068,
+      "target_error_raw": 9,
+      "observations": 6,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "not applicable"
+    }
+  ],
+  "last_fresh_position": {
+    "node_id": "0x141",
+    "raw": -19321,
+    "hex": "92 87 B4 FF FF FF FF FF",
+    "capture_line": 131
+  },
+  "motor_error_zero_in_all_status1": true,
+  "stop_ack_lines": [
+    132,
+    133
+  ],
+  "brake_writes": [],
+  "instruction_budget": {
+    "per_node": {
+      "1": 25262,
+      "3": 0
+    },
+    "total": 25262
+  },
+  "unverified": [],
+  "exit": null,
+  "controller_fault": false,
+  "command_target_raw": -22068,
+  "overshoot_raw": 2747,
+  "old_envelope_excess_raw": 733,
+  "last_speed_dps": 4927,
+  "post_stop_position_not_yet_measured": true,
+  "parser_note": "First parser counted cached TX audit copies (137 occurrences). Deduplicated on session/mono_us/id/payload, yielding133 actual attempts and133 physical RX. Raw outputs unchanged."
+}

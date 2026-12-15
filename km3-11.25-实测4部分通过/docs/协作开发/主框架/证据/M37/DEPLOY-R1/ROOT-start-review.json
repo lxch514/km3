@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-17T14:24:52+08:00",
+  "head": "92877a9bceb5015a7dcfee931d2fc4637e896334",
+  "software_sha": "79e0ef972bc76680faaaf8a2346e501dadc9b641",
+  "source_diff_exit_code": 0,
+  "archive_sha256": "e09d3b8755f93e90d267835386a91c8491b65c0c8ad7278ece0b17366c9f56ee",
+  "native_script_sha256": "4bfbf4ebabc4eb6753bd8b15d55a59f8060c839f66196ad5283b95d581f55e16",
+  "routing": [
+    {
+      "task": "deploy_native_readonly_review",
+      "role": "sentry",
+      "requested_model": "gpt-6.1-terra",
+      "requested_effort": "high",
+      "fork_turns": "none",
+      "actual_model": "unknown",
+      "actual_effort": "unknown",
+      "last_token_usage_input_tokens": "unknown",
+      "estimate": "<25K packet plus limited code; expected <100K; not measured"
+    },
+    {
+      "task": "deploy_config_prepare_r1",
+      "role": "light_worker",
+      "requested_model": "gpt-6.1-terra",
+      "requested_effort": "medium",
+      "fork_turns": "none",
+      "actual_model": "unknown",
+      "actual_effort": "unknown",
+      "last_token_usage_input_tokens": "unknown",
+      "estimate": "<25K packet plus limited code; expected <80K; not measured"
+    }
+  ]
+}

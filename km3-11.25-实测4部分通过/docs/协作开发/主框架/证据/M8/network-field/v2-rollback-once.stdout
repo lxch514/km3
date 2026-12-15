@@ -1,0 +1,123 @@
+{
+  "rollback_rc": 0,
+  "errors": [],
+  "commands": [
+    {
+      "argv": [
+        "nmcli",
+        "--wait",
+        "20",
+        "device",
+        "disconnect",
+        "usb0"
+      ],
+      "rc": 10,
+      "stdout": "",
+      "stderr": "Error: Device 'usb0' not found.\nError: not all devices found.\n"
+    },
+    {
+      "argv": [
+        "nmcli",
+        "connection",
+        "delete",
+        "uuid",
+        "30ce1dfc-bc64-5a2d-9ee8-cd877d7c30fb"
+      ],
+      "rc": 10,
+      "stdout": "",
+      "stderr": "Error: unknown connection '30ce1dfc-bc64-5a2d-9ee8-cd877d7c30fb'.\nError: cannot delete unknown connection(s): uuid '30ce1dfc-bc64-5a2d-9ee8-cd877d7c30fb'.\n"
+    },
+    {
+      "argv": [
+        "udevadm",
+        "control",
+        "--reload-rules"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "usb0"
+      ],
+      "rc": 0,
+      "stdout": "[]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "route",
+        "show",
+        "table",
+        "main"
+      ],
+      "rc": 0,
+      "stdout": "[{\"dst\":\"default\",\"gateway\":\"192.168.1.1\",\"dev\":\"eth0\",\"protocol\":\"dhcp\",\"metric\":100,\"flags\":[]},{\"dst\":\"192.168.0.0/23\",\"dev\":\"eth0\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"192.168.0.246\",\"metric\":100,\"flags\":[]},{\"dst\":\"192.168.144.0/24\",\"dev\":\"eth1\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"192.168.144.10\",\"metric\":101,\"flags\":[]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "rc": 0,
+      "stdout": "[{\"ifindex\":4,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.0.246\",\"prefixlen\":23,\"broadcast\":\"192.168.1.255\",\"scope\":\"global\",\"dynamic\":true,\"noprefixroute\":true,\"label\":\"eth0\",\"valid_life_time\":211198,\"preferred_life_time\":211198}]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth1"
+      ],
+      "rc": 0,
+      "stdout": "[{\"ifindex\":5,\"ifname\":\"eth1\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.144.10\",\"prefixlen\":24,\"broadcast\":\"192.168.144.255\",\"scope\":\"global\",\"noprefixroute\":true,\"label\":\"eth1\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "nmcli",
+        "-g",
+        "GENERAL.CON-UUID",
+        "device",
+        "show",
+        "eth0"
+      ],
+      "rc": 0,
+      "stdout": "dd5206f4-843a-358a-8794-8a26b7268285\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "route",
+        "get",
+        "192.168.1.131"
+      ],
+      "rc": 0,
+      "stdout": "[{\"dst\":\"192.168.1.131\",\"dev\":\"eth0\",\"prefsrc\":\"192.168.0.246\",\"flags\":[],\"uid\":0,\"cache\":[]}]\n",
+      "stderr": ""
+    }
+  ],
+  "bounded_runtime_equivalence": "stop only target backup connection; no backup IPv4/default route; restore exact two generated files; preserve main/direct/AT/security; target may remain an NM-disconnected object with a new ifindex"
+}

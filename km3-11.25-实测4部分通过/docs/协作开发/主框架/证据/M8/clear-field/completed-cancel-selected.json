@@ -1,0 +1,61 @@
+{
+  "command_receipt": {
+    "argv": [
+      "ssh",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "StrictHostKeyChecking=yes",
+      "-o",
+      "UserKnownHostsFile=/home/zakiu/km3/docs/协作开发/主框架/证据/M6/B4-live-prep-015/root-known-hosts-001",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ConnectionAttempts=1",
+      "-o",
+      "ServerAliveInterval=15",
+      "-o",
+      "ServerAliveCountMax=2",
+      "root@192.168.0.246",
+      "python3 -"
+    ],
+    "started_epoch": 1794286864.2768524,
+    "finished_epoch": 1794286865.1074526,
+    "rc": 0,
+    "stdin_sha256": "00bd9ddce2fe72b99aaeed4b741dfb152f36ce1e08b74bde3a3c1784171b6fc5",
+    "log_sha256": "4b403df73c62ebe6fa208127f6988315ad80a49873db4130dfd98df6eb2a9ca4"
+  },
+  "selected_raw_json_lines": [
+    {
+      "staged_sha256": "9fc0507157cedfabdc39cc1da30e8ce3e3d91de28eda57e7ecba06f472239854",
+      "mode": "0700",
+      "owner": "root:root",
+      "nlink": 1
+    },
+    {
+      "completed_cancellation_before_commands": {
+        "Triggers": "km3-m8-clear-rollback-m8-clear-20261110.service",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "deadline_typed": "t 187208775904",
+        "timers_monotonic_typed": "a(stt) 1 \"OnActiveUSec\" 1800000000 187208775904",
+        "callback_execstart_typed": "a(sasbttttuii) 1 \"/usr/bin/python3\" 3 \"/usr/bin/python3\" \"/data/km3-m8-clear-rollback-m8-clear-20261110/board_transaction.py\" \"rollback\" false 0 0 0 0 0 0 0",
+        "remote_monotonic_us": 186957767020,
+        "remaining_us": 251008884
+      }
+    },
+    {
+      "disarmed": true,
+      "owned_timer_and_callback_inactive_or_absent": true,
+      "owned_jobs_absent": true,
+      "persistent_state_touched": false,
+      "expected_deadline_us": 187208775904
+    }
+  ],
+  "full_raw_external": {
+    "path": "/home/zakiu/km3-artifacts/M8/clear-field/live-55-completed-cancel-root-go.log",
+    "sha256": "4b403df73c62ebe6fa208127f6988315ad80a49873db4130dfd98df6eb2a9ca4",
+    "bytes": 175969
+  }
+}

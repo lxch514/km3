@@ -1,0 +1,92 @@
+{
+  "frozen_root": "/tmp/km3-header-age-_vtk912v",
+  "frozen_input_count": 77,
+  "changes_from_previous_freeze": [
+    "android/app/src/main/java/com/km3/console/ui/ConsoleApp.kt",
+    "android/app/src/main/java/com/km3/console/ui/UiPolicy.kt",
+    "android/app/src/test/java/com/km3/console/ui/UiPolicyTest.kt"
+  ],
+  "frozen_input_changes_after_build": [],
+  "workspace_input_drift_after_freeze": [],
+  "proto_symlink": {
+    "target": "../../../../device/proto",
+    "resolves_to": "/tmp/km3-header-age-_vtk912v/device/proto",
+    "is_directory": true
+  },
+  "outputs": {
+    "app-debug.apk": {
+      "path": "/tmp/km3-header-age-_vtk912v/artifacts/app-debug.apk",
+      "sha256": "f3059b38b6586faf774d127492bfe43981ecf1d8da1f3cd9f34ff80b80c9a37a",
+      "bytes": 20065373
+    },
+    "app-debug-androidTest.apk": {
+      "path": "/tmp/km3-header-age-_vtk912v/artifacts/app-debug-androidTest.apk",
+      "sha256": "844c38e047f468a8e84e0f7cd4ef91089e32283d7a98e9f962e563a13db252e4",
+      "bytes": 1075835
+    }
+  },
+  "certificates": {
+    "app-debug.apk": {
+      "rc": 0,
+      "sha256": "9e76304b1179aefc9f81ad46dc8e4be1e7d05bab93c01b4312f5597f8605612b"
+    },
+    "app-debug-androidTest.apk": {
+      "rc": 0,
+      "sha256": "9e76304b1179aefc9f81ad46dc8e4be1e7d05bab93c01b4312f5597f8605612b"
+    }
+  },
+  "jvm": {
+    "suites": [
+      {
+        "name": "com.km3.console.data.LocalStoreTest",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.km3.console.data.RepositoryTest",
+        "tests": "6",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.km3.console.data.SessionRestoreTest",
+        "tests": "16",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.km3.console.link.ServerLinkTest",
+        "tests": "7",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.km3.console.modules.ConsoleModuleTest",
+        "tests": "5",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.km3.console.ui.UiPolicyTest",
+        "tests": "8",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      }
+    ],
+    "totals": {
+      "tests": 45,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "instrumentation": "compiled and packaged only; not executed"
+  },
+  "cert_tool_note": "Initial post-build certificate check could not launch: build-tools/35.0.0/apksigner absent (FileNotFoundError); repeated using installed 34.0.0. Build itself succeeded on first attempt."
+}

@@ -1,0 +1,69 @@
+{
+  "time": "2026-11-17T10:51:30+08:00",
+  "results": {
+    "01-host-configure.txt": {
+      "rc": 0,
+      "sha256": "3a892ee7f9f1a610737a891a2129061e8af40fa0a1456202c767b939df64215d"
+    },
+    "02-host-build.txt": {
+      "rc": 0,
+      "sha256": "d69f978400e3376584c7bfa56b9aa3e27282f34d0cd14bbd8723661139ae6e76"
+    },
+    "03-host-test.txt": {
+      "rc": 8,
+      "sha256": "a955b509bae465bcb89c9099028c849bfc13e9565861009f1ce8e96c445072db"
+    },
+    "12-host-rebuild.txt": {
+      "rc": 0,
+      "sha256": "910503416ca54353a8f2d093ce719e6ccd81cb5cf4f5170dfb9be308a90d768b"
+    },
+    "13-host-retest.txt": {
+      "rc": 0,
+      "sha256": "24147100db71dddf6cf831a1fa98c627c3ea082b5891f46b6737c14b70bbcb8a"
+    },
+    "14-tsan-configure.txt": {
+      "rc": 0,
+      "sha256": "a1fa52ff4c1312ff75eb5971c8736eea3c3194ed5668786921a4f7b49c6b8a78"
+    },
+    "15-tsan-build.txt": {
+      "rc": 0,
+      "sha256": "ba29aafbb68517756c7ac62241ca912e8f76c6fb305d8cbf8c4a4464a699cb8c"
+    },
+    "16-tsan-test.txt": {
+      "rc": 0,
+      "sha256": "6e202f2e061d51f610125329c868e3c60c06f2954e58d190fe74a25d9416bd06"
+    },
+    "17-arm-configure.txt": {
+      "rc": 0,
+      "sha256": "c251ab26d905b8d3c141c9bae296f61e273b75a4475f18f7137f2a8efbc628d1"
+    },
+    "18-arm-build.txt": {
+      "rc": 0,
+      "sha256": "c7e9918a7e48b304d84e751d298441d7e36e7f78cec3c378b282c0b96fb1134b"
+    },
+    "19-check-docs.txt": {
+      "rc": 0,
+      "sha256": "b0404d4e421596b875141ea07a0cb5a2117c0f9f4b2ea72999a5b13976392c01"
+    },
+    "20-check-deps.txt": {
+      "rc": 0,
+      "sha256": "a69d553d9f34b70c5c8be011c2f99c1d47ce805c47cf2bab7617a6b6df378b9f"
+    },
+    "21-check-drivers.txt": {
+      "rc": 0,
+      "sha256": "bb4adb456827c8792c243cef929db6b2ff7161db0b1cfb148b94c61904580087"
+    },
+    "22-check-manual-citations.txt": {
+      "rc": 0,
+      "sha256": "db48d02eef8952909185ad7080500bf1756fe0904ad70d4cfd6795b8261715bd"
+    },
+    "23-tsan-elf-audit.txt": {
+      "rc": 0,
+      "sha256": "61bf3c3472c524f6e077866746dd1fe1258458ecbde1475e9785f22c6bd0535d"
+    }
+  },
+  "critical_names_unchanged": true,
+  "registration_bytes_unchanged": true,
+  "parser_note": "Initial assertion expected plain checks/failures; raw output uses check(s)/failure(s); corrected literal format without changing test data.",
+  "scope": "Root parsed P2 raw logs; 2680 checks per host/TSan run, ARM build only; final full matrices deferred to P3."
+}

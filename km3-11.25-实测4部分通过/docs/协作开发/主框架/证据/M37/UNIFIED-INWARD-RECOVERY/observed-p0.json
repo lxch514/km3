@@ -1,0 +1,205 @@
+{
+  "source": "/data/km3/ts5009-lift/20261118T073913.767970Z-9169/bench.jsonl",
+  "previous_p100_record": {
+    "absolute": 1,
+    "action": "linear_group_motion",
+    "action_seq": 2,
+    "error": 0,
+    "members": [
+      {
+        "node_id": 1,
+        "sent": true,
+        "target_raw": 1146496
+      },
+      {
+        "node_id": 3,
+        "sent": true,
+        "target_raw": 1146496
+      }
+    ],
+    "node_mask": 5,
+    "requested_position_mm": 100.0,
+    "requested_speed_mm_s": 20.0,
+    "source": "用户界面输入"
+  },
+  "id3_before_p0": {
+    "node_id": 3,
+    "multi_angle_raw": 1146496,
+    "output_position_mm": 99.9999288888889,
+    "physical_position_mm": 99.99992888888889,
+    "session_zero_raw": null,
+    "motion_target_raw": 1146496,
+    "range_min_mm": -99.99992888888889,
+    "range_max_mm": 99.99992888888889,
+    "range_requested_min_mm": -100.0,
+    "range_requested_max_mm": 100.0,
+    "speed_dps": 0,
+    "brake": "刹住",
+    "isolated": false,
+    "last_error": 0,
+    "abort_reason": 0,
+    "abort_stop_sent": false,
+    "automatic_brake_confirmed": true,
+    "samples": {
+      "0x92": {
+        "dlc": 8,
+        "extended": false,
+        "fd": false,
+        "hex": "92 80 7E 11 00 00 00 00",
+        "id": 323,
+        "id_hex": "0x143",
+        "received_mono_us": 25366316592,
+        "remote": false,
+        "retained_raw_is_current": true,
+        "valid": true
+      },
+      "0x8C": {
+        "dlc": 8,
+        "extended": false,
+        "fd": false,
+        "hex": "8C 00 00 00 00 00 00 00",
+        "id": 323,
+        "id_hex": "0x143",
+        "received_mono_us": 25366316105,
+        "remote": false,
+        "retained_raw_is_current": true,
+        "valid": true
+      }
+    }
+  },
+  "p0_record": {
+    "absolute": 1,
+    "action": "linear_group_motion",
+    "action_seq": 3,
+    "error": 2005,
+    "members": [
+      {
+        "node_id": 1,
+        "sent": false
+      },
+      {
+        "node_id": 3,
+        "sent": false
+      }
+    ],
+    "node_mask": 5,
+    "requested_position_mm": 0.0,
+    "requested_speed_mm_s": 20.0,
+    "source": "用户界面输入"
+  },
+  "id3_at_rejection": {
+    "node_id": 3,
+    "multi_angle_raw": 1146499,
+    "output_position_mm": 100.00019055555556,
+    "physical_position_mm": null,
+    "session_zero_raw": null,
+    "motion_target_raw": 1146496,
+    "range_min_mm": -99.99992888888889,
+    "range_max_mm": 99.99992888888889,
+    "range_requested_min_mm": -100.0,
+    "range_requested_max_mm": 100.0,
+    "speed_dps": 0,
+    "brake": "未知",
+    "isolated": true,
+    "last_error": 2005,
+    "abort_reason": 3,
+    "abort_stop_sent": true,
+    "automatic_brake_confirmed": false,
+    "samples": {
+      "0x92": {
+        "dlc": 8,
+        "extended": false,
+        "fd": false,
+        "hex": "92 83 7E 11 00 00 00 00",
+        "id": 323,
+        "id_hex": "0x143",
+        "received_mono_us": 25366509764,
+        "remote": false,
+        "retained_raw_is_current": false,
+        "valid": false
+      },
+      "0x8C": {
+        "dlc": 8,
+        "extended": false,
+        "fd": false,
+        "hex": "8C 01 00 00 00 00 00 00",
+        "id": 323,
+        "id_hex": "0x143",
+        "received_mono_us": 25366509264,
+        "remote": false,
+        "retained_raw_is_current": false,
+        "valid": false
+      }
+    }
+  },
+  "controls_during_p0": [
+    {
+      "dlc": 8,
+      "extended": false,
+      "fd": false,
+      "hal_accepted": true,
+      "hal_error": 0,
+      "hex": "8C 01 00 00 00 00 00 00",
+      "id": 321,
+      "id_hex": "0x141",
+      "mono_us": 25366395962,
+      "receive_sequence": 2690,
+      "received_mono_us": 0,
+      "remote": false,
+      "retained_raw_is_current": true,
+      "send_attempted": true,
+      "valid": true
+    },
+    {
+      "dlc": 8,
+      "extended": false,
+      "fd": false,
+      "hal_accepted": true,
+      "hal_error": 0,
+      "hex": "8C 01 00 00 00 00 00 00",
+      "id": 323,
+      "id_hex": "0x143",
+      "mono_us": 25366450944,
+      "receive_sequence": 2700,
+      "received_mono_us": 0,
+      "remote": false,
+      "retained_raw_is_current": true,
+      "send_attempted": true,
+      "valid": true
+    },
+    {
+      "dlc": 8,
+      "extended": false,
+      "fd": false,
+      "hal_accepted": true,
+      "hal_error": 0,
+      "hex": "81 00 00 00 00 00 00 00",
+      "id": 321,
+      "id_hex": "0x141",
+      "mono_us": 25366509765,
+      "receive_sequence": 2718,
+      "received_mono_us": 0,
+      "remote": false,
+      "retained_raw_is_current": true,
+      "send_attempted": true,
+      "valid": true
+    },
+    {
+      "dlc": 8,
+      "extended": false,
+      "fd": false,
+      "hal_accepted": true,
+      "hal_error": 0,
+      "hex": "81 00 00 00 00 00 00 00",
+      "id": 323,
+      "id_hex": "0x143",
+      "mono_us": 25366509769,
+      "receive_sequence": 2718,
+      "received_mono_us": 0,
+      "remote": false,
+      "retained_raw_is_current": true,
+      "send_attempted": true,
+      "valid": true
+    }
+  ]
+}

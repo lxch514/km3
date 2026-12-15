@@ -1,0 +1,1 @@
+build-host/drivers/ts5009_36b/tests/test_ts5009_36b_controller

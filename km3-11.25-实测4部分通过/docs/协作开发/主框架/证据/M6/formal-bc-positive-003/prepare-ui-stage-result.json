@@ -1,0 +1,313 @@
+{
+  "utc": "2026-11-08T12:04:05.253018+00:00",
+  "result": "PREPARED_LITERAL_ONE_NO_SEND_AWAIT_ROOT_SEND_GATE",
+  "actions": [
+    {
+      "attempt": "preflight-001",
+      "result": {
+        "status": "ACTION_COMPLETE",
+        "action": "preflight",
+        "utc": "2026-11-08T12:01:38.683702+00:00",
+        "command_count": 20,
+        "send_marker_exists": false
+      },
+      "commands": 20,
+      "nonzero_command_rc": 0
+    },
+    {
+      "attempt": "status-001",
+      "result": {
+        "status": "ACTION_COMPLETE",
+        "action": "status",
+        "utc": "2026-11-08T12:02:10.448082+00:00",
+        "command_count": 25,
+        "send_marker_exists": false
+      },
+      "commands": 25,
+      "nonzero_command_rc": 0
+    },
+    {
+      "attempt": "settings-001",
+      "result": {
+        "status": "ACTION_COMPLETE",
+        "action": "settings",
+        "utc": "2026-11-08T12:02:48.915551+00:00",
+        "command_count": 42,
+        "send_marker_exists": false
+      },
+      "commands": 42,
+      "nonzero_command_rc": 0
+    },
+    {
+      "attempt": "control-fill-001",
+      "result": {
+        "status": "ACTION_COMPLETE",
+        "action": "control-fill",
+        "utc": "2026-11-08T12:03:07.709444+00:00",
+        "command_count": 28,
+        "send_marker_exists": false
+      },
+      "commands": 28,
+      "nonzero_command_rc": 0
+    }
+  ],
+  "command_receipts": 115,
+  "max_authorized_sends": 0,
+  "actual_send_taps": 0,
+  "literal_one_input_events": 1,
+  "issued_marker_exists": false,
+  "filled_control_plan": {
+    "field": [
+      72,
+      875,
+      888,
+      1019
+    ],
+    "value": "1",
+    "button": [
+      72,
+      1046,
+      339,
+      1092
+    ],
+    "button_enabled": "true",
+    "range": "允许范围 0–80.000000 %",
+    "target": "thruster.left",
+    "type": "thruster.set_output",
+    "params": {
+      "target_id": "thruster.left",
+      "output_percent": "1"
+    },
+    "guard_basis": "Enabled send button under frozen ordinaryControlAllowed verifies role in operator/admin/superadmin, publicIdentity.selfVerified, fresh channel and available target; no account/session storage read.",
+    "utc": "2026-11-08T12:03:07.705756+00:00",
+    "expected_send_tap_count": 0
+  },
+  "status_source_observations": {
+    "samples": [
+      {
+        "utc": "2026-11-08T12:02:03.276199+00:00",
+        "boot_id": "7f964b4d-1a6e-4f2c-ba39-d0b1efefa4e6",
+        "sequence": 78594
+      },
+      {
+        "utc": "2026-11-08T12:02:06.892365+00:00",
+        "boot_id": "7f964b4d-1a6e-4f2c-ba39-d0b1efefa4e6",
+        "sequence": 78600
+      },
+      {
+        "utc": "2026-11-08T12:02:10.441108+00:00",
+        "boot_id": "7f964b4d-1a6e-4f2c-ba39-d0b1efefa4e6",
+        "sequence": 78608
+      }
+    ],
+    "unit": "UI source sequence samples; wall UTC observation times",
+    "strict_1Hz_proof": false,
+    "refresh_vs_source": "Distinct growing source sequences under same boot, not merely UI age timer"
+  },
+  "settings": {
+    "utc": "2026-11-08T12:02:45.705672+00:00",
+    "plan_sha256": "b03e63781736d8a52f962f4b1bf2106572f2eee3e9183c51dbcf9346700f4f69",
+    "runner_sha256": "f16ae9f820f41a89ff5611d30f1110c5d36c6659b001b9342c9bef1a400eedfe",
+    "key_id": "0221f9798d83445e8e26f71c112641d6fc1ff35f14c04872866eade5084a76e9",
+    "self_verified": true,
+    "direct_host_empty": true,
+    "direct_port_empty": true,
+    "source": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/formal-bc-positive-003/settings-001"
+  },
+  "board_before": {
+    "utc": "2026-11-08T12:01:35.821574+00:00",
+    "serial": "f0f4bb9470d87104",
+    "os_boot_id": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3",
+    "device_id": "km3-test-17362708709642891524",
+    "config": {
+      "path": "/etc/km3/device.json",
+      "uid": 0,
+      "gid": 999,
+      "mode": "0o640",
+      "nlink": 1,
+      "inode": 37123,
+      "regular": true,
+      "socket": false,
+      "size": 4246,
+      "sha256": "054564a1c8e6799457e0039ce7c950d4cb37dcb6f35573aaa53476dd90120503"
+    },
+    "instances": [
+      {
+        "instance_id": 1,
+        "runtime_id": "thruster.left",
+        "model": "mock_thruster",
+        "bus": "m5-software"
+      },
+      {
+        "instance_id": 2,
+        "runtime_id": "climb.main",
+        "model": "mock_climber",
+        "bus": "m5-software"
+      }
+    ],
+    "software_bus": [
+      {
+        "logical": "m5-software",
+        "device": "software:m5",
+        "protocol": "software"
+      }
+    ],
+    "sync": {
+      "network.sync_enabled": false
+    },
+    "state_endpoint": "ipc:///data/km3/ipc/state.sock",
+    "trust": {
+      "path": "/etc/km3/authorized_users.json",
+      "uid": 0,
+      "gid": 999,
+      "mode": "0o640",
+      "nlink": 1,
+      "inode": 36991,
+      "regular": true,
+      "socket": false,
+      "size": 284,
+      "sha256": "c04b2266d5160f46c63151dfa713ea36d36efa6bc0bd5ea1f9d1f4885254c00b",
+      "key_count": 1,
+      "key_ids": [
+        "0221f9798d83445e8e26f71c112641d6fc1ff35f14c04872866eade5084a76e9"
+      ]
+    },
+    "observer": {
+      "path": "/data/km3/acceptance/ipc-observer-20261108T0045Z-88945bb1/ipc-state-observer",
+      "uid": 0,
+      "gid": 999,
+      "mode": "0o550",
+      "nlink": 1,
+      "inode": 7340093,
+      "regular": true,
+      "socket": false,
+      "size": 716768,
+      "sha256": "88945bb1fa5c0287fa7fe0ca6288aa1a94f4d64ffc41326ac2598512fa64178a"
+    },
+    "services": {
+      "km3-core.service": {
+        "MainPID": "5803",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "32481926222",
+        "ExecMainStatus": "0",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "6b464e9ee4f54256939b3e5d211f4c7f",
+        "exe_sha256": "b0d446ba0be5564877ef1e3bffa1f712cdc0745b6b84ba452af733569120d3c5"
+      },
+      "km3-rt-controller.service": {
+        "MainPID": "1207",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "5661232",
+        "ExecMainStatus": "0",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "4a1ef290acee42e49ed9577d7d34d792",
+        "exe_sha256": "27461df8b4c35e4a6ee75bea400fc8e14585f5e6c0e02b87f13e2ab6af9a045a"
+      },
+      "km3-can.service": {
+        "MainPID": "0",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "5141898",
+        "ExecMainStatus": "0",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "UnitFileState": "enabled",
+        "InvocationID": "2f5209fd5b2e4743b9bc883d09e745dc"
+      },
+      "km3-video.service": {
+        "MainPID": "2221",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "10873399",
+        "ExecMainStatus": "0",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "8ac80dc1a5b3431e9c1c478367e0401f",
+        "exe_sha256": "b16c14d0f97c9c498ef3ee989a867137792c890bfeabdc5dfbb4f4a310a9833f"
+      }
+    },
+    "can_tx": {
+      "can0": {
+        "tx_packets": 0,
+        "tx_bytes": 0,
+        "tx_errors": 0,
+        "tx_dropped": 0
+      },
+      "can1": {
+        "tx_packets": 0,
+        "tx_bytes": 0,
+        "tx_errors": 0,
+        "tx_dropped": 0
+      }
+    },
+    "endpoint_metadata": [
+      {
+        "path": "/data",
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o755",
+        "nlink": 8,
+        "inode": 7340033,
+        "regular": false,
+        "socket": false,
+        "size": 4096
+      },
+      {
+        "path": "/data/km3",
+        "uid": 999,
+        "gid": 999,
+        "mode": "0o750",
+        "nlink": 8,
+        "inode": 7340050,
+        "regular": false,
+        "socket": false,
+        "size": 4096
+      },
+      {
+        "path": "/data/km3/ipc",
+        "uid": 999,
+        "gid": 999,
+        "mode": "0o700",
+        "nlink": 2,
+        "inode": 7340051,
+        "regular": false,
+        "socket": false,
+        "size": 4096
+      },
+      {
+        "path": "/data/km3/ipc/state.sock",
+        "uid": 999,
+        "gid": 999,
+        "mode": "0o600",
+        "nlink": 1,
+        "inode": 7340066,
+        "regular": false,
+        "socket": true,
+        "size": 0
+      }
+    ]
+  },
+  "post_board_snapshot": "Not collected in this prepare stage; execute gate must use fresh exact readonly snapshot before any send.",
+  "observer_samples": "Not authorized in prepare stage; not executed.",
+  "extra_readonly_view_scroll_actions": 0,
+  "planned_settings_internal_scrolls": 3,
+  "source_sha256": {
+    "runner.py": "f16ae9f820f41a89ff5611d30f1110c5d36c6659b001b9342c9bef1a400eedfe",
+    "plan.json": "b03e63781736d8a52f962f4b1bf2106572f2eee3e9183c51dbcf9346700f4f69",
+    "board_readonly.py": "b8a6430ab1a38105697cb1dd547b0bb0e743b4c17dd2bb9fca5ace6da0712913"
+  },
+  "proof_limits": [
+    "Source sequences show progress, not strict1Hz measurement; root real STATUS_REPORT evidence separate.",
+    "Role/selfverify control condition evidenced by frozen source+enabled button and settings public selftest; no session read.",
+    "Public whitelist omits2–3texts, thus exact runner skips screenshots; no raw XML/system dump retained.",
+    "All115 device command rc0; action invocations each shellrc0; business command never sent."
+  ],
+  "cleanup": "All action phase locks released; no persistent processes or remote files created. ADB/SSH now idle pending root gate."
+}

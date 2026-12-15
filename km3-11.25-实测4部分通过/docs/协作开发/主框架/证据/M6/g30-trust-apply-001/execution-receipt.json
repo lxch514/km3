@@ -1,0 +1,27 @@
+{
+  "utc": "2026-11-08T10:07:44.346667+00:00",
+  "final_result": "result.json",
+  "initial_local_failures": [
+    {
+      "record": "local-path-correction.json",
+      "effect": "No SSH command had run; corrected local evidence-root index."
+    },
+    {
+      "record": "preflight-stop.json",
+      "effect": "Only read-only snapshot had run; no dry-run/apply/restart. Local precondition corrected to actual mock bus m5-software and documented oneshot CAN active/exited state; exact expected config SHA never changed."
+    }
+  ],
+  "cleanup": {
+    "removed_generated_bytecode": [
+      "docs/协作开发/主框架/证据/M6/g30-trust-apply-001/__pycache__/preflight.cpython-310.pyc"
+    ],
+    "existing_tools_bytecode": "Observed predates this task; left untouched.",
+    "remote_retained": "Reviewed tool public trust backup and lock retained; transient core restart unit was --collect. No rollback or extra service action performed."
+  },
+  "limits": [
+    "No signed business-command dispatch or end-to-end actuator acceptance.",
+    "No direct in-process trusted key-count telemetry was exposed or probed; load evidence is new stable core process with identical ELF/config and exact public trust readback.",
+    "Main session owns independent G30/VPS acceptance."
+  ],
+  "local_boundary_checks": "local-final-check.json"
+}

@@ -1,0 +1,38 @@
+{
+  "remote_binary": "/data/km3/ts5009-lift/20261117T064647.042469Z-vendor-binary/mvd_motor",
+  "binary_sha256": "6ef3f0fb68b10f8c359ceceb4fdaf0c9249012fd66480994f2d88aa121b3d1a5",
+  "source_sha256": "7ce52c6009d64179a6db360abc0c8b777c12601d7e2bc25991717bdf76cc2035",
+  "local_build": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/m37-vendor-example-r1/mvd_motor",
+  "commands": [
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "ConnectTimeout=10",
+        "root@192.168.0.246",
+        "python3 -"
+      ],
+      "exit_code": 0,
+      "stdin_sha256": "d8b88cc7a927deba73dfaba15cc92e9843b28a22821f640a1262d2b3ae715f76"
+    },
+    {
+      "command": [
+        "scp",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "ConnectTimeout=10",
+        "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/m37-vendor-example-r1/mvd_motor",
+        "root@192.168.0.246:/data/km3/ts5009-lift/20261117T064647.042469Z-vendor-binary/mvd_motor"
+      ],
+      "exit_code": 0,
+      "stdin_sha256": null
+    }
+  ]
+}

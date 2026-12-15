@@ -1,0 +1,747 @@
+{
+  "CAN_RAW_BCM_zero_and_before_equal_tool_guard_passed": true,
+  "after_file_sha256_verified_by_tool_postcheck": {
+    "/etc/NetworkManager/system-connections/km3-direct.nmconnection": "35b970948e20738a88db8192eb26f4c9a94bb2c4aa62cba24c8203799d2b88f7",
+    "/etc/km3/device.json": "5f616957c0230bcfbf4b3ada3838bea1e0beed417c68b1c46ab52ecbdafd7b7a"
+  },
+  "apply_sha256": "8594d3ec01275c5f6fe6ea39d7e6284c3d044eeee7764c40fd54f0cd6d9611ed",
+  "apply_status": "applied",
+  "backup_dir": "/data/km3-fiber-acceptance/fiber-static-20261109T034852Z-fiber-static043-main",
+  "chain_rc": 0,
+  "cleanup": "No temporary local files or child processes remain. One-shot markers, frozen evidence, deployed configuration and private board backup intentionally retained. No App/G30 connectivity acceptance performed.",
+  "core": {
+    "ActiveState": "active",
+    "ExecMainStartTimestampMonotonic": "96225556176",
+    "MainPID": "12283",
+    "NRestarts": "0",
+    "SubState": "running",
+    "UnitFileState": "enabled",
+    "elf_sha256": "b0d446ba0be5564877ef1e3bffa1f712cdc0745b6b84ba452af733569120d3c5",
+    "exe_link": "/opt/km3/releases/rt-report-time-baseline-008-20261108/km3-core",
+    "executable_inode": {
+      "device": 20,
+      "inode": 104053
+    },
+    "nrestarts": 0,
+    "pid": 12283,
+    "starttime_ticks": 9622554,
+    "unit_start_monotonic": 96225556176
+  },
+  "counter_deltas": {
+    "driver_dispatch_count": 0,
+    "driver_submit_count": 0,
+    "stop_request_count": 0
+  },
+  "listener": {
+    "argv": [
+      "ss",
+      "-H",
+      "-lntp",
+      "sport",
+      "=",
+      ":8888"
+    ],
+    "rc": 0,
+    "stderr": "",
+    "stdout": "LISTEN 0      0      192.168.144.10:8888 0.0.0.0:* users:((\"km3-core\",pid=12283,fd=17))\n"
+  },
+  "local_source_pins": {
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-static043/chain.py": "a02d17ee71ef37a4bc82c65ef26fe34899e71b5d9bb97d86abe23cb426d9172e",
+    "/home/zakiu/km3/tools/testing/fiber-static043/board-spec.snapshot.json": "6b7f079d4b961a237eebddeb3557e76a44d502a333c61e571f34cc7c926a27b3",
+    "/home/zakiu/km3/tools/testing/fiber-static043/fiber_static.py": "5436876a7a9a2dab128d6b4ffbba55f2a805664959c48797f5f4b46e4bd75d8e"
+  },
+  "mutating_commands": [
+    {
+      "argv": [
+        "nmcli",
+        "connection",
+        "load",
+        "/etc/NetworkManager/system-connections/km3-direct.nmconnection"
+      ],
+      "rc": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "nmcli",
+        "device",
+        "reapply",
+        "eth1"
+      ],
+      "rc": 0,
+      "stderr": "",
+      "stdout": "Connection successfully reapplied to device 'eth1'.\n"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "restart",
+        "km3-core.service"
+      ],
+      "rc": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "observer": [
+    {
+      "boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "1",
+      "driver_submit_count": "1",
+      "message_ts_us": "1794196133165115",
+      "observed_mono_us": "96226086849",
+      "observed_wall_us": "1794196133165400",
+      "received_mono_us": "96226086633",
+      "sample_mono_us": "96226086633",
+      "sample_seq": "41636",
+      "sequence": "41636",
+      "stop_request_count": "2"
+    },
+    {
+      "boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "1",
+      "driver_submit_count": "1",
+      "message_ts_us": "1794196134165712",
+      "observed_mono_us": "96227087442",
+      "observed_wall_us": "1794196134165994",
+      "received_mono_us": "96227087222",
+      "sample_mono_us": "96227087222",
+      "sample_seq": "41638",
+      "sequence": "41638",
+      "stop_request_count": "2"
+    },
+    {
+      "boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "1",
+      "driver_submit_count": "1",
+      "message_ts_us": "1794196135165833",
+      "observed_mono_us": "96228087499",
+      "observed_wall_us": "1794196135166050",
+      "received_mono_us": "96228087336",
+      "sample_mono_us": "96228087336",
+      "sample_seq": "41640",
+      "sequence": "41640",
+      "stop_request_count": "2"
+    }
+  ],
+  "other_four_units_unchanged": {
+    "dhcp": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "11731254",
+      "MainPID": "2304",
+      "NRestarts": "2",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    },
+    "nm": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "5134773",
+      "MainPID": "1009",
+      "NRestarts": "0",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    },
+    "rt": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "75350504178",
+      "MainPID": "9878",
+      "NRestarts": "0",
+      "SubState": "running",
+      "UnitFileState": "enabled",
+      "elf_sha256": "cd8d63581e65a4f5f2c30ea4e050b75d81b76ec3b86837387e95311d46edaf32",
+      "exe_link": "/opt/km3/releases/rt-report-time-baseline-008-20261108/km3-rt-controller",
+      "executable_inode": {
+        "device": 20,
+        "inode": 104057
+      },
+      "nrestarts": 0,
+      "pid": 9878,
+      "starttime_ticks": 7535049,
+      "unit_start_monotonic": 75350504178
+    },
+    "video": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "10873399",
+      "MainPID": "2221",
+      "NRestarts": "0",
+      "SubState": "running",
+      "UnitFileState": "enabled",
+      "elf_sha256": "b16c14d0f97c9c498ef3ee989a867137792c890bfeabdc5dfbb4f4a310a9833f",
+      "exe_link": "/opt/km3/releases/m5-framework-20261106/km3-video",
+      "executable_inode": {
+        "device": 20,
+        "inode": 103836
+      },
+      "nrestarts": 0,
+      "pid": 2221,
+      "starttime_ticks": 1087,
+      "unit_start_monotonic": 10873399
+    }
+  },
+  "plan_sha256": "e6ebb3305962fe5a61a41c3e0810acc718da04f9867f38a17f4c0f4da293443c",
+  "post_can": [
+    {
+      "flags": [
+        "NOARP",
+        "ECHO"
+      ],
+      "group": "default",
+      "gso_max_segs": 65535,
+      "gso_max_size": 65536,
+      "ifindex": 2,
+      "ifname": "can0",
+      "link_type": "can",
+      "linkinfo": {
+        "info_data": {
+          "berr_counter": {
+            "rx": 0,
+            "tx": 0
+          },
+          "bittiming": {
+            "bitrate": 500000,
+            "phase_seg1": 35,
+            "phase_seg2": 10,
+            "prop_seg": 34,
+            "sample_point": 0.875,
+            "sjw": 1,
+            "tq": 25
+          },
+          "bittiming_const": {
+            "brp": {
+              "max": 256,
+              "min": 1
+            },
+            "brp_inc": 1,
+            "name": "mcp251xfd",
+            "sjw": {
+              "max": 128,
+              "min": 1
+            },
+            "tseg1": {
+              "max": 256,
+              "min": 2
+            },
+            "tseg2": {
+              "max": 128,
+              "min": 1
+            }
+          },
+          "clock": 40000000,
+          "data_bittiming_const": {
+            "brp": {
+              "max": 256,
+              "min": 1
+            },
+            "brp_inc": 1,
+            "name": "mcp251xfd",
+            "sjw": {
+              "max": 16,
+              "min": 1
+            },
+            "tseg1": {
+              "max": 32,
+              "min": 1
+            },
+            "tseg2": {
+              "max": 16,
+              "min": 1
+            }
+          },
+          "restart_ms": 0,
+          "state": "STOPPED"
+        },
+        "info_kind": "can",
+        "info_xstats": {
+          "arbitration_lost": 0,
+          "bus_error": 0,
+          "bus_off": 0,
+          "error_passive": 0,
+          "error_warning": 0,
+          "restarts": 0
+        }
+      },
+      "linkmode": "DEFAULT",
+      "max_mtu": 0,
+      "min_mtu": 0,
+      "mtu": 16,
+      "num_rx_queues": 1,
+      "num_tx_queues": 1,
+      "operstate": "DOWN",
+      "parentbus": "spi",
+      "parentdev": "spi0.0",
+      "promiscuity": 0,
+      "qdisc": "pfifo_fast",
+      "stats64": {
+        "rx": {
+          "bytes": 0,
+          "dropped": 0,
+          "errors": 0,
+          "multicast": 0,
+          "over_errors": 0,
+          "packets": 0
+        },
+        "tx": {
+          "bytes": 0,
+          "carrier_errors": 0,
+          "collisions": 0,
+          "dropped": 0,
+          "errors": 0,
+          "packets": 0
+        }
+      },
+      "txqlen": 10
+    },
+    {
+      "flags": [
+        "NOARP",
+        "ECHO"
+      ],
+      "group": "default",
+      "gso_max_segs": 65535,
+      "gso_max_size": 65536,
+      "ifindex": 3,
+      "ifname": "can1",
+      "link_type": "can",
+      "linkinfo": {
+        "info_data": {
+          "berr_counter": {
+            "rx": 0,
+            "tx": 0
+          },
+          "bittiming": {
+            "bitrate": 1000000,
+            "phase_seg1": 15,
+            "phase_seg2": 10,
+            "prop_seg": 14,
+            "sample_point": 0.75,
+            "sjw": 1,
+            "tq": 25
+          },
+          "bittiming_const": {
+            "brp": {
+              "max": 256,
+              "min": 1
+            },
+            "brp_inc": 1,
+            "name": "mcp251xfd",
+            "sjw": {
+              "max": 128,
+              "min": 1
+            },
+            "tseg1": {
+              "max": 256,
+              "min": 2
+            },
+            "tseg2": {
+              "max": 128,
+              "min": 1
+            }
+          },
+          "clock": 40000000,
+          "data_bittiming_const": {
+            "brp": {
+              "max": 256,
+              "min": 1
+            },
+            "brp_inc": 1,
+            "name": "mcp251xfd",
+            "sjw": {
+              "max": 16,
+              "min": 1
+            },
+            "tseg1": {
+              "max": 32,
+              "min": 1
+            },
+            "tseg2": {
+              "max": 16,
+              "min": 1
+            }
+          },
+          "restart_ms": 0,
+          "state": "STOPPED"
+        },
+        "info_kind": "can",
+        "info_xstats": {
+          "arbitration_lost": 0,
+          "bus_error": 0,
+          "bus_off": 0,
+          "error_passive": 0,
+          "error_warning": 0,
+          "restarts": 0
+        }
+      },
+      "linkmode": "DEFAULT",
+      "max_mtu": 0,
+      "min_mtu": 0,
+      "mtu": 16,
+      "num_rx_queues": 1,
+      "num_tx_queues": 1,
+      "operstate": "DOWN",
+      "parentbus": "spi",
+      "parentdev": "spi0.1",
+      "promiscuity": 0,
+      "qdisc": "pfifo_fast",
+      "stats64": {
+        "rx": {
+          "bytes": 0,
+          "dropped": 0,
+          "errors": 0,
+          "multicast": 0,
+          "over_errors": 0,
+          "packets": 0
+        },
+        "tx": {
+          "bytes": 0,
+          "carrier_errors": 0,
+          "collisions": 0,
+          "dropped": 0,
+          "errors": 0,
+          "packets": 0
+        }
+      },
+      "txqlen": 10
+    }
+  ],
+  "post_fd_metadata": {
+    "fd_contents_read": false,
+    "fd_targets_followed": false,
+    "hardware_fds_none": true,
+    "units": {
+      "core": {
+        "allowed_devices": [
+          {
+            "device": "/dev/null",
+            "fd": 0
+          }
+        ],
+        "kind_counts": {
+          "anon": 16,
+          "file": 5,
+          "pipe": 0,
+          "socket": 6
+        },
+        "pid": 12283
+      },
+      "rt": {
+        "allowed_devices": [
+          {
+            "device": "/dev/null",
+            "fd": 0
+          }
+        ],
+        "kind_counts": {
+          "anon": 7,
+          "file": 3,
+          "pipe": 0,
+          "socket": 4
+        },
+        "pid": 9878
+      },
+      "video": {
+        "allowed_devices": [
+          {
+            "device": "/dev/null",
+            "fd": 0
+          }
+        ],
+        "kind_counts": {
+          "anon": 6,
+          "file": 3,
+          "pipe": 0,
+          "socket": 1
+        },
+        "pid": 2221
+      }
+    }
+  },
+  "post_network": {
+    "addresses": [
+      {
+        "addr_info": [
+          {
+            "family": "inet",
+            "label": "lo",
+            "local": "127.0.0.1",
+            "prefixlen": 8,
+            "scope": "host"
+          }
+        ],
+        "flags": [
+          "LOOPBACK",
+          "UP",
+          "LOWER_UP"
+        ],
+        "group": "default",
+        "ifindex": 1,
+        "ifname": "lo",
+        "mtu": 65536,
+        "operstate": "UNKNOWN",
+        "qdisc": "noqueue",
+        "txqlen": 1000
+      },
+      {
+        "addr_info": [
+          {
+            "broadcast": "192.168.1.255",
+            "dynamic": true,
+            "family": "inet",
+            "label": "eth0",
+            "local": "192.168.0.246",
+            "noprefixroute": true,
+            "prefixlen": 23,
+            "scope": "global"
+          }
+        ],
+        "flags": [
+          "BROADCAST",
+          "MULTICAST",
+          "UP",
+          "LOWER_UP"
+        ],
+        "group": "default",
+        "ifindex": 4,
+        "ifname": "eth0",
+        "mtu": 1500,
+        "operstate": "UP",
+        "qdisc": "mq",
+        "txqlen": 1000
+      },
+      {
+        "addr_info": [
+          {
+            "broadcast": "192.168.10.255",
+            "family": "inet",
+            "label": "eth1",
+            "local": "192.168.10.1",
+            "noprefixroute": true,
+            "prefixlen": 24,
+            "scope": "global"
+          },
+          {
+            "broadcast": "192.168.144.255",
+            "family": "inet",
+            "label": "eth1",
+            "local": "192.168.144.10",
+            "noprefixroute": true,
+            "prefixlen": 24,
+            "scope": "global"
+          }
+        ],
+        "flags": [
+          "BROADCAST",
+          "MULTICAST",
+          "UP",
+          "LOWER_UP"
+        ],
+        "group": "default",
+        "ifindex": 5,
+        "ifname": "eth1",
+        "mtu": 1500,
+        "operstate": "UP",
+        "qdisc": "mq",
+        "txqlen": 1000
+      },
+      {
+        "addr_info": [
+          {
+            "broadcast": "192.168.1.255",
+            "dynamic": true,
+            "family": "inet",
+            "label": "wlan0",
+            "local": "192.168.1.33",
+            "noprefixroute": true,
+            "prefixlen": 23,
+            "scope": "global"
+          }
+        ],
+        "flags": [
+          "BROADCAST",
+          "MULTICAST",
+          "UP",
+          "LOWER_UP"
+        ],
+        "group": "default",
+        "ifindex": 7,
+        "ifname": "wlan0",
+        "mtu": 1500,
+        "operstate": "UP",
+        "qdisc": "mq",
+        "txqlen": 1000
+      }
+    ],
+    "routes": [
+      {
+        "dev": "eth0",
+        "dst": "default",
+        "flags": [],
+        "gateway": "192.168.1.1",
+        "metric": 100,
+        "protocol": "dhcp"
+      },
+      {
+        "dev": "wlan0",
+        "dst": "default",
+        "flags": [],
+        "gateway": "192.168.1.1",
+        "metric": 600,
+        "protocol": "dhcp"
+      },
+      {
+        "dev": "eth0",
+        "dst": "192.168.0.0/23",
+        "flags": [],
+        "metric": 100,
+        "prefsrc": "192.168.0.246",
+        "protocol": "kernel",
+        "scope": "link"
+      },
+      {
+        "dev": "wlan0",
+        "dst": "192.168.0.0/23",
+        "flags": [],
+        "metric": 600,
+        "prefsrc": "192.168.1.33",
+        "protocol": "kernel",
+        "scope": "link"
+      },
+      {
+        "dev": "eth1",
+        "dst": "192.168.10.0/24",
+        "flags": [],
+        "metric": 101,
+        "prefsrc": "192.168.10.1",
+        "protocol": "kernel",
+        "scope": "link"
+      },
+      {
+        "dev": "eth1",
+        "dst": "192.168.144.0/24",
+        "flags": [],
+        "metric": 101,
+        "prefsrc": "192.168.144.10",
+        "protocol": "kernel",
+        "scope": "link"
+      },
+      {
+        "dev": "lo",
+        "dst": "127.0.0.0/8",
+        "flags": [],
+        "prefsrc": "127.0.0.1",
+        "protocol": "kernel",
+        "scope": "host",
+        "table": "local",
+        "type": "local"
+      },
+      {
+        "dev": "lo",
+        "dst": "127.0.0.1",
+        "flags": [],
+        "prefsrc": "127.0.0.1",
+        "protocol": "kernel",
+        "scope": "host",
+        "table": "local",
+        "type": "local"
+      },
+      {
+        "dev": "lo",
+        "dst": "127.255.255.255",
+        "flags": [],
+        "prefsrc": "127.0.0.1",
+        "protocol": "kernel",
+        "scope": "link",
+        "table": "local",
+        "type": "broadcast"
+      },
+      {
+        "dev": "eth0",
+        "dst": "192.168.0.246",
+        "flags": [],
+        "prefsrc": "192.168.0.246",
+        "protocol": "kernel",
+        "scope": "host",
+        "table": "local",
+        "type": "local"
+      },
+      {
+        "dev": "wlan0",
+        "dst": "192.168.1.33",
+        "flags": [],
+        "prefsrc": "192.168.1.33",
+        "protocol": "kernel",
+        "scope": "host",
+        "table": "local",
+        "type": "local"
+      },
+      {
+        "dev": "eth0",
+        "dst": "192.168.1.255",
+        "flags": [],
+        "prefsrc": "192.168.0.246",
+        "protocol": "kernel",
+        "scope": "link",
+        "table": "local",
+        "type": "broadcast"
+      },
+      {
+        "dev": "wlan0",
+        "dst": "192.168.1.255",
+        "flags": [],
+        "prefsrc": "192.168.1.33",
+        "protocol": "kernel",
+        "scope": "link",
+        "table": "local",
+        "type": "broadcast"
+      },
+      {
+        "dev": "eth1",
+        "dst": "192.168.10.1",
+        "flags": [],
+        "prefsrc": "192.168.10.1",
+        "protocol": "kernel",
+        "scope": "host",
+        "table": "local",
+        "type": "local"
+      },
+      {
+        "dev": "eth1",
+        "dst": "192.168.10.255",
+        "flags": [],
+        "prefsrc": "192.168.10.1",
+        "protocol": "kernel",
+        "scope": "link",
+        "table": "local",
+        "type": "broadcast"
+      },
+      {
+        "dev": "eth1",
+        "dst": "192.168.144.10",
+        "flags": [],
+        "prefsrc": "192.168.144.10",
+        "protocol": "kernel",
+        "scope": "host",
+        "table": "local",
+        "type": "local"
+      },
+      {
+        "dev": "eth1",
+        "dst": "192.168.144.255",
+        "flags": [],
+        "prefsrc": "192.168.144.10",
+        "protocol": "kernel",
+        "scope": "link",
+        "table": "local",
+        "type": "broadcast"
+      }
+    ]
+  },
+  "proof_file_sha256": "832d5cf6584ec95a6693e3942930563b9a7e6014e8dfa88389a47c4b8f6350fd",
+  "proof_receipt_utc": "2026-11-09T03:48:44.650112Z",
+  "receipt_utc": "2026-11-09T03:48:55.459754Z",
+  "schema": "km3-fiber-static043-executor-actual-summary-v1",
+  "source": "Only local immutable dry-run/apply/capture receipts; no additional remote queries."
+}

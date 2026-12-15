@@ -1,0 +1,44 @@
+{
+  "input": {
+    "path": "docs/协作开发/主框架/证据/M37/PID-optional/native_readonly_acceptance.py",
+    "sha256": "4bfbf4ebabc4eb6753bd8b15d55a59f8060c839f66196ad5283b95d581f55e16",
+    "expected_sha256": "4bfbf4ebabc4eb6753bd8b15d55a59f8060c839f66196ad5283b95d581f55e16",
+    "assertion": "pass"
+  },
+  "output": {
+    "path": "docs/协作开发/主框架/证据/M37/SAME-ID-R1/native_tui_readonly_acceptance.py",
+    "sha256": "370a002228daed99bb02340a08f45d94e9f96f6ed43cb5f912d4b4126989f4b4",
+    "exact_rule_generated_bytes": "pass",
+    "ast_parse": "pass"
+  },
+  "complete_rules_in_order": [
+    "'--readonly','--once','--json','--config' -> '--readonly','--once','--rows','24','--cols','80','--config'",
+    "        report = json.loads(stdout)\n ->         require(len(stdout.decode('utf-8').splitlines()) == 24, 'expected 24 rendered rows')\n",
+    "        events = [json.loads(line) for line in content.splitlines()]\n ->         events = [json.loads(line) for line in content.splitlines()]\n        report = dict(events[-2]['snapshot'])\n        report['exit'] = events[-1]['exit']\n        summary['rendered_rows'] = 24\n        summary['view'] = 'real readonly Chinese TUI once'\n",
+    "'-native-accept' -> '-native-tui-accept'"
+  ],
+  "validation": {
+    "argv_assertions": {
+      "fixed_readonly": "pass",
+      "rows_24": "pass",
+      "cols_80": "pass",
+      "no_json": "pass"
+    },
+    "preservation": "pass: output bytes equal the input after only the four specified replacements; formal software SHA parameter logic and inspect/close zero-write logic are unchanged as part of all untouched content",
+    "actual_offline_command": {
+      "argv": [
+        "python3",
+        "-"
+      ],
+      "stdin": "inline deterministic transform and assertions",
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "rc": 0
+    },
+    "assertions": "pass: input SHA, each original string count exactly 1, exact transformed bytes, AST parse, readonly argv, rows 24, cols 80, no --json, all other content preserved"
+  },
+  "route_metadata": {
+    "actual_model": "unknown",
+    "effort": "unknown",
+    "input_tokens": "unknown"
+  }
+}

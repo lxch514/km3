@@ -1,0 +1,9 @@
+{
+  "name": "dns-ns2",
+  "cmd": "dig @ns2.alidns.com api.km3.robot.klnzz.com A +norecurse +time=5 +tries=1",
+  "chunk_id": "c8dca2",
+  "wall_time_seconds": 0.000031785,
+  "exit_code": 0,
+  "original_token_count": 155,
+  "output": "\n; <<>> DiG 9.18.39-0ubuntu0.22.04.8-Ubuntu <<>> @ns2.alidns.com api.km3.robot.klnzz.com A +norecurse +time=5 +tries=1\n; (9 servers found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 2128\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;api.km3.robot.klnzz.com.\tIN\tA\n\n;; ANSWER SECTION:\napi.km3.robot.klnzz.com. 600\tIN\tA\t47.102.210.95\n\n;; Query time: 36 msec\n;; SERVER: 2408:4009:501::2#53(ns2.alidns.com) (UDP)\n;; WHEN: Fri Nov 06 10:53:57 CST 2026\n;; MSG SIZE  rcvd: 68\n\n"
+}

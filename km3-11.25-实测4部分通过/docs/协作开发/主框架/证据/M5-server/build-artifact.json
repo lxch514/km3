@@ -1,0 +1,41 @@
+{
+  "elf": {
+    "argv": [
+      "file",
+      "/tmp/km3-m5-server-release/km3-server"
+    ],
+    "rc": 0,
+    "stdout": "/tmp/km3-m5-server-release/km3-server: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=b07f1d63257f25e6a372af5d579fc94b55219943, for GNU/Linux 3.2.0, with debug_info, not stripped\n",
+    "stderr": ""
+  },
+  "ldd": {
+    "argv": [
+      "ldd",
+      "/tmp/km3-m5-server-release/km3-server"
+    ],
+    "rc": 0,
+    "stdout": "\tlinux-vdso.so.1 (0x00007ffc5cb11000)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007ecc60f3a000)\n\tlibpq.so.5 => /lib/x86_64-linux-gnu/libpq.so.5 (0x00007ecc60ee2000)\n\tlibsodium.so.23 => /lib/x86_64-linux-gnu/libsodium.so.23 (0x00007ecc60e8b000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007ecc60c5f000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007ecc60c3f000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ecc60a14000)\n\tlibssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00007ecc6096f000)\n\tlibgssapi_krb5.so.2 => /lib/x86_64-linux-gnu/libgssapi_krb5.so.2 (0x00007ecc6091b000)\n\tlibldap-2.5.so.0 => /lib/x86_64-linux-gnu/libldap-2.5.so.0 (0x00007ecc608bb000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007ecc6157b000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007ecc607d4000)\n\tlibkrb5.so.3 => /lib/x86_64-linux-gnu/libkrb5.so.3 (0x00007ecc60709000)\n\tlibk5crypto.so.3 => /lib/x86_64-linux-gnu/libk5crypto.so.3 (0x00007ecc606d8000)\n\tlibcom_err.so.2 => /lib/x86_64-linux-gnu/libcom_err.so.2 (0x00007ecc606d2000)\n\tlibkrb5support.so.0 => /lib/x86_64-linux-gnu/libkrb5support.so.0 (0x00007ecc606c4000)\n\tliblber-2.5.so.0 => /lib/x86_64-linux-gnu/liblber-2.5.so.0 (0x00007ecc606b3000)\n\tlibsasl2.so.2 => /lib/x86_64-linux-gnu/libsasl2.so.2 (0x00007ecc60698000)\n\tlibgnutls.so.30 => /lib/x86_64-linux-gnu/libgnutls.so.30 (0x00007ecc604ab000)\n\tlibkeyutils.so.1 => /lib/x86_64-linux-gnu/libkeyutils.so.1 (0x00007ecc604a2000)\n\tlibresolv.so.2 => /lib/x86_64-linux-gnu/libresolv.so.2 (0x00007ecc6048f000)\n\tlibp11-kit.so.0 => /lib/x86_64-linux-gnu/libp11-kit.so.0 (0x00007ecc60354000)\n\tlibidn2.so.0 => /lib/x86_64-linux-gnu/libidn2.so.0 (0x00007ecc60333000)\n\tlibunistring.so.2 => /lib/x86_64-linux-gnu/libunistring.so.2 (0x00007ecc60189000)\n\tlibtasn1.so.6 => /lib/x86_64-linux-gnu/libtasn1.so.6 (0x00007ecc6016f000)\n\tlibnettle.so.8 => /lib/x86_64-linux-gnu/libnettle.so.8 (0x00007ecc60129000)\n\tlibhogweed.so.6 => /lib/x86_64-linux-gnu/libhogweed.so.6 (0x00007ecc600e1000)\n\tlibgmp.so.10 => /lib/x86_64-linux-gnu/libgmp.so.10 (0x00007ecc6005f000)\n\tlibffi.so.8 => /lib/x86_64-linux-gnu/libffi.so.8 (0x00007ecc60052000)\n",
+    "stderr": ""
+  },
+  "symbols": {
+    "argv": [
+      "readelf",
+      "-d",
+      "/tmp/km3-m5-server-release/km3-server"
+    ],
+    "rc": 0,
+    "stdout": "\nDynamic section at offset 0x1dc280 contains 32 entries:\n  \u6807\u8bb0        \u7c7b\u578b                         \u540d\u79f0/\u503c\n 0x0000000000000001 (NEEDED)             \u5171\u4eab\u5e93\uff1a[libcrypto.so.3]\n 0x0000000000000001 (NEEDED)             \u5171\u4eab\u5e93\uff1a[libpq.so.5]\n 0x0000000000000001 (NEEDED)             \u5171\u4eab\u5e93\uff1a[libsodium.so.23]\n 0x0000000000000001 (NEEDED)             \u5171\u4eab\u5e93\uff1a[libstdc++.so.6]\n 0x0000000000000001 (NEEDED)             \u5171\u4eab\u5e93\uff1a[libgcc_s.so.1]\n 0x0000000000000001 (NEEDED)             \u5171\u4eab\u5e93\uff1a[libc.so.6]\n 0x000000000000000c (INIT)               0x17000\n 0x000000000000000d (FINI)               0x179f78\n 0x0000000000000019 (INIT_ARRAY)         0x1d7060\n 0x000000000000001b (INIT_ARRAYSZ)       48 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x1d7090\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3e8\n 0x0000000000000005 (STRTAB)             0x2c80\n 0x0000000000000006 (SYMTAB)             0x568\n 0x000000000000000a (STRSZ)              11948 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x1dd4c0\n 0x0000000000000002 (PLTRELSZ)           8232 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x148b0\n 0x0000000000000007 (RELA)               0x6090\n 0x0000000000000008 (RELASZ)             59424 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            \u6807\u5fd7\uff1a NOW PIE\n 0x000000006ffffffe (VERNEED)            0x5e70\n 0x000000006fffffff (VERNEEDNUM)         4\n 0x000000006ffffff0 (VERSYM)             0x5b2c\n 0x000000006ffffff9 (RELACOUNT)          2013\n 0x0000000000000000 (NULL)               0x0\n",
+    "stderr": ""
+  },
+  "systemd": {
+    "argv": [
+      "systemd-analyze",
+      "verify",
+      "server/deploy/systemd/km3-server.service"
+    ],
+    "rc": 1,
+    "stdout": "",
+    "stderr": "netplan-ovs-cleanup.service: Failed to open /run/systemd/system/netplan-ovs-cleanup.service: \u6743\u9650\u4e0d\u591f\n/lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.\nkm3-server.service: Command /opt/km3-server/current/km3-server is not executable: \u6ca1\u6709\u90a3\u4e2a\u6587\u4ef6\u6216\u76ee\u5f55\n"
+  },
+  "binary_sha256": "9d55e3371078c8f4d8448423ea3101c4b8ed7ad037a50426c1b26595ec64fb5a"
+}

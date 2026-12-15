@@ -1,0 +1,94 @@
+{
+  "phase": "seven first local batches COMPLETE; P1 HOLD pending parent review",
+  "branch": "feat/main-framework-20261109",
+  "base_head": "0ee1967df6ea3219554bd6bea321878f209b0201",
+  "head": "651811e2dc6571ea84c48de10bac28dd47f11382",
+  "commits": [
+    {
+      "batch": "01-common-build",
+      "commit": "37fa1fd3dd44a9b031d8b3e17ce4007d5792106c",
+      "file_count": 11,
+      "post_commit_scope_sha_checks": "all committed path blobs equal approved SHA; index empty"
+    },
+    {
+      "batch": "02-device",
+      "commit": "96854a9bd62ec695aa1304383ff0eac4fa369460",
+      "file_count": 106,
+      "post_commit_scope_sha_checks": "all committed path blobs equal approved SHA; index empty"
+    },
+    {
+      "batch": "03-server",
+      "commit": "e1ec981b52975f8d9ca642c9429ab6edefb0bb07",
+      "file_count": 35,
+      "post_commit_scope_sha_checks": "all committed path blobs equal approved SHA; index empty"
+    },
+    {
+      "batch": "04-android",
+      "commit": "52c274bd473a8cc435ab5fb16a063a057123c6fb",
+      "file_count": 68,
+      "post_commit_scope_sha_checks": "all committed path blobs equal approved SHA; index empty"
+    },
+    {
+      "batch": "05-deploy-tools",
+      "commit": "1ccbe62a2f53aef8e4a8bf7e318f2cdce1e5ec83",
+      "file_count": 255,
+      "post_commit_scope_sha_checks": "all committed path blobs equal approved SHA; index empty"
+    },
+    {
+      "batch": "06-architecture-ops",
+      "commit": "648da025cd80f8fb097587254628918e561f2b03",
+      "file_count": 2,
+      "post_commit_scope_sha_checks": "all committed path blobs equal approved SHA; index empty"
+    },
+    {
+      "batch": "07-framework-reports-evidence",
+      "commit": "651811e2dc6571ea84c48de10bac28dd47f11382",
+      "file_count": 1225,
+      "post_commit_scope_sha_checks": "all committed path blobs equal approved SHA; index empty"
+    }
+  ],
+  "committed_file_count": 1702,
+  "checks": {
+    "every_staged_guard_rc": 0,
+    "every_postcommit_scope_and_blob_sha_check": "PASS",
+    "final_preservation_preflight_rc": 0,
+    "index_empty": true,
+    "main_unchanged": true,
+    "original_125_security_holds_sha256_unchanged": true,
+    "mixed_and_concurrent_17_paths_uncommitted": true,
+    "bin_outputs_committed": 0,
+    "Co_Authored_By_all_7": true
+  },
+  "whitespace_failures_and_corrections": {
+    "device": "Two mock C6 files, remove one terminal LF each; exact equivalence proof; failed guard retained",
+    "tools": "fixtures.py one terminal LF and public_ui.py two terminal LF removed; exact equivalence proof; fixture SHA provenance updated",
+    "owned_fixture_preservation_transition": "Original preservation snapshot retained. Former excluded, now-owned fixtures.py has only root-approved EOF SHA transition; other 3570 snapshot entries unchanged",
+    "raw_patch_receipt_preservation": "Three exact-SHA unified-diff whitespace-context exceptions; one exact-SHA public-package.txt double-LF original receipt exception. All other files strict whitespace checks."
+  },
+  "test_boundary": "No new build/test run for EOF-only edits. Prior P0 tested/deployed artifact boundary remains unchanged; this exact whitespace source snapshot is not claimed rebuilt or deployed.",
+  "manual_split_dependencies": [
+    "device/config/device.json and device/include/km3/config.hpp excluded: committed device sources may not compile/run from clean HEAD until human separates framework configuration changes",
+    "device/tests/test_config.cpp excluded: dirty-tree test coverage is not clean-commit reproducibility",
+    "tools/deploy_board.py, tools/deploy_board_remote.py and tools/tests/test_deploy_board.py excluded: deployment fixes remain dirty until human split",
+    "Protocol/architecture revisions remain dirty in excluded whole files; commits are not complete authoritative design snapshot"
+  ],
+  "remaining_before_this_receipt": {
+    "total": 3526,
+    "classification_counts": {
+      "M0-identical preexisting working-tree bytes": 33,
+      "mixed ownership whole-file exclusion; manual splitting required": 13,
+      "uncertain concurrent architecture change": 4,
+      "other owner or unknown ownership": 3232,
+      "security-holds original path; owner classification pending": 123,
+      "literal-sensitive-name/private-key scan; conservative exclusion": 3,
+      "nonregular or absent path; requires explicit review": 1,
+      "historical integration copies/outputs; not required by current source": 98,
+      "historical bounded experimental iteration; not production dependency": 19
+    }
+  },
+  "remaining_after_this_receipt": 3527,
+  "final_receipt": "This file is intentionally untracked for the later report/P1 append commit; no self-hash loop",
+  "external_evidence": "/home/zakiu/km3-artifacts/M7/git",
+  "push_performed": false,
+  "cleanup": "No source cleanup/reset/stash; external manifests, command logs, exact-byte proofs intentionally retained"
+}

@@ -1,0 +1,260 @@
+{
+  "serial": "f0f4bb9470d87104",
+  "boot": "44c7e872-7254-494c-af3e-4f8b8bdc6eb1",
+  "stable": "/data/km3/hwtools/lift-bench-b908f41f427e",
+  "config": "18dcf4b4c6a10f9293be2e07f87639b9a1ec59d656346fa4ef2fa4880d4b7bf1",
+  "state": "c0f1be923eb41c69c11d2f3fadef8a77ee230e144c3ce7c01c542da46f9ae2d7",
+  "ts_stable": "/data/km3/hwtools/ts5009-bench-1aa68eb7b2ff",
+  "manifest": "902ccf69bbff3239e7ca33d2c0566102993694cee25818d5113a054600995c89",
+  "protected": {
+    "/etc/km3/device.json": "44aaeaa2d7c7f3728cb2d93d18ce4f888dcaace73a0ebebfc89da4360f1f50c6",
+    "/etc/km3/can.env": null
+  },
+  "can0": {
+    "ifindex": 2,
+    "ifname": "can0",
+    "flags": [
+      "NOARP",
+      "UP",
+      "LOWER_UP",
+      "ECHO"
+    ],
+    "mtu": 16,
+    "qdisc": "pfifo_fast",
+    "operstate": "UP",
+    "linkmode": "DEFAULT",
+    "group": "default",
+    "txqlen": 10,
+    "link_type": "can",
+    "promiscuity": 0,
+    "min_mtu": 0,
+    "max_mtu": 0,
+    "linkinfo": {
+      "info_kind": "can",
+      "info_data": {
+        "state": "ERROR-ACTIVE",
+        "berr_counter": {
+          "tx": 0,
+          "rx": 0
+        },
+        "restart_ms": 0,
+        "bittiming": {
+          "bitrate": 500000,
+          "sample_point": 0.875,
+          "tq": 25,
+          "prop_seg": 34,
+          "phase_seg1": 35,
+          "phase_seg2": 10,
+          "sjw": 1
+        },
+        "bittiming_const": {
+          "name": "mcp251xfd",
+          "tseg1": {
+            "min": 2,
+            "max": 256
+          },
+          "tseg2": {
+            "min": 1,
+            "max": 128
+          },
+          "sjw": {
+            "min": 1,
+            "max": 128
+          },
+          "brp": {
+            "min": 1,
+            "max": 256
+          },
+          "brp_inc": 1
+        },
+        "data_bittiming_const": {
+          "name": "mcp251xfd",
+          "tseg1": {
+            "min": 1,
+            "max": 32
+          },
+          "tseg2": {
+            "min": 1,
+            "max": 16
+          },
+          "sjw": {
+            "min": 1,
+            "max": 16
+          },
+          "brp": {
+            "min": 1,
+            "max": 256
+          },
+          "brp_inc": 1
+        },
+        "clock": 40000000
+      },
+      "info_xstats": {
+        "restarts": 0,
+        "bus_error": 0,
+        "arbitration_lost": 0,
+        "error_warning": 0,
+        "error_passive": 0,
+        "bus_off": 0
+      }
+    },
+    "num_tx_queues": 1,
+    "num_rx_queues": 1,
+    "gso_max_size": 65536,
+    "gso_max_segs": 65535,
+    "parentbus": "spi",
+    "parentdev": "spi0.0",
+    "stats64": {
+      "rx": {
+        "bytes": 0,
+        "packets": 0,
+        "errors": 0,
+        "dropped": 0,
+        "over_errors": 0,
+        "multicast": 0
+      },
+      "tx": {
+        "bytes": 0,
+        "packets": 0,
+        "errors": 0,
+        "dropped": 0,
+        "carrier_errors": 0,
+        "collisions": 0
+      }
+    }
+  },
+  "can1": {
+    "ifindex": 3,
+    "ifname": "can1",
+    "flags": [
+      "NOARP",
+      "UP",
+      "LOWER_UP",
+      "ECHO"
+    ],
+    "mtu": 16,
+    "qdisc": "pfifo_fast",
+    "operstate": "UP",
+    "linkmode": "DEFAULT",
+    "group": "default",
+    "txqlen": 10,
+    "link_type": "can",
+    "promiscuity": 0,
+    "min_mtu": 0,
+    "max_mtu": 0,
+    "linkinfo": {
+      "info_kind": "can",
+      "info_data": {
+        "state": "ERROR-WARNING",
+        "berr_counter": {
+          "tx": 120,
+          "rx": 0
+        },
+        "restart_ms": 0,
+        "bittiming": {
+          "bitrate": 1000000,
+          "sample_point": 0.75,
+          "tq": 25,
+          "prop_seg": 14,
+          "phase_seg1": 15,
+          "phase_seg2": 10,
+          "sjw": 1
+        },
+        "bittiming_const": {
+          "name": "mcp251xfd",
+          "tseg1": {
+            "min": 2,
+            "max": 256
+          },
+          "tseg2": {
+            "min": 1,
+            "max": 128
+          },
+          "sjw": {
+            "min": 1,
+            "max": 128
+          },
+          "brp": {
+            "min": 1,
+            "max": 256
+          },
+          "brp_inc": 1
+        },
+        "data_bittiming_const": {
+          "name": "mcp251xfd",
+          "tseg1": {
+            "min": 1,
+            "max": 32
+          },
+          "tseg2": {
+            "min": 1,
+            "max": 16
+          },
+          "sjw": {
+            "min": 1,
+            "max": 16
+          },
+          "brp": {
+            "min": 1,
+            "max": 256
+          },
+          "brp_inc": 1
+        },
+        "clock": 40000000
+      },
+      "info_xstats": {
+        "restarts": 0,
+        "bus_error": 0,
+        "arbitration_lost": 0,
+        "error_warning": 2,
+        "error_passive": 2,
+        "bus_off": 0
+      }
+    },
+    "num_tx_queues": 1,
+    "num_rx_queues": 1,
+    "gso_max_size": 65536,
+    "gso_max_segs": 65535,
+    "parentbus": "spi",
+    "parentdev": "spi0.1",
+    "stats64": {
+      "rx": {
+        "bytes": 109112,
+        "packets": 13639,
+        "errors": 0,
+        "dropped": 0,
+        "over_errors": 0,
+        "multicast": 0
+      },
+      "tx": {
+        "bytes": 0,
+        "packets": 13642,
+        "errors": 0,
+        "dropped": 0,
+        "carrier_errors": 0,
+        "collisions": 0
+      }
+    }
+  },
+  "services": {
+    "km3-can": "MainPID=0\nActiveState=active\nSubState=exited",
+    "km3-core": "MainPID=0\nActiveState=failed\nSubState=failed",
+    "km3-rt-controller": "MainPID=1273\nActiveState=active\nSubState=running",
+    "km3-video": "MainPID=2231\nActiveState=active\nSubState=running"
+  },
+  "offline_launch_rc": 0,
+  "offline_launch": [
+    "统一多电机台架 / 单台                                                           ",
+    "TS5009 2台                                                                      ",
+    "   型号 / ID    反馈位置      反馈实速      状态                                ",
+    ">  TS5009 ID1   -- 度         -- 度/s       配置预览/未连接                     ",
+    "   TS5009 ID3   -- 度         -- 度/s       配置预览/未连接                     ",
+    "TS5009 ID1 / 本台                                                               ",
+    "当前 -- 度   目标 --度                                                          ",
+    "步长 [a] 0.1度   速度 [s] 1度/s                                                 ",
+    "[p]绝对 [r]相对 [f]正向 [b]反向                                                 ",
+    "[v]手动清错 [m]机械零 [z]会话零                                                 ",
+    "[B]抱闸 [e]使能；?查看限制                                                      "
+  ],
+  "maintenance_api": 1
+}

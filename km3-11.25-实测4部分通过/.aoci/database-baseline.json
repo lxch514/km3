@@ -1,0 +1,310 @@
+{
+  "version": "database-evidence-baseline/v1",
+  "sources": [
+    {
+      "source_id": "km3-server-migrations",
+      "engine": "postgresql",
+      "database": "km3_migration_schema",
+      "namespaces": [
+        "public"
+      ],
+      "include_namespaces": [],
+      "exclude_namespaces": [],
+      "include_tables": [],
+      "exclude_tables": [],
+      "case_semantics": {
+        "identifier_case": "preserve_quoted_fold_unquoted_lower"
+      },
+      "evidence_version": "database-evidence/v1",
+      "source_snapshot_sha256": "43038dda0839fd0eef3ef789809f72a43c8a1bc8a4221b849291990243e2669a",
+      "tables": [
+        {
+          "object_ref": "database://km3-server-migrations/public/audit_logs",
+          "table_evidence_sha256": "363f2c9f1ea205cd8ca097c8f7ff44643207caf79aa8c6b74ebe46562ec29896",
+          "component_hashes": {
+            "columns": "b9650a4aa7f6ff1297d1ac2eef4d5b4aed6c3cc87baa6ac44cfbee45019f59d7",
+            "primary_key": "197d11760ac9c4b975c2910858a7ca378e2a822b702a7abbe0766edfeeb20b7f",
+            "unique_constraints": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "foreign_keys": "128a8b34ef44471b1e79ec2536e15e28ac0559d0237c3a19ec1fe7b0e5c6ff5a",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "fdee4b47d6325bb9b099e2db0c95bdd87bf3441b6ab5714bbef08c96a7aba3a2",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/command_attempts",
+          "table_evidence_sha256": "4d1651ee8341110807481bff5b61a3cc556d9a54756085bb1e18f6607bc44cd6",
+          "component_hashes": {
+            "columns": "5c09dd06abfa2ca040bac5d7c5502c4dff80c09e15b3193358bf6d0c74d3e2f1",
+            "primary_key": "ef43965278e0040092f8da5a0b5a03aef416bc0be8ffc250fe8eccee2f4e8088",
+            "unique_constraints": "45f681107b8068cc08e7642e8670b601e50a6077dfe6fda5939a350d0cc4493d",
+            "foreign_keys": "fec9b977615603fe82a55b509b604162480ead402acb372cd7f1cecb21a7c1c2",
+            "checks": "90114df4fb0eec50a523e69fc7b30963c1a8fa671e5083635933c21f45605c07",
+            "indexes": "39ad4116b3bb5aeb6298ab5604526c51ae239fefa6f1308a74c391ed63dd8a35",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/command_dedup",
+          "table_evidence_sha256": "ab08ccc01b34c9a6e99986ed9aa2529e5d0d62e64038fe674d5ba7aa768909bb",
+          "component_hashes": {
+            "columns": "8f7ce6b0b4ada1cccebd3aef8c4cb884b1ab87f90649376ca20e7a0efb55109b",
+            "primary_key": "bc00223a746c1a86b1832927af0d72376c9d5dcafb65062f0c94e2c3e7b054b5",
+            "unique_constraints": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "foreign_keys": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "9067e75b3d1b4d96fbf39d6a05525905a82977463cebbe85ecc4881e462ae7a3",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/device_commands",
+          "table_evidence_sha256": "633b597ad0fc6d2e6ab55b2b95c668df2acca5cd13bbbaec2fe553eb7c7e036a",
+          "component_hashes": {
+            "columns": "031ae0256e087bfaa0427d6983660f4613ee8eaa52fea155c53a86d196597e0b",
+            "primary_key": "72dcba0ae6f64c0b451a601bea616e3c422ff9fdf0e7fa262140588f1bc1975a",
+            "unique_constraints": "d78ee03aa6190ed0b6df245e117defbd92ad970c5bc49686ff8f2dd137f4a3cb",
+            "foreign_keys": "5f33da18085cf2849dfabca56651c1a03caffa1dc01e06e62f1f63bf649a59c1",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "72afb2ae6dd6a8241a878521388d690a87c8f6c322485dfe79117efe010f8f1e",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/device_logs",
+          "table_evidence_sha256": "f035e028ed19d8457db84e56402a5cea8d45e6565ac5d926791068d9dae781b5",
+          "component_hashes": {
+            "columns": "cb5eadc0a77621d81bf8c4bb8f9f117c2f1cc1fa30b27f371d8ff2f33e40f52e",
+            "primary_key": "50c157fe6ae2967ea60428015daa5c24b247d9f5d671120e62ca052103bcc433",
+            "unique_constraints": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "foreign_keys": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "95e72f14789769ae84c823d7731dd4f3cdddb04700ed02a6a6fe36baf654a0ce",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/device_public_keys",
+          "table_evidence_sha256": "697b33289d1c55dbb380fa32d8d319072b236aa31768575c68aaae444add94f7",
+          "component_hashes": {
+            "columns": "a2110f323957a64ffce2143091e14eac58153618b18f3b12fe44c8babc5e286d",
+            "primary_key": "c41f30d6c67976e0d2d605fe32e3383c0d4bb658b4f7b33c9cdf9842f0492893",
+            "unique_constraints": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "foreign_keys": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "a9554c32468efad0b878ddede8c5aaea8d5988b8833b24527eb13fbc4a83aaa9",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/devices",
+          "table_evidence_sha256": "73c19926af4e78cd4ed0d6771559085a48ce3fa43d7a91ce6410329308a4c507",
+          "component_hashes": {
+            "columns": "e87a23595a8c56b52e45a0b5f0486abd247f1ae1a45a1bade4e6beb617deb657",
+            "primary_key": "89d506d1c634757039e40f4e5d10ce6f60c4bc2d254d7115c841691732b1cd45",
+            "unique_constraints": "63c8b86ea39cda93ac36e0ad9c1b064f687dd665867e4eacf311c4f62bc615b3",
+            "foreign_keys": "8835a4b5dbaf9cf3f8e6f03e73cb9dd89a95004ae04dc00e28c5b4028dba6c15",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "d3ff0e5b109c1d5e27103674f5aae7d6cf892a3fd4e437478c215e332b074aa6",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/environments",
+          "table_evidence_sha256": "7b6a61a614548394530057ea9168f0eff00c315f21ee27c5ff9bdc12f0ba89a3",
+          "component_hashes": {
+            "columns": "0abef675104e203d381b6aa515c12f03f9ea60db1e001fd337603ab188ea2a4a",
+            "primary_key": "7b1e98da29db7e955da3b2828e3b42f2e638684a373323f935fb82723dc7666b",
+            "unique_constraints": "ba85074b9a3050c32ab3d1382742cf70302824ec41dd0ca10b435d4787c2b94e",
+            "foreign_keys": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "b62fd1ec9d7badcdb83636191804b549998864091ba1dbaf8759774726ed1786",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/firmware",
+          "table_evidence_sha256": "357879f62c28dd13f2b3fc0004f4f56b18e91b528b93b15d33924ea7cba8e286",
+          "component_hashes": {
+            "columns": "2e2ec0943d687636af3fe9067ed69410e739677b2c24f070f786b5d566371105",
+            "primary_key": "8b8e7350feae41c0017c4161a05406c784bcfb80cd58162b3db6275909300078",
+            "unique_constraints": "d27fdaab223bea7a20a38f95e4ae0d54960a23a1e7ca4fe280e08410d1d447b3",
+            "foreign_keys": "93cfe3acb1521a959755c48f425bb1aa79f53cfb37e5cea0c1723899cf8ba077",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "8f9576650fd5e8271461f00c10cc0d21bc625885645ec4b4ec8fa3e2653778aa",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/ota_deployments",
+          "table_evidence_sha256": "28fc4d4c221d658b49d50c7b40045332b2f2ba59e94152c0ec5ee5291ab0d65c",
+          "component_hashes": {
+            "columns": "bf27f1079bbc5c8dbe35af542715560b470df9e4680f620ad479766551a5d6de",
+            "primary_key": "10e75533b19c8416c3e9dbe8edeb7ce73758555df00516b6ba54806273cb3d38",
+            "unique_constraints": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "foreign_keys": "ef529decda0781a4bda351f0ed06969900b87c42a28548809d95a983e2729163",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "96cc74605f73c1ecd5969e2751bf44a00bcf8a95adbc2f1360c3463ef2d23f31",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/readiness_probe",
+          "table_evidence_sha256": "2a29630a80dbc56bfd29f5a3c29b60f0bb470e3e8b2e9c88649011e334e893fc",
+          "component_hashes": {
+            "columns": "73bd0b2a4fcb6cc33c46003306f9c04fe5c09b4dd148f2601fddc98307912ab3",
+            "primary_key": "f9f3160549f08a02fb8e40279b7d002ec3367ff109bb84d9a3a3190d4185365c",
+            "unique_constraints": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "foreign_keys": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "checks": "7359de5922f630705056f3c7a44856fb0f4366d4dead047031e337ae5bc23bc1",
+            "indexes": "b67baa99f310fa705d616a922c4502d4c90b7d50a01c107d6ef9ad52da50cc31",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/runtime_configs",
+          "table_evidence_sha256": "99e638b7d8aed0c01484d29d7d509f2294256f2b5efd49fa5fb3318b7b7ab9a0",
+          "component_hashes": {
+            "columns": "45f02ee61fc0ce021cfc56c2012126e03603918e04838c6432ab3cb91e936b65",
+            "primary_key": "cd9d5578c9c2a4631b7241294f912ea70924914d31ba6f30be86274845567ff5",
+            "unique_constraints": "606eb002e53d50fd40b203f59038e9a2d34020fffb39127bf854c80aab0e3019",
+            "foreign_keys": "3b3a165ab0aa4857b454cf5a1321961f5d18d294d7e0c7aef1f1b1917093ae5a",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "93d4d46bf33edcb241df40cc936fa2cd6a7c006fbc10b52bf366c8d25d054200",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/schema_migrations",
+          "table_evidence_sha256": "3d3e6201926da3a77aed562a9128b2e1a3cdc273be0882636971a2eae4dfe9a8",
+          "component_hashes": {
+            "columns": "a9ef21d03488a7bd13f0812cc311c0c90615cc6664b8bace628697b0df4a9fed",
+            "primary_key": "9dc8f8d807335200001d297ed2fa5da2179f96ec123cdd5de54df56745d0039a",
+            "unique_constraints": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "foreign_keys": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "8a43fc59f2453ed55ee4c60911efa0355de447ecff3ee41d0eed78615d3facef",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/sensor_data",
+          "table_evidence_sha256": "68f5e09cd8361524d76b1a10a870c26e042ccad3cb3a18908c0286704e8d71a0",
+          "component_hashes": {
+            "columns": "b330d4d845461f96cd0d82e170ea283034445c9cac4d0739ee7782f09439afe8",
+            "primary_key": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+            "unique_constraints": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "foreign_keys": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "28819ee773bf79fc49157c6a27d7130e633dedac7f77561da272d091418fd447",
+            "partition": "d0d2c7c2fa162f9a55c942c08a9bdf4f3ae2b2df860e44c5b1404c14a5124ec6"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/sensor_data_2026_10",
+          "table_evidence_sha256": "186b1d9066ab70584b3a605c61ae405a3d2d2dfe9db3c7cf7fc922590fdac884",
+          "component_hashes": {
+            "columns": "b330d4d845461f96cd0d82e170ea283034445c9cac4d0739ee7782f09439afe8",
+            "primary_key": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+            "unique_constraints": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "foreign_keys": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "0a325794f754f6ca3d5c86fea3d2dd8ce95e35be0ae57489f040531ca590b45f",
+            "partition": "8dafe888b6964fc90ca1f3aa1b6a35d488b745ec69d32fe68cefb0bbc70c0e6b"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/sensor_data_2026_11",
+          "table_evidence_sha256": "7d73b7e56669dc44667befc0a41d4826cbefa67d3d6cb01944347310f70f9b7d",
+          "component_hashes": {
+            "columns": "b330d4d845461f96cd0d82e170ea283034445c9cac4d0739ee7782f09439afe8",
+            "primary_key": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+            "unique_constraints": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "foreign_keys": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "f855322e888b9679c31d660d60d6295221dd84c4048f966439333af905a244b7",
+            "partition": "1029a11d1094f54188f52f736687576c245d1952331de5c8067c832b02f35892"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/sessions",
+          "table_evidence_sha256": "d7f01a0222fde3a313f41b78d771236dc8469a0431dc418f2556ce2be1301576",
+          "component_hashes": {
+            "columns": "d2ce1698f8a821029f283115863bd417dc5ec1b29a3db3ed13e078ace9a41ac0",
+            "primary_key": "ae239e25fa4905bc7b197809c778b1c917a9f43c0955d78a193f0c36e9f572a9",
+            "unique_constraints": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "foreign_keys": "27fa89216380200b945eb4d3b30637110a97b1277bece7c19c8f73dc7c54d979",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "ec615646fdb783f861b730c399e9a61d5ead00109f29c3bc0212bc5fb077301a",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/user_device_access",
+          "table_evidence_sha256": "34922bb0818a0a204f4019c9ae22ac89271cd1e5880a7d6f1285105883f4f044",
+          "component_hashes": {
+            "columns": "80f0a9411ed51c69ede1afe6d00d68957a3592ac118866ca930ffc8d34396248",
+            "primary_key": "f41c61e4e46effb9d41d36fa4920ab6a5968353de8d2994c1a7cfb37765814f9",
+            "unique_constraints": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "foreign_keys": "e0e68b303dc011851be50c501c0d559936f0ebfcf1d97e6c9a5d7eb07d97aafc",
+            "checks": "c68de3df5db0af2ff01aa6d8dbd4b3919c52ea9e3e10271f8e9f38885f90fb11",
+            "indexes": "f6e688d46bf1025ea5cca456d4cd789111b8eb392cf494eec8f094e27af3e07d",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/user_invitations",
+          "table_evidence_sha256": "b49454cdf94e21b06a3a2a761d8531a7e8cc12c67804f1519436a7b196c06f63",
+          "component_hashes": {
+            "columns": "924c3c567b1402780eed00996824dd49a6453d8178cf09eaca048f1250c037dc",
+            "primary_key": "07a69835c3dd7cc3c1a4dc14d3b8d3b0d0ca93db5b71e7425587a145e16afda4",
+            "unique_constraints": "16768be02495bcb514c9bd470a0a11fe8a0c5ee2df80cad38ce497c1c51b7266",
+            "foreign_keys": "8b8f9fa816bd7ee774874b0a6d3b428a0e25902ba4ebf75cda8c610319e8e553",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "d1c10485bc242e6765c47baea0820b9f12caa8cdb4bead388955226ccccc20c8",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/user_public_keys",
+          "table_evidence_sha256": "8c866dcf46e3d022ae963f319f874be46bb56f7a6ab13e93d54d7ee7a8f51181",
+          "component_hashes": {
+            "columns": "090faf9f40d6c970f531ef619ddf76557bd82f613847b35b7c24fb402c504c4c",
+            "primary_key": "e9a430a3d622fe328efd723818a22787661e59fc9ca869b61494c9e936c74c89",
+            "unique_constraints": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "foreign_keys": "e3d2f286361688ae426b6e3f3d8895f3644ed8e7e077af1878a82439312b8a33",
+            "checks": "060599382e7a9e9ef79ae25b674e3c6fc1e99372710c211177da61e3d4c78eb7",
+            "indexes": "c927748a8504a85e9eb9929a74e5a0f1b27188fc797ccaa77d19f543a7a30f7c",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/users",
+          "table_evidence_sha256": "62584cd8701da0d98890756d91bc347f12424d25f18d932fffea8cd1adc4d24f",
+          "component_hashes": {
+            "columns": "938075bf6c19ef03722d95eed04ffb8f0851e51220fb4af750503184d6ce7dfe",
+            "primary_key": "d2c4cb3998067e6bae51e2cc9cb9ddda49a9cb2c527355b9f897165fefb59f07",
+            "unique_constraints": "2dd164941645fa531c287ff8e7fdee5fc44c69ee4d4206b4248f80097c547f4b",
+            "foreign_keys": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "ee342e1e0ec1d00a2783f9bf0ad05f873b2387f4a0a79023f4e654deb92f8d1b",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        },
+        {
+          "object_ref": "database://km3-server-migrations/public/work_hours",
+          "table_evidence_sha256": "98b4344808d2258375701b54d31a7e04bba3ee82a0c10bcfaeff88e15f3d47ae",
+          "component_hashes": {
+            "columns": "70787fb9e06de7cedaa22d7e3a76d338c4af47ba18e55547085fe6f2bedd0620",
+            "primary_key": "194fe196cf5a6b4abf7e85047069c57507e538a6687828fcfce188aad2c7c084",
+            "unique_constraints": "95dae810e6cc43bfe414b028e590ed7e3586e023facce3eae5fcf48ee70dea65",
+            "foreign_keys": "219a7f4413fc4ba265058dfd7bc6ec48f1b29f881c04cda4433f246ed47e44d0",
+            "checks": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "indexes": "9ac73899438396ea17265acbf279450ad643d38394812261bd435d5a02d81cb3",
+            "partition": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "source_sha": "1aa68eb7b2ff4d994a900a1520e705a067215fd9",
+  "nodes": [
+    1,
+    3
+  ],
+  "tables": {
+    "J2": [
+      3600,
+      3600
+    ],
+    "J4": [
+      18000,
+      3600
+    ],
+    "J6": [
+      18000,
+      3600
+    ]
+  },
+  "authorization": "允许打开抱闸，实现实物点动、停止和制动行为验收",
+  "sequence": "readonly Full both/zero-write Close; per-node conditional initial release,settle,J1,J2,J3,J4,J5,J6,return,J7,B1 apply and optional restore Released; Close",
+  "max_step_seconds": 5,
+  "arrival_tolerance_raw": 100,
+  "observation_envelope_raw": 36000,
+  "envelope_meaning": "本轮保守测试观察幅度，不是物理限位",
+  "per_node_raw": 100000,
+  "total_raw": 200000,
+  "return_plan": "at most3 settled segments: abs(native delta)>=17900 uses JOG17900, otherwise RETURN_ORIGIN to native origin; re-read fresh remaining distance after each; every command<=18000; unchanged cumulative budgets; never after failure",
+  "restoration_reference": "C++ control-session origin; readonly-to-control difference <=100raw recorded separately",
+  "stationary_speed_dps": {
+    "1": 20,
+    "3": 20
+  },
+  "stability": "容差内稳定，不声称机械绝对静止",
+  "j6_insufficient_observation": "未捕获途中，停止性能未验证；独立动作继续，整轮success保持false",
+  "failure": "STOP both + pure snapshots, no Close/Destroy; real os._exit"
+}

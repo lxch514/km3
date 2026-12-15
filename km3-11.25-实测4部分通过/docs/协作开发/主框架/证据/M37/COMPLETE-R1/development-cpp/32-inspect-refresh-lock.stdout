@@ -1,0 +1,186 @@
+    void InputRejectionNoexcept() noexcept { exception_error_ = kInvalid; }
+    void ExceptionStopNoexcept() noexcept {
+        exception_error_ = kInternal;
+        if (control_attempted_)
+            EmergencyStopNoexcept();
+    }
+    void CleanupExceptionNoexcept() noexcept {
+        exception_error_ = kInternal;
+        close_result_ = kInternal;
+        EmergencyStopNoexcept(true);
+    }
+    void Owner() const {
+        Require(owner_ == std::this_thread::get_id(), "C ABI必须由创建线程串行调用");
+    }
+    int Refresh(unsigned node, bool full, bool reset_audit = true) {
+        Owner();
+        Require(!closed_, "会话已关闭");
+        Require(Node(node) != nullptr, "节点不属于配置");
+        if (reset_audit)
+            trace_->Reset();
+        auto result = controller_->Refresh(node, full ? RefreshKind::Full : RefreshKind::Safety);
+        if (trace_->Overflow())
+            EmergencyStopNoexcept();
+        Capture(node);
+        if (!result.ok() && result.code() != ErrorCode::EDeviceBusy && !readonly_)
+            blocked_ = true;
+        cached_stats_ = bus_->Stats();
+        Record({{"event", "refresh"},
+                {"node_id", node},
+                {"full", full},
+                {"error", int(result.code())},
+                {"snapshot", Snapshot()}});
+        return int(result.code());
+    }
+    Json Snapshot() const {
+        Owner();
+        Json rows = Json::array();
+        for (const auto& config : parsed_.driver.nodes) {
+            const auto result = controller_->Snapshot(config.node_id);
+            if (!result.ok())
+                continue;
+            const auto& value = result.value();
+            Json samples = {
+                {"0x9A", Raw(value.status1_sample)},      {"0x9C", Raw(value.status2_sample)},
+                {"0x90", Raw(value.encoder_sample)},      {"0x92", Raw(value.multi_angle_sample)},
+                {"0x94", Raw(value.single_angle_sample)}, {"0x8C", Raw(value.brake_sample)},
+        Record({{"event", "closed"}, {"exit", exit_}, {"tx_audit", trace_->Audit()}});
+        return close_result_;
+    }
+
+private:
+    const NodeConfig* Node(unsigned id) const {
+        for (const auto& node : parsed_.driver.nodes)
+            if (node.node_id == id)
+                return &node;
+        return nullptr;
+    }
+    void Capture(unsigned id) {
+        auto result = controller_->Snapshot(id);
+        if (!result.ok())
+            return;
+        const auto& state = result.value();
+        auto& initial = initial_[id];
+        // Capture only a complete valid safety observation, never stale retained raw.
+        if (!initial.origin && state.status1_sample.valid && state.status2_sample.valid &&
+            state.brake_sample.valid && state.multi_angle_sample.valid) {
+            initial.origin = state.multi_angle_raw;
+            initial.brake = state.brake;
+            initial.motor_state = state.status1.motor_state;
+        }
+    }
+    void Record(const Json& event) {
+        if (log_.is_open()) {
+            log_ << event.dump() << '\n';
+            log_.flush();
+            if (!log_.good()) {
+                blocked_ = true;
+                ExceptionStopNoexcept();
+                throw std::runtime_error("会话日志写入失败，已尝试停止并锁止控制");
+            }
+        }
+    }
+    Parsed parsed_;
+    bool mock_, readonly_, closed_ = false, blocked_ = false;
+    CanBusStats cached_stats_{};
+    bool emergency_invoked_ = false, control_attempted_ = false;
+    std::array<bool, 32> emergency_sent_{}, emergency_attempted_{};
+    std::array<int, 32> emergency_error_{};
+    int close_result_ = 0, exception_error_ = 0;
+    std::thread::id owner_;
+    std::unique_ptr<ICanDevice> real_bus_, bus_;
+    TraceCan* trace_ = nullptr;
+    std::unique_ptr<Controller> controller_;
+    std::map<unsigned, Initial> initial_;
+    Json exit_ = nullptr, last_action_ = nullptr;
+    std::ofstream log_;
+};
+std::mutex registry_mutex;
+std::set<Session*> registry;
+Session& Get(void* handle) {
+    auto* session = static_cast<Session*>(handle);
+    std::lock_guard<std::mutex> lock(registry_mutex);
+    auto* unknown_origin = Create(false);
+    CHECK(km3_ts5009_bench_close(unknown_origin) != 0);
+    CHECK(Snapshot(unknown_origin)["exit"]["nodes"][0]["position_restored"] == false);
+    CHECK(km3_ts5009_bench_destroy(unknown_origin) != 0);
+    // After the first timeout during Close, no later ordinary queries or brake
+    // writes are allowed, even on the other configured node. Stops came first.
+    auto* lost_close = Create(false);
+    CHECK(km3_ts5009_bench_refresh(lost_close, 1, 1) == 0);
+    CHECK(km3_ts5009_bench_refresh(lost_close, 3, 1) == 0);
+    km3_ts5009_bench_test_peer_fault(1, 1);
+    CHECK(km3_ts5009_bench_close(lost_close) != 0);
+    const auto lost_audit = Snapshot(lost_close)["tx_audit"]["records"];
+    CHECK(lost_audit.size() == 3);
+    CHECK(lost_audit[0]["hex"] == "81 00 00 00 00 00 00 00");
+    CHECK(lost_audit[1]["hex"] == "81 00 00 00 00 00 00 00");
+    CHECK(lost_audit[2]["hex"] == "9A 00 00 00 00 00 00 00");
+    CHECK(km3_ts5009_bench_destroy(lost_close) != 0);
+    km3_ts5009_bench_test_peer_fault(1, 0);
+    for (int mode : {3, 4}) {
+        auto* unsafe_close = Create(false);
+        CHECK(km3_ts5009_bench_refresh(unsafe_close, 1, 1) == 0);
+        CHECK(km3_ts5009_bench_refresh(unsafe_close, 3, 1) == 0);
+        km3_ts5009_bench_test_peer_fault(1, mode);
+        CHECK(km3_ts5009_bench_close(unsafe_close) != 0);
+        const auto unsafe_audit = Snapshot(unsafe_close)["tx_audit"]["records"];
+        CHECK(unsafe_audit.size() == (mode == 3 ? 6u : 2u));
+        for (std::size_t i = 2; i < unsafe_audit.size(); ++i) {
+            CHECK(unsafe_audit[i]["id"] == 0x141);
+            CHECK(unsafe_audit[i]["hex"].get<std::string>().substr(0, 5) != "8C 00");
+            CHECK(unsafe_audit[i]["hex"].get<std::string>().substr(0, 5) != "8C 01");
+        }
+        CHECK(km3_ts5009_bench_destroy(unsafe_close) != 0);
+        km3_ts5009_bench_test_peer_fault(1, 0);
+    }
+    // Node 3 failed before Close; healthy node 1 must not be queried first.
+    // Session lockout survives the transport fault being removed. Close still
+    // sends the necessary stop to BOTH nodes, then performs no ordinary IO.
+    auto* previously_blocked = Create(false);
+    CHECK(km3_ts5009_bench_refresh(previously_blocked, 1, 1) == 0);
+    CHECK(km3_ts5009_bench_refresh(previously_blocked, 3, 1) == 0);
+    km3_ts5009_bench_test_peer_fault(3, 1);
+    CHECK(km3_ts5009_bench_refresh(previously_blocked, 3, 0) != 0);
+    const auto preclose = Snapshot(previously_blocked);
+    CHECK(preclose["nodes"][0]["isolated"] == false);
+    CHECK(preclose["nodes"][1]["isolated"] == true);
+    km3_ts5009_bench_test_peer_fault(3, 0);
+    CHECK(km3_ts5009_bench_close(previously_blocked) != 0);
+    const auto blocked_close = Snapshot(previously_blocked);
+    const auto blocked_audit = blocked_close["tx_audit"]["records"];
+    CHECK(blocked_audit.size() == 2);
+    CHECK(blocked_audit[0]["id"] == 0x141);
+    CHECK(blocked_audit[1]["id"] == 0x143);
+    for (const auto& frame : blocked_audit) CHECK(frame["hex"] == "81 00 00 00 00 00 00 00");
+    CHECK(blocked_close["exit"]["result"] != 0);
+    CHECK(km3_ts5009_bench_destroy(previously_blocked) != 0);
+    // Missing brake ACK cannot be hidden by a mocked read response.
+    auto* lost_brake = Create(false);
+    CHECK(km3_ts5009_bench_refresh(lost_brake, 1, 1) == 0);
+    km3_ts5009_bench_test_peer_fault(1, 2);
+    CHECK(km3_ts5009_bench_action(lost_brake, 1, KM3_TS5009_BRAKE_APPLY, 0, 0, 1) != 0);
+    const auto lost_brake_state = Snapshot(lost_brake);
+    CHECK(lost_brake_state["nodes"][0]["isolated"] == true);
+    CHECK(lost_brake_state["nodes"][0]["brake_tainted"] == true);
+    CHECK(lost_brake_state["tx_audit"]["records"].size() == 5);
+    CHECK(km3_ts5009_bench_action(lost_brake, 1, KM3_TS5009_JOG, 1, 3600, 0) != 0);
+    CHECK(km3_ts5009_bench_destroy(lost_brake) != 0);
+    km3_ts5009_bench_test_peer_fault(1, 0);
+    auto* thread_owned = Create();
+    int other = 0;
+    std::thread thread([&] { other = km3_ts5009_bench_refresh(thread_owned, 1, 1); });
+    thread.join();
+    CHECK(other != 0);
+    CHECK(km3_ts5009_bench_destroy(thread_owned) == 0);
+    // Includes Run/Brake rejection and control, jog monitoring, stop and close paths above.
+    for (unsigned parameter : {0x30u, 0x33u, 0x37u})
+        CHECK(km3_ts5009_bench_test_sent(parameter) == 0);
+    CHECK(km3_ts5009_bench_test_sent(0x31) == 0);
+    CHECK(km3_ts5009_bench_test_sent(0x32) == 0);
+    std::cout << "TS5009 C ABI assertions=" << assertions << "\n";
+}
+ M "docs/\345\215\217\344\275\234\345\274\200\345\217\221/\344\270\273\346\241\206\346\236\266/M37-\345\276\205\347\224\250\346\210\267\350\243\201\345\206\263\346\270\205\345\215\225.md"
+ M "docs/\345\215\217\344\275\234\345\274\200\345\217\221/\344\270\273\346\241\206\346\236\266/M37-\350\277\233\345\272\246\345\217\260\350\264\246.md"
+?? "docs/\345\215\217\344\275\234\345\274\200\345\217\221/\344\270\273\346\241\206\346\236\266/M37-\345\256\214\346\225\264\346\211\213\345\212\250\351\251\261\345\212\250\347\273\255\344\275\234-2026-11-17.md"
+?? "docs/\345\215\217\344\275\234\345\274\200\345\217\221/\344\270\273\346\241\206\346\236\266/\350\257\201\346\215\256/M37/COMPLETE-R1/"

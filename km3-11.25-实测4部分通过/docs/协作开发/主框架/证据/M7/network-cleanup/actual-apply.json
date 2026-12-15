@@ -1,0 +1,23 @@
+{
+  "name": "actual-apply",
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "UserKnownHostsFile=/home/zakiu/km3/docs/协作开发/主框架/证据/M6/B4-live-prep-015/root-known-hosts-001",
+    "-o",
+    "ConnectTimeout=5",
+    "root@192.168.0.246",
+    "/run/km3-m7-network-cleanup/network_guard.py apply"
+  ],
+  "started_epoch": 1794228568.4966047,
+  "started_monotonic": 1852932.559644379,
+  "ended_monotonic": 1852933.251398206,
+  "elapsed": 0.6917541199363768,
+  "rc": 0,
+  "stdout": "{\"event\": \"command\", \"utc\": \"2026-11-09T12:49:28.965502+00:00\", \"monotonic\": 128661.886984789, \"argv\": [\"nmcli\", \"-g\", \"connection.id,connection.uuid,ipv4.method,ipv4.addresses,ipv4.gateway,ipv4.dns\", \"connection\", \"show\", \"c9dc9dbe-39e4-5e50-b8bf-b083708c7b32\"], \"rc\": 0, \"output\": \"km3-direct\\nc9dc9dbe-39e4-5e50-b8bf-b083708c7b32\\nmanual\\n192.168.10.1/24, 192.168.144.10/24\\n\\n\\n\"}\n{\"event\": \"command\", \"utc\": \"2026-11-09T12:49:28.968026+00:00\", \"monotonic\": 128661.88949256, \"argv\": [\"ip\", \"-4\", \"route\", \"get\", \"192.168.1.131\"], \"rc\": 0, \"output\": \"192.168.1.131 dev eth0 src 192.168.0.246 uid 0 \\n    cache \\n\"}\n{\"event\": \"command\", \"utc\": \"2026-11-09T12:49:29.026067+00:00\", \"monotonic\": 128661.947537031, \"argv\": [\"nmcli\", \"-g\", \"ipv4.addresses\", \"connection\", \"show\", \"c9dc9dbe-39e4-5e50-b8bf-b083708c7b32\"], \"rc\": 0, \"output\": \"192.168.10.1/24, 192.168.144.10/24\\n\"}\n{\"event\": \"command\", \"utc\": \"2026-11-09T12:49:29.035451+00:00\", \"monotonic\": 128661.956939857, \"argv\": [\"systemd-run\", \"--unit=km3-m7-eth1-rollback\", \"--on-active=20s\", \"--timer-property=AccuracySec=1s\", \"/run/km3-m7-network-cleanup/network_guard.py\", \"rollback\"], \"rc\": 0, \"output\": \"Running timer as unit: km3-m7-eth1-rollback.timer\\nWill run service as unit: km3-m7-eth1-rollback.service\\n\"}\n{\"event\": \"command\", \"utc\": \"2026-11-09T12:49:29.041596+00:00\", \"monotonic\": 128661.963081241, \"argv\": [\"systemctl\", \"is-active\", \"km3-m7-eth1-rollback.timer\"], \"rc\": 0, \"output\": \"active\\n\"}\n{\"event\": \"command\", \"utc\": \"2026-11-09T12:49:29.054234+00:00\", \"monotonic\": 128661.97572276, \"argv\": [\"systemctl\", \"show\", \"km3-m7-eth1-rollback.timer\", \"-p\", \"SubState\", \"--value\"], \"rc\": 0, \"output\": \"waiting\\n\"}\n{\"event\": \"guard_verified_before_mutation\", \"utc\": \"2026-11-09T12:49:29.055317+00:00\", \"monotonic\": 128661.976794352, \"elapsed\": 0.028966236000997014}\n{\"event\": \"command\", \"utc\": \"2026-11-09T12:49:29.092970+00:00\", \"monotonic\": 128662.014465158, \"argv\": [\"nmcli\", \"--wait\", \"2\", \"connection\", \"modify\", \"c9dc9dbe-39e4-5e50-b8bf-b083708c7b32\", \"ipv4.addresses\", \"192.168.144.10/24\"], \"rc\": 0, \"output\": \"\"}\n{\"event\": \"command\", \"utc\": \"2026-11-09T12:49:29.138171+00:00\", \"monotonic\": 128662.059642067, \"argv\": [\"nmcli\", \"--wait\", \"2\", \"device\", \"reapply\", \"eth1\"], \"rc\": 0, \"output\": \"Connection successfully reapplied to device 'eth1'.\\n\"}\n{\"event\": \"command\", \"utc\": \"2026-11-09T12:49:29.170341+00:00\", \"monotonic\": 128662.091812286, \"argv\": [\"nmcli\", \"-g\", \"ipv4.addresses\", \"connection\", \"show\", \"c9dc9dbe-39e4-5e50-b8bf-b083708c7b32\"], \"rc\": 0, \"output\": \"192.168.144.10/24\\n\"}\n{\"event\": \"applied\", \"utc\": \"2026-11-09T12:49:29.170642+00:00\", \"monotonic\": 128662.092102497, \"elapsed\": 0.11230366300151218, \"profile\": \"192.168.144.10/24\"}\n",
+  "stderr": ""
+}

@@ -1,0 +1,29 @@
+{
+  "description": "after protobuf dynamic class compatibility fix; run-003 used prior script manifest",
+  "sha256": {
+    "tools/testing/fake_g30.py": "fa3334894af04d75a0d2df30353073ebeb8a52adc48d943fbeda6eb1ee77016e",
+    "tools/testing/fake_cloud.py": "13ef0a3b101811e506f21baf01f9d92fde2ee7e8028c750cde315e6ae33f8bf0",
+    "tools/testing/verify_device_framework.py": "4b48a189406b7c3705c222b725572305a5f8133d0a3714f9948be7a2d7d72925",
+    "tools/tests/test_device_framework_clients.py": "132f216e88d6df84411daf21a2e1ad9c6960daa13a184db0e2c89e768bba81f3"
+  },
+  "runs": [
+    {
+      "command": "python3 -I -m unittest discover -s tools/tests -p 'test_*.py' -v",
+      "protobuf_version": "3.12.4",
+      "protobuf_path": "/usr/lib/python3/dist-packages/google/protobuf/__init__.py",
+      "api": "MessageFactory(pool).GetPrototype",
+      "rc": 0,
+      "tests": 66,
+      "log": "isolated.log"
+    },
+    {
+      "command": "python3 -m unittest discover -s tools/tests -p test_device_framework_clients.py -v",
+      "protobuf_version": "7.36.2",
+      "protobuf_path": "/home/zakiu/.local/lib/python3.10/site-packages/google/protobuf/__init__.py",
+      "api": "GetMessageClass",
+      "rc": 0,
+      "tests": 12,
+      "log": "default.log"
+    }
+  ]
+}

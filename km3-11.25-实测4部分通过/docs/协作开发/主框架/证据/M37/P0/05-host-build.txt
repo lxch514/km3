@@ -1,0 +1,1063 @@
+command: cmake --build build-host -j8
+start: 2026-11-17T09:31:39.714526+08:00
+[  0%] Generating protobuf sources from km3.proto
+[  0%] Building CXX object drivers/ts5009_36b/CMakeFiles/km3_drv_ts5009_36b.dir/driver/ts5009_36b_protocol.cpp.o
+[  1%] Building CXX object common/CMakeFiles/km3_common.dir/src/error_code.cpp.o
+[  2%] Building CXX object drivers/pmp4010/native/CMakeFiles/pmp4010_velocity.dir/__/driver/pmp4010_velocity.cpp.o
+[  2%] Building CXX object drivers/mock_climber/CMakeFiles/km3_drv_mock_climber.dir/driver/mock_climber_driver.cpp.o
+[  2%] Building CXX object drivers/mock_thruster/CMakeFiles/km3_drv_mock_thruster.dir/driver/mock_thruster_driver.cpp.o
+[  2%] Building CXX object drivers/zs_di0_r_10a_10_r_485/CMakeFiles/km3_drv_zs_di0_r_10a_10_r_485.dir/driver/relay_driver.cpp.o
+[  3%] Building CXX object drivers/mock_c6_probe/CMakeFiles/km3_drv_mock_c6_probe.dir/driver/mock_c6_probe_driver.cpp.o
+[  3%] Linking CXX static library libkm3_common.a
+[  3%] Building CXX object CMakeFiles/km3_proto.dir/proto-gen/km3.pb.cc.o
+[  3%] Built target km3_common
+[  3%] Building CXX object src/lift/CMakeFiles/km3_lift_protocol.dir/ipc_protocol.cpp.o
+[  3%] Building CXX object drivers/pmp4010/native/CMakeFiles/pmp4010_velocity.dir/__/driver/pmp4010_velocity_c.cpp.o
+[  4%] Building CXX object drivers/ts5009_36b/CMakeFiles/km3_drv_ts5009_36b.dir/driver/ts5009_36b_driver.cpp.o
+[  5%] Linking CXX static library libkm3_drv_mock_climber.a
+[  5%] Linking CXX shared library ../../../libpmp4010_velocity.so
+[  5%] Linking CXX static library libkm3_drv_zs_di0_r_10a_10_r_485.a
+[  5%] Built target km3_drv_mock_climber
+[  5%] Building CXX object common/CMakeFiles/km3_security.dir/src/security.cpp.o
+[  5%] Built target km3_drv_zs_di0_r_10a_10_r_485
+[  5%] Built target pmp4010_velocity
+[  6%] Building CXX object common/CMakeFiles/km3_security.dir/src/json_protocol.cpp.o
+[  7%] Building CXX object CMakeFiles/test_driver_api.dir/tests/test_driver_api.cpp.o
+[  7%] Linking CXX static library libkm3_lift_protocol.a
+[  7%] Built target km3_lift_protocol
+[  7%] Building CXX object CMakeFiles/test_error_code.dir/tests/test_error_code.cpp.o
+[  7%] Linking CXX static library libkm3_drv_mock_c6_probe.a
+[  7%] Linking CXX static library libkm3_drv_mock_thruster.a
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_driver_api.cpp: In function ‘void v2_appends_enums_fields_and_preserves_fixed_copy_layout_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_driver_api.cpp:269:77: warning: missing initializer for member ‘km3::driver::DriverPayload::channel’ [-Wmissing-field-initializers]
+  269 |     const DriverPayload legacy{PayloadKind::Percent, 1, Direction::Up, false};
+      |                                                                             ^
+[  7%] Built target km3_drv_mock_thruster
+[  7%] Built target km3_drv_mock_c6_probe
+[  7%] Building CXX object drivers/pmp4010/tests/CMakeFiles/km3_pmp4010_mock.dir/__/driver/pmp4010_driver.cpp.o
+[  7%] Building CXX object drivers/pmp4010/tests/CMakeFiles/test_pmp4010_verified.dir/test_pmp4010_verified.cpp.o
+[  7%] Linking CXX static library libkm3_drv_ts5009_36b.a
+[  7%] Linking CXX executable test_error_code
+[  7%] Built target km3_drv_ts5009_36b
+[  7%] Generating velocity_vectors_generated.hpp
+[  7%] Built target test_error_code
+[  8%] Building CXX object drivers/pmp4010/tests/CMakeFiles/test_pmp4010_velocity.dir/test_pmp4010_velocity.cpp.o
+[  8%] Building CXX object drivers/l7p/tests/CMakeFiles/km3_l7p_offline_test_support.dir/__/driver/l7p_driver.cpp.o
+[  8%] Linking CXX executable test_driver_api
+/home/zakiu/km3-worktrees/ts5009-lift/build-host/proto-gen/km3.pb.cc: In member function ‘virtual const char* km3::protocol::StatusReport::_InternalParse(const char*, google::protobuf::internal::ParseContext*)’:
+/home/zakiu/km3-worktrees/ts5009-lift/build-host/proto-gen/km3.pb.cc:3861:77: warning: conversion from ‘google::protobuf::uint64’ {aka ‘long unsigned int’} to ‘google::protobuf::int32’ {aka ‘int’} may change value [-Wconversion]
+ 3861 |           battery_percent_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/build-host/proto-gen/km3.pb.cc: In member function ‘virtual const char* km3::protocol::ScalarSample::_InternalParse(const char*, google::protobuf::internal::ParseContext*)’:
+/home/zakiu/km3-worktrees/ts5009-lift/build-host/proto-gen/km3.pb.cc:5097:69: warning: conversion from ‘google::protobuf::uint64’ {aka ‘long unsigned int’} to ‘google::protobuf::int32’ {aka ‘int’} may change value [-Wconversion]
+ 5097 |           quality_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/build-host/proto-gen/km3.pb.cc: In member function ‘virtual const char* km3::protocol::TargetState::_InternalParse(const char*, google::protobuf::internal::ParseContext*)’:
+/home/zakiu/km3-worktrees/ts5009-lift/build-host/proto-gen/km3.pb.cc:8983:69: warning: conversion from ‘google::protobuf::uint64’ {aka ‘long unsigned int’} to ‘google::protobuf::int32’ {aka ‘int’} may change value [-Wconversion]
+ 8983 |           quality_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+[  8%] Built target test_driver_api
+[  8%] Building CXX object drivers/l7p/tests/CMakeFiles/km3_l7p_offline_test_support.dir/__/__/__/src/hal/serial_rs485_device.cpp.o
+[  8%] Linking CXX executable test_pmp4010_velocity
+/home/zakiu/km3-worktrees/ts5009-lift/common/src/security.cpp: In function ‘bool km3::security::{anonymous}::Utf16(std::string_view, std::vector<short unsigned int>*)’:
+/home/zakiu/km3-worktrees/ts5009-lift/common/src/security.cpp:55:41: warning: conversion from ‘uint32_t’ {aka ‘unsigned int’} to ‘std::vector<short unsigned int>::value_type’ {aka ‘short unsigned int’} may change value [-Wconversion]
+   55 |                 units->push_back(0xd800 + (cp >> 10));
+      |                                  ~~~~~~~^~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/common/src/security.cpp: In function ‘km3::security::{anonymous}::Key km3::security::{anonymous}::ParseKey(const std::vector<unsigned char>&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/common/src/security.cpp:104:44: warning: ‘const ec_key_st* EVP_PKEY_get0_EC_KEY(const EVP_PKEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  104 |     const EC_KEY* ec = EVP_PKEY_get0_EC_KEY(key.get());
+      |                        ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/common/src/security.cpp:10:
+/usr/include/openssl/evp.h:1372:25: note: declared here
+ 1372 | const struct ec_key_st *EVP_PKEY_get0_EC_KEY(const EVP_PKEY *pkey);
+      |                         ^~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/common/src/security.cpp:105:57: warning: ‘const EC_GROUP* EC_KEY_get0_group(const EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  105 |     if (!ec || EC_GROUP_get_curve_name(EC_KEY_get0_group(ec)) != NID_X9_62_prime256v1 ||
+      |                                        ~~~~~~~~~~~~~~~~~^~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/common/src/security.cpp:8:
+/usr/include/openssl/ec.h:1034:39: note: declared here
+ 1034 | OSSL_DEPRECATEDIN_3_0 const EC_GROUP *EC_KEY_get0_group(const EC_KEY *key);
+      |                                       ^~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/common/src/security.cpp:106:49: warning: ‘const EC_GROUP* EC_KEY_get0_group(const EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  106 |         EC_GROUP_get_asn1_flag(EC_KEY_get0_group(ec)) != OPENSSL_EC_NAMED_CURVE ||
+      |                                ~~~~~~~~~~~~~~~~~^~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/common/src/security.cpp:8:
+/usr/include/openssl/ec.h:1034:39: note: declared here
+ 1034 | OSSL_DEPRECATEDIN_3_0 const EC_GROUP *EC_KEY_get0_group(const EC_KEY *key);
+      |                                       ^~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/common/src/security.cpp:107:25: warning: ‘int EC_KEY_check_key(const EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  107 |         EC_KEY_check_key(ec) != 1)
+      |         ~~~~~~~~~~~~~~~~^~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/common/src/security.cpp:8:
+/usr/include/openssl/ec.h:1107:27: note: declared here
+ 1107 | OSSL_DEPRECATEDIN_3_0 int EC_KEY_check_key(const EC_KEY *key);
+      |                           ^~~~~~~~~~~~~~~~
+[  8%] Built target test_pmp4010_velocity
+[  9%] Building CXX object tests/lys_usb_identity/CMakeFiles/lys_identity_fake_usb.dir/fake_usb.cpp.o
+[  9%] Linking CXX shared library libusb-1.0.so
+[  9%] Built target lys_identity_fake_usb
+[  9%] Building CXX object drivers/pmp4010/tests/CMakeFiles/test_pmp4010_verified.dir/__/driver/pmp4010_driver.cpp.o
+[  9%] Building CXX object tests/lys_usb_identity/CMakeFiles/test_lys_usb_preflight_loader.dir/preflight_loader.cpp.o
+[ 10%] Building CXX object drivers/l7p/tests/CMakeFiles/km3_l7p_offline_test_support.dir/__/__/__/src/hal/modbus_codec.cpp.o
+[ 10%] Building CXX object drivers/pmp4010/tests/CMakeFiles/km3_pmp4010_mock.dir/__/driver/pmp4010_linear.cpp.o
+[ 11%] Linking CXX executable test_lys_usb_preflight_loader
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/hal/modbus_codec.cpp: In function ‘void km3::modbus::AppendCrc(std::vector<unsigned char>&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/hal/modbus_codec.cpp:16:145: warning: conversion from ‘int’ to ‘std::vector<unsigned char>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+   16 | void AppendCrc(std::vector<std::uint8_t>& frame) { const auto crc=Crc(frame.data(),frame.size()); frame.push_back(crc&255U); frame.push_back(crc>>8U); }
+      |                                                                                                                                              ~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/hal/modbus_codec.cpp: In function ‘km3::Result<std::vector<unsigned char> > km3::modbus::EncodeWrite(uint8_t, km3::ModbusFunction, uint16_t, const std::vector<short unsigned int>&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/hal/modbus_codec.cpp:32:46: warning: conversion from ‘int’ to ‘std::vector<unsigned char>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+   32 |     for(auto value:values) {f.push_back(value>>8U);f.push_back(value&255U);} AppendCrc(f);return Result<std::vector<std::uint8_t>>::Ok(std::move(f));
+      |                                         ~~~~~^~~~
+[ 11%] Built target test_lys_usb_preflight_loader
+[ 11%] Building CXX object tests/lys_usb_identity/CMakeFiles/lys_identity_missing_usb.dir/fake_usb.cpp.o
+[ 11%] Building CXX object drivers/l7p/tests/CMakeFiles/km3_l7p_offline_test_support.dir/__/__/__/src/common/clock.cpp.o
+[ 12%] Linking CXX shared library missing/libusb-1.0.so
+[ 13%] Building CXX object drivers/pmp4010/tests/CMakeFiles/test_pmp4010_verified.dir/__/__/__/src/common/clock.cpp.o
+[ 13%] Built target lys_identity_missing_usb
+[ 13%] Building CXX object drivers/l7p/tests/CMakeFiles/km3_l7p_offline_test_support.dir/__/__/__/src/common/device_kind.cpp.o
+[ 13%] Building CXX object CMakeFiles/km3_core.dir/src/common/rt_types.cpp.o
+[ 13%] Building CXX object CMakeFiles/km3_core.dir/src/common/clock.cpp.o
+[ 14%] Building CXX object CMakeFiles/km3_core.dir/src/common/deadline.cpp.o
+[ 14%] Linking CXX executable test_pmp4010_verified
+[ 15%] Building CXX object drivers/l7p/tests/CMakeFiles/km3_l7p_offline_test_support.dir/home/zakiu/km3-worktrees/ts5009-lift/common/src/error_code.cpp.o
+[ 15%] Linking CXX static library libkm3_l7p_offline_test_support.a
+[ 15%] Built target test_pmp4010_verified
+[ 16%] Building CXX object drivers/ts5009_36b/tests/CMakeFiles/test_ts5009_36b.dir/test_ts5009_36b.cpp.o
+[ 17%] Building CXX object drivers/pmp4010/tests/CMakeFiles/km3_pmp4010_mock.dir/__/driver/pmp4010_registration.cpp.o
+[ 17%] Building CXX object CMakeFiles/km3_core.dir/src/common/rt_util.cpp.o
+[ 17%] Built target km3_l7p_offline_test_support
+[ 17%] Building CXX object tests/lys_usb_identity/CMakeFiles/lys_identity_fake_foreign.dir/foreign.cpp.o
+[ 18%] Linking CXX shared library liblys_identity_fake_foreign.so
+[ 18%] Building CXX object drivers/pmp4010/tests/CMakeFiles/km3_pmp4010_mock.dir/__/__/__/src/hal/mock_devices.cpp.o
+[ 18%] Built target lys_identity_fake_foreign
+[ 18%] Building CXX object drivers/pmp4010/tests/CMakeFiles/km3_pmp4010_mock.dir/__/__/__/src/hal/modbus_codec.cpp.o
+[ 18%] Linking CXX static library libkm3_core.a
+[ 18%] Built target km3_core
+[ 18%] Building CXX object drivers/l7p/tests/CMakeFiles/test_l7p.dir/test_l7p.cpp.o
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/hal/modbus_codec.cpp: In function ‘void km3::modbus::AppendCrc(std::vector<unsigned char>&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/hal/modbus_codec.cpp:16:145: warning: conversion from ‘int’ to ‘std::vector<unsigned char>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+   16 | void AppendCrc(std::vector<std::uint8_t>& frame) { const auto crc=Crc(frame.data(),frame.size()); frame.push_back(crc&255U); frame.push_back(crc>>8U); }
+      |                                                                                                                                              ~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/hal/modbus_codec.cpp: In function ‘km3::Result<std::vector<unsigned char> > km3::modbus::EncodeWrite(uint8_t, km3::ModbusFunction, uint16_t, const std::vector<short unsigned int>&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/hal/modbus_codec.cpp:32:46: warning: conversion from ‘int’ to ‘std::vector<unsigned char>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+   32 |     for(auto value:values) {f.push_back(value>>8U);f.push_back(value&255U);} AppendCrc(f);return Result<std::vector<std::uint8_t>>::Ok(std::move(f));
+      |                                         ~~~~~^~~~
+[ 19%] Building CXX object drivers/pmp4010/tests/CMakeFiles/km3_pmp4010_mock.dir/__/__/__/src/common/device_kind.cpp.o
+[ 19%] Building CXX object drivers/pmp4010/tests/CMakeFiles/km3_pmp4010_mock.dir/__/__/__/src/common/clock.cpp.o
+[ 19%] Linking CXX executable test_ts5009_36b
+[ 19%] Building CXX object drivers/pmp4010/tests/CMakeFiles/km3_pmp4010_mock.dir/home/zakiu/km3-worktrees/ts5009-lift/common/src/error_code.cpp.o
+[ 19%] Built target test_ts5009_36b
+[ 19%] Building CXX object drivers/l7p/tests/CMakeFiles/test_port_modbus.dir/__/__/__/tests/test_port_modbus.cpp.o
+[ 19%] Building CXX object tests/lys_usb_identity/CMakeFiles/lys_identity_fake_sdk.dir/fake_sdk.cpp.o
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/l7p/tests/test_l7p.cpp: In function ‘km3::driver::DriverCommand {anonymous}::Climb(km3::driver::Direction)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/l7p/tests/test_l7p.cpp:61:92: warning: missing initializer for member ‘km3::driver::DriverPayload::channel’ [-Wmissing-field-initializers]
+   61 |     return {7, Operation::Climb, Now() + 1000000, {PayloadKind::Climb, 1, direction, false}};
+      |                                                                                            ^
+[ 19%] Linking CXX shared library liblyscan.so
+[ 20%] Linking CXX static library libkm3_pmp4010_mock.a
+[ 20%] Built target lys_identity_fake_sdk
+[ 21%] Building CXX object CMakeFiles/km3_log_retention.dir/src/core/log_retention.cpp.o
+[ 21%] Building CXX object CMakeFiles/km3_hal.dir/src/hal/mock_devices.cpp.o
+[ 21%] Building CXX object CMakeFiles/km3_lys.dir/src/hal/lys_can_device.cpp.o
+[ 21%] Built target km3_pmp4010_mock
+[ 21%] Building CXX object src/lift/CMakeFiles/km3_lift_ipc.dir/ipc.cpp.o
+[ 21%] Linking CXX executable test_l7p
+[ 22%] Linking CXX executable test_port_modbus
+[ 22%] Built target test_l7p
+[ 22%] Building CXX object src/lift/CMakeFiles/km3_lift_ipc.dir/ipc_trust.cpp.o
+[ 22%] Built target test_port_modbus
+[ 22%] Building CXX object CMakeFiles/km3_link.dir/src/middleware/frame.cpp.o
+[ 22%] Linking CXX static library libkm3_log_retention.a
+[ 22%] Built target km3_log_retention
+[ 22%] Building CXX object CMakeFiles/km3_middleware.dir/src/middleware/placeholder.cpp.o
+[ 23%] Linking CXX static library libkm3_middleware.a
+[ 24%] Linking CXX static library libkm3_link.a
+[ 24%] Built target km3_middleware
+[ 24%] Building CXX object CMakeFiles/km3_hal.dir/src/hal/serial_rs485_device.cpp.o
+[ 24%] Building CXX object CMakeFiles/km3_hal.dir/src/hal/modbus_codec.cpp.o
+[ 25%] Building CXX object CMakeFiles/km3_lys.dir/src/hal/lys_usb_identity.cpp.o
+[ 25%] Built target km3_link
+[ 25%] Building CXX object CMakeFiles/test_stop_correlations.dir/tests/test_stop_correlations.cpp.o
+[ 26%] Building CXX object CMakeFiles/km3_hal.dir/src/hal/socketcan_device.cpp.o
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/hal/modbus_codec.cpp: In function ‘void km3::modbus::AppendCrc(std::vector<unsigned char>&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/hal/modbus_codec.cpp:16:145: warning: conversion from ‘int’ to ‘std::vector<unsigned char>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+   16 | void AppendCrc(std::vector<std::uint8_t>& frame) { const auto crc=Crc(frame.data(),frame.size()); frame.push_back(crc&255U); frame.push_back(crc>>8U); }
+      |                                                                                                                                              ~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/hal/modbus_codec.cpp: In function ‘km3::Result<std::vector<unsigned char> > km3::modbus::EncodeWrite(uint8_t, km3::ModbusFunction, uint16_t, const std::vector<short unsigned int>&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/hal/modbus_codec.cpp:32:46: warning: conversion from ‘int’ to ‘std::vector<unsigned char>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+   32 |     for(auto value:values) {f.push_back(value>>8U);f.push_back(value&255U);} AppendCrc(f);return Result<std::vector<std::uint8_t>>::Ok(std::move(f));
+      |                                         ~~~~~^~~~
+[ 26%] Linking CXX static library libkm3_lys.a
+[ 27%] Linking CXX static library libkm3_proto.a
+[ 27%] Built target km3_lys
+[ 27%] Building CXX object CMakeFiles/test_process_log.dir/tests/test_process_log.cpp.o
+[ 27%] Building CXX object CMakeFiles/km3_hal.dir/src/common/device_kind.cpp.o
+[ 27%] Built target km3_proto
+[ 27%] Linking CXX static library libkm3_security.a
+[ 27%] Building CXX object src/lift/CMakeFiles/km3_lift_helper_backend.dir/helper_backend.cpp.o
+[ 28%] Linking CXX executable test_stop_correlations
+[ 28%] Built target test_stop_correlations
+[ 28%] Building CXX object CMakeFiles/test_lys_can_device.dir/tests/test_lys_can_device.cpp.o
+[ 29%] Building CXX object CMakeFiles/test_lys_shared_device.dir/tests/test_lys_shared_device.cpp.o
+[ 30%] Building CXX object CMakeFiles/test_proto_contract.dir/tests/test_proto_contract.cpp.o
+[ 30%] Built target km3_security
+[ 31%] Building CXX object CMakeFiles/test_spsc_ring.dir/tests/test_spsc_ring.cpp.o
+[ 31%] Linking CXX static library libkm3_hal.a
+[ 31%] Built target km3_hal
+[ 31%] Building CXX object CMakeFiles/test_frame.dir/tests/test_frame.cpp.o
+[ 31%] Linking CXX executable test_spsc_ring
+[ 31%] Built target test_spsc_ring
+[ 31%] Building CXX object CMakeFiles/test_hal.dir/tests/test_hal.cpp.o
+[ 32%] Linking CXX executable test_frame
+[ 32%] Linking CXX executable test_process_log
+[ 32%] Built target test_frame
+[ 32%] Building CXX object CMakeFiles/test_socketcan.dir/tests/test_socketcan.cpp.o
+[ 32%] Built target test_process_log
+[ 33%] Building CXX object CMakeFiles/test_clock.dir/tests/test_clock.cpp.o
+[ 34%] Linking CXX static library libkm3_lift_ipc.a
+[ 34%] Built target km3_lift_ipc
+[ 35%] Building CXX object common/CMakeFiles/test_security.dir/tests/test_security.cpp.o
+[ 35%] Linking CXX executable test_lys_shared_device
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_socketcan.cpp: In function ‘km3::BusEndpoint {anonymous}::Endpoint()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_socketcan.cpp:102:54: warning: missing initializer for member ‘km3::BusEndpoint::serial’ [-Wmissing-field-initializers]
+  102 |     return {"test-can", "testcan", 1000000, "canopen"};
+      |                                                      ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_socketcan.cpp:102:54: warning: missing initializer for member ‘km3::BusEndpoint::lys’ [-Wmissing-field-initializers]
+[ 35%] Linking CXX executable test_lys_can_device
+[ 35%] Linking CXX executable test_hal
+[ 36%] Linking CXX static library libkm3_lift_helper_backend.a
+[ 36%] Built target test_lys_shared_device
+[ 36%] Building CXX object drivers/zs_di0_r_10a_10_r_485/tests/CMakeFiles/test_zs_di0_r_10a_10_r_485.dir/test_driver.cpp.o
+[ 36%] Built target test_hal
+[ 36%] Built target test_lys_can_device
+[ 36%] Built target km3_lift_helper_backend
+[ 36%] Building CXX object drivers/pmp4010/tests/CMakeFiles/test_pmp4010.dir/test_pmp4010.cpp.o
+[ 36%] Building CXX object tests/lys_usb_identity/CMakeFiles/lys_identity_backend.dir/__/__/src/hal/lys_can_device.cpp.o
+[ 37%] Building CXX object drivers/pmp4010/tests/CMakeFiles/test_pmp4010_linear.dir/test_pmp4010_linear.cpp.o
+[ 37%] Linking CXX executable test_socketcan
+[ 37%] Built target test_socketcan
+[ 37%] Building CXX object tests/lys_usb_identity/CMakeFiles/lys_identity_backend.dir/__/__/src/hal/lys_usb_identity.cpp.o
+[ 37%] Linking CXX executable test_clock
+[ 37%] Built target test_clock
+[ 38%] Building CXX object tests/lys_usb_identity/CMakeFiles/lys_identity_backend.dir/__/__/src/common/clock.cpp.o
+[ 38%] Linking CXX executable test_pmp4010
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/pmp4010/tests/test_pmp4010_linear.cpp: In function ‘void linear_statusword_fault_remains_authoritative_even_when_603f_is_zero_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/pmp4010/tests/test_pmp4010_linear.cpp:264:16: warning: conversion from ‘unsigned int’ to ‘uint16_t’ {aka ‘short unsigned int’} may change value [-Wconversion]
+  264 |         can.sw=sw;
+      |                ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/pmp4010/tests/test_pmp4010_linear.cpp:268:16: warning: conversion from ‘unsigned int’ to ‘uint16_t’ {aka ‘short unsigned int’} may change value [-Wconversion]
+  268 |         can.sw=sw; // Keep the fake's reported fault active after best-effort Stop.
+      |                ^~
+[ 38%] Built target test_pmp4010
+[ 38%] Building CXX object tests/lys_usb_identity/CMakeFiles/lys_identity_backend.dir/__/__/tools/lift_bench/isolated_can.cpp.o
+[ 38%] Linking CXX executable test_proto_contract
+[ 38%] Building CXX object drivers/p65max_s/CMakeFiles/km3_drv_p65max_s.dir/driver/p65max_s_protocol.cpp.o
+[ 38%] Building CXX object tests/lys_usb_identity/CMakeFiles/lys_identity_backend.dir/test_exports.cpp.o
+[ 38%] Built target test_proto_contract
+[ 38%] Building CXX object CMakeFiles/km3_canopen.dir/src/canopen/sync.cpp.o
+[ 38%] Building CXX object drivers/zs_di0_r_10a_10_r_485/tests/CMakeFiles/test_zs_di0_r_10a_10_r_485.dir/__/driver/offline_session.cpp.o
+[ 39%] Building CXX object tests/lys_usb_identity/CMakeFiles/lys_identity_backend.dir/__/__/src/lift/ipc.cpp.o
+[ 39%] Building CXX object tests/lys_usb_identity/CMakeFiles/lys_identity_backend.dir/__/__/src/lift/ipc_protocol.cpp.o
+[ 39%] Building CXX object drivers/hydraulic_reference/CMakeFiles/km3_drv_hydraulic_reference.dir/driver/hydraulic_reference_driver.cpp.o
+[ 40%] Building CXX object drivers/p65max_s/CMakeFiles/km3_drv_p65max_s.dir/driver/p65max_s_driver.cpp.o
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/drivers/hydraulic_reference/driver/hydraulic_reference_driver.cpp:1:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/hydraulic_reference/driver/hydraulic_reference_driver.hpp: In function ‘km3::Result<float> km3::drivers::hydraulic_reference::DecodeSignedDecimal(uint16_t, uint16_t, km3::drivers::hydraulic_reference::ConversionConfig)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/hydraulic_reference/driver/hydraulic_reference_driver.hpp:21:25: warning: conversion from ‘int’ to ‘float’ may change value [-Wconversion]
+   21 |     const float value = signed_value / divisors[decimals];
+      |                         ^~~~~~~~~~~~
+[ 41%] Building CXX object CMakeFiles/km3_canopen.dir/src/canopen/pdo.cpp.o
+[ 42%] Linking CXX executable test_zs_di0_r_10a_10_r_485
+[ 42%] Linking CXX static library libkm3_drv_hydraulic_reference.a
+[ 42%] Building CXX object tests/lys_usb_identity/CMakeFiles/lys_identity_backend.dir/__/__/src/lift/ipc_trust.cpp.o
+[ 42%] Built target km3_drv_hydraulic_reference
+[ 42%] Built target test_zs_di0_r_10a_10_r_485
+[ 43%] Building CXX object drivers/jc102_rs485/CMakeFiles/km3_drv_jc102_rs485.dir/driver/jc102_rs485_driver.cpp.o
+[ 43%] Building CXX object drivers/ks114_v100/CMakeFiles/km3_drv_ks114_v100.dir/driver/ks114_v100_driver.cpp.o
+[ 43%] Linking CXX static library libkm3_canopen.a
+[ 43%] Building CXX object drivers/p65max_s/CMakeFiles/km3_drv_p65max_s.dir/driver/p65max_s_registration.cpp.o
+[ 43%] Built target km3_canopen
+[ 43%] Building CXX object drivers/l7p/CMakeFiles/km3_drv_l7p.dir/driver/l7p_driver.cpp.o
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/drivers/jc102_rs485/driver/jc102_rs485_driver.cpp:1:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/jc102_rs485/driver/jc102_rs485_driver.hpp: In static member function ‘static km3::Result<float> km3::drivers::jc102_rs485::Driver::Decode(uint16_t, km3::drivers::sensors::Range, float)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/jc102_rs485/driver/jc102_rs485_driver.hpp:40:32: warning: conversion from ‘int’ to ‘float’ may change value [-Wconversion]
+   40 |         const float pressure = value * kpa_per_count;
+      |                                ^~~~~
+[ 44%] Linking CXX static library libkm3_drv_ks114_v100.a
+[ 44%] Linking CXX static library libkm3_drv_jc102_rs485.a
+[ 44%] Built target km3_drv_ks114_v100
+[ 45%] Building CXX object drivers/nvvv_rs485/CMakeFiles/km3_drv_nvvv_rs485.dir/driver/nvvv_rs485_driver.cpp.o
+[ 45%] Built target km3_drv_jc102_rs485
+[ 46%] Building CXX object tests/lys_usb_identity/CMakeFiles/lys_identity_backend.dir/__/__/src/lift/helper_backend.cpp.o
+[ 46%] Building CXX object tests/lys_usb_identity/CMakeFiles/lys_identity_backend.dir/__/__/src/lift/helper_legacy.cpp.o
+[ 46%] Linking CXX static library libkm3_drv_p65max_s.a
+[ 46%] Built target km3_drv_p65max_s
+[ 47%] Building CXX object drivers/sht30_rs485/CMakeFiles/km3_drv_sht30_rs485.dir/driver/sht30_rs485_driver.cpp.o
+[ 47%] Linking CXX static library libkm3_drv_l7p.a
+[ 47%] Built target km3_drv_l7p
+[ 47%] Building CXX object drivers/wtgahrs02a_reference/CMakeFiles/km3_drv_wtgahrs02a_reference.dir/driver/wtgahrs02a_reference_driver.cpp.o
+[ 47%] Generating proto-gen/km3_ipc.pb.cc, proto-gen/km3_ipc.pb.h
+[ 47%] Building CXX object CMakeFiles/km3_ipc_proto.dir/proto-gen/km3_ipc.pb.cc.o
+[ 47%] Linking CXX static library libkm3_drv_nvvv_rs485.a
+[ 47%] Built target km3_drv_nvvv_rs485
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/drivers/sht30_rs485/driver/sht30_rs485_driver.cpp:1:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/sht30_rs485/driver/sht30_rs485_driver.hpp: In static member function ‘static km3::Result<km3::drivers::sht30_rs485::Reading> km3::drivers::sht30_rs485::Driver::Decode(uint16_t, uint16_t, km3::drivers::sensors::Range, km3::drivers::sensors::Range, float, float)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/sht30_rs485/driver/sht30_rs485_driver.hpp:48:25: warning: conversion from ‘int’ to ‘float’ may change value [-Wconversion]
+   48 |         const float t = t_counts * temperature_c_per_count;
+      |                         ^~~~~~~~
+[ 47%] Building CXX object src/lift/CMakeFiles/km3_lift_bus.dir/multi_bus.cpp.o
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/drivers/wtgahrs02a_reference/driver/wtgahrs02a_reference_driver.cpp:1:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/wtgahrs02a_reference/driver/wtgahrs02a_reference_driver.hpp: In function ‘km3::Result<km3::drivers::wtgahrs02a_reference::Attitude> km3::drivers::wtgahrs02a_reference::DecodeAttitude(const std::vector<short unsigned int>&, km3::drivers::wtgahrs02a_reference::AttitudeConfig)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/wtgahrs02a_reference/driver/wtgahrs02a_reference_driver.hpp:31:17: warning: conversion from ‘int’ to ‘float’ may change value [-Wconversion]
+   31 |                 value * config.angle_deg_per_count;  // docs/硬件手册/WTGAHRS02A/协议/事实表.md:换算
+      |                 ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/wtgahrs02a_reference/driver/wtgahrs02a_reference_driver.hpp:36:17: warning: conversion from ‘int’ to ‘float’ may change value [-Wconversion]
+   36 |                 value *
+      |                 ^~~~~
+[ 47%] Linking CXX static library libkm3_drv_sht30_rs485.a
+[ 48%] Linking CXX static library libkm3_drv_wtgahrs02a_reference.a
+[ 48%] Built target km3_drv_sht30_rs485
+[ 48%] Built target km3_drv_wtgahrs02a_reference
+[ 49%] Building CXX object src/lift/CMakeFiles/km3_lift_bus.dir/multi_joint_bus.cpp.o
+[ 49%] Building CXX object CMakeFiles/km3_rt_control.dir/src/rt-control/motion_controller.cpp.o
+[ 49%] Building CXX object CMakeFiles/km3_rt_control.dir/src/rt-control/safety_monitor.cpp.o
+[ 49%] Building CXX object src/lift/CMakeFiles/km3_lift_bus.dir/multi_p65.cpp.o
+[ 49%] Building CXX object CMakeFiles/test_rs485.dir/tests/test_rs485.cpp.o
+[ 49%] Linking CXX static library libkm3_rt_control.a
+[ 49%] Linking CXX executable test_pmp4010_linear
+[ 49%] Built target km3_rt_control
+[ 49%] Building CXX object CMakeFiles/test_pdo.dir/tests/test_pdo.cpp.o
+[ 49%] Building CXX object CMakeFiles/test_sync.dir/tests/test_sync.cpp.o
+[ 49%] Linking CXX shared library liblys_identity_backend.so
+[ 49%] Built target test_pmp4010_linear
+[ 49%] Linking CXX static library libkm3_lift_bus.a
+[ 49%] Building CXX object CMakeFiles/test_rt_control.dir/tests/test_rt_control.cpp.o
+[ 49%] Built target lys_identity_backend
+[ 50%] Building CXX object drivers/p65max_s/tests/CMakeFiles/test_p65max_s.dir/test_driver.cpp.o
+[ 50%] Built target km3_lift_bus
+[ 51%] Building CXX object drivers/hydraulic_reference/CMakeFiles/test_hydraulic_reference.dir/tests/test_hydraulic_reference.cpp.o
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/drivers/hydraulic_reference/tests/test_hydraulic_reference.cpp:1:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/hydraulic_reference/driver/hydraulic_reference_driver.hpp: In function ‘km3::Result<float> km3::drivers::hydraulic_reference::DecodeSignedDecimal(uint16_t, uint16_t, km3::drivers::hydraulic_reference::ConversionConfig)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/hydraulic_reference/driver/hydraulic_reference_driver.hpp:21:25: warning: conversion from ‘int’ to ‘float’ may change value [-Wconversion]
+   21 |     const float value = signed_value / divisors[decimals];
+      |                         ^~~~~~~~~~~~
+[ 51%] Linking CXX executable test_sync
+[ 52%] Linking CXX executable test_rs485
+[ 53%] Linking CXX static library libkm3_ipc_proto.a
+[ 53%] Linking CXX executable test_rt_control
+[ 53%] Linking CXX executable test_security
+[ 53%] Built target test_sync
+[ 53%] Building CXX object drivers/jc102_rs485/CMakeFiles/test_jc102_rs485.dir/tests/test_jc102_rs485.cpp.o
+[ 53%] Built target km3_ipc_proto
+[ 53%] Built target test_rs485
+[ 53%] Building CXX object drivers/ks114_v100/CMakeFiles/test_ks114_v100.dir/tests/test_ks114_v100.cpp.o
+[ 53%] Built target test_rt_control
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp: In function ‘km3::CanFrame {anonymous}::Reply(uint16_t, double, uint8_t, double, double)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:115:23: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  115 |     f.data[0] = msgid & 0xFF;
+      |                 ~~~~~~^~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:116:23: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  116 |     f.data[1] = msgid >> 8;
+      |                 ~~~~~~^~~~
+[ 53%] Building CXX object drivers/nvvv_rs485/CMakeFiles/test_nvvv_rs485.dir/tests/test_nvvv_rs485.cpp.o
+[ 53%] Building CXX object drivers/sht30_rs485/CMakeFiles/test_sht30_rs485.dir/tests/test_sht30_rs485.cpp.o
+[ 53%] Linking CXX executable test_hydraulic_reference
+[ 54%] Linking CXX executable test_pdo
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp: In function ‘void native_position_arrival_requires_new_matched_final_near_zero_feedback_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:702:33: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  702 |         feedback.data[4] = code & 255;
+      |                            ~~~~~^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:703:33: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  703 |         feedback.data[5] = code >> 8;
+      |                            ~~~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:708:39: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  708 |         wrong_position.data[4] = code & 255;
+      |                                  ~~~~~^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:709:39: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  709 |         wrong_position.data[5] = code >> 8;
+      |                                  ~~~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:714:52: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  714 |             feedback.data[0] = Id(bus.sent.back()) & 255;
+      |                                ~~~~~~~~~~~~~~~~~~~~^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:715:52: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  715 |             feedback.data[1] = Id(bus.sent.back()) >> 8;
+      |                                ~~~~~~~~~~~~~~~~~~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp: In function ‘void zero_capture_fd_safety_stays_strict_when_feedback_speed_guard_is_off_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:1646:57: warning: conversion from ‘int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+ 1646 |         bus.rx.push_back(Reply(Id(bus.sent.back()), .5, status, velocity, torque));
+      |                                                         ^~~~~~
+[ 54%] Built target test_hydraulic_reference
+[ 54%] Built target test_pdo
+[ 54%] Building CXX object drivers/wtgahrs02a_reference/CMakeFiles/test_wtgahrs02a_reference.dir/tests/test_wtgahrs02a_reference.cpp.o
+[ 54%] Building CXX object src/lift/CMakeFiles/km3-lift-runtime-helper.dir/production_helper.cpp.o
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/drivers/jc102_rs485/tests/test_jc102_rs485.cpp:1:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/jc102_rs485/driver/jc102_rs485_driver.hpp: In static member function ‘static km3::Result<float> km3::drivers::jc102_rs485::Driver::Decode(uint16_t, km3::drivers::sensors::Range, float)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/jc102_rs485/driver/jc102_rs485_driver.hpp:40:32: warning: conversion from ‘int’ to ‘float’ may change value [-Wconversion]
+   40 |         const float pressure = value * kpa_per_count;
+      |                                ^~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/drivers/sht30_rs485/driver/offline_session.hpp:6,
+                 from /home/zakiu/km3-worktrees/ts5009-lift/device/drivers/sht30_rs485/tests/test_sht30_rs485.cpp:1:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/sht30_rs485/driver/sht30_rs485_driver.hpp: In static member function ‘static km3::Result<km3::drivers::sht30_rs485::Reading> km3::drivers::sht30_rs485::Driver::Decode(uint16_t, uint16_t, km3::drivers::sensors::Range, km3::drivers::sensors::Range, float, float)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/sht30_rs485/driver/sht30_rs485_driver.hpp:48:25: warning: conversion from ‘int’ to ‘float’ may change value [-Wconversion]
+   48 |         const float t = t_counts * temperature_c_per_count;
+      |                         ^~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/drivers/wtgahrs02a_reference/tests/test_wtgahrs02a_reference.cpp:2:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/wtgahrs02a_reference/driver/wtgahrs02a_reference_driver.hpp: In function ‘km3::Result<km3::drivers::wtgahrs02a_reference::Attitude> km3::drivers::wtgahrs02a_reference::DecodeAttitude(const std::vector<short unsigned int>&, km3::drivers::wtgahrs02a_reference::AttitudeConfig)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/wtgahrs02a_reference/driver/wtgahrs02a_reference_driver.hpp:31:17: warning: conversion from ‘int’ to ‘float’ may change value [-Wconversion]
+   31 |                 value * config.angle_deg_per_count;  // docs/硬件手册/WTGAHRS02A/协议/事实表.md:换算
+      |                 ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/wtgahrs02a_reference/driver/wtgahrs02a_reference_driver.hpp:36:17: warning: conversion from ‘int’ to ‘float’ may change value [-Wconversion]
+   36 |                 value *
+      |                 ^~~~~
+[ 54%] Built target test_security
+[ 54%] Building CXX object src/lift/CMakeFiles/km3-lift-test-helper.dir/__/__/tests/lift_test_helper.cpp.o
+[ 55%] Linking CXX executable test_wtgahrs02a_reference
+[ 56%] Linking CXX executable test_ks114_v100
+[ 56%] Built target test_wtgahrs02a_reference
+[ 56%] Building CXX object tools/lift_bench/CMakeFiles/km3_lift_bench_runtime.dir/multi_runtime.cpp.o
+[ 56%] Built target test_ks114_v100
+[ 56%] Building CXX object tests/lys_usb_identity/CMakeFiles/test_lys_usb_identity.dir/test_usb_identity.cpp.o
+[ 56%] Linking CXX executable test_jc102_rs485
+[ 57%] Building CXX object src/lift/CMakeFiles/km3-lift-runtime-helper.dir/ipc_trust.cpp.o
+[ 57%] Linking CXX executable test_nvvv_rs485
+[ 58%] Linking CXX executable test_sht30_rs485
+[ 58%] Built target test_jc102_rs485
+[ 58%] Building CXX object tests/lys_usb_identity/CMakeFiles/lys_identity_native_helper.dir/__/__/tools/lift_bench/can_helper.cpp.o
+[ 58%] Built target test_nvvv_rs485
+[ 58%] Built target test_sht30_rs485
+[ 59%] Building CXX object src/lift/CMakeFiles/km3-lift-test-helper.dir/production_helper.cpp.o
+[ 59%] Building CXX object tests/lys_usb_identity/CMakeFiles/test_lys_shared_usb_identity.dir/test_shared_usb_identity.cpp.o
+[ 59%] Linking CXX executable test_p65max_s
+[ 59%] Built target test_p65max_s
+[ 59%] Building CXX object CMakeFiles/km3_config.dir/src/common/config.cpp.o
+[ 59%] Building CXX object drivers/pmp4010/CMakeFiles/km3_drv_pmp4010.dir/driver/pmp4010_driver.cpp.o
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp: In constructor ‘km3::lift_bench::{anonymous}::MultiRuntime::MultiRuntime(const Km3LiftMultiConfig&, km3::lift_bench::SharedIsolatedChannels, std::shared_ptr<km3::lift_bench::MultiRuntimeTestHooks>, bool, uint32_t, const Km3LiftMultiInitialOptions*)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:339:83: warning: conversion from ‘unsigned int’ to ‘std::vector<unsigned char>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  339 |                     for (const auto& m : groups_[model].members) ids.push_back(m->id);
+      |                                                                                ~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:390:64: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  390 |                 m->endpoint = model ? g.joint_bus->Endpoint(m->id) : g.node_bus->Endpoint(m->id);
+      |                                                             ~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:390:94: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  390 |                 m->endpoint = model ? g.joint_bus->Endpoint(m->id) : g.node_bus->Endpoint(m->id);
+      |                                                                                           ~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:394:36: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  394 |                     c.node_id = m->id;
+      |                                 ~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:412:37: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  412 |                     c.joint_id = m->id;
+      |                                  ~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:430:57: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  430 |                     const auto encoded = p65::Encode(m->id, 1, {0, 0, c.kp, c.kd, 0}).value();
+      |                                                      ~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp: In member function ‘int km3::lift_bench::{anonymous}::MultiRuntime::Acquire(uint64_t, unsigned int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:741:48: warning: conversion from ‘std::vector<std::unique_ptr<km3::lift_bench::{anonymous}::Member> >::size_type’ {aka ‘long unsigned int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  741 |         g.cache.selected_count = g.members.size();
+      |                                  ~~~~~~~~~~~~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp: In member function ‘km3::Status km3::lift_bench::{anonymous}::MultiRuntime::Perform(km3::lift_bench::{anonymous}::Group&, km3::lift_bench::{anonymous}::Member&, const km3::lift_bench::{anonymous}::Command&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:1206:41: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+ 1206 |             g.wire->Mock()->DelayNode(m.id, static_cast<std::uint64_t>(c.value));
+      |                                       ~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:1212:41: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+ 1212 |             g.wire->Mock()->FaultNode(m.id, !g.model && c.value == 1);
+      |                                       ~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp: In member function ‘void km3::lift_bench::{anonymous}::MultiRuntime::Publish(km3::lift_bench::{anonymous}::Group&, km3::lift_bench::{anonymous}::Member&, km3::Status, km3::lift_bench::{anonymous}::Command)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:1333:46: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+ 1333 |                     g.node_bus->Quarantine(m.id);
+      |                                            ~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:1430:52: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+ 1430 |                 const auto encoded = p65::Encode(m.id, 1, {0, 0, cfg.kp, cfg.kd, 0});
+      |                                                  ~~^~
+[ 59%] Linking CXX executable lys_identity_native_helper
+[ 59%] Linking CXX executable km3-lift-test-helper
+[ 59%] Built target lys_identity_native_helper
+[ 60%] Linking CXX executable test_lys_shared_usb_identity
+[ 60%] Building CXX object CMakeFiles/km3_ipc.dir/src/middleware/ipc.cpp.o
+[ 60%] Built target km3-lift-test-helper
+[ 61%] Building CXX object CMakeFiles/km3_safety_journal.dir/src/core/safety_journal.cpp.o
+[ 61%] Built target test_lys_shared_usb_identity
+[ 61%] Building CXX object CMakeFiles/test_rt_pipeline_bridge.dir/tests/test_rt_pipeline_bridge.cpp.o
+[ 61%] Linking CXX executable test_lys_usb_identity
+[ 61%] Built target test_lys_usb_identity
+[ 62%] Building CXX object drivers/pmp4010/CMakeFiles/km3_drv_pmp4010.dir/driver/pmp4010_linear.cpp.o
+[ 62%] Linking CXX executable km3-lift-runtime-helper
+[ 62%] Built target km3-lift-runtime-helper
+[ 62%] Building CXX object drivers/pmp4010/CMakeFiles/km3_drv_pmp4010.dir/driver/pmp4010_registration.cpp.o
+[ 62%] Linking CXX executable test_rt_pipeline_bridge
+[ 62%] Built target test_rt_pipeline_bridge
+[ 63%] Linking CXX static library libkm3_ipc.a
+[ 63%] Built target km3_ipc
+[ 63%] Linking CXX static library libkm3_drv_pmp4010.a
+[ 63%] Built target km3_lift_bench_runtime
+[ 63%] Built target km3_drv_pmp4010
+[ 63%] Building CXX object tools/lift_bench/CMakeFiles/km3_lift_bench.dir/lift_bench.cpp.o
+[ 65%] Building CXX object tools/lift_bench/CMakeFiles/km3_lift_bench.dir/isolated_can.cpp.o
+[ 65%] Building CXX object tools/lift_bench/CMakeFiles/km3_lift_bench.dir/discovery.cpp.o
+[ 65%] Building CXX object CMakeFiles/km3_lift_test_plant.dir/tests/lift_test_plant.cpp.o
+[ 65%] Building CXX object tools/lift_bench/CMakeFiles/km3_lift_bench.dir/__/__/src/lift/helper_legacy.cpp.o
+[ 65%] Linking CXX static library libkm3_lift_test_plant.a
+[ 65%] Built target km3_lift_test_plant
+[ 67%] Building CXX object CMakeFiles/km3-lift-pipeline-test-helper.dir/src/lift/production_helper.cpp.o
+[ 67%] Building CXX object CMakeFiles/km3-lift-pipeline-test-helper.dir/tests/lift_pipeline_test_helper.cpp.o
+[ 67%] Building CXX object CMakeFiles/km3-lift-p3g-test-helper.dir/tests/lift_p3g_test_helper.cpp.o
+[ 67%] Building CXX object CMakeFiles/km3-lift-p3g-test-helper.dir/src/lift/production_helper.cpp.o
+[ 68%] Linking CXX shared library libkm3_lift_bench.so
+[ 68%] Built target km3_lift_bench
+[ 69%] Building CXX object tools/lift_bench/CMakeFiles/test_lift_discovery.dir/tests/test_discovery.cpp.o
+[ 69%] Building CXX object tools/lift_bench/CMakeFiles/test_lift_helper_ipc.dir/tests/test_helper_ipc.cpp.o
+[ 69%] Building CXX object tools/lift_bench/CMakeFiles/test_lift_bench.dir/tests/test_bench.cpp.o
+[ 69%] Building CXX object tools/lift_bench/CMakeFiles/km3-lift-can-helper.dir/can_helper.cpp.o
+[ 70%] Linking CXX static library libkm3_config.a
+[ 70%] Built target km3_config
+[ 70%] Building CXX object tools/lift_bench/CMakeFiles/test_lift_multi_transport.dir/tests/test_multi_transport.cpp.o
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_helper_ipc.cpp:49:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/../../../src/lift/ipc.cpp:606:19: warning: ‘km3::lift::ModuleIpc::Impl’ has a field ‘km3::lift::ModuleIpc::Impl::process’ whose type uses the anonymous namespace [-Wsubobject-linkage]
+  606 | struct ModuleIpc::Impl {
+      |                   ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_bench.cpp: In lambda function:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_bench.cpp:546:79: warning: conversion from ‘std::vector<long unsigned int>::size_type’ {aka ‘long unsigned int’} to ‘double’ may change value [-Wconversion]
+  546 |         return intervals[static_cast<std::size_t>(std::ceil(p * intervals.size())) - 1];
+      |                                                                 ~~~~~~~~~~~~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp: In function ‘km3::lift_bench::MultiP65Candidate {anonymous}::Normal(unsigned int, unsigned int, double)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp:23:18: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+   23 |     c.joint_id = joint;
+      |                  ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp:25:27: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+   25 |     c.frame = p65::Encode(joint, mid, {position, 0, 3, 1, 0}).value();
+      |                           ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp:25:34: warning: conversion from ‘unsigned int’ to ‘uint16_t’ {aka ‘short unsigned int’} may change value [-Wconversion]
+   25 |     c.frame = p65::Encode(joint, mid, {position, 0, 3, 1, 0}).value();
+      |                                  ^~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp: In function ‘km3::drivers::p65max_s::CarryPermit {anonymous}::OwnerPermit(unsigned int, double, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp:34:23: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+   34 |     config.joint_id = joint;
+      |                       ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp: In function ‘void eight_nodes_reuse_linear_sessions_without_cross_talk_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp:70:39: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+   70 |         endpoints[i] = bus.Endpoint(i + 1);
+      |                                     ~~^~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp:72:28: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+   72 |         config.node_id = i + 1;
+      |                          ~~^~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp:5:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp:91:38: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+   91 |         KM3_CHECK(!bus.Quarantined(i + 1));
+      |                                    ~~^~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_harness.hpp:68:15: note: in definition of macro ‘KM3_CHECK’
+   68 |         if (!(cond)) {                                                         \
+      |               ^~~~
+[ 70%] Linking CXX executable km3-lift-can-helper
+[ 70%] Built target km3-lift-can-helper
+[ 71%] Building CXX object tools/lift_bench/CMakeFiles/test_lift_multi_p65.dir/tests/test_multi_p65.cpp.o
+[ 71%] Linking CXX executable test_lift_multi_transport
+[ 71%] Built target test_lift_multi_transport
+[ 71%] Building CXX object tools/lift_bench/CMakeFiles/test_lift_multi_runtime.dir/tests/test_multi_runtime.cpp.o
+[ 71%] Linking CXX executable test_lift_discovery
+[ 71%] Built target test_lift_discovery
+[ 71%] Building CXX object CMakeFiles/km3_driver_host.dir/src/drivers/driver_host.cpp.o
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_p65.cpp: In constructor ‘{anonymous}::Rig::Rig(const std::array<long unsigned int, 6>&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_p65.cpp:26:43: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+   26 |             endpoints[i] = bus.Endpoint(i + 1);
+      |                                         ~~^~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_p65.cpp:28:33: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+   28 |             config.joint_id = i + 1;
+      |                               ~~^~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_p65.cpp: In function ‘void p65_tuning_new_gains_revalidate_existing_hold_residual_and_measured_torque_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_p65.cpp:511:32: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  511 |         feedback.data[0] = mid & 0xFF;
+      |                            ~~~~^~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_p65.cpp:512:32: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  512 |         feedback.data[1] = mid >> 8;
+      |                            ~~~~^~~~
+[ 72%] Linking CXX executable test_lift_helper_ipc
+[ 72%] Linking CXX executable km3-lift-p3g-test-helper
+[ 72%] Built target test_lift_helper_ipc
+[ 72%] Linking CXX static library libkm3_safety_journal.a
+[ 72%] Building CXX object src/lift/CMakeFiles/km3_lift_runtime_config.dir/runtime_config.cpp.o
+[ 72%] Built target km3-lift-p3g-test-helper
+[ 72%] Building CXX object CMakeFiles/km3_command_security.dir/src/core/security_state.cpp.o
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp: In member function ‘virtual km3::Status {anonymous}::ScriptedCan::Send(const km3::CanFrame&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp:118:31: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  118 |             peer_.DropReplies(id, silent_neutral ||
+      |                               ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp: In member function ‘virtual km3::Result<km3::CanFrame> {anonymous}::ScriptedCan::Receive(int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp:199:32: warning: conversion from ‘unsigned int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} changes the value of ‘4294967294’ [-Wconversion]
+  199 |                 unsafe.data[9] &= ~1u;
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp:313:34: warning: conversion from ‘unsigned int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  313 |             frame.data[5] = code >> 8;
+      |                             ~~~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp: In constructor ‘{anonymous}::Fixture::Fixture(unsigned int, unsigned int, bool, std::shared_ptr<km3::lift_bench::MultiRuntimeTestHooks>, const std::vector<unsigned char>&, const std::vector<unsigned char>&, uint32_t, const Km3LiftMultiInitialOptions*)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp:412:40: warning: conversion from ‘uint32_t’ {aka ‘unsigned int’} to ‘std::vector<unsigned char>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  412 |             aids.push_back(config.a[i].id);
+      |                            ~~~~~~~~~~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp:418:40: warning: conversion from ‘uint32_t’ {aka ‘unsigned int’} to ‘std::vector<unsigned char>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  418 |             bids.push_back(config.b[i].id);
+      |                            ~~~~~~~~~~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp: In lambda function:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp:655:45: warning: declaration of ‘f’ shadows a previous local [-Wshadow]
+  655 |                              [](const auto& f) { return f.id >= 0x600 && f.data[0] != 0x40; });
+      |                                 ~~~~~~~~~~~~^
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp:614:13: note: shadowed declaration is here
+  614 |     Fixture f(members, 0, true);
+      |             ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/drivers/driver_host.cpp: In member function ‘km3::Status km3::driver::DriverHost::Start(const km3::DeviceConfig&, km3::driver::DriverModelRegistry, km3::driver::BootId, km3::driver::HostTransportFactory*)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/drivers/driver_host.cpp:297:30: warning: missing initializer for member ‘km3::driver::DriverHost::Impl::Instance::binding’ [-Wmissing-field-initializers]
+  297 |         h.instances.push_back({&x,model,created.value(),false,{},{}});
+      |         ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 72%] Built target km3_safety_journal
+[ 72%] Building CXX object CMakeFiles/test_config.dir/tests/test_config.cpp.o
+[ 72%] Linking CXX static library libkm3_lift_runtime_config.a
+[ 72%] Built target km3_lift_runtime_config
+[ 72%] Building CXX object CMakeFiles/km3_driver_host.dir/generated/driver_registry.cpp.o
+[ 73%] Linking CXX executable test_lift_bench
+[ 73%] Linking CXX executable test_lift_multi_p65
+[ 73%] Built target test_lift_bench
+[ 73%] Built target test_lift_multi_p65
+[ 74%] Building CXX object src/lift/CMakeFiles/km3_lift_runtime.dir/runtime.cpp.o
+[ 75%] Building CXX object CMakeFiles/test_core_safety_journal.dir/tests/test_core_safety_journal.cpp.o
+[ 75%] Linking CXX executable km3-lift-pipeline-test-helper
+[ 76%] Building CXX object CMakeFiles/km3_command_security.dir/src/core/command_processor.cpp.o
+[ 77%] Linking CXX static library libkm3_driver_host.a
+[ 77%] Built target km3-lift-pipeline-test-helper
+[ 77%] Built target km3_driver_host
+[ 77%] Building CXX object CMakeFiles/test_lift_runtime_config.dir/tests/test_lift_runtime_config.cpp.o
+[ 77%] Building CXX object src/lift/CMakeFiles/km3_lift_runtime.dir/binding.cpp.o
+[ 77%] Building CXX object src/lift/CMakeFiles/km3_lift_runtime.dir/owner.cpp.o
+[ 77%] Linking CXX executable test_core_safety_journal
+[ 77%] Building CXX object CMakeFiles/km3_command_security.dir/src/core/protocol_adapter.cpp.o
+[ 77%] Built target test_core_safety_journal
+[ 77%] Building CXX object CMakeFiles/test_driver_host.dir/tests/test_driver_host.cpp.o
+[ 78%] Linking CXX static library libkm3_lift_runtime.a
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_driver_host.cpp: In function ‘km3::DeviceConfig {anonymous}::Fixture()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_driver_host.cpp:19:63: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+   19 |     for(unsigned i=1;i<=2;++i){DriverInstance x;x.instance_id=i;x.runtime_id=i==1?"thruster.left":"climb.main";x.inventory_id="fixture."+x.runtime_id;
+      |                                                               ^
+[ 78%] Built target km3_lift_runtime
+[ 78%] Building CXX object CMakeFiles/test_m13_offline_registration.dir/tests/test_m13_offline_registration.cpp.o
+[ 79%] Linking CXX executable test_lift_multi_runtime
+[ 79%] Building CXX object CMakeFiles/test_m13_offline_registration.dir/src/drivers/driver_host.cpp.o
+[ 79%] Built target test_lift_multi_runtime
+[ 80%] Building CXX object src/lift/CMakeFiles/test_lift_runtime.dir/__/__/tests/test_lift_runtime.cpp.o
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/drivers/driver_host.cpp: In member function ‘km3::Status km3::driver::DriverHost::Start(const km3::DeviceConfig&, km3::driver::DriverModelRegistry, km3::driver::BootId, km3::driver::HostTransportFactory*)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/drivers/driver_host.cpp:297:30: warning: missing initializer for member ‘km3::driver::DriverHost::Impl::Instance::binding’ [-Wmissing-field-initializers]
+  297 |         h.instances.push_back({&x,model,created.value(),false,{},{}});
+      |         ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 81%] Building CXX object src/lift/CMakeFiles/test_lift_adapter.dir/__/__/tests/test_lift_adapter.cpp.o
+[ 82%] Linking CXX executable test_driver_host
+[ 82%] Built target test_driver_host
+[ 83%] Building CXX object src/lift/CMakeFiles/test_lift_factory.dir/__/__/tests/test_lift_factory.cpp.o
+[ 84%] Linking CXX executable test_m13_offline_registration
+[ 85%] Linking CXX executable test_config
+[ 85%] Built target test_m13_offline_registration
+[ 85%] Linking CXX executable test_lift_adapter
+[ 85%] Building CXX object src/lift/CMakeFiles/test_lift_ipc.dir/__/__/tests/test_lift_ipc.cpp.o
+[ 85%] Built target test_config
+[ 86%] Building CXX object CMakeFiles/km3_rt_pipeline.dir/src/middleware/runtime_pipeline.cpp.o
+[ 86%] Built target test_lift_adapter
+[ 86%] Building CXX object CMakeFiles/km3_rt_pipeline.dir/src/middleware/estop_latch.cpp.o
+[ 86%] Linking CXX executable test_lift_runtime
+[ 86%] Linking CXX executable test_lift_ipc
+[ 86%] Linking CXX executable test_lift_factory
+[ 87%] Linking CXX executable test_lift_runtime_config
+[ 87%] Built target test_lift_ipc
+[ 87%] Built target test_lift_runtime
+[ 87%] Built target test_lift_factory
+[ 87%] Built target test_lift_runtime_config
+[ 87%] Linking CXX static library libkm3_command_security.a
+[ 87%] Built target km3_command_security
+[ 88%] Building CXX object CMakeFiles/km3_video_catalog.dir/src/video/catalog.cpp.o
+[ 88%] Building CXX object CMakeFiles/km3_device_core_runtime.dir/src/core/runtime.cpp.o
+[ 89%] Linking CXX static library libkm3_video_catalog.a
+[ 89%] Built target km3_video_catalog
+[ 89%] Building CXX object CMakeFiles/test_core_security.dir/tests/test_core_security.cpp.o
+[ 90%] Building CXX object CMakeFiles/km3-video.dir/src/apps/video/main.cpp.o
+[ 90%] Linking CXX executable km3-video
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_security.cpp: In constructor ‘{anonymous}::Fixture::Fixture()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_security.cpp:60:43: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   60 |         std::unique_ptr<EC_KEY, decltype(&EC_KEY_free)> ec(
+      |                                           ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_security.cpp:12:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_security.cpp:60:43: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   60 |         std::unique_ptr<EC_KEY, decltype(&EC_KEY_free)> ec(
+      |                                           ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_security.cpp:12:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_security.cpp:61:37: warning: ‘EC_KEY* EC_KEY_new_by_curve_name(int)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   61 |             EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_security.cpp:12:
+/usr/include/openssl/ec.h:998:31: note: declared here
+  998 | OSSL_DEPRECATEDIN_3_0 EC_KEY *EC_KEY_new_by_curve_name(int nid);
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_security.cpp:61:61: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   61 |             EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);
+      |                                                             ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_security.cpp:12:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_security.cpp:61:72: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   61 |             EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);
+      |                                                                        ^
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_security.cpp:12:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_security.cpp:62:28: warning: ‘int EC_KEY_generate_key(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   62 |         EC_KEY_generate_key(ec.get());
+      |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_security.cpp:12:
+/usr/include/openssl/ec.h:1101:27: note: declared here
+ 1101 | OSSL_DEPRECATEDIN_3_0 int EC_KEY_generate_key(EC_KEY *key);
+      |                           ^~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_security.cpp:64:29: warning: ‘int EVP_PKEY_set1_EC_KEY(EVP_PKEY*, ec_key_st*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   64 |         EVP_PKEY_set1_EC_KEY(key.get(), ec.get());
+      |         ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_security.cpp:13:
+/usr/include/openssl/evp.h:1370:5: note: declared here
+ 1370 | int EVP_PKEY_set1_EC_KEY(EVP_PKEY *pkey, struct ec_key_st *key);
+      |     ^~~~~~~~~~~~~~~~~~~~
+[ 90%] Built target km3-video
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/core/runtime.cpp: In lambda function:
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/core/runtime.cpp:691:32: warning: declaration of ‘observed’ shadows a previous local [-Wshadow]
+  691 |                     const auto observed = observed_stop_seq_.find(signed_command.command.key_id);
+      |                                ^~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/core/runtime.cpp:619:20: note: shadowed declaration is here
+  619 |         const auto observed = observed_stop_seq_.find(signed_command.command.key_id);
+      |                    ^~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/core/runtime.cpp: In member function ‘void km3::core::{anonymous}::Runtime::Dispatch(const km3::protocol::SignedCommand&, const km3::protocol::Message&, km3::core::Channel, uint64_t, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/src/core/runtime.cpp:760:31: warning: missing initializer for member ‘km3::core::{anonymous}::Runtime::Route::clear_rt_boot’ [-Wmissing-field-initializers]
+  760 |             direct_generation_};
+      |                               ^
+[ 90%] Linking CXX static library libkm3_rt_pipeline.a
+[ 90%] Built target km3_rt_pipeline
+[ 90%] Building CXX object CMakeFiles/test_rt_pipeline_lift.dir/tests/test_rt_pipeline_lift.cpp.o
+[ 91%] Building CXX object CMakeFiles/test_rt_pipeline_discipline.dir/tests/test_rt_pipeline_discipline.cpp.o
+[ 91%] Building CXX object CMakeFiles/km3-rt-controller.dir/src/apps/rt-controller/main.cpp.o
+[ 92%] Building CXX object CMakeFiles/test_rt_pipeline.dir/tests/test_rt_pipeline.cpp.o
+[ 92%] Building CXX object CMakeFiles/km3-clear-estop-latch.dir/src/apps/rt-controller/clear_estop_latch.cpp.o
+[ 92%] Building CXX object CMakeFiles/test_estop_latch.dir/tests/test_estop_latch.cpp.o
+[ 92%] Linking CXX executable km3-clear-estop-latch
+[ 92%] Built target km3-clear-estop-latch
+[ 92%] Linking CXX executable km3-rt-controller
+[ 92%] Linking CXX executable test_core_security
+[ 92%] Built target km3-rt-controller
+[ 92%] Built target test_core_security
+[ 93%] Building CXX object CMakeFiles/test_rt_controller_startup.dir/tests/test_rt_controller_startup.cpp.o
+[ 93%] Linking CXX executable test_estop_latch
+[ 93%] Built target test_estop_latch
+[ 93%] Linking CXX executable test_rt_pipeline_discipline
+[ 94%] Linking CXX executable test_rt_pipeline
+[ 94%] Built target test_rt_pipeline_discipline
+[ 94%] Linking CXX executable test_rt_controller_startup
+[ 94%] Built target test_rt_pipeline
+[ 94%] Built target test_rt_controller_startup
+[ 94%] Linking CXX executable test_rt_pipeline_lift
+[ 94%] Built target test_rt_pipeline_lift
+[ 94%] Linking CXX static library libkm3_device_core_runtime.a
+[ 94%] Built target km3_device_core_runtime
+[ 94%] Building CXX object CMakeFiles/test_core_admission.dir/tests/test_core_admission.cpp.o
+[ 94%] Building CXX object CMakeFiles/km3-core-fixture.dir/tests/core_fixture_main.cpp.o
+[ 94%] Building CXX object CMakeFiles/km3-core.dir/src/apps/core/main.cpp.o
+[ 94%] Building CXX object CMakeFiles/test_ipc_core_shutdown.dir/tests/test_ipc_core_shutdown.cpp.o
+[ 94%] Building CXX object CMakeFiles/km3_lift_p3g_fixture.dir/tests/lift_p3g_fixture.cpp.o
+[ 94%] Building CXX object CMakeFiles/km3_lift_p3g_fixture.dir/tests/lift_p3g_boundary_probe.cpp.o
+[ 95%] Linking CXX executable km3-core
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_admission.cpp: In constructor ‘{anonymous}::Fixture::Fixture(bool, km3::core::RuntimeHooks, std::vector<std::__cxx11::basic_string<char> >, uint32_t, bool, uint32_t)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_admission.cpp:87:43: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   87 |         std::unique_ptr<EC_KEY, decltype(&EC_KEY_free)> ec(
+      |                                           ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_admission.cpp:22:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_admission.cpp:87:43: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   87 |         std::unique_ptr<EC_KEY, decltype(&EC_KEY_free)> ec(
+      |                                           ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_admission.cpp:22:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_admission.cpp:88:37: warning: ‘EC_KEY* EC_KEY_new_by_curve_name(int)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   88 |             EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_admission.cpp:22:
+/usr/include/openssl/ec.h:998:31: note: declared here
+  998 | OSSL_DEPRECATEDIN_3_0 EC_KEY *EC_KEY_new_by_curve_name(int nid);
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_admission.cpp:88:61: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   88 |             EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);
+      |                                                             ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_admission.cpp:22:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_admission.cpp:88:72: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   88 |             EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);
+      |                                                                        ^
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_admission.cpp:22:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_admission.cpp:89:28: warning: ‘int EC_KEY_generate_key(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   89 |         EC_KEY_generate_key(ec.get());
+      |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_admission.cpp:22:
+/usr/include/openssl/ec.h:1101:27: note: declared here
+ 1101 | OSSL_DEPRECATEDIN_3_0 int EC_KEY_generate_key(EC_KEY *key);
+      |                           ^~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_admission.cpp:91:29: warning: ‘int EVP_PKEY_set1_EC_KEY(EVP_PKEY*, ec_key_st*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   91 |         EVP_PKEY_set1_EC_KEY(key.get(), ec.get());
+      |         ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_core_admission.cpp:23:
+/usr/include/openssl/evp.h:1370:5: note: declared here
+ 1370 | int EVP_PKEY_set1_EC_KEY(EVP_PKEY *pkey, struct ec_key_st *key);
+      |     ^~~~~~~~~~~~~~~~~~~~
+[ 96%] Linking CXX executable test_ipc_core_shutdown
+[ 96%] Linking CXX executable km3-core-fixture
+[ 96%] Built target km3-core
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘void km3::lift::p3g::{anonymous}::Context::AfterSubmit(const km3::lift::p3g::Observation&, const km3::lift::IpcGeneration&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:216:41: warning: declaration of ‘observed’ shadows a member of ‘km3::lift::p3g::{anonymous}::Context’ [-Wshadow]
+  216 |     void AfterSubmit(const Observation& observed, const IpcGeneration& generation) {
+      |                      ~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:289:34: note: shadowed declaration is here
+  289 |     SpscRing<Observation, 32768> observed;
+      |                                  ^~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘void km3::lift::p3g::{anonymous}::Context::AfterStop(const km3::lift::p3g::Observation&, const km3::lift::IpcGeneration&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:244:39: warning: declaration of ‘observed’ shadows a member of ‘km3::lift::p3g::{anonymous}::Context’ [-Wshadow]
+  244 |     void AfterStop(const Observation& observed, const IpcGeneration& generation) {
+      |                    ~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:289:34: note: shadowed declaration is here
+  289 |     SpscRing<Observation, 32768> observed;
+      |                                  ^~~~~~~~
+[ 96%] Built target test_ipc_core_shutdown
+[ 96%] Built target km3-core-fixture
+[ 96%] Linking CXX executable test_core_admission
+[ 96%] Built target test_core_admission
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In constructor ‘km3::lift::p3g::Fixture::Impl::Impl(std::string, std::string, std::string, km3::lift::p3g::Options)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:537:59: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+  537 |                 auto member=prototype; member.instance_id=joint; member.address=joint;
+      |                                                           ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:544:97: warning: conversion from ‘unsigned int’ to ‘std::vector<unsigned char>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  544 |                 for (unsigned joint=1;joint<=count;++joint) bus.lys.powered_joint_ids.push_back(joint);
+      |                                                                                                 ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:586:47: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  586 |             std::unique_ptr<EC_KEY, decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);
+      |                                               ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:586:47: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  586 |             std::unique_ptr<EC_KEY, decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);
+      |                                               ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:586:88: warning: ‘EC_KEY* EC_KEY_new_by_curve_name(int)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  586 |             std::unique_ptr<EC_KEY, decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);
+      |                                                                ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:998:31: note: declared here
+  998 | OSSL_DEPRECATEDIN_3_0 EC_KEY *EC_KEY_new_by_curve_name(int nid);
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:586:112: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  586 |             std::unique_ptr<EC_KEY, decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);
+      |                                                                                                                ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:586:123: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  586 |             std::unique_ptr<EC_KEY, decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);
+      |                                                                                                                           ^
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:587:46: warning: ‘int EC_KEY_generate_key(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  587 |             Require(ec && EC_KEY_generate_key(ec.get()) == 1, "P256 generate"); key.reset(EVP_PKEY_new());
+      |                           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1101:27: note: declared here
+ 1101 | OSSL_DEPRECATEDIN_3_0 int EC_KEY_generate_key(EC_KEY *key);
+      |                           ^~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:588:48: warning: ‘int EVP_PKEY_set1_EC_KEY(EVP_PKEY*, ec_key_st*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  588 |             Require(key && EVP_PKEY_set1_EC_KEY(key.get(), ec.get()) == 1, "P256 key");
+      |                            ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:22:
+/usr/include/openssl/evp.h:1370:5: note: declared here
+ 1370 | int EVP_PKEY_set1_EC_KEY(EVP_PKEY *pkey, struct ec_key_st *key);
+      |     ^~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘void km3::lift::p3g::Fixture::Impl::BoundaryP65()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:720:67: warning: conversion from ‘long unsigned int’ to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  720 |                         if (bytes<=copy.data.size()) { copy.bytes=bytes;reply.state().SerializeToArray(copy.data.data(),bytes);
+      |                                                                   ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:720:121: warning: conversion from ‘long unsigned int’ to ‘int’ may change value [-Wconversion]
+  720 |                         if (bytes<=copy.data.size()) { copy.bytes=bytes;reply.state().SerializeToArray(copy.data.data(),bytes);
+      |                                                                                                                         ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘km3::driver::DriverCommand km3::lift::p3g::Fixture::Impl::ProbeCommand(unsigned int, km3::driver::BootId)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:736:49: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+  736 |         driver::DriverCommand c{};c.instance_id=id;
+      |                                                 ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘void km3::lift::p3g::Fixture::Impl::ProbeBindings(const std::array<km3::lift::Binding*, 3>&, bool, bool, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:745:69: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+  745 |             driver::DriverSnapshot snapshot{};(void)b->ReadSnapshot(id,snapshot);
+      |                                                                     ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘void km3::lift::p3g::Fixture::Impl::BoundarySdk()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:825:60: warning: conversion from ‘long unsigned int’ to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  825 |                     if(size<=copy.data.size()) {copy.bytes=size;reply.state().SerializeToArray(copy.data.data(),size);if(!context->states.Push(copy))++context->drops;} else ++context->drops;
+      |                                                            ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:825:113: warning: conversion from ‘long unsigned int’ to ‘int’ may change value [-Wconversion]
+  825 |                     if(size<=copy.data.size()) {copy.bytes=size;reply.state().SerializeToArray(copy.data.data(),size);if(!context->states.Push(copy))++context->drops;} else ++context->drops;
+      |                                                                                                                 ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘void km3::lift::p3g::Fixture::Impl::CloseSdk()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1252:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 1252 |         if(closed)return;closed=true;const auto start=MonotonicUs();
+      |         ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1252:26: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+ 1252 |         if(closed)return;closed=true;const auto start=MonotonicUs();
+      |                          ^~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘km3::protocol::Message km3::lift::p3g::Fixture::Resign(km3::protocol::Message, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1783:42: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+ 1783 |         std::unique_ptr<EC_KEY,decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1),EC_KEY_free);
+      |                                          ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1783:42: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+ 1783 |         std::unique_ptr<EC_KEY,decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1),EC_KEY_free);
+      |                                          ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1783:83: warning: ‘EC_KEY* EC_KEY_new_by_curve_name(int)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+ 1783 |         std::unique_ptr<EC_KEY,decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1),EC_KEY_free);
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:998:31: note: declared here
+  998 | OSSL_DEPRECATEDIN_3_0 EC_KEY *EC_KEY_new_by_curve_name(int nid);
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1783:106: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+ 1783 |         std::unique_ptr<EC_KEY,decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1),EC_KEY_free);
+      |                                                                                                          ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1783:117: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+ 1783 |         std::unique_ptr<EC_KEY,decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1),EC_KEY_free);
+      |                                                                                                                     ^
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1784:40: warning: ‘int EC_KEY_generate_key(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+ 1784 |         Require(ec&&EC_KEY_generate_key(ec.get())==1,"unknown key generate");other.reset(EVP_PKEY_new());
+      |                     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1101:27: note: declared here
+ 1101 | OSSL_DEPRECATEDIN_3_0 int EC_KEY_generate_key(EC_KEY *key);
+      |                           ^~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1785:44: warning: ‘int EVP_PKEY_set1_EC_KEY(EVP_PKEY*, ec_key_st*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+ 1785 |         Require(other&&EVP_PKEY_set1_EC_KEY(other.get(),ec.get())==1,"unknown key");signing=other.get();
+      |                        ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:22:
+/usr/include/openssl/evp.h:1370:5: note: declared here
+ 1370 | int EVP_PKEY_set1_EC_KEY(EVP_PKEY *pkey, struct ec_key_st *key);
+      |     ^~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In function ‘void km3::lift::p3g::RunPositive(const string&, const string&, const string&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2110:25: warning: conversion from ‘std::vector<const km3::lift::pipeline_test::Event*>::size_type’ {aka ‘long unsigned int’} to ‘unsigned int’ may change value [-Wconversion]
+ 2110 |         samples=pre.size();
+      |                 ~~~~~~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In function ‘const km3::lift::p3g::SdkEvent* km3::lift::p3g::{anonymous}::FaultEvent(const km3::lift::p3g::Fixture&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2523:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 2523 |     for(const auto& e:f.SdkEvents())if(e.phase==SdkPhase::FaultHit)return &e;return nullptr;
+      |     ^~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2523:78: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 2523 |     for(const auto& e:f.SdkEvents())if(e.phase==SdkPhase::FaultHit)return &e;return nullptr;
+      |                                                                              ^~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In function ‘void km3::lift::p3g::{anonymous}::SdkCase(const string&, const string&, const string&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2709:64: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 2709 |         bool disconnected=false;for(const auto&e:f.SdkEvents())if(e.call_id==fault.call_id&&e.phase==SdkPhase::Return)
+      |                                                                ^~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.hpp:6,
+                 from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_harness.hpp:66:5: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   66 |     do {                                                                       \
+      |     ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2710:61: note: in expansion of macro ‘KM3_CHECK’
+ 2710 |             disconnected=e.result==0&&e.saved_errno==ENODEV;KM3_CHECK(disconnected);
+      |                                                             ^~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘void km3::lift::p3g::{anonymous}::MappingRun::Close()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2839:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 2839 |         if(closed)return;closed=true;
+      |         ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2839:26: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+ 2839 |         if(closed)return;closed=true;
+      |                          ^~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In function ‘void km3::lift::p3g::{anonymous}::MappingOne(const string&, const string&, unsigned int, unsigned int, unsigned int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2917:41: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+ 2917 |         auto i=prototype;i.instance_id=m+1;i.runtime_id="lift.map"+std::to_string(m);i.inventory_id="MAP"+std::to_string(m);
+      |                                        ~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2944:50: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+ 2944 |     auto borrowed=delegated->BorrowBinding(module+1);MappingRequire(borrowed.ok(),"D17 exact active module binding");run.binding=borrowed.value();
+      |                                            ~~~~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In lambda function:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2954:67: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+ 2954 |     MappingRequire(wait([&]{(void)run.binding->ReadSnapshot(module+1,snapshot);return delegated->Readiness().owner_ready && snapshot.sample_seq && snapshot.validity==driver::Validity::Valid;},2500000),"D17 real calibration_or_MID0 readiness");
+      |                                                             ~~~~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In function ‘void km3::lift::p3g::{anonymous}::MappingOne(const string&, const string&, unsigned int, unsigned int, unsigned int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2955:63: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+ 2955 |     driver::DriverCommand command{};command.instance_id=module+1;
+      |                                                         ~~~~~~^~
+[ 97%] Linking CXX static library libkm3_lift_p3g_fixture.a
+[ 97%] Built target km3_lift_p3g_fixture
+[ 97%] Building CXX object CMakeFiles/test_lift_p3g_core.dir/tests/test_lift_p3g_core.cpp.o
+[ 97%] Building CXX object CMakeFiles/test_lift_p3g_sdo.dir/tests/test_lift_p3g_sdo.cpp.o
+[ 98%] Building CXX object CMakeFiles/test_lift_p3g_p65.dir/tests/test_lift_p3g_p65.cpp.o
+[ 98%] Building CXX object CMakeFiles/test_lift_p3g_sdk.dir/tests/test_lift_p3g_sdk.cpp.o
+[ 98%] Building CXX object CMakeFiles/test_lift_p3g_host.dir/tests/test_lift_p3g_host.cpp.o
+[ 99%] Linking CXX executable test_lift_p3g_core
+[ 99%] Linking CXX executable test_lift_p3g_host
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_lift_p3g_p65.cpp: In lambda function:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_lift_p3g_p65.cpp:169:55: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  169 |     Require(f.Wait([&]{for(const auto& e:f.Modules()) if(e.send && e.slot==1 && e.phase==1 &&
+      |                                                       ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_lift_p3g_p65.cpp:170:102: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  170 |         Mid(e.frame)==selected.mid && e.at>=selected.tx_at && e.at<selected.tx_at+30000) return true;return false;},remaining) &&
+      |                                                                                                      ^~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_lift_p3g_p65.cpp: In lambda function:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_lift_p3g_p65.cpp:304:13: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  304 |             for(const auto& e:f.Observations())if(parent_rx && e.kind==Observation::Snapshot && e.instance==1 && e.exit_at>parent_rx && e.exit_at<selected.tx_at+30000) return true;return false;},20000),"P01.completed_owner_observation_before_30ms");
+      |             ^~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_lift_p3g_p65.cpp:304:181: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  304 |             for(const auto& e:f.Observations())if(parent_rx && e.kind==Observation::Snapshot && e.instance==1 && e.exit_at>parent_rx && e.exit_at<selected.tx_at+30000) return true;return false;},20000),"P01.completed_owner_observation_before_30ms");
+      |                                                                                                                                                                                     ^~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_lift_p3g_sdo.cpp: In function ‘void {anonymous}::CalFault(unsigned int, bool, const string&, const string&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_lift_p3g_sdo.cpp:279:28: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+  279 |     expected.instance_id = node;
+      |                            ^~~~
+[100%] Linking CXX executable test_lift_p3g_sdk
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_lift_p3g_sdo.cpp: In function ‘void {anonymous}::ReadWriteFault(unsigned int, bool, bool, const string&, const string&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_lift_p3g_sdo.cpp:967:32: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+  967 |         expected.instance_id = node;
+      |                                ^~~~
+[100%] Built target test_lift_p3g_core
+[100%] Built target test_lift_p3g_host
+[100%] Built target test_lift_p3g_sdk
+[100%] Linking CXX executable test_lift_p3g_sdo
+[100%] Linking CXX executable test_lift_p3g_p65
+[100%] Built target test_lift_p3g_sdo
+[100%] Built target test_lift_p3g_p65
+
+rc: 0
+end: 2026-11-17T09:33:56.350020+08:00

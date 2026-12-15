@@ -1,0 +1,14 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "root@192.168.0.246",
+    "mountpoint -q /data && test -d /data/km3/hwtools && test ! -L /data/km3/hwtools"
+  ],
+  "exit_code": 0
+}

@@ -1,0 +1,173 @@
+{
+  "preflight_rc": 0,
+  "orchestrate_invoked": false,
+  "snapshot": {
+    "main_iface": "eth0",
+    "direct_iface": "eth1",
+    "main_uuid": "dd5206f4-843a-358a-8794-8a26b7268285",
+    "addresses": {
+      "eth0": [
+        [
+          "192.168.0.246",
+          23
+        ]
+      ],
+      "eth1": [
+        [
+          "192.168.144.10",
+          24
+        ]
+      ]
+    },
+    "primary_default": {
+      "dst": "default",
+      "gateway": "192.168.1.1",
+      "dev": "eth0",
+      "metric": 100
+    },
+    "ssh_peer": "192.168.1.131",
+    "ssh_route": {
+      "dev": "eth0",
+      "prefsrc": "192.168.0.246"
+    },
+    "control_path": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3/5-1.3:1.0",
+    "control_name": "5-1.3:1.0",
+    "usb_parent": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3",
+    "modem_status": {
+      "device": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3",
+      "primary-port": "ttyUSB2",
+      "state": "registered",
+      "power-state": "on",
+      "registration-state": "home"
+    },
+    "at_ports": {
+      "/sys/class/tty/ttyUSB1/device": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3/5-1.3:1.3/ttyUSB1",
+      "/sys/class/tty/ttyUSB2/device": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3/5-1.3:1.4/ttyUSB2",
+      "/sys/class/tty/ttyUSB0/device": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3/5-1.3:1.2/ttyUSB0"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-rt-controller",
+        "km3-core",
+        "km3-video",
+        "km3-can",
+        "-p",
+        "ActiveState"
+      ],
+      "rc": 0,
+      "stdout": "ActiveState=active\n\nActiveState=active\n\nActiveState=active\n\nActiveState=active\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "udevadm",
+        "info",
+        "--query=property",
+        "--path=/sys/class/net/usb0"
+      ],
+      "rc": 0,
+      "stdout": "[withheld: exact public USB match checked]",
+      "stderr": "[withheld]"
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "rc": 0,
+      "stdout": "[{\"ifindex\":4,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.0.246\",\"prefixlen\":23,\"broadcast\":\"192.168.1.255\",\"scope\":\"global\",\"dynamic\":true,\"noprefixroute\":true,\"label\":\"eth0\",\"valid_life_time\":207903,\"preferred_life_time\":207903}]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth1"
+      ],
+      "rc": 0,
+      "stdout": "[{\"ifindex\":5,\"ifname\":\"eth1\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.144.10\",\"prefixlen\":24,\"broadcast\":\"192.168.144.255\",\"scope\":\"global\",\"noprefixroute\":true,\"label\":\"eth1\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "route",
+        "show",
+        "default"
+      ],
+      "rc": 0,
+      "stdout": "[{\"dst\":\"default\",\"gateway\":\"192.168.1.1\",\"dev\":\"eth0\",\"protocol\":\"dhcp\",\"metric\":100,\"flags\":[]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "usb0"
+      ],
+      "rc": 0,
+      "stdout": "[]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "nmcli",
+        "-g",
+        "GENERAL.CON-UUID",
+        "device",
+        "show",
+        "eth0"
+      ],
+      "rc": 0,
+      "stdout": "dd5206f4-843a-358a-8794-8a26b7268285\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "route",
+        "get",
+        "192.168.1.131"
+      ],
+      "rc": 0,
+      "stdout": "[{\"dst\":\"192.168.1.131\",\"dev\":\"eth0\",\"prefsrc\":\"192.168.0.246\",\"flags\":[],\"uid\":0,\"cache\":[]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mmcli",
+        "-m",
+        "0",
+        "-J"
+      ],
+      "rc": 0,
+      "selected_public_only": {
+        "device": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3",
+        "primary-port": "ttyUSB2",
+        "state": "registered",
+        "power-state": "on",
+        "registration-state": "home"
+      }
+    }
+  ]
+}

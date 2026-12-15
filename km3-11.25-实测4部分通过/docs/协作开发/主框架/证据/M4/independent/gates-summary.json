@@ -1,0 +1,109 @@
+{
+  "checks": [
+    {
+      "name": "docs",
+      "argv": [
+        "bash",
+        "tools/check-docs.sh"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "matches_expected": true,
+      "log": "docs.log"
+    },
+    {
+      "name": "deps",
+      "argv": [
+        "bash",
+        "tools/check-deps.sh"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "matches_expected": true,
+      "log": "deps.log"
+    },
+    {
+      "name": "drivers",
+      "argv": [
+        "bash",
+        "tools/check-drivers.sh"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "matches_expected": true,
+      "log": "drivers.log"
+    },
+    {
+      "name": "manual-citations",
+      "argv": [
+        "bash",
+        "tools/check-manual-citations.sh"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "matches_expected": true,
+      "log": "manual-citations.log"
+    },
+    {
+      "name": "generator-od",
+      "argv": [
+        "python3",
+        "-I",
+        "tools/hwdriver/gen-od.py",
+        "--model",
+        "pmp4010",
+        "--check"
+      ],
+      "rc": 1,
+      "expected_rc": 1,
+      "matches_expected": true,
+      "log": "generator-od.log"
+    },
+    {
+      "name": "generator-canopen",
+      "argv": [
+        "python3",
+        "-I",
+        "tools/hwdriver/gen-canopen.py",
+        "--check"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "matches_expected": true,
+      "log": "generator-canopen.log"
+    },
+    {
+      "name": "generator-pmp-access",
+      "argv": [
+        "python3",
+        "-I",
+        "tools/hwdriver/gen-pmp4010-access.py",
+        "--check"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "matches_expected": true,
+      "log": "generator-pmp-access.log"
+    },
+    {
+      "name": "tools-tests",
+      "argv": [
+        "python3",
+        "-I",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "rc": 0,
+      "expected_rc": 0,
+      "matches_expected": true,
+      "log": "tools-tests.log"
+    }
+  ],
+  "all_expected": true
+}

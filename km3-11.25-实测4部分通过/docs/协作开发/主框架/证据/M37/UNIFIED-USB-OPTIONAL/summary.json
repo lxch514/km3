@@ -1,0 +1,63 @@
+{
+  "time": "2026-11-18T11:40:37+08:00",
+  "source_sha": "9f2a57f94a86a502f66dff687490bf82b3fba409",
+  "board_stable": "lift-bench-9f2a57f94a86",
+  "previous_stable": "lift-bench-ee6120c2bbd7",
+  "boundary": "no CAN or motion; board PTY proves installed real-sysfs default routes only to TS, final app forced offline preview",
+  "source_diff": "5 shell/Python/test/README paths; 429 frozen native inputs identical; 4 ARM ELFs reused exactly",
+  "root_python": {
+    "lift": {
+      "tests": 430,
+      "rc": 0,
+      "skips": 0
+    },
+    "TS": {
+      "tests": 56,
+      "rc": 0,
+      "skips": 0
+    }
+  },
+  "file_hashes": {
+    ".gitattributes": "42f68f96f112b57ac4aff3e29c21c0311ceeb6e5819940edf38ef7c628e2700e",
+    "board-final-review.json": "2f3a957cbdef7b6d7f2f90e25b45868b84f9baa241cbf265affb4e12880b4494",
+    "board-final.stdout.raw": "be8625d5cea5e11c92a44d6bbd8e5abc00578a71a83ead9703bd78a73fee6251",
+    "board-guard-receipt.json": "3725c8b810e403cd686ca6f0bfaa17a6a69b63f593cfe13ae5bed03eddb36bb2",
+    "board-no-fd2-pty.json": "82b3e17e940257342739c2d5e5b06dcd552dda38c936d2eb548dd2e570190989",
+    "board-no-fd2-pty.py": "c3590a38cf32dbad6318c1bd3b40e88ebcd64957cde9acde7206864841216d32",
+    "board-no-fd2-pty.stderr.raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "board-no-fd2-pty.stdout.raw": "91df45edcd1382fabcb256199c7194a5a41544d7d44f7be862ac7fe1431e584e",
+    "board-pre.stdout.raw": "4252e95de8f8150d4f6a57c6abbd247115d0e3750ce5bdb74d8971a1d4a54097",
+    "board-preflight-receipt.json": "827413120bd60382bff76fd242cfd682ae7e435190a5d5d8fc480494ac1f35f2",
+    "build-receipt.json": "11166c450b9af8d878ac1f27887239279052568b4c0849c190f3d9cb99707dbd",
+    "check-deps.json": "50f09d8bbc96195ca1296401bef41ac3bf0e4834b45e951517ddfe134c2ec975",
+    "check-deps.stderr.raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check-deps.stdout.raw": "b796e7ea316dd174e4fa188b33c9758892225b97d8214080803e369bde4c9c5f",
+    "check-docs.json": "422958ed7bed0d9b4fafd0f207dc6899e969a43b6b27a5e238a0f86ec71bcb2a",
+    "check-docs.stderr.raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check-docs.stdout.raw": "1bb6328f6284b233a14391448dff3789d86ab7ef3b0e12dcb0c7f28b994eee4d",
+    "check-drivers.json": "53f1be4dda3949d6c673c01a7e48dba87b4a66134028cf377c4d10bab558e855",
+    "check-drivers.stderr.raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check-drivers.stdout.raw": "3f0026656fd16f71efaebe5a91295e2214215093b4759701ff8f6206faef54a1",
+    "check-manual-citations.json": "3ce33f3b9e89c66f16dec43bc5c634e97100a3a7ae98d85a81fed46be969b4d9",
+    "check-manual-citations.stderr.raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check-manual-citations.stdout.raw": "4cd965e18e07ff929bc64844c3f9c2cca6eaf419fd7badd7f7b470650284a64e",
+    "current-installed-no-fd2.json": "c1e53cc0e55ddfe9bef19fb7de217665087186b052217def999a6045931612b3",
+    "current-installed-no-fd2.stderr.raw": "ae1fd5a7b41d605a759a0e4d602289d79ba106f51e5a2ce77e0ecb672d9e899f",
+    "deploy-reviewed.json": "7015b0dfa932652eb00ed935d7b3a9193fcff2bd5b0f7024614096a5cd2cbe13",
+    "install.stdout.raw": "f28ace159bb2c6a12c4c13109994f72f588a8650be933f7e95905615c5186335",
+    "lift-native-gated.json": "7160b60ddd495839e3145f1442088114c202c0c6427e5565016928b907ed3b1a",
+    "lift-native-gated.stderr.raw": "86456dd3e4260ae026e5c12df6bad113b6be000c89fd79161c53b57995284493",
+    "package.json": "ff81e65affcc659f5bd5898043fcb7756e1219d4743722120604ab195c93281f",
+    "package.stdout.raw": "ffa1b6418204be404a5100d88bb1b3630fba4cb0973e2cc5d7ceca941de8b82b",
+    "root-package-review.json": "8f910b1e5749c29cf3c90dc118412375ccc9c5655a6d6d21980ba23cbd50d9ff",
+    "shell.json": "3b613b54ebdc08f84fe228eb3df3b04fad91659a0c22da85ce22ad3a2723e391",
+    "ts-native-gated.json": "2171dae3edae70daaf811e2c774532a98df7843bd4f0ced24c1f3d27ef8087cc",
+    "ts-native-gated.stderr.raw": "44c98315b8cfecf6f0b11642e01a3333b0ebc63154531a139c99eb0e82524462"
+  },
+  "repository_gates": {
+    "docs": 0,
+    "deps": 0,
+    "drivers": 0,
+    "manual-citations": 0
+  }
+}

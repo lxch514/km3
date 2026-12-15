@@ -1,0 +1,133 @@
+{
+  "version": "database-evidence/v1",
+  "object_ref": "database://km3-server-migrations/public/work_hours",
+  "engine": "postgresql",
+  "source_id": "km3-server-migrations",
+  "database": "km3_migration_schema",
+  "namespace": "public",
+  "name": "work_hours",
+  "kind": "base_table",
+  "columns": [
+    {
+      "ordinal": 1,
+      "name": "id",
+      "native_type": "bigint",
+      "canonical_type": "bigint",
+      "nullable": false,
+      "default_expression": "nextval('work_hours_id_seq'::regclass)",
+      "serial": true
+    },
+    {
+      "ordinal": 2,
+      "name": "device_id",
+      "native_type": "character varying(50)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 3,
+      "name": "user_id",
+      "native_type": "bigint",
+      "canonical_type": "bigint",
+      "nullable": true
+    },
+    {
+      "ordinal": 4,
+      "name": "date",
+      "native_type": "date",
+      "canonical_type": "date",
+      "nullable": false
+    },
+    {
+      "ordinal": 5,
+      "name": "category",
+      "native_type": "character varying(50)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 6,
+      "name": "hours",
+      "native_type": "numeric(10,2)",
+      "canonical_type": "numeric",
+      "nullable": false
+    },
+    {
+      "ordinal": 7,
+      "name": "created_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false,
+      "default_expression": "now()"
+    }
+  ],
+  "primary_key": {
+    "name": "work_hours_pkey",
+    "columns": [
+      "id"
+    ]
+  },
+  "unique_constraints": [
+    {
+      "name": "work_hours_device_id_user_id_date_category_key",
+      "columns": [
+        "device_id",
+        "user_id",
+        "date",
+        "category"
+      ]
+    }
+  ],
+  "foreign_keys": [
+    {
+      "name": "work_hours_user_id_fkey",
+      "columns": [
+        "user_id"
+      ],
+      "referenced_object": "database://km3-server-migrations/public/users",
+      "referenced_columns": [
+        "id"
+      ],
+      "update_action": "no action",
+      "delete_action": "no action"
+    }
+  ],
+  "checks": [],
+  "indexes": [
+    {
+      "name": "work_hours_device_id_user_id_date_category_key",
+      "unique": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "device_id"
+        },
+        {
+          "position": 2,
+          "column": "user_id"
+        },
+        {
+          "position": 3,
+          "column": "date"
+        },
+        {
+          "position": 4,
+          "column": "category"
+        }
+      ]
+    },
+    {
+      "name": "work_hours_pkey",
+      "unique": true,
+      "primary": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "id"
+        }
+      ]
+    }
+  ]
+}

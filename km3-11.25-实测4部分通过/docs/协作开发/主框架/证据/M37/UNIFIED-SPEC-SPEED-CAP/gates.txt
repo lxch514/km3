@@ -1,0 +1,31 @@
+M37 TS5009 model-based speed cap — 2026-11-18T16:11:51+08:00
+
+Host standalone TS5009 Python (rc=0), exact summary:
+queued-stop pending=j elapsed_s=0.000045 refresh_calls=0
+queued-stop pending=b elapsed_s=0.000045 refresh_calls=0
+queued-stop pending=o elapsed_s=0.000044 refresh_calls=0
+in-flight-stop refresh_s=0.160459 queue_to_stop_s=0.140954 next_refresh_calls=0
+
+Host unified Python, test_unified*.py (rc=0), exact summary:
+----------------------------------------------------------------------
+Ran 68 tests in 0.476s
+
+OK
+
+ARM deployment post-validation stdout (rc=0):
+preflight 0
+guard 0
+can0 same full state: True
+can0 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+can1 same full state: False
+can1 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+ARM TS-only speed persistence sessions: 2
+spaced sections at [7, 14, 19, 22, 25] old running PID(s) before/after ['9881'] ['9881']
+
+Board pure validation stdout (rc=0):
+{"readonly_mock": true, "native_tx": 0, "nodes": [{"node_id": 1, "configured_motor_cap_dps": 19440, "saved_speed_valid_mm_s": 30.0, "accepted_mm_s": 169.56, "rejected_mm_s": 169.57, "rejected_code": 2005}, {"node_id": 3, "configured_motor_cap_dps": 19440, "saved_speed_valid_mm_s": 30.0, "accepted_mm_s": 169.56, "rejected_mm_s": 169.57, "rejected_code": 2005}]}
+
+Package checksum and ARM artifacts:
+143 manifest entries passed sha256sum -c
+  "architecture": "aarch64",
+  "build_command": "Configuration-only; reuse four SHA-checked Release ELFs from 5c477ba"

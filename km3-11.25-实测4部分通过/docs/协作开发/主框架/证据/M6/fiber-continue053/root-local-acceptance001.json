@@ -1,0 +1,37 @@
+{
+  "schema": "km3-root-fiber-continue053-local-acceptance-v1",
+  "accepted_for_new_port_only_scope": true,
+  "reviewed_utc": "2026-11-09T04:29:31.324277+00:00",
+  "code_pins": {
+    "/home/zakiu/km3/tools/testing/fiber-continue053/continue053.py": "6d7b118f7546b225d4d5ac83a903f0a5cb580657fd4c21c94bb6eb095dbf8b43",
+    "/home/zakiu/km3/tools/testing/fiber-continue053/test_continue053.py": "943dbdbc26382c1d7add69fa9f8b3616595d07742db8646992d54a3deb2c9238",
+    "/home/zakiu/km3/tools/testing/fiber-continue053/plan.json": "cdb3cfa23bf97c81b9a06cc35440d522f46ac0c6126bbab45c554c52b0b67ec8",
+    "/home/zakiu/km3/tools/testing/fiber-continue053/freeze.json": "fb5284a8687b4bd202dc1da1e3e3a0765ee98d843c197ce3adb8c3547f321245"
+  },
+  "root_independent_tests": {
+    "command": "python3 -B -m unittest discover -s /home/zakiu/km3/tools/testing/fiber-continue053 -p test_*.py -v",
+    "tests": 14,
+    "exit_code": 0,
+    "raw_path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-continue053/root-tests001.txt",
+    "raw_sha256": "d0cdaf5a68892f2c34de888552ef0b960fed2274b3d9a1872a415436d9f2c4be"
+  },
+  "source_diff_review": "049→053 only newscope/pins052/initialnormal-only/noinitialBACK/directdecorvisibilitypredicate/IMEflagsevidence; flowguards remain",
+  "hidden_requirement": [
+    "mDecorViewVisible false unique knownbool",
+    "mInputShown false knownIME/display0",
+    "PWfirst allpackages/fullsource normalframe+fieldvalues+foreground"
+  ],
+  "shown_requirement": [
+    "mDecorViewVisible true",
+    "mInputShown true",
+    "mIsInputViewShown true",
+    "PWfirst knownexactportfocus and sourcepan layout"
+  ],
+  "reference_semantics": {
+    "android_api": "https://developer.android.com/reference/android/inputmethodservice/InputMethodService#isInputViewShown()",
+    "aosp13_reference": "https://android.googlesource.com/platform/frameworks/base/+/refs/heads/android13-release/core/java/android/inputmethodservice/InputMethodService.java",
+    "note": "reference distinguishes cachedinputview anddecorvisibility; doesnotassertvendor14matches; new053initialreadonlymetadata mustmeasureuniqueactualdecorfalse beforeanyinput"
+  },
+  "actual_adb_calls_at_review": 0,
+  "awaiting": "fresh055board/VPS proof thenrootgate"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@driver-dashboard/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#src/*": "./src/*"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./migrate": "./src/migrate.ts",
+    "./domain": "./src/domain.ts",
+    "./bootstrap": "./src/bootstrap.ts",
+    "./hardware": "./src/hardware.ts",
+    "./inventory": "./src/inventory.ts",
+    "./seed": "./src/seed.ts",
+    "./schema/*": "./src/schema/*.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "drizzle-orm": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@driver-dashboard/config": "workspace:*",
+    "@types/node": "catalog:",
+    "drizzle-kit": "catalog:",
+    "typescript": "catalog:"
+  }
+}

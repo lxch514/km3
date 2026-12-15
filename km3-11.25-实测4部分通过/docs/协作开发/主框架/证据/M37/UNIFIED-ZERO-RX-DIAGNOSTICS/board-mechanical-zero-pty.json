@@ -1,0 +1,170 @@
+{
+  "sessions": [
+    {
+      "receipt": {
+        "action": 8,
+        "action_seq": 2,
+        "confirmation": 1,
+        "encoder_offset": 4660,
+        "error": 0,
+        "fault_readback_error": null,
+        "node_id": 4,
+        "observation_confirmed": false,
+        "pending_repower": true,
+        "readback_confirmed": false,
+        "reply_confirmed": true,
+        "requested_delta_raw": 0,
+        "sent": true,
+        "source": "用户界面输入",
+        "speed_dps": 0,
+        "write_attempted": true
+      },
+      "rom_writes": [
+        324
+      ],
+      "ranges_unchanged_at_write": {
+        "1": [
+          -11.0,
+          13.0
+        ],
+        "3": [
+          -7.0,
+          29.0
+        ],
+        "4": [
+          -100.0,
+          100.0
+        ]
+      },
+      "received_frames": [
+        {
+          "dlc": 8,
+          "extended": false,
+          "fd": false,
+          "hex": "19 00 00 00 00 00 34 12",
+          "id": 324,
+          "id_hex": "0x144",
+          "mono_us": 0,
+          "receive_sequence": 375,
+          "received_mono_us": 0,
+          "remote": false,
+          "request_id": 324,
+          "retained_raw_is_current": true,
+          "valid": true
+        }
+      ],
+      "mock_only": true,
+      "case": "ranged-single",
+      "steps": [
+        "three native mock responders",
+        "cursor ID3",
+        "cursor ID4",
+        "selected nodes have applied brakes",
+        "m requires Enter and freezes selected nodes",
+        "Esc cancels without writes",
+        "confirmation reopened despite saved ranges",
+        "one ROM receipt"
+      ],
+      "exit_code": 1,
+      "terminal_restored": true
+    },
+    {
+      "receipt": {
+        "action": "group_mechanical_zero",
+        "action_seq": 2,
+        "confirmation": 1,
+        "error": 0,
+        "members": [
+          {
+            "encoder_offset": 4660,
+            "error": 0,
+            "node_id": 1,
+            "pending_repower": true,
+            "reply_confirmed": true,
+            "sent": true,
+            "write_attempted": true
+          },
+          {
+            "encoder_offset": 4660,
+            "error": 0,
+            "node_id": 4,
+            "pending_repower": true,
+            "reply_confirmed": true,
+            "sent": true,
+            "write_attempted": true
+          }
+        ],
+        "node_mask": 9,
+        "source": "用户界面输入"
+      },
+      "rom_writes": [
+        321,
+        324
+      ],
+      "ranges_unchanged_at_write": {
+        "1": [
+          -11.0,
+          13.0
+        ],
+        "3": [
+          -7.0,
+          29.0
+        ],
+        "4": [
+          -100.0,
+          100.0
+        ]
+      },
+      "received_frames": [
+        {
+          "dlc": 8,
+          "extended": false,
+          "fd": false,
+          "hex": "19 00 00 00 00 00 34 12",
+          "id": 321,
+          "id_hex": "0x141",
+          "mono_us": 1,
+          "receive_sequence": 515,
+          "received_mono_us": 0,
+          "remote": false,
+          "request_id": 321,
+          "retained_raw_is_current": true,
+          "valid": true
+        },
+        {
+          "dlc": 8,
+          "extended": false,
+          "fd": false,
+          "hex": "19 00 00 00 00 00 34 12",
+          "id": 324,
+          "id_hex": "0x144",
+          "mono_us": 1,
+          "receive_sequence": 516,
+          "received_mono_us": 0,
+          "remote": false,
+          "request_id": 324,
+          "retained_raw_is_current": true,
+          "valid": true
+        }
+      ],
+      "mock_only": true,
+      "case": "ranged-group-subset",
+      "steps": [
+        "three native mock responders",
+        "group opened",
+        "no group members",
+        "ID1 selected",
+        "cursor ID3",
+        "cursor ID4",
+        "ID1 and ID4 selected, ID3 excluded",
+        "selected nodes have applied brakes",
+        "m requires Enter and freezes selected nodes",
+        "Esc cancels without writes",
+        "confirmation reopened despite saved ranges",
+        "one ROM receipt"
+      ],
+      "exit_code": 1,
+      "terminal_restored": true
+    }
+  ]
+}

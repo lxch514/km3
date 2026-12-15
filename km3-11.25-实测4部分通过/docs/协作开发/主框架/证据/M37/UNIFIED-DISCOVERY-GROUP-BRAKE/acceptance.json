@@ -1,0 +1,332 @@
+{
+  "untouched": [
+    "config",
+    "state",
+    "ts_state",
+    "ts_stable",
+    "protected",
+    "boot",
+    "services"
+  ],
+  "config": "135b1bc88608cc6a005cf77fa4c30c5d2291886c514416b4c1022bd0403c77bf",
+  "state": "c0f1be923eb41c69c11d2f3fadef8a77ee230e144c3ce7c01c542da46f9ae2d7",
+  "ts_state": "b97fef75bdb312199148be65d9f77538035ca9604df3f83385fca63acd4109bd",
+  "before": "/data/km3/hwtools/lift-bench-17e01e8654c6",
+  "after": "/data/km3/hwtools/lift-bench-c00b4fa3ccad",
+  "old_pids_before": [
+    "10320"
+  ],
+  "old_pids_after": [
+    "10320"
+  ],
+  "can_before": {
+    "can0": {
+      "state": "ERROR-ACTIVE",
+      "bitrate": 500000,
+      "berr_counter": {
+        "tx": 0,
+        "rx": 0
+      },
+      "stats": {
+        "rx": {
+          "bytes": 0,
+          "packets": 0,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 0,
+          "packets": 0,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      }
+    },
+    "can1": {
+      "state": "ERROR-ACTIVE",
+      "bitrate": 1000000,
+      "berr_counter": {
+        "tx": 0,
+        "rx": 0
+      },
+      "stats": {
+        "rx": {
+          "bytes": 5357704,
+          "packets": 669713,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 0,
+          "packets": 669725,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      }
+    }
+  },
+  "can_after": {
+    "can0": {
+      "state": "ERROR-ACTIVE",
+      "bitrate": 500000,
+      "berr_counter": {
+        "tx": 0,
+        "rx": 0
+      },
+      "stats": {
+        "rx": {
+          "bytes": 0,
+          "packets": 0,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 0,
+          "packets": 0,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      }
+    },
+    "can1": {
+      "state": "ERROR-ACTIVE",
+      "bitrate": 1000000,
+      "berr_counter": {
+        "tx": 0,
+        "rx": 0
+      },
+      "stats": {
+        "rx": {
+          "bytes": 5367592,
+          "packets": 670949,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 0,
+          "packets": 670961,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      }
+    }
+  },
+  "can_full_equal": {
+    "can0": true,
+    "can1": false
+  },
+  "host_pty": {
+    "ts_only": [
+      {
+        "rows": 24,
+        "cols": 80,
+        "checks": 54,
+        "exit_code": 0,
+        "terminal_restored": true,
+        "ts_group_brake": [
+          {
+            "action": "group_brake_toggle",
+            "action_seq": 10,
+            "brake": "释放",
+            "error": 0,
+            "members": [
+              {
+                "brake": "释放",
+                "node_id": 1,
+                "observation_confirmed": true,
+                "sent": true,
+                "write_attempted": true
+              },
+              {
+                "brake": "释放",
+                "node_id": 3,
+                "observation_confirmed": true,
+                "sent": true,
+                "write_attempted": true
+              }
+            ],
+            "node_mask": 5,
+            "source": "用户界面输入"
+          },
+          {
+            "action": "group_brake_toggle",
+            "action_seq": 12,
+            "brake": "刹住",
+            "error": 0,
+            "members": [
+              {
+                "brake": "刹住",
+                "node_id": 1,
+                "observation_confirmed": true,
+                "sent": true,
+                "write_attempted": true
+              },
+              {
+                "brake": "刹住",
+                "node_id": 3,
+                "observation_confirmed": true,
+                "sent": false,
+                "write_attempted": false
+              }
+            ],
+            "node_mask": 5,
+            "source": "用户界面输入"
+          }
+        ]
+      },
+      {
+        "rows": 20,
+        "cols": 60,
+        "checks": 54,
+        "exit_code": 0,
+        "terminal_restored": true,
+        "ts_group_brake": [
+          {
+            "action": "group_brake_toggle",
+            "action_seq": 10,
+            "brake": "释放",
+            "error": 0,
+            "members": [
+              {
+                "brake": "释放",
+                "node_id": 1,
+                "observation_confirmed": true,
+                "sent": true,
+                "write_attempted": true
+              },
+              {
+                "brake": "释放",
+                "node_id": 3,
+                "observation_confirmed": true,
+                "sent": true,
+                "write_attempted": true
+              }
+            ],
+            "node_mask": 5,
+            "source": "用户界面输入"
+          },
+          {
+            "action": "group_brake_toggle",
+            "action_seq": 12,
+            "brake": "刹住",
+            "error": 0,
+            "members": [
+              {
+                "brake": "刹住",
+                "node_id": 1,
+                "observation_confirmed": true,
+                "sent": true,
+                "write_attempted": true
+              },
+              {
+                "brake": "刹住",
+                "node_id": 3,
+                "observation_confirmed": true,
+                "sent": false,
+                "write_attempted": false
+              }
+            ],
+            "node_mask": 5,
+            "source": "用户界面输入"
+          }
+        ]
+      },
+      {
+        "rows": 0,
+        "cols": 0,
+        "checks": 54,
+        "exit_code": 0,
+        "terminal_restored": true,
+        "ts_group_brake": [
+          {
+            "action": "group_brake_toggle",
+            "action_seq": 10,
+            "brake": "释放",
+            "error": 0,
+            "members": [
+              {
+                "brake": "释放",
+                "node_id": 1,
+                "observation_confirmed": true,
+                "sent": true,
+                "write_attempted": true
+              },
+              {
+                "brake": "释放",
+                "node_id": 3,
+                "observation_confirmed": true,
+                "sent": true,
+                "write_attempted": true
+              }
+            ],
+            "node_mask": 5,
+            "source": "用户界面输入"
+          },
+          {
+            "action": "group_brake_toggle",
+            "action_seq": 12,
+            "brake": "刹住",
+            "error": 0,
+            "members": [
+              {
+                "brake": "刹住",
+                "node_id": 1,
+                "observation_confirmed": true,
+                "sent": true,
+                "write_attempted": true
+              },
+              {
+                "brake": "刹住",
+                "node_id": 3,
+                "observation_confirmed": true,
+                "sent": false,
+                "write_attempted": false
+              }
+            ],
+            "node_mask": 5,
+            "source": "用户界面输入"
+          }
+        ]
+      }
+    ],
+    "mixed": [
+      {
+        "rows": 24,
+        "cols": 80,
+        "checks": 61,
+        "exit_code": 0,
+        "terminal_restored": true
+      },
+      {
+        "rows": 32,
+        "cols": 120,
+        "checks": 61,
+        "exit_code": 0,
+        "terminal_restored": true
+      },
+      {
+        "rows": 20,
+        "cols": 60,
+        "checks": 61,
+        "exit_code": 0,
+        "terminal_restored": true
+      }
+    ]
+  }
+}

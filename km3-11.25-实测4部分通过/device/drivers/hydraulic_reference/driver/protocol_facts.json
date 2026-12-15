@@ -1,0 +1,37 @@
+{
+  "model": "hydraulic_reference",
+  "status": "unverified",
+  "production_factory": "blocked_EInvalidConfig",
+  "facts": [
+    {
+      "key": "来源寄存器",
+      "candidate": "来源0x0003小数位、0x0004测量，不用于目标绑定",
+      "status": "unverified",
+      "cite": null,
+      "manual_page": null,
+      "source": {
+        "repository": "/home/zakiu/km2-x/cleaning-robot",
+        "head": "47507f360ddce542ea66eb14825de549cd720ba3",
+        "file": "drivers/hydraulic/include/hydraulic_config.h",
+        "line_start": 19,
+        "line_end": 23,
+        "sha256": "8202bbc6719e0de6e733590bcc83a420869c5ad0476276afd96eacd2ab198629"
+      }
+    },
+    {
+      "key": "换算",
+      "candidate": "signed16 / 10^decimals；来源小数位>4拒绝",
+      "status": "unverified",
+      "cite": null,
+      "manual_page": null,
+      "source": {
+        "repository": "/home/zakiu/km2-x/cleaning-robot",
+        "head": "47507f360ddce542ea66eb14825de549cd720ba3",
+        "file": "drivers/hydraulic/src/hydraulic.cpp",
+        "line_start": 232,
+        "line_end": 248,
+        "sha256": "8107622fbbb05771d4871c6b43c466fe34f79f9fde2f82c909800b5bdeaa6f8b"
+      }
+    }
+  ]
+}

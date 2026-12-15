@@ -1,0 +1,85 @@
+{
+  "rc": 0,
+  "facts": [
+    {
+      "path": "docs/硬件手册/TS5009-36B/协议/事实账本.json",
+      "entries": 38,
+      "valid_file_anchor_citations": 60,
+      "unverified_null_cite_keys": [
+        "model",
+        "physical",
+        "torque_extra_semantics"
+      ]
+    },
+    {
+      "path": "device/drivers/ts5009_36b/driver/protocol_facts.json",
+      "entries": 39,
+      "valid_file_anchor_citations": 35,
+      "unverified_null_cite_keys": [
+        "model",
+        "physical",
+        "torque_extra_semantics",
+        "maximum_late_reply_age"
+      ]
+    }
+  ],
+  "facts_table_all_keys_present": true,
+  "scope_commands": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "adb099a",
+        "--",
+        "docs/架构设计",
+        "android",
+        "server",
+        "common"
+      ],
+      "rc": 0,
+      "stdout": "ROOT-scope-0.stdout.raw",
+      "stderr": "ROOT-scope-0.stderr.raw"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "adb099a",
+        "--",
+        "device",
+        "tools"
+      ],
+      "rc": 0,
+      "stdout": "ROOT-scope-1.stdout.raw",
+      "stderr": "ROOT-scope-1.stderr.raw"
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "--",
+        "docs/硬件手册/TS5009-36B"
+      ],
+      "rc": 0,
+      "stdout": "ROOT-scope-2.stdout.raw",
+      "stderr": "ROOT-scope-2.stderr.raw"
+    },
+    {
+      "argv": [
+        "cmp",
+        "/home/zakiu/km3/docs/协作开发/主框架/M37-TS5009抬降驱动任务书-2026-11-17.md",
+        "docs/协作开发/主框架/M37-TS5009抬降驱动任务书-2026-11-17.md"
+      ],
+      "rc": 0,
+      "stdout": "ROOT-scope-3.stdout.raw",
+      "stderr": "ROOT-scope-3.stderr.raw"
+    }
+  ],
+  "primary_worktree": "readonly exact task cmp only; no main worktree edits by this session",
+  "forbidden_directory": "never listed or accessed; status checks scoped to authorized paths",
+  "remote_push": "none executed",
+  "runtime_registration": "software_only remains; no runtime changes",
+  "first_checker_failure": "ROOT-facts-check-first-failure.json"
+}

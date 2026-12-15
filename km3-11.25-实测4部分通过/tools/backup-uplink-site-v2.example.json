@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "udev_rules_dir": "/usr/lib/udev/rules.d",
+  "expected_serial": "example-board-only",
+  "iface": "backup9",
+  "main_iface": "uplink9",
+  "direct_iface": "direct9",
+  "usb_vendor": "1234",
+  "usb_product": "abcd",
+  "usb_driver": "cdc_ether",
+  "usb_id_path": "platform-example-usb-0:9:1.0",
+  "usb_interface_number": "00",
+  "route_metric": 700,
+  "dns_priority": 200,
+  "autoconnect_priority": 100,
+  "health_url": "https://example.invalid/api/v1/healthz"
+}

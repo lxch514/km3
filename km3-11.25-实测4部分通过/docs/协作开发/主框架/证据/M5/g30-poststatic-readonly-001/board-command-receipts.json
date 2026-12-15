@@ -1,0 +1,466 @@
+[
+  {
+    "command_class": "read-only",
+    "argv": [
+      "ip",
+      "neigh",
+      "show",
+      "dev",
+      "eth1"
+    ],
+    "started": "2026-11-06T17:45:45.989785+00:00",
+    "ended": "2026-11-06T17:45:45.992143+00:00",
+    "rc": 0,
+    "stdout": "",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/proc/net/arp"
+    ],
+    "started": "2026-11-06T17:45:45.992163+00:00",
+    "ended": "2026-11-06T17:45:45.994585+00:00",
+    "rc": 0,
+    "stdout": "IP address       HW type     Flags       HW address            Mask     Device\n192.168.0.240    0x1         0x2         24:6a:0e:f8:cf:2c     *        eth0\n192.168.1.218    0x1         0x2         78:55:36:09:8d:1f     *        eth0\n192.168.1.167    0x1         0x2         10:ff:e0:c5:71:19     *        eth0\n192.168.1.238    0x1         0x2         fc:9d:05:19:91:4a     *        eth0\n192.168.1.254    0x1         0x2         5a:f2:1c:ed:47:d1     *        eth0\n192.168.1.128    0x1         0x2         72:e5:e8:5b:c5:67     *        eth0\n192.168.1.2      0x1         0x2         b6:e5:e0:30:ca:b4     *        eth0\n192.168.0.99     0x1         0x2         82:29:c5:e5:00:1e     *        eth0\n192.168.1.14     0x1         0x2         c8:7f:54:6d:fd:ee     *        eth0\n192.168.0.174    0x1         0x2         ce:36:72:6b:2c:11     *        eth0\n192.168.1.215    0x1         0x2         f2:b8:37:e3:95:6b     *        eth0\n192.168.1.144    0x1         0x2         4c:d7:17:96:bb:16     *        eth0\n192.168.1.227    0x1         0x2         f8:83:06:e1:81:db     *        eth0\n192.168.0.131    0x1         0x2         32:3f:67:9b:80:a9     *        eth0\n192.168.0.76     0x1         0x2         64:d6:9a:5b:8b:c3     *        eth0\n192.168.1.15     0x1         0x2         0a:95:c0:eb:e4:d5     *        eth0\n192.168.0.124    0x1         0x2         76:8f:73:ac:a6:a8     *        eth0\n192.168.1.1      0x1         0x2         14:49:20:9d:9c:91     *        wlan0\n192.168.0.30     0x1         0x2         78:66:9d:6d:a2:cd     *        eth0\n192.168.0.160    0x1         0x2         bc:fc:e7:62:7a:1e     *        eth0\n192.168.0.168    0x1         0x2         90:fb:5d:a6:0d:f5     *        eth0\n192.168.0.62     0x1         0x2         c8:7f:54:6d:fe:34     *        eth0\n192.168.0.129    0x1         0x2         2c:98:11:68:5a:3a     *        eth0\n192.168.0.168    0x1         0x2         90:fb:5d:a6:0d:f5     *        wlan0\n192.168.1.1      0x1         0x2         14:49:20:9d:9c:91     *        eth0\n192.168.0.131    0x1         0x2         32:3f:67:9b:80:a9     *        wlan0\n192.168.1.131    0x1         0x2         30:56:0f:1f:17:2b     *        eth0\n192.168.0.35     0x1         0x2         10:7c:61:73:e2:18     *        eth0\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "ip",
+      "rule",
+      "show"
+    ],
+    "started": "2026-11-06T17:45:45.994603+00:00",
+    "ended": "2026-11-06T17:45:45.996410+00:00",
+    "rc": 255,
+    "stdout": "",
+    "stderr": "RTNETLINK answers: Operation not supported\nDump terminated\n",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "ip",
+      "route",
+      "show",
+      "table",
+      "all"
+    ],
+    "started": "2026-11-06T17:45:45.996425+00:00",
+    "ended": "2026-11-06T17:45:45.998609+00:00",
+    "rc": 0,
+    "stdout": "default via 192.168.1.1 dev eth0 proto dhcp metric 100 \ndefault via 192.168.1.1 dev wlan0 proto dhcp metric 600 \n192.168.0.0/23 dev eth0 proto kernel scope link src 192.168.0.246 metric 100 \n192.168.0.0/23 dev wlan0 proto kernel scope link src 192.168.1.33 metric 600 \n192.168.10.0/24 dev eth1 proto kernel scope link src 192.168.10.1 metric 103 \nlocal 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1 \nlocal 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1 \nbroadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1 \nlocal 192.168.0.246 dev eth0 table local proto kernel scope host src 192.168.0.246 \nlocal 192.168.1.33 dev wlan0 table local proto kernel scope host src 192.168.1.33 \nbroadcast 192.168.1.255 dev eth0 table local proto kernel scope link src 192.168.0.246 \nbroadcast 192.168.1.255 dev wlan0 table local proto kernel scope link src 192.168.1.33 \nlocal 192.168.10.1 dev eth1 table local proto kernel scope host src 192.168.10.1 \nbroadcast 192.168.10.255 dev eth1 table local proto kernel scope link src 192.168.10.1 \nlocal ::1 dev lo proto kernel metric 0 pref medium\n::1 dev lo proto kernel metric 256 pref medium\nlocal 240e:390:2420:3890::16 dev eth0 proto kernel metric 0 pref medium\n240e:390:2420:3890::16 dev eth0 proto kernel metric 100 pref medium\nlocal 240e:390:2420:3890::19 dev wlan0 proto kernel metric 0 pref medium\n240e:390:2420:3890::19 dev wlan0 proto kernel metric 600 pref medium\nlocal 240e:390:2420:3890:2506:5625:c46:e6d3 dev wlan0 proto kernel metric 0 pref medium\nlocal 240e:390:2420:3890:41eb:b6a1:1cd2:6c20 dev eth0 proto kernel metric 0 pref medium\nlocal 240e:390:2420:3890:459e:25b2:5dc9:9139 dev eth0 proto kernel metric 0 pref medium\nlocal 240e:390:2420:3890:66fd:a5f4:1a01:9305 dev wlan0 proto kernel metric 0 pref medium\n240e:390:2420:3890::/64 dev eth0 proto ra metric 100 pref medium\n240e:390:2420:3890::/64 dev wlan0 proto ra metric 600 pref medium\nlocal fe80::4207:6aa2:cf:d9ba dev wlan0 proto kernel metric 0 pref medium\nlocal fe80::4782:31a4:8a4a:5c82 dev eth0 proto kernel metric 0 pref medium\nlocal fe80::e654:55f7:ff56:e221 dev usb0 proto kernel metric 0 pref medium\nfe80::/64 dev eth0 proto kernel metric 1024 pref medium\nfe80::/64 dev wlan0 proto kernel metric 1024 pref medium\nfe80::/64 dev usb0 proto kernel metric 1024 pref medium\nmulticast ff00::/8 dev eth0 proto kernel metric 256 pref medium\nmulticast ff00::/8 dev Featureid0 proto kernel metric 256 pref medium\nmulticast ff00::/8 dev wlan0 proto kernel metric 256 pref medium\nmulticast ff00::/8 dev usb0 proto kernel metric 256 pref medium\ndefault via fe80::1 dev eth0 proto ra metric 100 pref medium\ndefault via fe80::1 dev wlan0 proto ra metric 600 pref medium\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "ip",
+      "addr",
+      "show",
+      "dev",
+      "eth1"
+    ],
+    "started": "2026-11-06T17:45:45.998624+00:00",
+    "ended": "2026-11-06T17:45:46.000502+00:00",
+    "rc": 0,
+    "stdout": "5: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000\n    link/ether 3a:d5:41:7f:72:11 brd ff:ff:ff:ff:ff:ff\n    inet 192.168.10.1/24 brd 192.168.10.255 scope global noprefixroute eth1\n       valid_lft forever preferred_lft forever\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "ip",
+      "-s",
+      "link",
+      "show",
+      "dev",
+      "eth1"
+    ],
+    "started": "2026-11-06T17:45:46.000518+00:00",
+    "ended": "2026-11-06T17:45:46.002266+00:00",
+    "rc": 0,
+    "stdout": "5: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000\n    link/ether 3a:d5:41:7f:72:11 brd ff:ff:ff:ff:ff:ff\n    RX:  bytes packets errors dropped  missed   mcast           \n         23222      95      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n          7188      64      0       0       0       0 \n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "ss",
+      "-H",
+      "-ltnp",
+      "sport",
+      "=",
+      ":8888"
+    ],
+    "started": "2026-11-06T17:45:46.002280+00:00",
+    "ended": "2026-11-06T17:45:46.037288+00:00",
+    "rc": 0,
+    "stdout": "LISTEN 0      0      192.168.10.1:8888 0.0.0.0:* users:((\"km3-core\",pid=13504,fd=17))\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "systemctl",
+      "show",
+      "km3-can.service",
+      "km3-rt-controller.service",
+      "km3-core.service",
+      "km3-video.service",
+      "km3-dhcp.service",
+      "--property=Id,ActiveState,SubState,MainPID,NRestarts"
+    ],
+    "started": "2026-11-06T17:45:46.037314+00:00",
+    "ended": "2026-11-06T17:45:46.083063+00:00",
+    "rc": 0,
+    "stdout": "MainPID=0\nNRestarts=0\nId=km3-can.service\nActiveState=active\nSubState=exited\n\nMainPID=13503\nNRestarts=0\nId=km3-rt-controller.service\nActiveState=active\nSubState=running\n\nMainPID=13504\nNRestarts=0\nId=km3-core.service\nActiveState=active\nSubState=running\n\nMainPID=13505\nNRestarts=0\nId=km3-video.service\nActiveState=active\nSubState=running\n\nMainPID=11493\nNRestarts=0\nId=km3-dhcp.service\nActiveState=active\nSubState=running\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/sys/class/net/eth1/flags"
+    ],
+    "started": "2026-11-06T17:45:46.083094+00:00",
+    "ended": "2026-11-06T17:45:46.085482+00:00",
+    "rc": 0,
+    "stdout": "0x1003\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/sys/class/net/eth1/carrier"
+    ],
+    "started": "2026-11-06T17:45:46.085506+00:00",
+    "ended": "2026-11-06T17:45:46.087791+00:00",
+    "rc": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/sys/class/net/eth1/speed"
+    ],
+    "started": "2026-11-06T17:45:46.087808+00:00",
+    "ended": "2026-11-06T17:45:46.091692+00:00",
+    "rc": 0,
+    "stdout": "100\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/sys/class/net/eth1/duplex"
+    ],
+    "started": "2026-11-06T17:45:46.091709+00:00",
+    "ended": "2026-11-06T17:45:46.094040+00:00",
+    "rc": 0,
+    "stdout": "full\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/sys/class/net/eth1/operstate"
+    ],
+    "started": "2026-11-06T17:45:46.094054+00:00",
+    "ended": "2026-11-06T17:45:46.096248+00:00",
+    "rc": 0,
+    "stdout": "up\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/sys/class/net/eth1/statistics/rx_packets"
+    ],
+    "started": "2026-11-06T17:45:46.096262+00:00",
+    "ended": "2026-11-06T17:45:46.098525+00:00",
+    "rc": 0,
+    "stdout": "95\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/sys/class/net/eth1/statistics/rx_bytes"
+    ],
+    "started": "2026-11-06T17:45:46.098539+00:00",
+    "ended": "2026-11-06T17:45:46.100701+00:00",
+    "rc": 0,
+    "stdout": "23222\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/sys/class/net/eth1/statistics/rx_errors"
+    ],
+    "started": "2026-11-06T17:45:46.100715+00:00",
+    "ended": "2026-11-06T17:45:46.104574+00:00",
+    "rc": 0,
+    "stdout": "0\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/sys/class/net/eth1/statistics/rx_dropped"
+    ],
+    "started": "2026-11-06T17:45:46.104587+00:00",
+    "ended": "2026-11-06T17:45:46.106741+00:00",
+    "rc": 0,
+    "stdout": "0\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/sys/class/net/eth1/statistics/tx_packets"
+    ],
+    "started": "2026-11-06T17:45:46.106755+00:00",
+    "ended": "2026-11-06T17:45:46.108956+00:00",
+    "rc": 0,
+    "stdout": "64\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/sys/class/net/eth1/statistics/tx_bytes"
+    ],
+    "started": "2026-11-06T17:45:46.108971+00:00",
+    "ended": "2026-11-06T17:45:46.111178+00:00",
+    "rc": 0,
+    "stdout": "7188\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/sys/class/net/eth1/statistics/tx_errors"
+    ],
+    "started": "2026-11-06T17:45:46.111192+00:00",
+    "ended": "2026-11-06T17:45:46.114934+00:00",
+    "rc": 0,
+    "stdout": "0\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/sys/class/net/eth1/statistics/tx_dropped"
+    ],
+    "started": "2026-11-06T17:45:46.114949+00:00",
+    "ended": "2026-11-06T17:45:46.118759+00:00",
+    "rc": 0,
+    "stdout": "0\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/proc/sys/net/ipv4/conf/all/arp_ignore"
+    ],
+    "started": "2026-11-06T17:45:46.118777+00:00",
+    "ended": "2026-11-06T17:45:46.122624+00:00",
+    "rc": 0,
+    "stdout": "0\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/proc/sys/net/ipv4/conf/all/arp_filter"
+    ],
+    "started": "2026-11-06T17:45:46.122638+00:00",
+    "ended": "2026-11-06T17:45:46.124820+00:00",
+    "rc": 0,
+    "stdout": "0\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/proc/sys/net/ipv4/conf/all/arp_announce"
+    ],
+    "started": "2026-11-06T17:45:46.124842+00:00",
+    "ended": "2026-11-06T17:45:46.126343+00:00",
+    "rc": 0,
+    "stdout": "0\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/proc/sys/net/ipv4/conf/all/rp_filter"
+    ],
+    "started": "2026-11-06T17:45:46.126412+00:00",
+    "ended": "2026-11-06T17:45:46.128161+00:00",
+    "rc": 0,
+    "stdout": "2\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/proc/sys/net/ipv4/conf/all/forwarding"
+    ],
+    "started": "2026-11-06T17:45:46.128196+00:00",
+    "ended": "2026-11-06T17:45:46.130781+00:00",
+    "rc": 0,
+    "stdout": "0\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/proc/sys/net/ipv4/conf/eth1/arp_ignore"
+    ],
+    "started": "2026-11-06T17:45:46.130816+00:00",
+    "ended": "2026-11-06T17:45:46.132545+00:00",
+    "rc": 0,
+    "stdout": "0\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/proc/sys/net/ipv4/conf/eth1/arp_filter"
+    ],
+    "started": "2026-11-06T17:45:46.132578+00:00",
+    "ended": "2026-11-06T17:45:46.136871+00:00",
+    "rc": 0,
+    "stdout": "0\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/proc/sys/net/ipv4/conf/eth1/arp_announce"
+    ],
+    "started": "2026-11-06T17:45:46.136886+00:00",
+    "ended": "2026-11-06T17:45:46.139167+00:00",
+    "rc": 0,
+    "stdout": "0\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/proc/sys/net/ipv4/conf/eth1/rp_filter"
+    ],
+    "started": "2026-11-06T17:45:46.139202+00:00",
+    "ended": "2026-11-06T17:45:46.140819+00:00",
+    "rc": 0,
+    "stdout": "2\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "cat",
+      "/proc/sys/net/ipv4/conf/eth1/forwarding"
+    ],
+    "started": "2026-11-06T17:45:46.140863+00:00",
+    "ended": "2026-11-06T17:45:46.142484+00:00",
+    "rc": 0,
+    "stdout": "0\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "availability",
+    "argv": [
+      "which",
+      "nft"
+    ],
+    "started": "2026-11-06T17:45:46.142907+00:00",
+    "ended": "2026-11-06T17:45:46.142931+00:00",
+    "rc": 1,
+    "stdout": "",
+    "stderr": "not found",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "/usr/sbin/iptables-save"
+    ],
+    "started": "2026-11-06T17:45:46.143381+00:00",
+    "ended": "2026-11-06T17:45:46.145086+00:00",
+    "rc": 0,
+    "stdout": "# Generated by iptables-save v1.8.7 on Sat Nov  7 01:45:46 2026\n*filter\n:INPUT ACCEPT [197072:40726476]\n:FORWARD ACCEPT [0:0]\n:OUTPUT ACCEPT [74820:66122419]\nCOMMIT\n# Completed on Sat Nov  7 01:45:46 2026\n",
+    "stderr": "",
+    "timeout": false
+  },
+  {
+    "command_class": "read-only",
+    "argv": [
+      "/usr/sbin/arptables-save"
+    ],
+    "started": "2026-11-06T17:45:46.145576+00:00",
+    "ended": "2026-11-06T17:45:46.155330+00:00",
+    "rc": 1,
+    "stdout": "",
+    "stderr": "arptables-save/1.8.7 Failed to initialize nft: Protocol not supported\n",
+    "timeout": false
+  }
+]

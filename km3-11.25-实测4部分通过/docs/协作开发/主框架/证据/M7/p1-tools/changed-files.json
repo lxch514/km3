@@ -1,0 +1,28 @@
+{
+  "modified_or_deleted": [
+    "server/deploy/systemd/km3-server-acme-renew.service",
+    "tools/deploy_board.py",
+    "tools/deploy_board_remote.py",
+    "tools/install_server_renewal.py",
+    "tools/provision_user_key.py",
+    "tools/server_acme_renew.py",
+    "tools/server_deploy.py",
+    "tools/server_deploy_remote.py",
+    "tools/server_ingress.py",
+    "tools/testing/admin-password-reset/README.md",
+    "tools/testing/admin-password-reset/admin_password_reset.py",
+    "tools/testing/admin-password-reset/site.json",
+    "tools/testing/admin-password-reset/tests/test_recovery.py",
+    "tools/tests/test_deploy_board.py",
+    "tools/tests/test_deploy_server.py",
+    "tools/tests/test_server_acme_renew.py"
+  ],
+  "added": [
+    "tools/server-maintenance-site.example.json",
+    "tools/testing/admin-password-reset/site.example.json",
+    "tools/testing/admin-password-reset/tests/site.fixture.json"
+  ],
+  "excluded_mixed_whole_file": [
+    "tools/tests/test_deploy_board.py"
+  ]
+}

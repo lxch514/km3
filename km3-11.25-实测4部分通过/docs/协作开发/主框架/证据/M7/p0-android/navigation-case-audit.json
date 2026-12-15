@@ -1,0 +1,27 @@
+{
+  "original_instrumented_cases": [
+    "runtimeScreensAndOrderedTimelineRemainVisibleAfterSingleFrame",
+    "firstSelectionAndFirstCapabilitiesKeepAuthenticatedStatusAndDeviceNavigation",
+    "capabilityModuleNavigatesAndDisappearsWhenDeviceCapabilitiesExpire",
+    "validRangeEnablesControlAndStaleStateDisablesItWithoutHidingEstop"
+  ],
+  "current_instrumented_cases": [
+    "runtimeScreensAndOrderedTimelineRemainVisibleAfterSingleFrame",
+    "firstSelectionAndFirstCapabilitiesKeepAuthenticatedStatusAndDeviceNavigation",
+    "capabilityModuleNavigatesAndDisappearsWhenDeviceCapabilitiesExpire",
+    "validRangeEnablesControlAndStaleStateDisablesItWithoutHidingEstop",
+    "persistedDeviceWithoutSessionKeepsOfflineStatusSettingsAndExplicitLogin"
+  ],
+  "new_cases": [
+    "persistedDeviceWithoutSessionKeepsOfflineStatusSettingsAndExplicitLogin"
+  ],
+  "old_login_assertions": 2,
+  "current_login_assertions": 3,
+  "compile_command": "./gradlew --offline --no-daemon :app:assembleDebugAndroidTest",
+  "compile_rc": 0,
+  "instrumentation_executed": false,
+  "prior_main_jvm_runtime_count": 166,
+  "jvm_rerun": false,
+  "approved_main_apk_sha256": "27bb04dc016bf2d3e17e0a123bd4686da59d987c9d549f196c0c1e710422a96c",
+  "original_25_source_hashes_unchanged": true
+}

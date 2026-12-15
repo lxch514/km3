@@ -1,0 +1,279 @@
+{
+  "source_manifest_sha256": "71e0da30b62ec39a9ceeb52f7606f5373e482bce15c6dbf90cf521fb6de86ec7",
+  "frozen_input_count": 57,
+  "frozen_source_changes": [],
+  "profiles": {
+    "none": {
+      "ctest_count": 12,
+      "checks": {
+        "1": 29,
+        "2": 29,
+        "3": 21,
+        "4": 22,
+        "5": 8,
+        "6": 21,
+        "7": 12,
+        "8": 5,
+        "9": 105,
+        "10": 125,
+        "11": 51,
+        "12": 153
+      },
+      "total_checks": 581,
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "/tmp/km3-m3-transport-final-none",
+          "-V",
+          "--output-on-failure"
+        ],
+        "cwd": "/home/zakiu/km3",
+        "rc": 0,
+        "elapsed_seconds": 24.051851272583008
+      },
+      "artifacts": {
+        "binary_sha256": {
+          "/tmp/km3-m3-transport-final-none/test_command_service": "5774b4b63b8796b9fe87b0513b67bedcad88a5b94890c9a6a5ca53e04e47858f",
+          "/tmp/km3-m3-transport-final-none/test_storage": "d62c2883bab5857ee55782c4c9b8616aa0e98eff667f05b785d03bb5f242f8f3",
+          "/tmp/km3-m3-transport-final-none/km3-server": "6a73d0997210040bc4a6d275c33c5f53eced7159d76be86cb25822a011f52193",
+          "/tmp/km3-m3-transport-final-none/test_application_postgres": "469122a27ce4f54471a01b6887ab63460443540535a48f1d12f9dbbf13c0b903",
+          "/tmp/km3-m3-transport-final-none/test_application": "03172767757c56d497f6c97693067dd5df05b309d89d7b597e62898e0649b4b2",
+          "/tmp/km3-m3-transport-final-none/test_auth": "d9755badff674a12079cab88e5c8537e0db4008a5be3f371bb0a0e7381923641",
+          "/tmp/km3-m3-transport-final-none/test_server_config": "53693bcfd277d3610779fb3d4c80898d414a91ac392532a89c465722b26c54de",
+          "/tmp/km3-m3-transport-final-none/test_transport": "f3c2dae99b39b8056ff39ff863e64f00667c1ab3af89bff303617b81de5c5629",
+          "/tmp/km3-m3-transport-final-none/test_permissions": "c2c55f0705953c755ac17c74c09d92c01494539b5e1c85c446a53bf0c86c4083",
+          "/tmp/km3-m3-transport-final-none/test_storage_postgres": "e7a7c1eec5b80b2e136c8d9cf881017df65d1e5b8cc3dae44710be2674cdef3f",
+          "/tmp/km3-m3-transport-final-none/common/test_security": "6cb3767d54e91a7431b1f3c6064735a1d16082279d9956455f8832e75154705c"
+        },
+        "ldd_argv": [
+          "ldd",
+          "/tmp/km3-m3-transport-final-none/km3-server"
+        ],
+        "ldd_rc": 0
+      }
+    },
+    "address": {
+      "ctest_count": 12,
+      "checks": {
+        "1": 29,
+        "2": 29,
+        "3": 21,
+        "4": 22,
+        "5": 8,
+        "6": 21,
+        "7": 12,
+        "8": 5,
+        "9": 105,
+        "10": 125,
+        "11": 51,
+        "12": 153
+      },
+      "total_checks": 581,
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "/tmp/km3-m3-transport-final-address",
+          "-V",
+          "--output-on-failure"
+        ],
+        "cwd": "/home/zakiu/km3",
+        "rc": 0,
+        "elapsed_seconds": 25.361093044281006,
+        "env": {
+          "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+        }
+      },
+      "artifacts": {
+        "binary_sha256": {
+          "/tmp/km3-m3-transport-final-address/test_storage_postgres": "dc35d09d435ed2b187909f52867579482b8d26e12aa8e022417baecd5ee6613d",
+          "/tmp/km3-m3-transport-final-address/test_permissions": "4f1264363c3c41f8cb106e7b4e6c56682f0adb47658fe70e70bad403abef7a1e",
+          "/tmp/km3-m3-transport-final-address/test_server_config": "609ecb50cf4eb053b7dfae4d5f4fee8fa4513fce27499e4ce75a46eeb5c94e7b",
+          "/tmp/km3-m3-transport-final-address/test_transport": "715cf2a0fbdd3ffcb5f2a31e2b0ca4cf187807860f83ca77d2a3e5bb88631652",
+          "/tmp/km3-m3-transport-final-address/test_application_postgres": "edcb219023a2a55ab551e2f7528ec105da4baa69c566e5e3e859b1fb94ae8907",
+          "/tmp/km3-m3-transport-final-address/test_storage": "f53123565232254e099d8dbceb9e24c71f26ed23e348ad555f901f683c0ec302",
+          "/tmp/km3-m3-transport-final-address/test_application": "6538978782f905f9c04285f0b1fd19c22975efb8687c55d9ec2b0110001ed9ae",
+          "/tmp/km3-m3-transport-final-address/test_auth": "c9ef9a67197dc7d1aa31d678bb173bf7d3df85a1e72631087a65bc854b540974",
+          "/tmp/km3-m3-transport-final-address/test_command_service": "f948aba4fbacbde998b7b189388824320ac6637dfaa3929ed81f72d25c0fcf3d",
+          "/tmp/km3-m3-transport-final-address/km3-server": "d2fd7facf9cc543fd7e055ab8217416364f86e15fa9ef3aedfe6a4f780fc2220",
+          "/tmp/km3-m3-transport-final-address/common/test_security": "9ace7280158a673269288f9a946eb69ad1ab661e492e78e94900aa3444fac6fe"
+        },
+        "ldd_argv": [
+          "ldd",
+          "/tmp/km3-m3-transport-final-address/km3-server"
+        ],
+        "ldd_rc": 0
+      }
+    },
+    "thread": {
+      "ctest_count": 12,
+      "checks": {
+        "1": 29,
+        "2": 29,
+        "3": 21,
+        "4": 22,
+        "5": 8,
+        "6": 21,
+        "7": 12,
+        "8": 5,
+        "9": 105,
+        "10": 125,
+        "11": 51,
+        "12": 153
+      },
+      "total_checks": 581,
+      "command": {
+        "argv": [
+          "setarch",
+          "x86_64",
+          "-R",
+          "ctest",
+          "--test-dir",
+          "/tmp/km3-m3-transport-final-thread",
+          "-V",
+          "--output-on-failure"
+        ],
+        "cwd": "/home/zakiu/km3",
+        "rc": 0,
+        "elapsed_seconds": 24.991008520126343,
+        "env": {
+          "TSAN_OPTIONS": "halt_on_error=1:exitcode=66"
+        }
+      },
+      "artifacts": {
+        "binary_sha256": {
+          "/tmp/km3-m3-transport-final-thread/km3-server": "747db6cfe643a39e7d5d3cc7c75f61ed394df8f3e50f06c54c1d5c38ddc6a238",
+          "/tmp/km3-m3-transport-final-thread/test_storage_postgres": "f736c1fc1c32a89a5032d331171c012cec86c609303f41ce74a0c28749a0d252",
+          "/tmp/km3-m3-transport-final-thread/test_command_service": "86a13b390d715818579f24ed54ef36318fcefbf1d8d20760a5bfc4360e165af2",
+          "/tmp/km3-m3-transport-final-thread/test_auth": "61eeee124a2b74e9b8d270218ef42faba090df4acf9a68fbf8b8f85e4e3a4fd5",
+          "/tmp/km3-m3-transport-final-thread/test_application_postgres": "b887c310aabd0514555abc34337f89396f2dcf1dd05204f8685f50519b2e614d",
+          "/tmp/km3-m3-transport-final-thread/test_server_config": "546b28eaa12833eb239908f365143bc1131dfd9e403063a065ea5fcc96f3d16d",
+          "/tmp/km3-m3-transport-final-thread/test_storage": "5c373cc5126577a8d92471b5151214fb595881d7746b86dc90dcb45667821bbc",
+          "/tmp/km3-m3-transport-final-thread/test_permissions": "bda4af5579ac2f232cfbbeced1528546d1d02de6db161255b356c632f9118be7",
+          "/tmp/km3-m3-transport-final-thread/test_transport": "afd275c42488d6527781a7f51bc8b8a440652969ab711e3d73cfa6eea6e42c3e",
+          "/tmp/km3-m3-transport-final-thread/test_application": "24457ce241834701b778802dcb18098c9be668d7fb5594e92691bac340be60c5",
+          "/tmp/km3-m3-transport-final-thread/common/test_security": "3b3f2411550bb09b5e2951b34ead4649801e1d2970da2e9a4ad2151079f07b5a"
+        },
+        "ldd_argv": [
+          "ldd",
+          "/tmp/km3-m3-transport-final-thread/km3-server"
+        ],
+        "ldd_rc": 0
+      }
+    }
+  },
+  "verified_at_utc": "2026-11-06T06:12:00.184848+00:00",
+  "gates": {
+    "docs-retry-1": {
+      "argv": [
+        "bash",
+        "tools/check-docs.sh"
+      ],
+      "rc": 0,
+      "elapsed_seconds": 0.9375874996185303
+    },
+    "drivers": {
+      "argv": [
+        "bash",
+        "tools/check-drivers.sh"
+      ],
+      "rc": 0,
+      "elapsed_seconds": 0.12756824493408203
+    },
+    "deps": {
+      "argv": [
+        "bash",
+        "tools/check-deps.sh"
+      ],
+      "rc": 0,
+      "elapsed_seconds": 0.01595163345336914
+    },
+    "manual-citations": {
+      "argv": [
+        "bash",
+        "tools/check-manual-citations.sh"
+      ],
+      "rc": 0,
+      "elapsed_seconds": 0.12759661674499512
+    }
+  },
+  "generators": {
+    "od": {
+      "argv": [
+        "python3",
+        "-I",
+        "tools/hwdriver/gen-od.py",
+        "--model",
+        "pmp4010",
+        "--check"
+      ],
+      "rc": 1,
+      "elapsed_seconds": 0.01903843879699707,
+      "baseline_expected_rc": 1
+    },
+    "canopen": {
+      "argv": [
+        "python3",
+        "-I",
+        "tools/hwdriver/gen-canopen.py",
+        "--check"
+      ],
+      "rc": 0,
+      "elapsed_seconds": 0.018935680389404297
+    },
+    "access": {
+      "argv": [
+        "python3",
+        "-I",
+        "tools/hwdriver/gen-pmp4010-access.py",
+        "--check"
+      ],
+      "rc": 0,
+      "elapsed_seconds": 0.017419815063476562
+    }
+  },
+  "cleanup": {
+    "removed_obsolete_owned_files": [
+      "/tmp/km3-m3-transport-runtime.o",
+      "/tmp/km3-m3-transport-test-native"
+    ],
+    "process_fixtures": {
+      "docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M3/transport/final-none-process-evidence/fixture-owner.json": {
+        "cleanup": "complete",
+        "temporary_root_exists": false
+      },
+      "docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M3/transport/final-none-postgres-process-evidence/fixture-owner.json": {
+        "cleanup": "complete",
+        "temporary_root_exists": false
+      },
+      "docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M3/transport/final-address-process-evidence/fixture-owner.json": {
+        "cleanup": "complete",
+        "temporary_root_exists": false
+      },
+      "docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M3/transport/final-address-postgres-process-evidence/fixture-owner.json": {
+        "cleanup": "complete",
+        "temporary_root_exists": false
+      },
+      "docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M3/transport/final-thread-process-evidence/fixture-owner.json": {
+        "cleanup": "complete",
+        "temporary_root_exists": false
+      },
+      "docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M3/transport/final-thread-postgres-process-evidence/fixture-owner.json": {
+        "cleanup": "complete",
+        "temporary_root_exists": false
+      }
+    },
+    "retained_for_root": [
+      "/tmp/km3-m3-transport-final-none",
+      "/tmp/km3-m3-transport-final-address",
+      "/tmp/km3-m3-transport-final-thread"
+    ],
+    "pre_freeze_builds_retained": [
+      "/tmp/km3-m3-transport-build-none",
+      "/tmp/km3-m3-transport-pg-none"
+    ],
+    "note": "pqxx prefixes are owned by dependency worker and intentionally retained; no other agent files were removed"
+  }
+}

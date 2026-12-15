@@ -1,0 +1,92 @@
+{
+  "phase": "LOCAL_PREPARATION_ONLY",
+  "supersedes_preserved_candidate": "/tmp/km3-mainframework-release-artifacts/m6-c6-001",
+  "frozen_utc": "2026-11-06T09:47:59.428074+00:00",
+  "freeze_directory": "/tmp/km3-mainframework-release-artifacts/m6-c6-002",
+  "candidate_artifacts": {
+    "app-debug.apk": {
+      "sha256": "e8ecfd41b109163cdba2b6960ecf87bb3b0c6359d801b383552d2a0a5786d644",
+      "bytes": 22673508
+    },
+    "app-debug-androidTest.apk": {
+      "sha256": "6610eea2bbcdadaa9d918dac18c1ed6d5fb53ecabd7bc5a7596225911a851eb1",
+      "bytes": 1048018
+    },
+    "km3-rt-controller": {
+      "sha256": "339c6d2bc696ba1467752fde959906f39ce7dff0435c75a518855dd56e150ee9",
+      "bytes": 963728
+    },
+    "arm64-test_mock_c6_probe": {
+      "sha256": "d400ee991f7bd41ec4e6feabba89512e9ae63279766de21bda805e92f34f04b9",
+      "bytes": 950440
+    },
+    "signing-policy.g30.json": {
+      "sha256": "3e4b699e50b4feb9bab72aebdc9119340d131d8756f2efa8dc222c8725af26a6",
+      "bytes": 244
+    }
+  },
+  "signer_certificate_sha256": "9e76304b1179aefc9f81ad46dc8e4be1e7d05bab93c01b4312f5597f8605612b",
+  "new_source_files": [
+    "android/app/src/main/java/com/km3/console/modules/C6ProbeConsoleModule.kt",
+    "device/drivers/mock_c6_probe/CMakeLists.txt",
+    "device/drivers/mock_c6_probe/CONTRACT.md",
+    "device/drivers/mock_c6_probe/README.md",
+    "device/drivers/mock_c6_probe/driver/mock_c6_probe_driver.cpp",
+    "device/drivers/mock_c6_probe/driver/mock_c6_probe_registration.hpp",
+    "device/drivers/mock_c6_probe/driver/od.json",
+    "device/drivers/mock_c6_probe/registration.json",
+    "device/drivers/mock_c6_probe/tests/README.md",
+    "device/drivers/mock_c6_probe/tests/test_mock_c6_probe.cpp",
+    "device/drivers/mock_c6_probe/tools/README.md"
+  ],
+  "public_existing_source_files_unchanged": 174,
+  "m5_baseline_android_sources_unchanged": 66,
+  "m5_baseline_android_sources_total": 67,
+  "one_preexisting_difference": "DeviceBoundKeystoreAcceptanceTest.kt equals fixed testfix-001 source; not changed by C6 task",
+  "core_rebuild": "No core/server source change; existing core generic status forwarding suggests retain old core binary. Live exact M5 core compatibility still pending.",
+  "local_results": {
+    "targeted_ctest": "9/9 passed initial; final C6 3 cases/52 checks passed",
+    "pmp4010_production_od_guard": "passed: production rejected, isolated mock accepted",
+    "android_jvm": "94 tests, 0 failures, 0 errors, 1 skipped fixture",
+    "actual_c6_module_filter": "9 tests, 0 failures, 0 errors",
+    "android_main_and_androidTest": "build succeeded; both required signer",
+    "arm64": "Release/none actual RT and C6 test binaries built; not executed on board"
+  },
+  "live_acceptance_pending": [
+    "B4 exact target identity/trust/fingerprint",
+    "same C6 APK no instance -> target/module absent",
+    "new RT + append instance -> fresh available mock target/module/data",
+    "remove instance -> target/module absent",
+    "retain old M5 core/server binaries and exact hashes",
+    "native UI 3 instrumentation tests and C6 navigation/screenshots"
+  ],
+  "preserve_on_future_update": [
+    "application data/Keystore identity",
+    "device-specific external signing policy",
+    "existing command counters",
+    "ttyS5 and physical bus mapping",
+    "old immutable M4/M5 artifacts"
+  ],
+  "route": {
+    "requested_role": "laborer",
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "high",
+    "resolved_model": "unknown",
+    "resolved_effort": "unknown",
+    "last_token_usage.input_tokens": "unknown",
+    "initial_scope_estimate": "<32K, task packet scope estimate, not measured",
+    "checkpoint_guard": 200000,
+    "context_guard": 240000
+  },
+  "cleanup": {
+    "no_remote_actions": true,
+    "no_hardware_or_deployment": true,
+    "no_commit_or_push": true,
+    "test_ipc_directories_removed_by_RAII": true,
+    "retained_local_builds": [
+      "/tmp/km3-c6-host-001",
+      "/tmp/km3-c6-arm64-001"
+    ],
+    "retained_candidate": "/tmp/km3-mainframework-release-artifacts/m6-c6-002"
+  }
+}

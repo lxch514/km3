@@ -1,0 +1,8 @@
+{
+  "cmd": "python3 -I tools/hwdriver/gen-od.py --model pmp4010 --check",
+  "chunk_id": "48d34c",
+  "wall_time_seconds": 0.000011306,
+  "exit_code": 1,
+  "original_token_count": 442,
+  "output": "  !! 生成物与 od.json 不一致：/home/zakiu/km3/device/drivers/pmp4010/driver/od_generated.hpp\n     --- /home/zakiu/km3/device/drivers/pmp4010/driver/od_generated.hpp（磁盘上）\n     +++ /home/zakiu/km3/device/drivers/pmp4010/driver/od_generated.hpp（按 od.json 生成）\n     @@ -2,7 +2,7 @@\n      //\n      // 型号：pmp4010（驱动代号 pmp4010，命名空间 km3::pmp4010）\n      // 来源：device/drivers/pmp4010/driver/od.json\n     -// 来源 sha256：1cc28b19cf94349d83497af7c252a5fa68702af433df7fd7afd431b6cdfa6a6e\n     +// 来源 sha256：6fb20e791057179897ec9e6df0fca15a15e0d0960157817fb92270d52c4f7bbc\n      //\n      // 手改本文件会在 `python3 tools/hwdriver/gen-od.py --model pmp4010 --check`\n      // 下失败，进而让 CI 变红。要改常量请改 od.json 再重新生成。\n  !! 生成物与 od.json 不一致：/home/zakiu/km3/tools/hwtui/canopen_consts.py\n     --- /home/zakiu/km3/tools/hwtui/canopen_consts.py（磁盘上）\n     +++ /home/zakiu/km3/tools/hwtui/canopen_consts.py（按 od.json 生成）\n     @@ -3,7 +3,7 @@\n      #\n      # 型号：pmp4010（驱动代号 pmp4010）\n      # 来源：device/drivers/pmp4010/driver/od.json\n     -# 来源 sha256：1cc28b19cf94349d83497af7c252a5fa68702af433df7fd7afd431b6cdfa6a6e\n     +# 来源 sha256：6fb20e791057179897ec9e6df0fca15a15e0d0960157817fb92270d52c4f7bbc\n      #\n      # 板端工具（tools/hwtui/）用的常量。**不要在这里手改**：\n      # 手改会在 `python3 tools/hwdriver/gen-od.py --model pmp4010 --check` 下失败，\n\n结果：不一致。生成物不得手改——\n      改 device/drivers/pmp4010/driver/od.json 后重跑：\n        python3 tools/hwdriver/gen-od.py --model pmp4010\n==> 校验 pmp4010 的两份生成物（--check）\n"
+}

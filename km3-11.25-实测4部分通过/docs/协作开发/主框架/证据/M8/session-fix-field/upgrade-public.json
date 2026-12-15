@@ -1,0 +1,148 @@
+{
+  "scope": "same-certificate install-r then public startup only",
+  "commands": [
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "pm",
+        "path",
+        "com.km3.console"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "sha256sum",
+        "/data/app/~~MD1GsXdG8wkPBDgpF_FFKQ==/com.km3.console-bghPWRhhUrLUgDp077B2_w==/base.apk"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/build-tools/34.0.0/apksigner",
+        "verify",
+        "--print-certs",
+        "/home/zakiu/km3-artifacts/M7/android/km3-console-p0-debug.apk"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/build-tools/34.0.0/apksigner",
+        "verify",
+        "--print-certs",
+        "/home/zakiu/km3-artifacts/M8/session-fix/km3-console-session-fix-final-debug.apk"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "install",
+        "-r",
+        "/home/zakiu/km3-artifacts/M8/session-fix/km3-console-session-fix-final-debug.apk"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "pm",
+        "path",
+        "com.km3.console"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "sha256sum",
+        "/data/app/~~u5RXF93x8rG50tR3eB5NEw==/com.km3.console-7UXyanegR-c6RxENzxYFPA==/base.apk"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "am",
+        "start",
+        "-n",
+        "com.km3.console/.MainActivity"
+      ],
+      "rc": 0
+    },
+    {
+      "command": "memory_only_ui",
+      "rc": 0
+    }
+  ],
+  "old_installed_sha256": "4cc3f14edde6dacfec25f2a652aa4927df561625151de4a529e70548381aadea",
+  "pinned_old": {
+    "path": "/home/zakiu/km3-artifacts/M7/android/km3-console-p0-debug.apk",
+    "sha256": "4cc3f14edde6dacfec25f2a652aa4927df561625151de4a529e70548381aadea",
+    "certificate_sha256": "9e76304b1179aefc9f81ad46dc8e4be1e7d05bab93c01b4312f5597f8605612b"
+  },
+  "new": {
+    "path": "/home/zakiu/km3-artifacts/M8/session-fix/km3-console-session-fix-final-debug.apk",
+    "sha256": "bf0926b6220a6c04e476a2dc4e76052fedae8c72ccb7c47bb67647c62d778fc4",
+    "certificate_sha256": "9e76304b1179aefc9f81ad46dc8e4be1e7d05bab93c01b4312f5597f8605612b"
+  },
+  "install_success": true,
+  "installed_sha256": "bf0926b6220a6c04e476a2dc4e76052fedae8c72ccb7c47bb67647c62d778fc4",
+  "public_ui": {
+    "classification": "PUBLIC_APP",
+    "path_a": true,
+    "path_b": false,
+    "offline_notice": true,
+    "session_ui": "OFFLINE",
+    "status_page": true,
+    "freshness": "FRESH",
+    "age_seconds": 0,
+    "mode": "UNKNOWN",
+    "estop_enabled": true
+  },
+  "adb_stopped_after_public_inspect": true,
+  "status": "DEPLOYED_PUBLIC_INSPECT_DONE"
+}

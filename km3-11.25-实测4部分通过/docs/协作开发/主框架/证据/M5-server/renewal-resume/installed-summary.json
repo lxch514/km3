@@ -1,0 +1,107 @@
+{
+  "status": "INSTALLED + OWNER ACCEPTANCE COMPLETE; ROOT INDEPENDENT ACCEPTANCE PENDING",
+  "apply_rc": 0,
+  "post_install_readonly_rc": 0,
+  "not_due_result": {
+    "renewal": "not due",
+    "certificate_sha256": "cb14963a2fe3ed4813a4c962c62262c28c88461b0152f1d51d3ca276f6120853",
+    "certbot_started": false,
+    "nginx_reloaded": false
+  },
+  "minimum_mem_available_kB": 1394048,
+  "rollback_executed": false,
+  "CA_requests": false,
+  "certbot_started": false,
+  "nginx_reloaded": false,
+  "certificate_pointer_changed": false,
+  "remote_activity_stopped_at_utc": "2026-11-06T09:25:08.859374+00:00",
+  "installation": {
+    "post_install_readonly": "complete",
+    "stage": "/var/lib/km3-server-deploy/20261106T092301Z-renewal-167419",
+    "installed_sha256": {
+      "/opt/km3-server/maintenance/server_acme_renew.py": "c7807ed1a67898ac54ded2d4675bd8df39826db1947d4b7b321b9c2188549d64",
+      "/opt/km3-server/maintenance/server_ingress.py": "353f7837048f71f008cf0beee8956f8d46824f76599ad3d6ceb01dc0ed180131",
+      "/opt/km3-server/maintenance/server_deploy_remote.py": "0973f2f1d8e5db3c340087e681b72c3483f066e89a5b1cb4e1f32f29ad1b1cd7",
+      "/opt/km3-server/maintenance/km3-acme.py": "cb83b417561b431f113f42713dc0c9496db9b33521cd2d4aab2accf9b2a22ac5",
+      "/etc/systemd/system/km3-server-acme-renew.service": "221eb452ace7fde00957c3670fbb9956bd4ece3c242609fb33aad2277b3f9d72",
+      "/etc/systemd/system/km3-server-acme-renew.timer": "e93a75968d6090c48d6e49fae8855482ac4355de67569c90102a854bd7654dde",
+      "/var/lib/km3-server-deploy/20261106T092301Z-renewal-167419/install_server_renewal.py": "c72f98db13dac56669e10bbe559e9151b7b80d946e594e1c467b92e4d503ea20"
+    },
+    "path_metadata": {
+      "/opt/km3-server/maintenance/server_acme_renew.py": {
+        "mode": "0o644",
+        "uid": 0,
+        "gid": 0
+      },
+      "/opt/km3-server/maintenance/server_ingress.py": {
+        "mode": "0o644",
+        "uid": 0,
+        "gid": 0
+      },
+      "/opt/km3-server/maintenance/server_deploy_remote.py": {
+        "mode": "0o644",
+        "uid": 0,
+        "gid": 0
+      },
+      "/opt/km3-server/maintenance/km3-acme.py": {
+        "mode": "0o644",
+        "uid": 0,
+        "gid": 0
+      },
+      "/etc/systemd/system/km3-server-acme-renew.service": {
+        "mode": "0o644",
+        "uid": 0,
+        "gid": 0
+      },
+      "/etc/systemd/system/km3-server-acme-renew.timer": {
+        "mode": "0o644",
+        "uid": 0,
+        "gid": 0
+      },
+      "/var/lib/km3-server-deploy/20261106T092301Z-renewal-167419/install_server_renewal.py": {
+        "mode": "0o644",
+        "uid": 0,
+        "gid": 0
+      },
+      "/opt/km3-server/maintenance": {
+        "mode": "0o700",
+        "uid": 0,
+        "gid": 0
+      },
+      "/var/lib/km3-server/acme/maintenance": {
+        "mode": "0o700",
+        "uid": 0,
+        "gid": 0
+      },
+      "/run/km3-server-acme": {
+        "mode": "0o700",
+        "uid": 0,
+        "gid": 0
+      },
+      "/run/km3-server-acme/operation.lock": {
+        "mode": "0o600",
+        "uid": 0,
+        "gid": 0
+      }
+    },
+    "service_state": "Result=success\nExecMainStartTimestamp=n/a\nExecMainExitTimestamp=n/a\nExecMainStatus=0\nMemoryMax=134217728\nCapabilityBoundingSet=cap_chown cap_dac_override cap_fowner\nReadWritePaths=/var/lib/km3-server/acme /root/rtmp/certs/api.km3.robot.klnzz.com /root/rtmp/well-known/api.km3.robot.klnzz.com /run/km3-server-acme\nProtectHome=read-only\nProtectSystem=strict\nNoNewPrivileges=yes\nRuntimeDirectoryPreserve=yes\nRuntimeDirectoryMode=0700\nRuntimeDirectory=km3-server-acme\nActiveState=inactive\nSubState=dead\n",
+    "new_timer_state": "TimersCalendar={ OnCalendar=*-*-* 05,17:40:00 ; next_elapse=Fri 2026-11-06 17:40:00 CST }\nNextElapseUSecRealtime=Fri 2026-11-06 17:48:41 CST\nLastTriggerUSec=\nRandomizedDelayUSec=10min\nPersistent=yes\nActiveState=active\nUnitFileState=enabled\n",
+    "old_timer_state": "ActiveState=active\nUnitFileState=enabled\n",
+    "core_services": {
+      "km3-server.service": "MainPID=939795\nNRestarts=0\nExecMainStartTimestampMonotonic=18141593266790\nActiveState=active\nSubState=running\n",
+      "postgresql@16-main.service": "MainPID=939258\nNRestarts=0\nExecMainStartTimestampMonotonic=18141567858365\nActiveState=active\nSubState=running\n"
+    },
+    "ingress": {
+      "main_sha256": "bf0d7f9cff4555ff399629ea77c5a68c43744e56c2cf919fb6fd9b468e239ea3",
+      "main_inode": 394925,
+      "api_fragment_sha256": "64d83a350bb5ec8876a847f53baf074df2f255ba52baa4ab92135cdd8ad4ed1c"
+    },
+    "api_certificate_pointer": "releases/cb14963a2fe3ed4813a4c962c62262c28c88461b0152f1d51d3ca276f6120853",
+    "all_old_state_matches_install_baseline": true
+  },
+  "retained": {
+    "local_retained_bundle": "/tmp/km3-server-renewal-z2fgwitr",
+    "remote_backup_stage": "/var/lib/km3-server-deploy/20261106T092301Z-renewal-167419"
+  },
+  "source_manifest_sha256": "5c5bb11705dbcd8343e1fd7bbdcddc44213044b8d799037faea6c89c367c8f08"
+}

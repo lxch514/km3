@@ -1,0 +1,848 @@
+{
+  "project": "km3",
+  "fromRevision": 1,
+  "toRevision": 2,
+  "sourceSha256": "7b7a9743926323d33172cb6bf771bd0d0a5af16f9a562728031c1b9c16766b11",
+  "reviewedAt": "2026-11-04T07:45:51.775Z",
+  "trackingRows": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61
+  ],
+  "moduleRows": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "sourceOnlyRows": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83
+  ],
+  "counts": {
+    "previous": 27,
+    "current": 46,
+    "modules": 5,
+    "preserved": 8,
+    "retired": 19,
+    "added": 38,
+    "direct": 16,
+    "indirect": 30
+  },
+  "preserved": [
+    {
+      "id": "g30-optical-link",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A12:E12",
+      "toSource": "docs/KM3硬件设备清单.csv:13 (A13:E13)",
+      "csvRow": 13,
+      "reason": "同用途同型号同接口/控制范围，仅来源位置或描述更新。",
+      "policy": "同id保人工implementation/singleTest/multiTest/blocker/nextAction/owner，旧证据按id合并，不以新源覆盖人工字段。"
+    },
+    {
+      "id": "recording-ssd",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A13:E13",
+      "toSource": "docs/KM3硬件设备清单.csv:14 (A14:E14)",
+      "csvRow": 14,
+      "reason": "同用途同接口范围，256GB仅容量澄清，是否同历史实物盘待核。",
+      "policy": "同id保人工implementation/singleTest/multiTest/blocker/nextAction/owner，旧证据按id合并，不以新源覆盖人工字段。"
+    },
+    {
+      "id": "l7p-climb-driver",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A14:E14",
+      "toSource": "docs/KM3硬件设备清单.csv:15 (A15:E15)",
+      "csvRow": 15,
+      "reason": "同用途同型号同接口/控制范围，仅来源位置或描述更新。",
+      "policy": "同id保人工implementation/singleTest/multiTest/blocker/nextAction/owner，旧证据按id合并，不以新源覆盖人工字段。"
+    },
+    {
+      "id": "climb-drive-motor",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A25:E25",
+      "toSource": "docs/KM3硬件设备清单.csv:32 (A32:E32)",
+      "csvRow": 32,
+      "reason": "同用途同型号同接口/控制范围，仅来源位置或描述更新。",
+      "policy": "同id保人工implementation/singleTest/multiTest/blocker/nextAction/owner，旧证据按id合并，不以新源覆盖人工字段。"
+    },
+    {
+      "id": "water-pressure-transmitter",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A34:E34",
+      "toSource": "docs/KM3硬件设备清单.csv:45 (A45:E45)",
+      "csvRow": 45,
+      "reason": "同用途同型号，扩展模块1-x细化原单模块连接；C仅位置，数量不凭旧值补造。",
+      "policy": "同id保人工implementation/singleTest/multiTest/blocker/nextAction/owner，旧证据按id合并，不以新源覆盖人工字段。"
+    },
+    {
+      "id": "sht30-temperature-humidity",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A32:E32",
+      "toSource": "docs/KM3硬件设备清单.csv:46 (A46:E46)",
+      "csvRow": 46,
+      "reason": "同用途同型号，扩展模块1-x细化原单模块连接；C仅位置，数量不凭旧值补造。",
+      "policy": "同id保人工implementation/singleTest/multiTest/blocker/nextAction/owner，旧证据按id合并，不以新源覆盖人工字段。"
+    },
+    {
+      "id": "nvvv-24v-supply",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A35:E35",
+      "toSource": "docs/KM3硬件设备清单.csv:47 (A47:E47)",
+      "csvRow": 47,
+      "reason": "同用途同型号，扩展模块1-x细化原单模块连接；C仅位置，数量不凭旧值补造。",
+      "policy": "同id保人工implementation/singleTest/multiTest/blocker/nextAction/owner，旧证据按id合并，不以新源覆盖人工字段。"
+    },
+    {
+      "id": "nvvv-48v-supply",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A36:E36",
+      "toSource": "docs/KM3硬件设备清单.csv:48 (A48:E48)",
+      "csvRow": 48,
+      "reason": "同用途同型号，扩展模块1-x细化原单模块连接；C仅位置，数量不凭旧值补造。",
+      "policy": "同id保人工implementation/singleTest/multiTest/blocker/nextAction/owner，旧证据按id合并，不以新源覆盖人工字段。"
+    }
+  ],
+  "retired": [
+    {
+      "id": "usb-rs485-module",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A5:E5",
+      "reason": "接口模块改为只读参考；型号未定→DCM2610A4-CI，1套→2套，不能保留原进度对象。",
+      "replacementIds": [],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "relay-module",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A6:E6",
+      "reason": "原进度对象规范化为USB-RS485-4，新直连继电器为RS485-1；参考第6行与直连第16行关系待核，不转移旧状态。",
+      "replacementIds": [
+        "relay-direct-rs485-1"
+      ],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "usb-hub",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A7:E7",
+      "reason": "未知HUB范围改为Type-C参考1个与USB参考2个，仅模块参考，不保留进度对象。",
+      "replacementIds": [],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "usb-can-module",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A8:E8",
+      "reason": "六叶树1出×4→2出×1，范围变化且仅模块参考。",
+      "replacementIds": [],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "im42-suspension-motor",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A15:E15",
+      "reason": "IM42ET-P/RS485-1→未定闭环步进/CAN-2，型号与总线变化。",
+      "replacementIds": [
+        "suspension-stepper-can2"
+      ],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "suction-blowers",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A16:E16",
+      "reason": "原型号未明3台整组→P560前中后3位置，新身份不继承组状态。",
+      "replacementIds": [
+        "p560-suction-front",
+        "p560-suction-middle",
+        "p560-suction-rear"
+      ],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "airknife-blowers",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A17:E17",
+      "reason": "原未明2台整组→LWK7575风口1/2，新范围与型号不继承。",
+      "replacementIds": [
+        "lwk7575-airknife-outlet-1",
+        "lwk7575-airknife-outlet-2"
+      ],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "thruster-esc",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A18:E18",
+      "reason": "原2台ESC整组→驱控一体左右2位置，拆分且不再单列风扇对象。",
+      "replacementIds": [
+        "esc-thruster-left",
+        "esc-thruster-right"
+      ],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "pmp4010-body-lift-a",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A19:E19",
+      "reason": "原PMP4010×4/CAN-2整组→PMMP4010B四位置/usb转can模块-2；旧节点1未定位到新对象，不转移历史测试。",
+      "replacementIds": [
+        "pmmp4010b-body-lift-front-left",
+        "pmmp4010b-body-lift-front-right",
+        "pmmp4010b-body-lift-rear-left",
+        "pmmp4010b-body-lift-rear-right"
+      ],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "yz-aim-brush-lift",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A20:E20",
+      "reason": "YZ-AIM×2整组→暂定灵足-RS10P毛刷左右，型号与范围变化。",
+      "replacementIds": [
+        "rs10p-brush-lift-left",
+        "rs10p-brush-lift-right"
+      ],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "yz-aim-scraper-lift",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A21:E21",
+      "reason": "YZ-AIM×2整组→暂定灵足-RS10P刮条左右，型号与范围变化。",
+      "replacementIds": [
+        "rs10p-scraper-lift-left",
+        "rs10p-scraper-lift-right"
+      ],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "brush-spin-motor",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A26:E26",
+      "reason": "毛刷旋转1台→2台并联，数量控制范围变化，新id不继承旧partial。",
+      "replacementIds": [
+        "brush-spin-parallel-pair"
+      ],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "thruster-left-fan",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A27:E27",
+      "reason": "新清单不再单列左风扇用途，左驱控一体ESC不可自动视为原风扇同对象。",
+      "replacementIds": [],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "thruster-right-fan",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A28:E28",
+      "reason": "新清单不再单列右风扇用途，右驱控一体ESC不可自动视为原风扇同对象。",
+      "replacementIds": [],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "usb-cameras",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A29:E29",
+      "reason": "原6台整组→6个端口用途且数量型号空；拆分不能认定每条1台，Type-C拓扑矛盾待核。",
+      "replacementIds": [
+        "usb-camera-typec1-port1",
+        "usb-camera-typec1-port2",
+        "usb-camera-typec1-port3",
+        "usb-camera-typec2-port1",
+        "usb-camera-typec2-port2",
+        "usb-camera-typec2-port3"
+      ],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "p65max-body-lift-b",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A30:E30",
+      "reason": "原P65MAX-S×4整组→智身科技P65MAX-S四位置，拆分不继承组状态。",
+      "replacementIds": [
+        "p65max-body-lift-front-left",
+        "p65max-body-lift-front-right",
+        "p65max-body-lift-rear-left",
+        "p65max-body-lift-rear-right"
+      ],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "ks114-body-distance",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A31:E31",
+      "reason": "原KS114前后2台整组→前/后独立位置，扩展口细化，不移植组结论。",
+      "replacementIds": [
+        "ks114-distance-front",
+        "ks114-distance-rear"
+      ],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "sindt-imu",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A33:E33",
+      "reason": "SINDT-485→WTGAHRS02A，型号变更。",
+      "replacementIds": [
+        "wtgahrs02a-imu"
+      ],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    },
+    {
+      "id": "jc102-suction-pressure",
+      "fromSource": "docs/硬件设备清单.xlsx#工作表1!A37:E37",
+      "reason": "原JC-102前中后3台整组→独立位置，拆分不继承组状态。",
+      "replacementIds": [
+        "jc102-pressure-front",
+        "jc102-pressure-middle",
+        "jc102-pressure-rear"
+      ],
+      "policy": "仅归档，保留旧记录/状态/证据/人工审计；不将字段转移给新id。"
+    }
+  ],
+  "replacements": [
+    {
+      "fromId": "relay-module",
+      "toIds": [
+        "relay-direct-rs485-1"
+      ],
+      "reason": "原进度对象规范化为USB-RS485-4，新直连继电器为RS485-1；参考第6行与直连第16行关系待核，不转移旧状态。",
+      "inheritance": "none"
+    },
+    {
+      "fromId": "im42-suspension-motor",
+      "toIds": [
+        "suspension-stepper-can2"
+      ],
+      "reason": "IM42ET-P/RS485-1→未定闭环步进/CAN-2，型号与总线变化。",
+      "inheritance": "none"
+    },
+    {
+      "fromId": "suction-blowers",
+      "toIds": [
+        "p560-suction-front",
+        "p560-suction-middle",
+        "p560-suction-rear"
+      ],
+      "reason": "原型号未明3台整组→P560前中后3位置，新身份不继承组状态。",
+      "inheritance": "none"
+    },
+    {
+      "fromId": "airknife-blowers",
+      "toIds": [
+        "lwk7575-airknife-outlet-1",
+        "lwk7575-airknife-outlet-2"
+      ],
+      "reason": "原未明2台整组→LWK7575风口1/2，新范围与型号不继承。",
+      "inheritance": "none"
+    },
+    {
+      "fromId": "thruster-esc",
+      "toIds": [
+        "esc-thruster-left",
+        "esc-thruster-right"
+      ],
+      "reason": "原2台ESC整组→驱控一体左右2位置，拆分且不再单列风扇对象。",
+      "inheritance": "none"
+    },
+    {
+      "fromId": "pmp4010-body-lift-a",
+      "toIds": [
+        "pmmp4010b-body-lift-front-left",
+        "pmmp4010b-body-lift-front-right",
+        "pmmp4010b-body-lift-rear-left",
+        "pmmp4010b-body-lift-rear-right"
+      ],
+      "reason": "原PMP4010×4/CAN-2整组→PMMP4010B四位置/usb转can模块-2；旧节点1未定位到新对象，不转移历史测试。",
+      "inheritance": "none"
+    },
+    {
+      "fromId": "yz-aim-brush-lift",
+      "toIds": [
+        "rs10p-brush-lift-left",
+        "rs10p-brush-lift-right"
+      ],
+      "reason": "YZ-AIM×2整组→暂定灵足-RS10P毛刷左右，型号与范围变化。",
+      "inheritance": "none"
+    },
+    {
+      "fromId": "yz-aim-scraper-lift",
+      "toIds": [
+        "rs10p-scraper-lift-left",
+        "rs10p-scraper-lift-right"
+      ],
+      "reason": "YZ-AIM×2整组→暂定灵足-RS10P刮条左右，型号与范围变化。",
+      "inheritance": "none"
+    },
+    {
+      "fromId": "brush-spin-motor",
+      "toIds": [
+        "brush-spin-parallel-pair"
+      ],
+      "reason": "毛刷旋转1台→2台并联，数量控制范围变化，新id不继承旧partial。",
+      "inheritance": "none"
+    },
+    {
+      "fromId": "usb-cameras",
+      "toIds": [
+        "usb-camera-typec1-port1",
+        "usb-camera-typec1-port2",
+        "usb-camera-typec1-port3",
+        "usb-camera-typec2-port1",
+        "usb-camera-typec2-port2",
+        "usb-camera-typec2-port3"
+      ],
+      "reason": "原6台整组→6个端口用途且数量型号空；拆分不能认定每条1台，Type-C拓扑矛盾待核。",
+      "inheritance": "none"
+    },
+    {
+      "fromId": "p65max-body-lift-b",
+      "toIds": [
+        "p65max-body-lift-front-left",
+        "p65max-body-lift-front-right",
+        "p65max-body-lift-rear-left",
+        "p65max-body-lift-rear-right"
+      ],
+      "reason": "原P65MAX-S×4整组→智身科技P65MAX-S四位置，拆分不继承组状态。",
+      "inheritance": "none"
+    },
+    {
+      "fromId": "ks114-body-distance",
+      "toIds": [
+        "ks114-distance-front",
+        "ks114-distance-rear"
+      ],
+      "reason": "原KS114前后2台整组→前/后独立位置，扩展口细化，不移植组结论。",
+      "inheritance": "none"
+    },
+    {
+      "fromId": "sindt-imu",
+      "toIds": [
+        "wtgahrs02a-imu"
+      ],
+      "reason": "SINDT-485→WTGAHRS02A，型号变更。",
+      "inheritance": "none"
+    },
+    {
+      "fromId": "jc102-suction-pressure",
+      "toIds": [
+        "jc102-pressure-front",
+        "jc102-pressure-middle",
+        "jc102-pressure-rear"
+      ],
+      "reason": "原JC-102前中后3台整组→独立位置，拆分不继承组状态。",
+      "inheritance": "none"
+    }
+  ],
+  "added": [
+    {
+      "id": "relay-direct-rs485-1",
+      "source": "docs/KM3硬件设备清单.csv:16 (A16:E16)",
+      "predecessorIds": [
+        "relay-module"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "p560-suction-front",
+      "source": "docs/KM3硬件设备清单.csv:17 (A17:E17)",
+      "predecessorIds": [
+        "suction-blowers"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "p560-suction-middle",
+      "source": "docs/KM3硬件设备清单.csv:18 (A18:E18)",
+      "predecessorIds": [
+        "suction-blowers"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "p560-suction-rear",
+      "source": "docs/KM3硬件设备清单.csv:19 (A19:E19)",
+      "predecessorIds": [
+        "suction-blowers"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "lwk7575-airknife-outlet-1",
+      "source": "docs/KM3硬件设备清单.csv:20 (A20:E20)",
+      "predecessorIds": [
+        "airknife-blowers"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "lwk7575-airknife-outlet-2",
+      "source": "docs/KM3硬件设备清单.csv:21 (A21:E21)",
+      "predecessorIds": [
+        "airknife-blowers"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "esc-thruster-left",
+      "source": "docs/KM3硬件设备清单.csv:22 (A22:E22)",
+      "predecessorIds": [
+        "thruster-esc"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "esc-thruster-right",
+      "source": "docs/KM3硬件设备清单.csv:23 (A23:E23)",
+      "predecessorIds": [
+        "thruster-esc"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "suspension-stepper-can2",
+      "source": "docs/KM3硬件设备清单.csv:24 (A24:E24)",
+      "predecessorIds": [
+        "im42-suspension-motor"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "rs10p-brush-lift-left",
+      "source": "docs/KM3硬件设备清单.csv:25 (A25:E25)",
+      "predecessorIds": [
+        "yz-aim-brush-lift"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "rs10p-brush-lift-right",
+      "source": "docs/KM3硬件设备清单.csv:26 (A26:E26)",
+      "predecessorIds": [
+        "yz-aim-brush-lift"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "rs10p-scraper-lift-left",
+      "source": "docs/KM3硬件设备清单.csv:27 (A27:E27)",
+      "predecessorIds": [
+        "yz-aim-scraper-lift"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "rs10p-scraper-lift-right",
+      "source": "docs/KM3硬件设备清单.csv:28 (A28:E28)",
+      "predecessorIds": [
+        "yz-aim-scraper-lift"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "brush-spin-parallel-pair",
+      "source": "docs/KM3硬件设备清单.csv:33 (A33:E33)",
+      "predecessorIds": [
+        "brush-spin-motor"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "p65max-body-lift-front-left",
+      "source": "docs/KM3硬件设备清单.csv:34 (A34:E34)",
+      "predecessorIds": [
+        "p65max-body-lift-b"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "p65max-body-lift-front-right",
+      "source": "docs/KM3硬件设备清单.csv:35 (A35:E35)",
+      "predecessorIds": [
+        "p65max-body-lift-b"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "p65max-body-lift-rear-left",
+      "source": "docs/KM3硬件设备清单.csv:36 (A36:E36)",
+      "predecessorIds": [
+        "p65max-body-lift-b"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "p65max-body-lift-rear-right",
+      "source": "docs/KM3硬件设备清单.csv:37 (A37:E37)",
+      "predecessorIds": [
+        "p65max-body-lift-b"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "pmmp4010b-body-lift-front-left",
+      "source": "docs/KM3硬件设备清单.csv:38 (A38:E38)",
+      "predecessorIds": [
+        "pmp4010-body-lift-a"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "pmmp4010b-body-lift-front-right",
+      "source": "docs/KM3硬件设备清单.csv:39 (A39:E39)",
+      "predecessorIds": [
+        "pmp4010-body-lift-a"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "pmmp4010b-body-lift-rear-left",
+      "source": "docs/KM3硬件设备清单.csv:40 (A40:E40)",
+      "predecessorIds": [
+        "pmp4010-body-lift-a"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "pmmp4010b-body-lift-rear-right",
+      "source": "docs/KM3硬件设备清单.csv:41 (A41:E41)",
+      "predecessorIds": [
+        "pmp4010-body-lift-a"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "ks114-distance-front",
+      "source": "docs/KM3硬件设备清单.csv:42 (A42:E42)",
+      "predecessorIds": [
+        "ks114-body-distance"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "ks114-distance-rear",
+      "source": "docs/KM3硬件设备清单.csv:43 (A43:E43)",
+      "predecessorIds": [
+        "ks114-body-distance"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "wtgahrs02a-imu",
+      "source": "docs/KM3硬件设备清单.csv:44 (A44:E44)",
+      "predecessorIds": [
+        "sindt-imu"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "jc102-pressure-front",
+      "source": "docs/KM3硬件设备清单.csv:49 (A49:E49)",
+      "predecessorIds": [
+        "jc102-suction-pressure"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "jc102-pressure-middle",
+      "source": "docs/KM3硬件设备清单.csv:50 (A50:E50)",
+      "predecessorIds": [
+        "jc102-suction-pressure"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "jc102-pressure-rear",
+      "source": "docs/KM3硬件设备清单.csv:51 (A51:E51)",
+      "predecessorIds": [
+        "jc102-suction-pressure"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "oid-encoder-scraper-front-left",
+      "source": "docs/KM3硬件设备清单.csv:52 (A52:E52)",
+      "predecessorIds": [],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "oid-encoder-scraper-front-right",
+      "source": "docs/KM3硬件设备清单.csv:53 (A53:E53)",
+      "predecessorIds": [],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "oid-encoder-brush-rear-left",
+      "source": "docs/KM3硬件设备清单.csv:54 (A54:E54)",
+      "predecessorIds": [],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "oid-encoder-brush-rear-right",
+      "source": "docs/KM3硬件设备清单.csv:55 (A55:E55)",
+      "predecessorIds": [],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "usb-camera-typec1-port1",
+      "source": "docs/KM3硬件设备清单.csv:56 (A56:E56)",
+      "predecessorIds": [
+        "usb-cameras"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "usb-camera-typec1-port2",
+      "source": "docs/KM3硬件设备清单.csv:57 (A57:E57)",
+      "predecessorIds": [
+        "usb-cameras"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "usb-camera-typec1-port3",
+      "source": "docs/KM3硬件设备清单.csv:58 (A58:E58)",
+      "predecessorIds": [
+        "usb-cameras"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "usb-camera-typec2-port1",
+      "source": "docs/KM3硬件设备清单.csv:59 (A59:E59)",
+      "predecessorIds": [
+        "usb-cameras"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "usb-camera-typec2-port2",
+      "source": "docs/KM3硬件设备清单.csv:60 (A60:E60)",
+      "predecessorIds": [
+        "usb-cameras"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    },
+    {
+      "id": "usb-camera-typec2-port3",
+      "source": "docs/KM3硬件设备清单.csv:61 (A61:E61)",
+      "predecessorIds": [
+        "usb-cameras"
+      ],
+      "policy": "新id按保守种子初始化，不继承旧组或相近型号人工字段/测试。"
+    }
+  ],
+  "moduleReferences": [
+    {
+      "id": "ref-usb-rs485",
+      "csvRow": 5,
+      "source": "docs/KM3硬件设备清单.csv:5 (A5:E5)",
+      "hardwareProgress": false
+    },
+    {
+      "id": "ref-relay",
+      "csvRow": 6,
+      "source": "docs/KM3硬件设备清单.csv:6 (A6:E6)",
+      "hardwareProgress": false
+    },
+    {
+      "id": "ref-typec-hub",
+      "csvRow": 7,
+      "source": "docs/KM3硬件设备清单.csv:7 (A7:E7)",
+      "hardwareProgress": false
+    },
+    {
+      "id": "ref-usb-hub",
+      "csvRow": 8,
+      "source": "docs/KM3硬件设备清单.csv:8 (A8:E8)",
+      "hardwareProgress": false
+    },
+    {
+      "id": "ref-usb-can",
+      "csvRow": 9,
+      "source": "docs/KM3硬件设备清单.csv:9 (A9:E9)",
+      "hardwareProgress": false
+    }
+  ],
+  "ambiguities": [
+    {
+      "rows": [
+        6,
+        16
+      ],
+      "note": "模块参考与直连继电器同型号，可能同物但未确认；仅16计进度，参考6不额外计第二台。"
+    },
+    {
+      "rows": [
+        7,
+        8,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61
+      ],
+      "note": "Type-C模块1个但相机引用2号；不能猜2号为USB HUB。"
+    },
+    {
+      "rows": [
+        25,
+        26,
+        27,
+        28,
+        52,
+        53,
+        54,
+        55
+      ],
+      "note": "电机仅左右而编码器含前后，不能推定父映射。"
+    },
+    {
+      "rows": [
+        14
+      ],
+      "note": "256GB澄清容量但PCIe与历史SATA盘同一性待核。"
+    }
+  ],
+  "archivePolicy": "后端负责缺席旧id归档，不删除，不在新种子伪造archived/version/updatedAt。新库只46，不凭空补旧归档。"
+}

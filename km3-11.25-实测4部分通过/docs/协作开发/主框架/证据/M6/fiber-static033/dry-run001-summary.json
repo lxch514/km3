@@ -1,0 +1,33 @@
+{
+  "schema": "km3-fiber-static-dry-run-local-summary-v1",
+  "actual_attempts": 1,
+  "actual_writes": 0,
+  "exit_code": 1,
+  "status": "CLOSED_NO_PLAN",
+  "receipt_utc": "2026-11-09T03:24:41.816623Z",
+  "tool_sha256": "5436876a7a9a2dab128d6b4ffbba55f2a805664959c48797f5f4b46e4bd75d8e",
+  "spec_sha256": "a3a8f0ae62effa4eb87375d780f5b231d63fc2143f1bfa8e9c6dfd3513ad3945",
+  "proof_file_sha256": "5e72b7a347ea554c8c4a9a3b9856826f672ce72192f417dea79655cc58493020",
+  "output_sha256": "19992519df7245d5f5d58bd69df3f62fcdbba4d92900e7332bef815f8bc2018a",
+  "transport_sha256": "81edb2bb3b4dbb9c0edfb427751c21f666132badb64124588a0a6c6856f7e851",
+  "reason": "CAN must be DOWN guard rejected at least one enumerated interface; interface not recorded, cannot attribute to can0",
+  "completed_stages": [
+    "local hashes/schema/freshness",
+    "serial/OS boot",
+    "four config hashes/metadata/candidates",
+    "NTP",
+    "kernel-backed ELF and runtime generation",
+    "active NM UUID/uplink DHCP",
+    "network collision check"
+  ],
+  "uncompleted": [
+    "CAN full snapshot",
+    "listener",
+    "passive observer",
+    "FD metadata",
+    "plan/after hashes"
+  ],
+  "remote_artifacts_created": false,
+  "retries": 0,
+  "review_note": "all-CAN DOWN guard is stricter than assigned can0 DOWN; no interface modifications attempted; source frozen"
+}

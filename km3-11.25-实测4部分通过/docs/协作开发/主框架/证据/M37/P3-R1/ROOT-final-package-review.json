@@ -1,0 +1,19 @@
+{
+  "software_package_verified": true,
+  "deployed": false,
+  "deployment_skipped": "P5-R1 actual14330timeout; all subsequent CAN/deployment/motion skipped",
+  "archive": "build-ts5009-bench/m37-package-91241e5ac202-final/ts5009-bench-91241e5ac202.tar.gz",
+  "sha256": "81b0f8413684bea221759df1fc2819b5d47f28448ccc86783fe17af35a8be4ff",
+  "manifest_files_verified": 13,
+  "exports_verified": 8,
+  "receipt": {
+    "source_sha": "91241e5ac2021035c1fd4cb43c79c9cb539a37f7",
+    "architecture": "aarch64",
+    "build_type": "Release",
+    "artifacts": {
+      "tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0": "c5a263a89736fff20a325918803bb3ea661daa6f23707eb039b3c5013b2881fa"
+    },
+    "tsan_acceptance": "first full 102/103 rc8 (S06 two failures); unchanged full verification 103/103 rc0. Diagnostic observed a health seqlock single-shot EDeviceBusy without actual failure; initial Wait double-evaluation flip not conclusively reproduced."
+  },
+  "date": "2026-11-17T12:08:06+08:00"
+}

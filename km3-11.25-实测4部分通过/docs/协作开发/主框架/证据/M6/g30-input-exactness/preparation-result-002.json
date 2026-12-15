@@ -1,0 +1,63 @@
+{
+  "status": "LOCAL_BUILD_COMPLETE_LIVE_INPUT_EXACTNESS_PENDING_ROOT_REVIEW",
+  "created_utc": "2026-11-08T04:40:34.575691+00:00",
+  "freeze_dir": "/tmp/km3-mainframework-release-artifacts/m5-g30-input-options-002",
+  "source_count": 73,
+  "source_manifest_sha256": "b6c6882719756ecb7d7618034dd0f479cc7cdf197ceef8a3a12529b4d987e8c9",
+  "prior_source_count": 72,
+  "prior_changed": [
+    "android/app/src/main/java/com/km3/console/ui/ConsoleApp.kt"
+  ],
+  "added_source": [
+    "android/app/src/androidTest/java/com/km3/console/acceptance/LoginInputExactnessTest.kt"
+  ],
+  "apks": {
+    "main": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m5-g30-input-options-002/app-debug.apk",
+      "sha256": "716602b26efd8ef197d11a197bfb7c4f826100c1803b3a8644c236d9c1e4063c"
+    },
+    "test": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m5-g30-input-options-002/app-debug-androidTest.apk",
+      "sha256": "9d328fbe35c866fae0bb6c4f5ee474955de5160d5fcb66fee93968349c7c4ca0"
+    }
+  },
+  "certificate_sha256": "9e76304b1179aefc9f81ad46dc8e4be1e7d05bab93c01b4312f5597f8605612b",
+  "policy_sha256": "3e4b699e50b4feb9bab72aebdc9119340d131d8756f2efa8dc222c8725af26a6",
+  "build_rc": 0,
+  "unit_tests": {
+    "tests": 110,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "instrumentation": {
+    "class": "com.km3.console.acceptance.LoginInputExactnessTest",
+    "test_count": 3,
+    "executed": false
+  },
+  "known_limits": [
+    "No ADB or G30 mutation performed for this candidate.",
+    "Three new instrumentation tests compiled but not run. Run only com.km3.console.acceptance.LoginInputExactnessTest after root review/authorization; never all instrumentation.",
+    "Unit tests: 110 discovered,109 passed,1 skipped(AndroidLinksIntegrationTest external fixture not enabled); no failures/errors.",
+    "KeyboardOptions are vendor IME hints. G30 exact case/space/punctuation remains unproven until real public sentinel tests and reviewed prepare.",
+    "Password EditableText stays masked. Exact public sentinel is checked once by isolated fakeActions after ONE BACK/sleep0.8/retained-coordinate system tap; no actual account or network login.",
+    "Five production source differences from historical174-source pre-C6 snapshot (four session-restore files plus ConsoleApp); C6 actual phases not performed.",
+    "Actual admin password never requested, read, guessed, entered or recorded. Formal user key trust and physical acceptance remain separately pending."
+  ],
+  "cleanup": "No remote operations. Temporary dependency source JARs removed after extracting pinned evidence. Immutable old freeze preserved. New freeze intentionally retained.",
+  "supersedes_local_candidate": "/tmp/km3-mainframework-release-artifacts/m5-g30-input-options-001",
+  "build_provenance": {
+    "full_build": "build-001.result.json",
+    "full_build_rc": 0,
+    "final_test_only_build": "build-002.result.json",
+    "final_test_only_build_rc": 0,
+    "main_apk_unchanged_from_build001": true
+  },
+  "review_fixes": [
+    "Focus/scroll empty password before hidden-IME button coordinate capture; reopen without scrolling.",
+    "Clickable label ancestors accepted only when unique screen bounds.",
+    "IME manager and decor require exactly one matching flag each."
+  ],
+  "production_ui_sha256": "3c42c12c3e915ee8d30bee984f8a4982483eedf4c100b38b2fe308dea5d51b76",
+  "new_test_source_sha256": "af80f48e9d9bca0c48779a5470c37f55bc9eebc69e62c81055456b7bf7ecd655"
+}

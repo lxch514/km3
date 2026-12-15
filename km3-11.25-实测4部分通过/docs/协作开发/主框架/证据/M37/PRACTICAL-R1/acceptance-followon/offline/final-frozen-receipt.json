@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "docs/协作开发/主框架/证据/M37/PRACTICAL-R1/acceptance-followon/test_physical_acceptance.py"
+  ],
+  "rc": 0,
+  "fixture_dir": "build-ts5009-bench/practical-acceptance-fixtures/followon-first",
+  "sha256": {
+    "physical_acceptance.py": "0137416d2d67d6bccbedd8c10d1fc7165b62e07d3482c21199b210bac091ea42",
+    "test_physical_acceptance.py": "422a1b95c9c7e6feb7d81b94e5f90ada29e144cbfd3b169bc07fd4820a2aaa71",
+    "base-config.json": "81c80e8f0a33b71a0761f254b06c7c934e8ec04135d48f297c1c18d124f926de"
+  },
+  "scope": "Independent follow-on recipe only; no hardware exercised",
+  "test_count": 87,
+  "final_sha256": {
+    "physical_acceptance.py": "0137416d2d67d6bccbedd8c10d1fc7165b62e07d3482c21199b210bac091ea42",
+    "test_physical_acceptance.py": "422a1b95c9c7e6feb7d81b94e5f90ada29e144cbfd3b169bc07fd4820a2aaa71"
+  },
+  "baseline_frozen_verified": {
+    "physical_acceptance.py": "2287c09966002cd37526be10f2793c69923a8cd2b6119982eb45b5a83f252c38",
+    "test_physical_acceptance.py": "cb56cd07cc4a2add40d9f52f44708375f8c69288171a14723416b292bc6bfb2f"
+  },
+  "pins_unchanged_from_Root_frozen_D58": true,
+  "return_plan_review": "At most +/-36000raw envelope, plus <=100raw readonly/control origin difference, requires at most17900+17900+300raw; each segment is limited to17900raw, below unchanged18000raw single-motion budget. Every segment waits for two fresh speed/position observations within20dps/100raw with native inactive motion, then rereads native return_delta. Native RETURN_ORIGIN targets native control origin. No move after true fault or insufficient unchanged cumulative budget.",
+  "outcome": "offline only; ready for Root independent review before any new real execution; old attempt not rerun"
+}

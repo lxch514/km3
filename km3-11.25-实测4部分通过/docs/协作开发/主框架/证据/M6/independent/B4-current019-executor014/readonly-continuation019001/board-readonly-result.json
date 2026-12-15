@@ -1,0 +1,273 @@
+{
+  "boot_id": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3",
+  "can_after": {
+    "can0": {
+      "tx_bytes": 0,
+      "tx_dropped": 0,
+      "tx_errors": 0,
+      "tx_packets": 0
+    },
+    "can1": {
+      "tx_bytes": 0,
+      "tx_dropped": 0,
+      "tx_errors": 0,
+      "tx_packets": 0
+    }
+  },
+  "can_before": {
+    "can0": {
+      "tx_bytes": 0,
+      "tx_dropped": 0,
+      "tx_errors": 0,
+      "tx_packets": 0
+    },
+    "can1": {
+      "tx_bytes": 0,
+      "tx_dropped": 0,
+      "tx_errors": 0,
+      "tx_packets": 0
+    }
+  },
+  "can_protocols_after": {
+    "CAN_BCM": {
+      "present": true,
+      "sockets": 0
+    },
+    "CAN_RAW": {
+      "present": true,
+      "sockets": 0
+    }
+  },
+  "can_protocols_before": {
+    "CAN_BCM": {
+      "present": true,
+      "sockets": 0
+    },
+    "CAN_RAW": {
+      "present": true,
+      "sockets": 0
+    }
+  },
+  "config_sha256": "054564a1c8e6799457e0039ce7c950d4cb37dcb6f35573aaa53476dd90120503",
+  "current_literal": "releases/rt-report-time-baseline-008-20261108",
+  "current_resolved": "/opt/km3/releases/rt-report-time-baseline-008-20261108",
+  "instances": [
+    {
+      "bus": "m5-software",
+      "completion_basis": "feedback_reached",
+      "instance_id": 1,
+      "model": "mock_thruster",
+      "runtime_id": "thruster.left"
+    },
+    {
+      "bus": "m5-software",
+      "completion_basis": "feedback_reached",
+      "instance_id": 2,
+      "model": "mock_climber",
+      "runtime_id": "climb.main"
+    }
+  ],
+  "ipc_boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+  "memory_available_kib": 7390980,
+  "network_policy": {
+    "approved_stop_instances": [
+      {
+        "instance_id": 1,
+        "runtime_id": "thruster.left",
+        "stop_policy_approved": true
+      },
+      {
+        "instance_id": 2,
+        "runtime_id": "climb.main",
+        "stop_policy_approved": true
+      }
+    ],
+    "config_sha256": "054564a1c8e6799457e0039ce7c950d4cb37dcb6f35573aaa53476dd90120503",
+    "defaults_interpretation_source_sha256": {
+      "device/include/km3/config.hpp": "45c1b8e7d7ca90b4a6f501c95d1f3fe633200a1520a7efa39f116504d7f237a1",
+      "device/src/common/config.cpp": "74b0e49cb101eea92ba04aee082f5198c1901fa244722c94833d83a08a82618e"
+    },
+    "origins": {
+      "status_interval_ms": "network.status_interval_ms",
+      "watchdog_direct_us": "network.watchdog_direct_us",
+      "watchdog_relay_us": "network.watchdog_relay_us"
+    },
+    "values": {
+      "status_interval_ms": 1000,
+      "watchdog_direct_us": 500000,
+      "watchdog_relay_us": 3000000
+    }
+  },
+  "ntp": {
+    "NTPSynchronized": "yes",
+    "Timezone": "Asia/Shanghai"
+  },
+  "observer": {
+    "argv": [
+      "runuser",
+      "-u",
+      "km3",
+      "--",
+      "/data/km3/acceptance/ipc-observer-20261108T0045Z-88945bb1/ipc-state-observer",
+      "--endpoint",
+      "ipc:///data/km3/ipc/state.sock",
+      "--device-id",
+      "km3-test-17362708709642891524",
+      "--samples",
+      "3",
+      "--timeout-ms",
+      "5000"
+    ],
+    "rc": 0,
+    "stderr": "",
+    "stdout": "{\"boot_id\":\"2d1a2731-38b2-4516-a7be-92267c45057c\",\"device_id\":\"km3-test-17362708709642891524\",\"driver_dispatch_count\":\"1\",\"driver_submit_count\":\"1\",\"message_ts_us\":\"1794187520247868\",\"observed_mono_us\":\"87613169711\",\"observed_wall_us\":\"1794187520248264\",\"received_mono_us\":\"87613169375\",\"sample_mono_us\":\"87613169375\",\"sample_seq\":\"24459\",\"sequence\":\"24459\",\"stop_request_count\":\"2\"}\n{\"boot_id\":\"2d1a2731-38b2-4516-a7be-92267c45057c\",\"device_id\":\"km3-test-17362708709642891524\",\"driver_dispatch_count\":\"1\",\"driver_submit_count\":\"1\",\"message_ts_us\":\"1794187521248615\",\"observed_mono_us\":\"87614170346\",\"observed_wall_us\":\"1794187521248899\",\"received_mono_us\":\"87614170118\",\"sample_mono_us\":\"87614170118\",\"sample_seq\":\"24461\",\"sequence\":\"24461\",\"stop_request_count\":\"2\"}\n{\"boot_id\":\"2d1a2731-38b2-4516-a7be-92267c45057c\",\"device_id\":\"km3-test-17362708709642891524\",\"driver_dispatch_count\":\"1\",\"driver_submit_count\":\"1\",\"message_ts_us\":\"1794187522249618\",\"observed_mono_us\":\"87615171333\",\"observed_wall_us\":\"1794187522249885\",\"received_mono_us\":\"87615171116\",\"sample_mono_us\":\"87615171116\",\"sample_seq\":\"24463\",\"sequence\":\"24463\",\"stop_request_count\":\"2\"}\n",
+    "timeout": false
+  },
+  "observer_sha256": "88945bb1fa5c0287fa7fe0ca6288aa1a94f4d64ffc41326ac2598512fa64178a",
+  "receipt_utc": "2026-11-09T01:25:19.384407Z",
+  "schema": "km3-b4-measured-board-v1",
+  "serial": "f0f4bb9470d87104",
+  "sync_enabled": false,
+  "trust_sha256": "c04b2266d5160f46c63151dfa713ea36d36efa6bc0bd5ea1f9d1f4885254c00b",
+  "units_after": {
+    "km3-can.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "5141898",
+      "FragmentPath": "/etc/systemd/system/km3-can.service",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "SubState": "exited",
+      "UnitFileState": "enabled",
+      "fragment_sha256": "6ead1debe9fd050f8258712a5ffa5be4bbdd11f8adba16c01d68cc46157fb0dc"
+    },
+    "km3-core.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "87358471337",
+      "FragmentPath": "/etc/systemd/system/km3-core.service",
+      "MainPID": "11116",
+      "NRestarts": "0",
+      "SubState": "running",
+      "UnitFileState": "enabled",
+      "elf_sha256": "b0d446ba0be5564877ef1e3bffa1f712cdc0745b6b84ba452af733569120d3c5",
+      "fragment_sha256": "c36bb024c823b1e56bea132b000b0c9a267373909468635f34e0a5cb2ef765e9",
+      "starttime_ticks": 8735846
+    },
+    "km3-rt-controller.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "75350504178",
+      "FragmentPath": "/etc/systemd/system/km3-rt-controller.service",
+      "MainPID": "9878",
+      "NRestarts": "0",
+      "SubState": "running",
+      "UnitFileState": "enabled",
+      "elf_sha256": "cd8d63581e65a4f5f2c30ea4e050b75d81b76ec3b86837387e95311d46edaf32",
+      "fragment_sha256": "9985399c72568fc56598d25be4e385699035fc9763cb5cc1659d2f9e8f0b53d1",
+      "starttime_ticks": 7535049
+    },
+    "km3-video.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "10873399",
+      "FragmentPath": "/etc/systemd/system/km3-video.service",
+      "MainPID": "2221",
+      "NRestarts": "0",
+      "SubState": "running",
+      "UnitFileState": "enabled",
+      "elf_sha256": "b16c14d0f97c9c498ef3ee989a867137792c890bfeabdc5dfbb4f4a310a9833f",
+      "fragment_sha256": "b2cf3dc2f0b30d6a37d25d41dffd502e7c9a9df6ef6eaf8f51ec68fe3f7a68cf",
+      "starttime_ticks": 1087
+    }
+  },
+  "units_before": {
+    "km3-can.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "5141898",
+      "FragmentPath": "/etc/systemd/system/km3-can.service",
+      "MainPID": "0",
+      "NRestarts": "0",
+      "SubState": "exited",
+      "UnitFileState": "enabled",
+      "fragment_sha256": "6ead1debe9fd050f8258712a5ffa5be4bbdd11f8adba16c01d68cc46157fb0dc"
+    },
+    "km3-core.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "87358471337",
+      "FragmentPath": "/etc/systemd/system/km3-core.service",
+      "MainPID": "11116",
+      "NRestarts": "0",
+      "SubState": "running",
+      "UnitFileState": "enabled",
+      "elf_sha256": "b0d446ba0be5564877ef1e3bffa1f712cdc0745b6b84ba452af733569120d3c5",
+      "fd_metadata": {
+        "allowed_devices": [
+          {
+            "device": "/dev/null",
+            "fd": 0
+          }
+        ],
+        "fd_contents_read": false,
+        "kind_counts": {
+          "anon": 16,
+          "file": 5,
+          "pipe": 0,
+          "socket": 6
+        }
+      },
+      "fragment_sha256": "c36bb024c823b1e56bea132b000b0c9a267373909468635f34e0a5cb2ef765e9",
+      "starttime_ticks": 8735846
+    },
+    "km3-rt-controller.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "75350504178",
+      "FragmentPath": "/etc/systemd/system/km3-rt-controller.service",
+      "MainPID": "9878",
+      "NRestarts": "0",
+      "SubState": "running",
+      "UnitFileState": "enabled",
+      "elf_sha256": "cd8d63581e65a4f5f2c30ea4e050b75d81b76ec3b86837387e95311d46edaf32",
+      "fd_metadata": {
+        "allowed_devices": [
+          {
+            "device": "/dev/null",
+            "fd": 0
+          }
+        ],
+        "fd_contents_read": false,
+        "kind_counts": {
+          "anon": 7,
+          "file": 3,
+          "pipe": 0,
+          "socket": 4
+        }
+      },
+      "fragment_sha256": "9985399c72568fc56598d25be4e385699035fc9763cb5cc1659d2f9e8f0b53d1",
+      "starttime_ticks": 7535049
+    },
+    "km3-video.service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "10873399",
+      "FragmentPath": "/etc/systemd/system/km3-video.service",
+      "MainPID": "2221",
+      "NRestarts": "0",
+      "SubState": "running",
+      "UnitFileState": "enabled",
+      "elf_sha256": "b16c14d0f97c9c498ef3ee989a867137792c890bfeabdc5dfbb4f4a310a9833f",
+      "fd_metadata": {
+        "allowed_devices": [
+          {
+            "device": "/dev/null",
+            "fd": 0
+          }
+        ],
+        "fd_contents_read": false,
+        "kind_counts": {
+          "anon": 6,
+          "file": 3,
+          "pipe": 0,
+          "socket": 1
+        }
+      },
+      "fragment_sha256": "b2cf3dc2f0b30d6a37d25d41dffd502e7c9a9df6ef6eaf8f51ec68fe3f7a68cf",
+      "starttime_ticks": 1087
+    }
+  }
+}

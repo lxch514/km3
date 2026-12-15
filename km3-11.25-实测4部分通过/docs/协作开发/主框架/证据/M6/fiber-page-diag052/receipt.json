@@ -1,0 +1,147 @@
+{
+  "status": "PUBLIC_READONLY_COMPLETE",
+  "phase": "COMPLETE",
+  "failure_code": null,
+  "commands": [
+    {
+      "phase": "XML",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-09T04:23:20.554279+00:00",
+      "ended_utc": "2026-11-09T04:23:23.047620+00:00",
+      "rc": 0
+    },
+    {
+      "phase": "FOREGROUND",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-09T04:23:23.055174+00:00",
+      "ended_utc": "2026-11-09T04:23:23.152781+00:00",
+      "rc": 0
+    },
+    {
+      "phase": "IME",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "input_method"
+      ],
+      "started_utc": "2026-11-09T04:23:23.159723+00:00",
+      "ended_utc": "2026-11-09T04:23:23.255861+00:00",
+      "rc": 0
+    }
+  ],
+  "raw_saved_or_hashed": false,
+  "public": {
+    "status": "PUBLIC_SETTINGS_OBSERVED",
+    "password": "ABSENT",
+    "packages": "APP_ONLY",
+    "source_settings": true,
+    "offscreen_ignored_count": 0,
+    "fields": {
+      "settings-server": {
+        "tag": "settings-server",
+        "label": "服务器地址（HTTPS）",
+        "bounds": [
+          36,
+          604,
+          1476,
+          748
+        ],
+        "focused": false,
+        "value": "https://api.km3.robot.klnzz.com"
+      },
+      "settings-host": {
+        "tag": "settings-host",
+        "label": "设备直连主机",
+        "bounds": [
+          36,
+          775,
+          1476,
+          919
+        ],
+        "focused": true,
+        "value": "192.168.144.10"
+      },
+      "settings-port": {
+        "tag": "settings-port",
+        "label": "设备直连端口",
+        "bounds": [
+          36,
+          946,
+          1476,
+          1090
+        ],
+        "focused": false,
+        "value": ""
+      }
+    },
+    "guards": {
+      "HEADER": "MATCH",
+      "NORMAL_FRAME": "MATCH",
+      "SETTINGS_VIEWPORT": "MATCH",
+      "VISIBLE_FIELDS": "MATCH"
+    },
+    "normal_frame_matches": true,
+    "app_root_bounds": [
+      null
+    ],
+    "known_structure": {
+      "nav": [
+        [
+          0,
+          216,
+          1920,
+          324
+        ]
+      ],
+      "body": [
+        [
+          0,
+          406,
+          1920,
+          1092
+        ]
+      ]
+    }
+  },
+  "foreground": {
+    "main_foreground": true
+  },
+  "ime": {
+    "mInputShown": false,
+    "mIsInputViewShown": true,
+    "mCurTokenDisplayId": 0,
+    "mCurId": "KNOWN_PINYIN"
+  }
+}

@@ -1,0 +1,4 @@
+cmake_minimum_required(VERSION 3.20)
+add_library(km3_drv_mock_c6_probe driver/mock_c6_probe_driver.cpp)
+target_include_directories(km3_drv_mock_c6_probe PUBLIC driver)
+target_link_libraries(km3_drv_mock_c6_probe PUBLIC km3_driver_api)

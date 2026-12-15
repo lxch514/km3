@@ -1,0 +1,218 @@
+{
+  "utc": "2026-11-08T11:13:23.067100+00:00",
+  "stage": "PREPARE_UI_STOPPED_AT_FRESH_HEADER",
+  "gate": "../independent/formal-bc-positive-002/prepare-ui-gate.json",
+  "actions": [
+    {
+      "attempt": "preflight-001",
+      "result": {
+        "status": "ACTION_COMPLETE",
+        "action": "preflight",
+        "utc": "2026-11-08T11:07:20.849054+00:00",
+        "command_count": 20,
+        "send_marker_exists": false
+      },
+      "command_receipts": 20,
+      "command_nonzero_rcs": []
+    },
+    {
+      "attempt": "status-001",
+      "result": {
+        "status": "ACTION_COMPLETE",
+        "action": "status",
+        "utc": "2026-11-08T11:11:00.886114+00:00",
+        "command_count": 25,
+        "send_marker_exists": false
+      },
+      "command_receipts": 25,
+      "command_nonzero_rcs": []
+    },
+    {
+      "attempt": "settings-001",
+      "result": {
+        "status": "ACTION_COMPLETE",
+        "action": "settings",
+        "utc": "2026-11-08T11:11:50.946309+00:00",
+        "command_count": 42,
+        "send_marker_exists": false
+      },
+      "command_receipts": 42,
+      "command_nonzero_rcs": []
+    },
+    {
+      "attempt": "control-fill-001",
+      "result": {
+        "status": "STOPPED",
+        "action": "control-fill",
+        "utc": "2026-11-08T11:12:14.165297+00:00",
+        "reason": "FRESH_HEADER",
+        "send_marker_exists": false,
+        "retry_send_allowed": false
+      },
+      "command_receipts": 22,
+      "command_nonzero_rcs": []
+    }
+  ],
+  "total_command_receipts": 109,
+  "maximum_authorized_sends": 0,
+  "actual_send_taps": 0,
+  "actual_literal_one_inputs": 0,
+  "issued_marker_exists": false,
+  "control_filled_plan_exists": false,
+  "status_source_observations": {
+    "samples": [
+      {
+        "utc": "2026-11-08T11:10:53.776366+00:00",
+        "boot_id": "7f964b4d-1a6e-4f2c-ba39-d0b1efefa4e6",
+        "sequence": 72472
+      },
+      {
+        "utc": "2026-11-08T11:10:57.335070+00:00",
+        "boot_id": "7f964b4d-1a6e-4f2c-ba39-d0b1efefa4e6",
+        "sequence": 72478
+      },
+      {
+        "utc": "2026-11-08T11:11:00.879421+00:00",
+        "boot_id": "7f964b4d-1a6e-4f2c-ba39-d0b1efefa4e6",
+        "sequence": 72486
+      }
+    ],
+    "unit": "UI source sequence samples; wall UTC observation times",
+    "strict_1Hz_proof": false,
+    "refresh_vs_source": "Distinct growing source sequences under same boot, not merely UI age timer"
+  },
+  "settings": {
+    "utc": "2026-11-08T11:11:47.865648+00:00",
+    "plan_sha256": "0dddb447bd8b6cc152e3fb1e04aa3e9519cfe23f80852409a20900d3dca944fc",
+    "runner_sha256": "7b3774ac6bf1e45632439219bc0667d6880b83ac876485c2cbabeb301683e43f",
+    "key_id": "0221f9798d83445e8e26f71c112641d6fc1ff35f14c04872866eade5084a76e9",
+    "self_verified": true,
+    "direct_host_empty": true,
+    "direct_port_empty": true,
+    "source": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/formal-bc-positive-002/settings-001"
+  },
+  "control_observed": {
+    "path": "B relay",
+    "device_id": "km3-test-17362708709642891524",
+    "name": "km3 robot",
+    "target_id": "thruster.left",
+    "kind_reason_available": "thruster · mock · 可用",
+    "command": "thruster.set_output",
+    "range": "0–80.000000 %",
+    "field_value": "",
+    "field_bounds": [
+      72,
+      875,
+      888,
+      1019
+    ],
+    "guard_failure": "FRESH_HEADER",
+    "guard_failure_limit": "Actual unaccepted header text was non-whitelisted and omitted before persistence. Cannot infer whether stale/unknown/age outside0–2 caused mismatch.",
+    "source": "control-fill-001/control-before-fill-nodes.json"
+  },
+  "board_before": {
+    "config_sha256": "054564a1c8e6799457e0039ce7c950d4cb37dcb6f35573aaa53476dd90120503",
+    "trust_sha256": "c04b2266d5160f46c63151dfa713ea36d36efa6bc0bd5ea1f9d1f4885254c00b",
+    "os_boot_id": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3",
+    "services": {
+      "km3-core.service": {
+        "MainPID": "5803",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "32481926222",
+        "ExecMainStatus": "0",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "6b464e9ee4f54256939b3e5d211f4c7f",
+        "exe_sha256": "b0d446ba0be5564877ef1e3bffa1f712cdc0745b6b84ba452af733569120d3c5"
+      },
+      "km3-rt-controller.service": {
+        "MainPID": "1207",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "5661232",
+        "ExecMainStatus": "0",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "4a1ef290acee42e49ed9577d7d34d792",
+        "exe_sha256": "27461df8b4c35e4a6ee75bea400fc8e14585f5e6c0e02b87f13e2ab6af9a045a"
+      },
+      "km3-can.service": {
+        "MainPID": "0",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "5141898",
+        "ExecMainStatus": "0",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "UnitFileState": "enabled",
+        "InvocationID": "2f5209fd5b2e4743b9bc883d09e745dc"
+      },
+      "km3-video.service": {
+        "MainPID": "2221",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainStartTimestampMonotonic": "10873399",
+        "ExecMainStatus": "0",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "InvocationID": "8ac80dc1a5b3431e9c1c478367e0401f",
+        "exe_sha256": "b16c14d0f97c9c498ef3ee989a867137792c890bfeabdc5dfbb4f4a310a9833f"
+      }
+    },
+    "can_tx": {
+      "can0": {
+        "tx_packets": 0,
+        "tx_bytes": 0,
+        "tx_errors": 0,
+        "tx_dropped": 0
+      },
+      "can1": {
+        "tx_packets": 0,
+        "tx_bytes": 0,
+        "tx_errors": 0,
+        "tx_dropped": 0
+      }
+    },
+    "instances": [
+      {
+        "instance_id": 1,
+        "runtime_id": "thruster.left",
+        "model": "mock_thruster",
+        "bus": "m5-software"
+      },
+      {
+        "instance_id": 2,
+        "runtime_id": "climb.main",
+        "model": "mock_climber",
+        "bus": "m5-software"
+      }
+    ],
+    "software_bus": [
+      {
+        "logical": "m5-software",
+        "device": "software:m5",
+        "protocol": "software"
+      }
+    ],
+    "sync": {
+      "network.sync_enabled": false
+    }
+  },
+  "after_snapshot": "NOT_COLLECTED_AFTER_STOP; differences unknown",
+  "ipc_samples": "NOT_AUTHORIZED_THIS_STAGE_NOT_EXECUTED",
+  "extra_readonly_view_scroll_actions": 0,
+  "planned_settings_internal_scrolls": 3,
+  "ui_capture_policy": "Whitelisted nodes persisted;2–3 omitted texts per snapshot prevented screenshots under exact reviewed runner. Raw UI/system dumps memory-only. No policy guard changes.",
+  "external_root_evidence": "Root reports status-source-window00113 STATUS_REPORT samples approx1Hz and server memory passed. Not executed/read in this worker, independent root evidence separate.",
+  "source_hashes_unchanged": {
+    "runner.py": "7b3774ac6bf1e45632439219bc0667d6880b83ac876485c2cbabeb301683e43f",
+    "plan.json": "0dddb447bd8b6cc152e3fb1e04aa3e9519cfe23f80852409a20900d3dca944fc",
+    "board_readonly.py": "b8a6430ab1a38105697cb1dd547b0bb0e743b4c17dd2bb9fca5ace6da0712913"
+  },
+  "cleanup": "phase.lock released on each action exit. No remote persistent processes/files; no cleanup needed. No further ADB/SSH after guard failure.",
+  "next": "Root independent review; execute-once remains closed, no UI action retry authorized by this handoff."
+}

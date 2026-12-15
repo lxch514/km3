@@ -1,0 +1,739 @@
+{
+  "mock_only": true,
+  "host": [
+    {
+      "rows": 24,
+      "cols": 80,
+      "result": {
+        "absolute": 0,
+        "action": "linear_group_motion",
+        "action_seq": 12,
+        "error": 0,
+        "members": [
+          {
+            "node_id": 1,
+            "sent": true,
+            "target_raw": 106305
+          },
+          {
+            "node_id": 3,
+            "sent": true,
+            "target_raw": 100573
+          }
+        ],
+        "node_mask": 5,
+        "requested_position_mm": 0.05,
+        "requested_speed_mm_s": 2.0,
+        "source": "用户界面输入"
+      },
+      "mock_a4_audit": [
+        {
+          "dlc": 8,
+          "extended": false,
+          "fd": false,
+          "hal_accepted": true,
+          "hal_error": 0,
+          "hex": "A4 00 E5 00 41 9F 01 00",
+          "id": 321,
+          "id_hex": "0x141",
+          "mono_us": 2611673023054,
+          "receive_sequence": 1464,
+          "received_mono_us": 0,
+          "remote": false,
+          "retained_raw_is_current": true,
+          "send_attempted": true,
+          "valid": true
+        },
+        {
+          "dlc": 8,
+          "extended": false,
+          "fd": false,
+          "hal_accepted": true,
+          "hal_error": 0,
+          "hex": "A4 00 E5 00 DD 88 01 00",
+          "id": 323,
+          "id_hex": "0x143",
+          "mono_us": 2611673023055,
+          "receive_sequence": 1464,
+          "received_mono_us": 0,
+          "remote": false,
+          "retained_raw_is_current": true,
+          "send_attempted": true,
+          "valid": true
+        }
+      ],
+      "mock_hal_call_gap_us": 1,
+      "step_count": 55,
+      "terminal_restored": true,
+      "close": {
+        "bus_close_error": 0,
+        "nodes": [
+          {
+            "arrival_tolerance_raw": 100,
+            "brake_hold_confirmed": true,
+            "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+            "brake_restored": false,
+            "brake_write_needed": false,
+            "final_brake": "刹住",
+            "final_motor_state": "0x00",
+            "final_position_raw": 100000,
+            "initial_brake": "释放",
+            "initial_motor_state": "0x00",
+            "initial_position_raw": 100000,
+            "motor_state_restored": true,
+            "node_id": 1,
+            "observation_error": 0,
+            "physical_stop_observed": true,
+            "position_restored": true,
+            "stability_observation": "容差内稳定",
+            "stationary_speed_dps": 20,
+            "stop_error": 0,
+            "stop_sent": true
+          },
+          {
+            "arrival_tolerance_raw": 100,
+            "brake_hold_confirmed": true,
+            "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+            "brake_restored": false,
+            "brake_write_needed": false,
+            "final_brake": "刹住",
+            "final_motor_state": "0x00",
+            "final_position_raw": 100000,
+            "initial_brake": "释放",
+            "initial_motor_state": "0x00",
+            "initial_position_raw": 100000,
+            "motor_state_restored": true,
+            "node_id": 3,
+            "observation_error": 0,
+            "physical_stop_observed": true,
+            "position_restored": true,
+            "stability_observation": "容差内稳定",
+            "stationary_speed_dps": 20,
+            "stop_error": 0,
+            "stop_sent": true
+          }
+        ],
+        "notice": "发送不代表物理停止；恢复结果按各字段报告",
+        "readonly_zero_control_writes": false,
+        "result": 0
+      }
+    },
+    {
+      "rows": 32,
+      "cols": 120,
+      "result": {
+        "absolute": 0,
+        "action": "linear_group_motion",
+        "action_seq": 12,
+        "error": 0,
+        "members": [
+          {
+            "node_id": 1,
+            "sent": true,
+            "target_raw": 106305
+          },
+          {
+            "node_id": 3,
+            "sent": true,
+            "target_raw": 100573
+          }
+        ],
+        "node_mask": 5,
+        "requested_position_mm": 0.05,
+        "requested_speed_mm_s": 2.0,
+        "source": "用户界面输入"
+      },
+      "mock_a4_audit": [
+        {
+          "dlc": 8,
+          "extended": false,
+          "fd": false,
+          "hal_accepted": true,
+          "hal_error": 0,
+          "hex": "A4 00 E5 00 41 9F 01 00",
+          "id": 321,
+          "id_hex": "0x141",
+          "mono_us": 2611690257774,
+          "receive_sequence": 1308,
+          "received_mono_us": 0,
+          "remote": false,
+          "retained_raw_is_current": true,
+          "send_attempted": true,
+          "valid": true
+        },
+        {
+          "dlc": 8,
+          "extended": false,
+          "fd": false,
+          "hal_accepted": true,
+          "hal_error": 0,
+          "hex": "A4 00 E5 00 DD 88 01 00",
+          "id": 323,
+          "id_hex": "0x143",
+          "mono_us": 2611690257776,
+          "receive_sequence": 1308,
+          "received_mono_us": 0,
+          "remote": false,
+          "retained_raw_is_current": true,
+          "send_attempted": true,
+          "valid": true
+        }
+      ],
+      "mock_hal_call_gap_us": 2,
+      "step_count": 55,
+      "terminal_restored": true,
+      "close": {
+        "bus_close_error": 0,
+        "nodes": [
+          {
+            "arrival_tolerance_raw": 100,
+            "brake_hold_confirmed": true,
+            "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+            "brake_restored": false,
+            "brake_write_needed": false,
+            "final_brake": "刹住",
+            "final_motor_state": "0x00",
+            "final_position_raw": 100000,
+            "initial_brake": "释放",
+            "initial_motor_state": "0x00",
+            "initial_position_raw": 100000,
+            "motor_state_restored": true,
+            "node_id": 1,
+            "observation_error": 0,
+            "physical_stop_observed": true,
+            "position_restored": true,
+            "stability_observation": "容差内稳定",
+            "stationary_speed_dps": 20,
+            "stop_error": 0,
+            "stop_sent": true
+          },
+          {
+            "arrival_tolerance_raw": 100,
+            "brake_hold_confirmed": true,
+            "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+            "brake_restored": false,
+            "brake_write_needed": false,
+            "final_brake": "刹住",
+            "final_motor_state": "0x00",
+            "final_position_raw": 100000,
+            "initial_brake": "释放",
+            "initial_motor_state": "0x00",
+            "initial_position_raw": 100000,
+            "motor_state_restored": true,
+            "node_id": 3,
+            "observation_error": 0,
+            "physical_stop_observed": true,
+            "position_restored": true,
+            "stability_observation": "容差内稳定",
+            "stationary_speed_dps": 20,
+            "stop_error": 0,
+            "stop_sent": true
+          }
+        ],
+        "notice": "发送不代表物理停止；恢复结果按各字段报告",
+        "readonly_zero_control_writes": false,
+        "result": 0
+      }
+    },
+    {
+      "rows": 20,
+      "cols": 60,
+      "result": {
+        "absolute": 0,
+        "action": "linear_group_motion",
+        "action_seq": 12,
+        "error": 0,
+        "members": [
+          {
+            "node_id": 1,
+            "sent": true,
+            "target_raw": 106305
+          },
+          {
+            "node_id": 3,
+            "sent": true,
+            "target_raw": 100573
+          }
+        ],
+        "node_mask": 5,
+        "requested_position_mm": 0.05,
+        "requested_speed_mm_s": 2.0,
+        "source": "用户界面输入"
+      },
+      "mock_a4_audit": [
+        {
+          "dlc": 8,
+          "extended": false,
+          "fd": false,
+          "hal_accepted": true,
+          "hal_error": 0,
+          "hex": "A4 00 E5 00 41 9F 01 00",
+          "id": 321,
+          "id_hex": "0x141",
+          "mono_us": 2611707701827,
+          "receive_sequence": 1368,
+          "received_mono_us": 0,
+          "remote": false,
+          "retained_raw_is_current": true,
+          "send_attempted": true,
+          "valid": true
+        },
+        {
+          "dlc": 8,
+          "extended": false,
+          "fd": false,
+          "hal_accepted": true,
+          "hal_error": 0,
+          "hex": "A4 00 E5 00 DD 88 01 00",
+          "id": 323,
+          "id_hex": "0x143",
+          "mono_us": 2611707701829,
+          "receive_sequence": 1368,
+          "received_mono_us": 0,
+          "remote": false,
+          "retained_raw_is_current": true,
+          "send_attempted": true,
+          "valid": true
+        }
+      ],
+      "mock_hal_call_gap_us": 2,
+      "step_count": 55,
+      "terminal_restored": true,
+      "close": {
+        "bus_close_error": 0,
+        "nodes": [
+          {
+            "arrival_tolerance_raw": 100,
+            "brake_hold_confirmed": true,
+            "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+            "brake_restored": false,
+            "brake_write_needed": false,
+            "final_brake": "刹住",
+            "final_motor_state": "0x00",
+            "final_position_raw": 100000,
+            "initial_brake": "释放",
+            "initial_motor_state": "0x00",
+            "initial_position_raw": 100000,
+            "motor_state_restored": true,
+            "node_id": 1,
+            "observation_error": 0,
+            "physical_stop_observed": true,
+            "position_restored": true,
+            "stability_observation": "容差内稳定",
+            "stationary_speed_dps": 20,
+            "stop_error": 0,
+            "stop_sent": true
+          },
+          {
+            "arrival_tolerance_raw": 100,
+            "brake_hold_confirmed": true,
+            "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+            "brake_restored": false,
+            "brake_write_needed": false,
+            "final_brake": "刹住",
+            "final_motor_state": "0x00",
+            "final_position_raw": 100000,
+            "initial_brake": "释放",
+            "initial_motor_state": "0x00",
+            "initial_position_raw": 100000,
+            "motor_state_restored": true,
+            "node_id": 3,
+            "observation_error": 0,
+            "physical_stop_observed": true,
+            "position_restored": true,
+            "stability_observation": "容差内稳定",
+            "stationary_speed_dps": 20,
+            "stop_error": 0,
+            "stop_sent": true
+          }
+        ],
+        "notice": "发送不代表物理停止；恢复结果按各字段报告",
+        "readonly_zero_control_writes": false,
+        "result": 0
+      }
+    }
+  ],
+  "board": [
+    {
+      "rows": 24,
+      "cols": 80,
+      "result": {
+        "absolute": 0,
+        "action": "linear_group_motion",
+        "action_seq": 12,
+        "error": 0,
+        "members": [
+          {
+            "node_id": 1,
+            "sent": true,
+            "target_raw": 106305
+          },
+          {
+            "node_id": 3,
+            "sent": true,
+            "target_raw": 100573
+          }
+        ],
+        "node_mask": 5,
+        "requested_position_mm": 0.05,
+        "requested_speed_mm_s": 2.0,
+        "source": "用户界面输入"
+      },
+      "mock_a4_audit": [
+        {
+          "dlc": 8,
+          "extended": false,
+          "fd": false,
+          "hal_accepted": true,
+          "hal_error": 0,
+          "hex": "A4 00 E5 00 41 9F 01 00",
+          "id": 321,
+          "id_hex": "0x141",
+          "mono_us": 25151582276,
+          "receive_sequence": 540,
+          "received_mono_us": 0,
+          "remote": false,
+          "retained_raw_is_current": true,
+          "send_attempted": true,
+          "valid": true
+        },
+        {
+          "dlc": 8,
+          "extended": false,
+          "fd": false,
+          "hal_accepted": true,
+          "hal_error": 0,
+          "hex": "A4 00 E5 00 DD 88 01 00",
+          "id": 323,
+          "id_hex": "0x143",
+          "mono_us": 25151582277,
+          "receive_sequence": 540,
+          "received_mono_us": 0,
+          "remote": false,
+          "retained_raw_is_current": true,
+          "send_attempted": true,
+          "valid": true
+        }
+      ],
+      "mock_hal_call_gap_us": 1,
+      "step_count": 47,
+      "terminal_restored": true,
+      "close": {
+        "bus_close_error": 0,
+        "nodes": [
+          {
+            "arrival_tolerance_raw": 100,
+            "brake_hold_confirmed": true,
+            "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+            "brake_restored": false,
+            "brake_write_needed": false,
+            "final_brake": "刹住",
+            "final_motor_state": "0x00",
+            "final_position_raw": 100000,
+            "initial_brake": "释放",
+            "initial_motor_state": "0x00",
+            "initial_position_raw": 100000,
+            "motor_state_restored": true,
+            "node_id": 1,
+            "observation_error": 0,
+            "physical_stop_observed": true,
+            "position_restored": true,
+            "stability_observation": "容差内稳定",
+            "stationary_speed_dps": 20,
+            "stop_error": 0,
+            "stop_sent": true
+          },
+          {
+            "arrival_tolerance_raw": 100,
+            "brake_hold_confirmed": true,
+            "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+            "brake_restored": false,
+            "brake_write_needed": false,
+            "final_brake": "刹住",
+            "final_motor_state": "0x30",
+            "final_position_raw": 100000,
+            "initial_brake": "释放",
+            "initial_motor_state": "0x30",
+            "initial_position_raw": 100000,
+            "motor_state_restored": true,
+            "node_id": 3,
+            "observation_error": 0,
+            "physical_stop_observed": true,
+            "position_restored": true,
+            "stability_observation": "容差内稳定",
+            "stationary_speed_dps": 20,
+            "stop_error": 0,
+            "stop_sent": true
+          }
+        ],
+        "notice": "发送不代表物理停止；恢复结果按各字段报告",
+        "readonly_zero_control_writes": false,
+        "result": 0
+      }
+    },
+    {
+      "rows": 20,
+      "cols": 60,
+      "result": {
+        "absolute": 0,
+        "action": "linear_group_motion",
+        "action_seq": 12,
+        "error": 0,
+        "members": [
+          {
+            "node_id": 1,
+            "sent": true,
+            "target_raw": 106305
+          },
+          {
+            "node_id": 3,
+            "sent": true,
+            "target_raw": 100573
+          }
+        ],
+        "node_mask": 5,
+        "requested_position_mm": 0.05,
+        "requested_speed_mm_s": 2.0,
+        "source": "用户界面输入"
+      },
+      "mock_a4_audit": [
+        {
+          "dlc": 8,
+          "extended": false,
+          "fd": false,
+          "hal_accepted": true,
+          "hal_error": 0,
+          "hex": "A4 00 E5 00 41 9F 01 00",
+          "id": 321,
+          "id_hex": "0x141",
+          "mono_us": 25160620459,
+          "receive_sequence": 504,
+          "received_mono_us": 0,
+          "remote": false,
+          "retained_raw_is_current": true,
+          "send_attempted": true,
+          "valid": true
+        },
+        {
+          "dlc": 8,
+          "extended": false,
+          "fd": false,
+          "hal_accepted": true,
+          "hal_error": 0,
+          "hex": "A4 00 E5 00 DD 88 01 00",
+          "id": 323,
+          "id_hex": "0x143",
+          "mono_us": 25160620460,
+          "receive_sequence": 504,
+          "received_mono_us": 0,
+          "remote": false,
+          "retained_raw_is_current": true,
+          "send_attempted": true,
+          "valid": true
+        }
+      ],
+      "mock_hal_call_gap_us": 1,
+      "step_count": 47,
+      "terminal_restored": true,
+      "close": {
+        "bus_close_error": 0,
+        "nodes": [
+          {
+            "arrival_tolerance_raw": 100,
+            "brake_hold_confirmed": true,
+            "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+            "brake_restored": false,
+            "brake_write_needed": false,
+            "final_brake": "刹住",
+            "final_motor_state": "0x00",
+            "final_position_raw": 100000,
+            "initial_brake": "释放",
+            "initial_motor_state": "0x00",
+            "initial_position_raw": 100000,
+            "motor_state_restored": true,
+            "node_id": 1,
+            "observation_error": 0,
+            "physical_stop_observed": true,
+            "position_restored": true,
+            "stability_observation": "容差内稳定",
+            "stationary_speed_dps": 20,
+            "stop_error": 0,
+            "stop_sent": true
+          },
+          {
+            "arrival_tolerance_raw": 100,
+            "brake_hold_confirmed": true,
+            "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+            "brake_restored": false,
+            "brake_write_needed": false,
+            "final_brake": "刹住",
+            "final_motor_state": "0x30",
+            "final_position_raw": 100000,
+            "initial_brake": "释放",
+            "initial_motor_state": "0x30",
+            "initial_position_raw": 100000,
+            "motor_state_restored": true,
+            "node_id": 3,
+            "observation_error": 0,
+            "physical_stop_observed": true,
+            "position_restored": true,
+            "stability_observation": "容差内稳定",
+            "stationary_speed_dps": 20,
+            "stop_error": 0,
+            "stop_sent": true
+          }
+        ],
+        "notice": "发送不代表物理停止；恢复结果按各字段报告",
+        "readonly_zero_control_writes": false,
+        "result": 0
+      }
+    },
+    {
+      "rows": 0,
+      "cols": 0,
+      "result": {
+        "absolute": 0,
+        "action": "linear_group_motion",
+        "action_seq": 12,
+        "error": 0,
+        "members": [
+          {
+            "node_id": 1,
+            "sent": true,
+            "target_raw": 106305
+          },
+          {
+            "node_id": 3,
+            "sent": true,
+            "target_raw": 100573
+          }
+        ],
+        "node_mask": 5,
+        "requested_position_mm": 0.05,
+        "requested_speed_mm_s": 2.0,
+        "source": "用户界面输入"
+      },
+      "mock_a4_audit": [
+        {
+          "dlc": 8,
+          "extended": false,
+          "fd": false,
+          "hal_accepted": true,
+          "hal_error": 0,
+          "hex": "A4 00 E5 00 41 9F 01 00",
+          "id": 321,
+          "id_hex": "0x141",
+          "mono_us": 25169797938,
+          "receive_sequence": 510,
+          "received_mono_us": 0,
+          "remote": false,
+          "retained_raw_is_current": true,
+          "send_attempted": true,
+          "valid": true
+        },
+        {
+          "dlc": 8,
+          "extended": false,
+          "fd": false,
+          "hal_accepted": true,
+          "hal_error": 0,
+          "hex": "A4 00 E5 00 DD 88 01 00",
+          "id": 323,
+          "id_hex": "0x143",
+          "mono_us": 25169797939,
+          "receive_sequence": 510,
+          "received_mono_us": 0,
+          "remote": false,
+          "retained_raw_is_current": true,
+          "send_attempted": true,
+          "valid": true
+        }
+      ],
+      "mock_hal_call_gap_us": 1,
+      "step_count": 47,
+      "terminal_restored": true,
+      "close": {
+        "bus_close_error": 0,
+        "nodes": [
+          {
+            "arrival_tolerance_raw": 100,
+            "brake_hold_confirmed": true,
+            "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+            "brake_restored": false,
+            "brake_write_needed": false,
+            "final_brake": "刹住",
+            "final_motor_state": "0x00",
+            "final_position_raw": 100000,
+            "initial_brake": "释放",
+            "initial_motor_state": "0x00",
+            "initial_position_raw": 100000,
+            "motor_state_restored": true,
+            "node_id": 1,
+            "observation_error": 0,
+            "physical_stop_observed": true,
+            "position_restored": true,
+            "stability_observation": "容差内稳定",
+            "stationary_speed_dps": 20,
+            "stop_error": 0,
+            "stop_sent": true
+          },
+          {
+            "arrival_tolerance_raw": 100,
+            "brake_hold_confirmed": true,
+            "brake_restore_notice": "已独立确认抱闸，退出时保持抱闸",
+            "brake_restored": false,
+            "brake_write_needed": false,
+            "final_brake": "刹住",
+            "final_motor_state": "0x30",
+            "final_position_raw": 100000,
+            "initial_brake": "释放",
+            "initial_motor_state": "0x30",
+            "initial_position_raw": 100000,
+            "motor_state_restored": true,
+            "node_id": 3,
+            "observation_error": 0,
+            "physical_stop_observed": true,
+            "position_restored": true,
+            "stability_observation": "容差内稳定",
+            "stationary_speed_dps": 20,
+            "stop_error": 0,
+            "stop_sent": true
+          }
+        ],
+        "notice": "发送不代表物理停止；恢复结果按各字段报告",
+        "readonly_zero_control_writes": false,
+        "result": 0
+      }
+    }
+  ],
+  "verified_unchanged": [
+    "serial",
+    "boot",
+    "config",
+    "state",
+    "ts_state",
+    "ts_stable",
+    "protected",
+    "services"
+  ],
+  "can": {
+    "can0": {
+      "unchanged": true,
+      "state_before": "ERROR-ACTIVE",
+      "state_after": "ERROR-ACTIVE",
+      "error_counts": {
+        "tx": 0,
+        "rx": 0
+      }
+    },
+    "can1": {
+      "unchanged": true,
+      "state_before": "ERROR-WARNING",
+      "state_after": "ERROR-WARNING",
+      "error_counts": {
+        "tx": 120,
+        "rx": 0
+      }
+    }
+  }
+}

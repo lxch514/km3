@@ -1,0 +1,89 @@
+{
+  "apply_rc": 1,
+  "error": "list index out of range",
+  "timer_not_cancelled": true,
+  "next": "STOP; inspect timer/rollback and independent primary SSH; no automatic retry",
+  "commands": [
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-rt-controller",
+        "km3-core",
+        "km3-video",
+        "km3-can",
+        "-p",
+        "ActiveState"
+      ],
+      "rc": 0,
+      "stdout": "ActiveState=active\n\nActiveState=active\n\nActiveState=active\n\nActiveState=active\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "udevadm",
+        "info",
+        "--query=property",
+        "--path=/sys/class/net/usb0"
+      ],
+      "rc": 0,
+      "stdout": "[withheld: exact public USB match checked]",
+      "stderr": "[withheld]"
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "rc": 0,
+      "stdout": "[{\"ifindex\":4,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.0.246\",\"prefixlen\":23,\"broadcast\":\"192.168.1.255\",\"scope\":\"global\",\"dynamic\":true,\"noprefixroute\":true,\"label\":\"eth0\",\"valid_life_time\":212180,\"preferred_life_time\":212180}]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth1"
+      ],
+      "rc": 0,
+      "stdout": "[{\"ifindex\":5,\"ifname\":\"eth1\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.144.10\",\"prefixlen\":24,\"broadcast\":\"192.168.144.255\",\"scope\":\"global\",\"noprefixroute\":true,\"label\":\"eth1\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "route",
+        "show",
+        "default"
+      ],
+      "rc": 0,
+      "stdout": "[{\"dst\":\"default\",\"gateway\":\"192.168.1.1\",\"dev\":\"eth0\",\"protocol\":\"dhcp\",\"metric\":100,\"flags\":[]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "usb0"
+      ],
+      "rc": 0,
+      "stdout": "[]\n",
+      "stderr": ""
+    }
+  ]
+}

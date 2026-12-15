@@ -1,0 +1,90 @@
+Pure author checks; no C++ build, SSH, CAN or hardware actions.
+cwd=/home/zakiu/km3-worktrees/ts5009-lift
+{"start_utc": "2026-11-17T03:33:28.495351+00:00", "command": ["python3", "-m", "py_compile", "tools/testing/ts5009-bench-delivery/remote_install.py", "tools/testing/ts5009-bench-delivery/tests/test_delivery.py", "tools/ts5009_bench/app.py", "tools/ts5009_bench/tests/test_native.py", "tools/ts5009_bench/tests/test_ui.py"], "environment": {}}
+{"exit_code": 0, "end_utc": "2026-11-17T03:33:28.520490+00:00"}
+{"start_utc": "2026-11-17T03:33:28.520536+00:00", "command": ["python3", "-m", "unittest", "discover", "-s", "tools/ts5009_bench/tests", "-p", "test_ui.py", "-v"], "environment": {"PYTHONPATH": "tools"}}
+test_active_refresh_only (test_ui.UiTests) ... ok
+test_config_pages (test_ui.UiTests) ... ok
+test_default_once_without_library (test_ui.UiTests) ... ok
+test_esc_during_entry_exits (test_ui.UiTests) ... ok
+test_exception_and_sigint_close (test_ui.UiTests) ... ok
+test_help_keys_are_real (test_ui.UiTests) ... ok
+test_help_safety_page_and_input_replacement (test_ui.UiTests) ... ok
+test_jog_limits (test_ui.UiTests) ... ok
+test_origin_cannot_bypass_limits (test_ui.UiTests) ... ok
+test_readonly_actions_zero_calls (test_ui.UiTests) ... ok
+test_readonly_json_exit (test_ui.UiTests) ... ok
+test_state_label_and_policy_are_native_supplied (test_ui.UiTests) ... ok
+test_stop_and_brake_one_confirmation (test_ui.UiTests) ... ok
+test_term_hup_handlers_close (test_ui.UiTests) ... ok
+test_width_and_chinese_contents (test_ui.UiTests) ... ok
+test_zero_size_fallback (test_ui.UiTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.022s
+
+OK
+{"exit_code": 0, "end_utc": "2026-11-17T03:33:28.585248+00:00"}
+{"start_utc": "2026-11-17T03:33:28.585311+00:00", "command": ["python3", "-m", "unittest", "discover", "-s", "tools/testing/ts5009-bench-delivery/tests", "-v"], "environment": {}}
+test_configuration_comparison_excludes_counters (test_delivery.DeliveryTests) ... ok
+test_declared_exports_required (test_delivery.DeliveryTests) ... ok
+test_directional_frames_keep_identical_tx_and_rx_distinct (test_delivery.DeliveryTests) ... ok
+test_directional_frames_reject_unknown_and_nonclassic_format (test_delivery.DeliveryTests) ... ok
+test_exact_paths_and_hostkey (test_delivery.DeliveryTests) ... ok
+test_fake_ssh_timeout_keeps_partial_receipt (test_delivery.DeliveryTests) ... ok
+test_generated_config_alternate_profile_requires_nonempty_evidence (test_delivery.DeliveryTests) ... ok
+test_generated_config_bool_and_rx_evidence_must_be_paired (test_delivery.DeliveryTests) ... ok
+test_generated_config_defaults_reset_permissive_template (test_delivery.DeliveryTests) ... ok
+test_generated_config_profile_and_rx_policy_are_per_node (test_delivery.DeliveryTests) ... ok
+test_generated_config_unknown_keys_nodes_and_bad_global_proof_rejected (test_delivery.DeliveryTests) ... ok
+test_interrupt_and_restoration_signal_guard (test_delivery.DeliveryTests) ... ok
+test_inventory_dead_capture_stops_before_send (test_delivery.DeliveryTests) ... ok
+test_inventory_requires_matching_rx_and_preserves_raw (test_delivery.DeliveryTests) ... ok
+test_nonread_frames_hard_rejected (test_delivery.DeliveryTests) ... ok
+test_nonrequest_response_and_rx_evidence (test_delivery.DeliveryTests) ... ok
+test_probe_failed_sends_follow_evidence_and_restore (test_delivery.DeliveryTests) ... ok
+test_probe_plan_is_pure (test_delivery.DeliveryTests) ... ok
+test_receive_tables_do_not_claim_ownership (test_delivery.DeliveryTests) ... ok
+test_tar_path_rejections (test_delivery.DeliveryTests) ... ok
+test_wrong_archive_source_rejected (test_delivery.DeliveryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.013s
+
+OK
+{"exit_code": 0, "end_utc": "2026-11-17T03:33:28.649998+00:00"}
+{"start_utc": "2026-11-17T03:33:28.650065+00:00", "command": ["clang-format", "--dry-run", "-Werror", "device/drivers/ts5009_36b/driver/ts5009_36b_controller.hpp", "device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp", "device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp", "device/tools/ts5009_bench/ts5009_bench.cpp", "device/tools/ts5009_bench/tests/test_bench.cpp"], "environment": {}}
+{"exit_code": 0, "end_utc": "2026-11-17T03:33:28.717131+00:00"}
+{"start_utc": "2026-11-17T03:33:28.717193+00:00", "command": ["git", "diff", "--check"], "environment": {}}
+{"exit_code": 0, "end_utc": "2026-11-17T03:33:28.725282+00:00"}
+Root review correction: source reference is not a reproduced field profile transition; generated motor_state_profile field_verified stays false.
+{"start_utc": "2026-11-17T03:34:36.242530+00:00", "command": ["python3", "-m", "unittest", "discover", "-s", "tools/testing/ts5009-bench-delivery/tests", "-v"]}
+test_configuration_comparison_excludes_counters (test_delivery.DeliveryTests) ... ok
+test_declared_exports_required (test_delivery.DeliveryTests) ... ok
+test_directional_frames_keep_identical_tx_and_rx_distinct (test_delivery.DeliveryTests) ... ok
+test_directional_frames_reject_unknown_and_nonclassic_format (test_delivery.DeliveryTests) ... ok
+test_exact_paths_and_hostkey (test_delivery.DeliveryTests) ... ok
+test_fake_ssh_timeout_keeps_partial_receipt (test_delivery.DeliveryTests) ... ok
+test_generated_config_alternate_profile_requires_nonempty_evidence (test_delivery.DeliveryTests) ... ok
+test_generated_config_bool_and_rx_evidence_must_be_paired (test_delivery.DeliveryTests) ... ok
+test_generated_config_defaults_reset_permissive_template (test_delivery.DeliveryTests) ... ok
+test_generated_config_profile_and_rx_policy_are_per_node (test_delivery.DeliveryTests) ... ok
+test_generated_config_unknown_keys_nodes_and_bad_global_proof_rejected (test_delivery.DeliveryTests) ... ok
+test_interrupt_and_restoration_signal_guard (test_delivery.DeliveryTests) ... ok
+test_inventory_dead_capture_stops_before_send (test_delivery.DeliveryTests) ... ok
+test_inventory_requires_matching_rx_and_preserves_raw (test_delivery.DeliveryTests) ... ok
+test_nonread_frames_hard_rejected (test_delivery.DeliveryTests) ... ok
+test_nonrequest_response_and_rx_evidence (test_delivery.DeliveryTests) ... ok
+test_probe_failed_sends_follow_evidence_and_restore (test_delivery.DeliveryTests) ... ok
+test_probe_plan_is_pure (test_delivery.DeliveryTests) ... ok
+test_receive_tables_do_not_claim_ownership (test_delivery.DeliveryTests) ... ok
+test_tar_path_rejections (test_delivery.DeliveryTests) ... ok
+test_wrong_archive_source_rejected (test_delivery.DeliveryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.011s
+
+OK
+{"exit_code": 0, "end_utc": "2026-11-17T03:34:36.302999+00:00"}
+{"start_utc": "2026-11-17T03:34:36.303055+00:00", "command": ["git", "diff", "--check"]}
+{"exit_code": 0, "end_utc": "2026-11-17T03:34:36.310928+00:00"}

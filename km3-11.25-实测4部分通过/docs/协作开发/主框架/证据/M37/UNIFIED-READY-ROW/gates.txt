@@ -1,0 +1,24 @@
+M37 TS5009 activated row — 2026-11-18T17:31:46+08:00
+
+Frozen prior release host PTY (rc=1):
+native auto_activated: [4] UI discovery_only: True native position: 8.722222222222223
+
+Host fixed unified Python (rc=0):
+Ran 505 tests in 33.201s
+OK
+
+Host fixed PTY (rc=0), phase, child exit code, checks:
+[(1, 0, 6), (2, 0, 7), (3, 0, 7)]
+
+Board rollout (rc=0), exact stdout:
+old installation and board protection rechecked []
+/data/km3/hwtools/lift-bench-2d96c880a8d5 2d96c880a8d502b2f0ade08c6da0bcfb79acb977 66ffa43ee8c6ea771eee289725265f294784d7ca4698bf483052716001d63bc2
+preflight 0
+guard 0
+can0 same full state: True
+can0 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+can1 same full state: True
+can1 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+ARM TS-only speed persistence sessions: 2
+ARM auto-onboarding PTY: 3 sessions; active nodes [1, 2, 3, 4]
+spaced sections at [7, 14, 19, 22, 25] old running PID(s) before/after [] []

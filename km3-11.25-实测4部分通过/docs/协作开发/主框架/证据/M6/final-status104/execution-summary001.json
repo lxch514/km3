@@ -1,0 +1,95 @@
+{
+  "schema": "km3-final-status104-execution-summary-v1",
+  "status": "FINAL_STATUS_A_FRESH_DISPLAY_COMPLETE",
+  "process_exit_code": 0,
+  "device_calls": 17,
+  "maximum_calls": 17,
+  "all_transport_rc0": true,
+  "read_calls": 16,
+  "source_navigation_calls": 1,
+  "started_utc": "2026-11-09T08:38:45.948028+00:00",
+  "last_device_operation_ended_utc": "2026-11-09T08:38:56.651133+00:00",
+  "pre": {
+    "phase": "PRE_SETTINGS",
+    "query_epoch": 1794213525.9480271,
+    "facts": {
+      "source_page": "settings",
+      "channel": "A",
+      "fresh_0_to_2": true,
+      "visible_expected_fields_matched": 0,
+      "existing_key_source_verified": false
+    },
+    "task_id": 74,
+    "pid": 28215,
+    "ime_input_and_decor_false": true
+  },
+  "post": [
+    {
+      "phase": "POST_STATUS_1",
+      "query_epoch": 1794213528.749656,
+      "facts": {
+        "source_page": "status",
+        "channel": "A",
+        "freshness": "FRESH",
+        "age_seconds": 0,
+        "source_body_header_verified": true
+      },
+      "task_id": 74,
+      "pid": 28215,
+      "ime_input_and_decor_false": true
+    },
+    {
+      "phase": "POST_STATUS_2",
+      "query_epoch": 1794213531.422057,
+      "facts": {
+        "source_page": "status",
+        "channel": "A",
+        "freshness": "FRESH",
+        "age_seconds": 0,
+        "source_body_header_verified": true
+      },
+      "task_id": 74,
+      "pid": 28215,
+      "ime_input_and_decor_false": true
+    },
+    {
+      "phase": "POST_STATUS_3",
+      "query_epoch": 1794213534.0645087,
+      "facts": {
+        "source_page": "status",
+        "channel": "A",
+        "freshness": "FRESH",
+        "age_seconds": 0,
+        "source_body_header_verified": true
+      },
+      "task_id": 74,
+      "pid": 28215,
+      "ime_input_and_decor_false": true
+    }
+  ],
+  "final_display": "formalApp Status pathA fresh0seconds",
+  "task_id_all_groups": 74,
+  "pid_all_groups": 28215,
+  "all_groups_ime_input_and_decor_false": true,
+  "three_distinct_post_query_epochs": true,
+  "source_bindings": {
+    "101_settings_privacy_observer_sha256": "b0030571e18c71199e51cce41321143283bc28489f23b8059f813b4b1d4e4e45",
+    "070_status_page_sha256": "99ee5f42536cd1840ba82afdb0baa7d09dbdff0ffb1c2853c5576a01fcff0f28",
+    "005_navigation_helper_sha256": "871d64406a7286cfe5c7c3dd01f641e2a0f68b54d172ac852c7a6fd3cad88f5c"
+  },
+  "reused_not_freshly_rehashed": {
+    "source81_manifest_sha256": "80a67e1245aa5ef1fa62c0379bb6d0fb2f25252ad18f770c08f3dd6149d675e5",
+    "main_apk_sha256": "1147abb7c82f06daeca77b6fd1a325599e24e3b18c9c80794a31a29d58280d61",
+    "test_apk_sha256": "844c38e047f468a8e84e0f7cd4ef91089e32283d7a98e9f962e563a13db252e4",
+    "policy_sha256": "3e4b699e50b4feb9bab72aebdc9119340d131d8756f2efa8dc222c8725af26a6",
+    "root098_acceptance_sha256": "d21e0f0bdbdd4c652e620b6e631e262fa6432c4b550ce3121729b1eb1d192cf2"
+  },
+  "limits": "Header freshness is finaldisplay evidence only, no1Hzacceptance. CurrentSettings fields/key were clipped (0visible expectedfields/keyfalse), so no newfull8orfullkeyclaim. Pair/policy/source81fullbinding comes fromroot098acceptance and was not device-rehashed104.",
+  "prohibited_actions_executed": 0,
+  "raw_ui_saved_or_hashed": false,
+  "no_further_device_operations": true,
+  "cleanup": "NO_DEVICE_CLEANUP; sharedADB lock released; no071/091/095markers orRTlatch edits",
+  "actual_receipt_sha256": "8ba676b527462626df7a2510a95cc4590f520f88bbed482c6263aab22fe0c124",
+  "tool_sha256": "53bf84bfd9bf8f24a3c96e2a8f10d21ff84ce687b158434b67b71d1e3afdb28a",
+  "freeze_sha256": "ed8447cccbd06281729a0aa16594a9ddcb4ead8c9eb1a07e7bf403545bb039fc"
+}

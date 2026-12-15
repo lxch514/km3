@@ -1,0 +1,41 @@
+{
+  "archive_materialization_note": "The final external archive dereferences symlinks and verifies each stored regular file against the pre-build SHA manifest. Earlier exploratory archives are retained with raw first-pass evidence.",
+  "b4_004_cpp_sha256_match": {
+    "server/src/application.cpp": true,
+    "server/src/command_service.cpp": true,
+    "server/src/storage.cpp": true
+  },
+  "byte_identical": true,
+  "claim_boundary": "The retained deployed-hash ELF is byte-for-byte reproducible from this complete frozen current source snapshot and recorded local dependencies/toolchain. This establishes a reproducible content binding, not an invented historical build-time source manifest.",
+  "clean_rebuild_1_sha256": "9d55e3371078c8f4d8448423ea3101c4b8ed7ad037a50426c1b26595ec64fb5a",
+  "clean_rebuild_2_sha256": "9d55e3371078c8f4d8448423ea3101c4b8ed7ad037a50426c1b26595ec64fb5a",
+  "cleanup": "Only this evidence directory and the named new local workdir were created; original build, existing dependency prefix, production sources and other artifacts untouched. New build workdir retained for independent inspection. No network, SSH, deployment, database writes, hardware, commit or push.",
+  "cmp_rc": 0,
+  "complete_external_file_count": 2176,
+  "complete_external_inputs_unchanged": true,
+  "external_inputs_complete_snapshot_sha256": "1b70e2376281b0b0fb52b5ddcee4c32065a974fb63ad7daa57c547acb5d1c094",
+  "final_unrecorded_external_paths": [],
+  "focused_ctest_names": [
+    "command_service",
+    "application",
+    "storage",
+    "security"
+  ],
+  "focused_ctest_rc": 0,
+  "focused_ctest_total": 4,
+  "frozen_source_inputs_unchanged": true,
+  "immutable_source_to_deployed_elf_reproducibility_binding": true,
+  "materialized_external_archive_files_verified": 2176,
+  "materialized_external_inputs_archive": "external-inputs-materialized.tar.gz",
+  "materialized_external_inputs_archive_sha256": "eaacb3a6d11ef3526bc8c4bb34c2cac8161edd7fedb63e83b14124471b20f21a",
+  "original_elf_sha256": "9d55e3371078c8f4d8448423ea3101c4b8ed7ad037a50426c1b26595ec64fb5a",
+  "original_elf_unchanged": true,
+  "original_historical_cpp_buildtime_attestation_recovered": false,
+  "schema": "km3-server-source-repro-001/final/v1",
+  "source_archive_files_verified": 46,
+  "source_file_count": 46,
+  "source_inputs_unchanged": true,
+  "source_snapshot_sha256": "719b78f8e40cf4e54b06c00a0336969239513b126f58a768f0792c6fdce479c9",
+  "utc": "2026-11-08T16:53:38Z",
+  "workdir": "/tmp/km3-server-source-repro-001-drgpf6n2"
+}

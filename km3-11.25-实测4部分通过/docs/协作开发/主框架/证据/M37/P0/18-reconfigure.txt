@@ -1,0 +1,20 @@
+PKG_CONFIG_PATH=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib/pkgconfig
+command: cmake -S device -B build-tsan -U "*ZMQ*" -U "*ZeroMQ*" -U "*zmq*" -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=thread -DCMAKE_EXE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12 -DCMAKE_SHARED_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12 -DCMAKE_MODULE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12 -DCMAKE_BUILD_RPATH=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib
+start: 2026-11-17T10:28:52.474038+08:00
+-- km3 host protoc: /usr/bin/protoc (3.12.4); target protobuf: 3.12.4
+-- Checking for module 'libzmq'
+--   Found libzmq, version 4.3.4
+-- Looking for C++ include zmq.h
+-- Looking for C++ include zmq.h - found
+-- km3 device configuration:
+--   build type    : Debug
+--   protobuf      : TRUE
+--   zeromq        : TRUE
+--   spdlog        : 1
+--   sqlite3       : TRUE
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/zakiu/km3-worktrees/ts5009-lift/build-tsan
+
+rc: 0
+end: 2026-11-17T10:28:52.899737+08:00

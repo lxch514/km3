@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "apt-get",
+    "-s",
+    "-o",
+    "Dir::State::status=/tmp/km3-m5-vps-dpkg-status",
+    "--no-remove",
+    "--no-install-recommends",
+    "install",
+    "/tmp/km3-m5-provision-bundle/packages/libjson-perl_4.04000-1_all.deb",
+    "/tmp/km3-m5-provision-bundle/packages/libllvm15_1%3a15.0.7-0ubuntu0.22.04.3_amd64.deb",
+    "/tmp/km3-m5-provision-bundle/packages/libpq5_16.15-1.pgdg22.04+2_amd64.deb",
+    "/tmp/km3-m5-provision-bundle/packages/postgresql-16_16.15-1.pgdg22.04+2_amd64.deb",
+    "/tmp/km3-m5-provision-bundle/packages/postgresql-client-16_16.15-1.pgdg22.04+2_amd64.deb",
+    "/tmp/km3-m5-provision-bundle/packages/postgresql-client-common_293.pgdg22.04+1_all.deb",
+    "/tmp/km3-m5-provision-bundle/packages/postgresql-common_293.pgdg22.04+1_all.deb",
+    "/tmp/km3-m5-provision-bundle/packages/ssl-cert_1.1.2_all.deb"
+  ],
+  "rc": 0,
+  "stdout": "NOTE: This is only a simulation!\n      apt-get needs root privileges for real execution.\n      Keep also in mind that locking is deactivated,\n      so don't depend on the relevance to the real current situation!\nReading package lists...\nBuilding dependency tree...\nReading state information...\nThe following packages were automatically installed and are no longer required:\n  python3-xkit ubuntu-drivers-common\nUse 'apt autoremove' to remove them.\nSuggested packages:\n  postgresql-doc-16\nRecommended packages:\n  libjson-xs-perl\nThe following NEW packages will be installed:\n  libjson-perl libllvm15 postgresql-16 postgresql-client-16\n  postgresql-client-common postgresql-common ssl-cert\nThe following packages will be upgraded:\n  libpq5\n1 upgraded, 7 newly installed, 0 to remove and 41 not upgraded.\nInst libjson-perl (4.04000-1 Ubuntu:22.04/jammy, local-deb [all])\nInst postgresql-client-common (293.pgdg22.04+1 PostgreSQL for Debian/Ubuntu repository:jammy-pgdg, local-deb [all])\nInst ssl-cert (1.1.2 Ubuntu:22.04/jammy, local-deb [all])\nInst postgresql-common (293.pgdg22.04+1 PostgreSQL for Debian/Ubuntu repository:jammy-pgdg, local-deb [all])\nInst libllvm15 (1:15.0.7-0ubuntu0.22.04.3 Ubuntu:22.04/jammy-updates, Ubuntu:22.04/jammy-security, local-deb [amd64])\nInst libpq5 [14.24-0ubuntu0.22.04.1] (16.15-1.pgdg22.04+2 PostgreSQL for Debian/Ubuntu repository:jammy-pgdg, local-deb [amd64])\nInst postgresql-client-16 (16.15-1.pgdg22.04+2 PostgreSQL for Debian/Ubuntu repository:jammy-pgdg, local-deb [amd64])\nInst postgresql-16 (16.15-1.pgdg22.04+2 PostgreSQL for Debian/Ubuntu repository:jammy-pgdg, local-deb [amd64])\nConf libjson-perl (4.04000-1 Ubuntu:22.04/jammy, local-deb [all])\nConf postgresql-client-common (293.pgdg22.04+1 PostgreSQL for Debian/Ubuntu repository:jammy-pgdg, local-deb [all])\nConf ssl-cert (1.1.2 Ubuntu:22.04/jammy, local-deb [all])\nConf postgresql-common (293.pgdg22.04+1 PostgreSQL for Debian/Ubuntu repository:jammy-pgdg, local-deb [all])\nConf libllvm15 (1:15.0.7-0ubuntu0.22.04.3 Ubuntu:22.04/jammy-updates, Ubuntu:22.04/jammy-security, local-deb [amd64])\nConf libpq5 (16.15-1.pgdg22.04+2 PostgreSQL for Debian/Ubuntu repository:jammy-pgdg, local-deb [amd64])\nConf postgresql-client-16 (16.15-1.pgdg22.04+2 PostgreSQL for Debian/Ubuntu repository:jammy-pgdg, local-deb [amd64])\nConf postgresql-16 (16.15-1.pgdg22.04+2 PostgreSQL for Debian/Ubuntu repository:jammy-pgdg, local-deb [amd64])\n",
+  "stderr": ""
+}

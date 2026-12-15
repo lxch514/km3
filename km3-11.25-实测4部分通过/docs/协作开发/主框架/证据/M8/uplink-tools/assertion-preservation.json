@@ -1,0 +1,125 @@
+{
+  "base": "d1027211a5aa023da0dc06e8a484209f96610368",
+  "original_files": 18,
+  "original_test_methods": 305,
+  "original_assertions": 1083,
+  "original_counts_unchanged": true,
+  "original_full_asts_unchanged": true,
+  "new_test_methods": [
+    "test_frozen_renderer_matches_both_files_byte_for_byte",
+    "test_site_changes_reach_selectors_priorities_and_stable_uuid",
+    "test_schema_injection_secrets_types_bounds_and_unknown_fields_rejected",
+    "test_missing_invalid_duplicate_site_is_rejected_before_ssh",
+    "test_embedded_remote_module_runs_without_installed_helper",
+    "test_host_cli_forwards_same_validated_site_through_check_and_apply",
+    "test_provision_cli_sends_explicit_site_and_rollback_budget_without_installing_helper",
+    "test_upgrade_preserves_exact_bytes_metadata_active_connection_and_defaults",
+    "test_missing_drift_wrong_mode_hardlink_and_inactive_refuse_before_write",
+    "test_symlink_parent_nonroot_and_writable_path_rejected",
+    "test_wrong_serial_or_dangerous_priority_or_missing_default_refused",
+    "test_without_flag_preserves_even_unknown_existing_backup_and_has_no_network_queries",
+    "test_mid_upgrade_drift_refuses_switch_and_restores_previous_payload",
+    "test_manifest_helper_identity_mismatch_refuses_before_any_board_write",
+    "test_watchdog_stops_writer_tree_before_killing_and_ignores_reused_pid",
+    "test_full_first_provision_timer_precedes_writes_and_backup_follows_last_nm_reload",
+    "test_full_provision_late_failure_restores_config_direct_profile_and_removes_new_pair",
+    "test_first_provision_generates_pair_existing_preserves_and_partial_refuses",
+    "test_watchdog_restores_new_file_absence_old_metadata_and_only_target_connection",
+    "test_watchdog_continues_after_restore_fault_and_does_not_stop_other_uuid",
+    "test_timer_is_verified_before_return_and_disarm_refuses_a_fired_watchdog",
+    "test_timer_verification_failure_disarms_before_any_managed_file_write"
+  ],
+  "per_file": {
+    "tools/tests/test_account_login_check.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "07a654aa1814342a68945f72c7d7bb9a49388c4f3010fceda19d433fed8bcbca",
+      "current_ast_sha256": "07a654aa1814342a68945f72c7d7bb9a49388c4f3010fceda19d433fed8bcbca"
+    },
+    "tools/tests/test_b5_nonce_replay.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "4a3ff244680641df500bf110c580b7abbc7fc3e02b877abdf7832394f38400bd",
+      "current_ast_sha256": "4a3ff244680641df500bf110c580b7abbc7fc3e02b877abdf7832394f38400bd"
+    },
+    "tools/tests/test_board_provision.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "81288a5cbb7e70b7be324fc3f826691cb23445ec2e9b962f3fbf7b2e52b62c7b",
+      "current_ast_sha256": "81288a5cbb7e70b7be324fc3f826691cb23445ec2e9b962f3fbf7b2e52b62c7b"
+    },
+    "tools/tests/test_can_log.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "51b434a77998918310de3314dd6b4d7cfb4f39d51694d01d6a4b5de5a7a2beac",
+      "current_ast_sha256": "51b434a77998918310de3314dd6b4d7cfb4f39d51694d01d6a4b5de5a7a2beac"
+    },
+    "tools/tests/test_check_deps.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "e0203752525231cbeca1d1dd19694dc69261e1e1131c7d654b9df6cf4151b3ce",
+      "current_ast_sha256": "e0203752525231cbeca1d1dd19694dc69261e1e1131c7d654b9df6cf4151b3ce"
+    },
+    "tools/tests/test_check_drivers.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "8b2510a546535334bfa8fe98762ec588828fa20e36c040fab7c5586b6681450f",
+      "current_ast_sha256": "8b2510a546535334bfa8fe98762ec588828fa20e36c040fab7c5586b6681450f"
+    },
+    "tools/tests/test_deploy_board.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "64bc664e06f4be43bce2dca818d6616d8ec1138491e48ab5775fc2e32dc65931",
+      "current_ast_sha256": "64bc664e06f4be43bce2dca818d6616d8ec1138491e48ab5775fc2e32dc65931"
+    },
+    "tools/tests/test_deploy_hwtools.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "cd96c954b0530cd0e2c619b366d39e5e41aef7c046e5b18313e2fa404ae20866",
+      "current_ast_sha256": "cd96c954b0530cd0e2c619b366d39e5e41aef7c046e5b18313e2fa404ae20866"
+    },
+    "tools/tests/test_deploy_server.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "d36b1c6872ff8774b7ff111aaab751e91ed0d75f9dac1f48aa4cbb408c533c39",
+      "current_ast_sha256": "d36b1c6872ff8774b7ff111aaab751e91ed0d75f9dac1f48aa4cbb408c533c39"
+    },
+    "tools/tests/test_device_framework_clients.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "ce45c1bbc8e800d310a2798957ed94dfd7f3d34a1e8d1d20e501471f449bcb22",
+      "current_ast_sha256": "ce45c1bbc8e800d310a2798957ed94dfd7f3d34a1e8d1d20e501471f449bcb22"
+    },
+    "tools/tests/test_g30_bc_acceptance.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "42d4e52e827327ec1d297cfd683612cfbed4da0a0df486ad753a8de475efd80c",
+      "current_ast_sha256": "42d4e52e827327ec1d297cfd683612cfbed4da0a0df486ad753a8de475efd80c"
+    },
+    "tools/tests/test_g30_ethernet_text.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "86c415bc6c424d99715882f223634164fee95875d15df3541f5d277c37f7a33e",
+      "current_ast_sha256": "86c415bc6c424d99715882f223634164fee95875d15df3541f5d277c37f7a33e"
+    },
+    "tools/tests/test_g30_remote_login.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "bdee9951e5f61357c6f12fa858a30ac11b7d04fd85ded51ebfc9d42f73d9951c",
+      "current_ast_sha256": "bdee9951e5f61357c6f12fa858a30ac11b7d04fd85ded51ebfc9d42f73d9951c"
+    },
+    "tools/tests/test_g30_static_eth_contrast.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "0e92d7ff4a8431ac1a2c80c4d59c24c3b1293525bb9280d84d3724dd89f45210",
+      "current_ast_sha256": "0e92d7ff4a8431ac1a2c80c4d59c24c3b1293525bb9280d84d3724dd89f45210"
+    },
+    "tools/tests/test_gen_od_params.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "63fa200122531d1beed543d51414f2b7294c6ae4ef37733d6aff6b330b31c1e5",
+      "current_ast_sha256": "63fa200122531d1beed543d51414f2b7294c6ae4ef37733d6aff6b330b31c1e5"
+    },
+    "tools/tests/test_gen_od_pdo.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "c261eb5d4f6ca4406a1a6d8c2c94b1dff5758f274cb336dc0fd70666bdce15b6",
+      "current_ast_sha256": "c261eb5d4f6ca4406a1a6d8c2c94b1dff5758f274cb336dc0fd70666bdce15b6"
+    },
+    "tools/tests/test_m7_g30_field.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "2cf228354ee188cab91c9e8513c6b2d00858ba711455ab19f2652c939a302b75",
+      "current_ast_sha256": "2cf228354ee188cab91c9e8513c6b2d00858ba711455ab19f2652c939a302b75"
+    },
+    "tools/tests/test_server_acme_renew.py": {
+      "same_full_ast": true,
+      "base_ast_sha256": "058ce6b406c833a6b8e189bffb109a0a2915b770ba2688416f946c16801ab90c",
+      "current_ast_sha256": "058ce6b406c833a6b8e189bffb109a0a2915b770ba2688416f946c16801ab90c"
+    }
+  },
+  "new_assertions": 101
+}

@@ -1,0 +1,1284 @@
+{
+  "snapshot": {
+    "project": "km3",
+    "inventorySource": "docs/硬件设备清单.xlsx#工作表1!A1:E43",
+    "reviewedAt": "2026-11-04T04:16:19.076Z",
+    "note": "本次仅在本地以ZIP/XML只读复核工作表1的27个用途行及现有源码/历史证据；审阅时间不是现场测试时间。原XLSX SHA256=b928287e122af1f9efd8e383d7dc25431f60747c9b9b7846e963f0bfc8d711c6。不合并同型号用途，不把摄像头x6计成HUB数量；数量单位混合不求总台数。仅14/15/18/19/26行有有限实现或Mock编排，均非型号完整验收；PMP单机partial、多机未测，其他单/多机均未测。未联网硬件、未SSH、未做硬件测试。"
+  },
+  "items": [
+    {
+      "id": "usb-rs485-module",
+      "name": "USB-RS485 模块",
+      "model": "未定",
+      "category": "接口扩展",
+      "quantity": 1,
+      "quantityUnit": "套",
+      "quantityLabel": "1套，4路",
+      "bus": "USB",
+      "protocol": "USB串口（适配待定）",
+      "location": "4路扩展；实体安装位置未注明",
+      "parentId": null,
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "模块型号未定；OS串口枚举不能替代真实RS485后端，4路均未验收。",
+      "nextAction": "确认模块芯片、稳定端口标识与4路接线，补真实串口后端及离线契约。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "usb-rs485-module-inventory",
+          "title": "原清单：工作表1第5行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A5:E5",
+          "summary": "A5=\"USB-RS485 模块\"；B5=\"未定\"；C5=\"1套，4路\"；D5=\"USB\"；E5=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "usb-rs485-module-backend",
+          "title": "串口能力边界：接口与Mock不等于真实后端",
+          "kind": "code",
+          "source": "device/CMakeLists.txt:116-123; device/include/km3/hal/rs485_device.hpp:64-97; device/include/km3/hal/mock_devices.hpp:76-105",
+          "summary": "当前HAL构建只列Mock与经典SocketCAN；RS485有抽象及Mock，未落地真实串口后端。通用接口不能证明任一型号已适配或已测。",
+          "occurredAt": null
+        },
+        {
+          "id": "usb-rs485-module-route",
+          "title": "主板口与USB扩展口归属",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:524-536; docs/硬件设备清单.xlsx#工作表1!A40:A43",
+          "summary": "RS485-1/2为主板口；RS485模块-1/2/3/4为USB扩展口，逻辑名usb-rs485-1/2/3/4。继电器归扩展第4路；此为分配方案，不是在线验收。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A5:E5"
+    },
+    {
+      "id": "relay-module",
+      "name": "继电器模块",
+      "model": "ZS-DI0-R-10A-10-R-485，10入10出",
+      "category": "接口扩展",
+      "quantity": 1,
+      "quantityUnit": "个",
+      "quantityLabel": "1个",
+      "bus": "usb-rs485-4",
+      "protocol": "RS485（型号协议待核）",
+      "location": "10入10出；安装位置未注明",
+      "parentId": "usb-rs485-module",
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "已有通用开关编排，但ZS-DI0型号寄存器与真实串口后端未验；无位置/速度反馈。",
+      "nextAction": "核对ZS-DI0手册与输出映射，先补型号离线契约及默认断开策略。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "relay-module-inventory",
+          "title": "原清单：工作表1第6行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A6:E6",
+          "summary": "A6=\"继电器模块\"；B6=\"ZS-DI0-R-10A-10-R-485，10入10出\"；C6=\"1个\"；D6=\"RS485\"；E6=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "relay-module-route",
+          "title": "主板口与USB扩展口归属",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:524-536; docs/硬件设备清单.xlsx#工作表1!A40:A43",
+          "summary": "RS485-1/2为主板口；RS485模块-1/2/3/4为USB扩展口，逻辑名usb-rs485-1/2/3/4。继电器归扩展第4路；此为分配方案，不是在线验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "relay-module-generic-code",
+          "title": "通用开关编排不是型号驱动",
+          "kind": "code",
+          "source": "device/src/rt-control/motion_controller.cpp:225-243",
+          "summary": "SendRelayCoil仅向可配置寄存器写0/1；SetBrushSpin只表达通断，无型号协议确认、调速或实际状态回读。",
+          "occurredAt": null
+        },
+        {
+          "id": "relay-module-backend",
+          "title": "串口能力边界：接口与Mock不等于真实后端",
+          "kind": "code",
+          "source": "device/CMakeLists.txt:116-123; device/include/km3/hal/rs485_device.hpp:64-97; device/include/km3/hal/mock_devices.hpp:76-105",
+          "summary": "当前HAL构建只列Mock与经典SocketCAN；RS485有抽象及Mock，未落地真实串口后端。通用接口不能证明任一型号已适配或已测。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A6:E6"
+    },
+    {
+      "id": "usb-hub",
+      "name": "USB 集线器",
+      "model": "未定",
+      "category": "接口扩展",
+      "quantity": null,
+      "quantityUnit": "个",
+      "quantityLabel": "数量未定（原C7：摄像头x6）",
+      "bus": "USB",
+      "protocol": "USB（拓扑/供电待核）",
+      "location": "服务6台摄像头；HUB数量与位置未定",
+      "parentId": null,
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "型号与HUB数量未定；C7的摄像头x6不是6个HUB，供电及共享带宽未核。",
+      "nextAction": "确定HUB型号、实际数量和供电拓扑，登记每个下游端口归属。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "usb-hub-inventory",
+          "title": "原清单：工作表1第7行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A7:E7",
+          "summary": "A7=\"USB 集线器\"；B7=\"未定\"；C7=\"摄像头x6\"；D7=\"USB\"；E7=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "usb-hub-camera-scope",
+          "title": "摄像头数量不等于HUB数量",
+          "kind": "design",
+          "source": "device/config/device.json:84-86; docs/研发看板/实施任务书.md:21",
+          "summary": "配置摄像头列表为空，说明6路尚未接入；HUB由OS枚举也不代表本用途供电、端口和带宽适配完成。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A7:E7"
+    },
+    {
+      "id": "usb-can-module",
+      "name": "usb转can模块",
+      "model": "六叶树 1出",
+      "category": "接口扩展",
+      "quantity": 4,
+      "quantityUnit": "个",
+      "quantityLabel": "4",
+      "bus": "USB",
+      "protocol": "USB-CAN（驱动/FD能力待核）",
+      "location": "1出模块共4个；各模块用途未完整登记",
+      "parentId": null,
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "清单4个模块而配置仅1个逻辑端点；真实USB-CAN/FD后端未落地，型号能力未验。",
+      "nextAction": "核对六叶树模块芯片与FD支持，登记4个模块身份及端点再补后端。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "usb-can-module-inventory",
+          "title": "原清单：工作表1第8行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A8:E8",
+          "summary": "A8=\"usb转can模块\"；B8=\"六叶树 1出\"；C8=\"4\"；D8=\"USB\"；E8=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "usb-can-module-config",
+          "title": "配置端点不等于全部模块已适配",
+          "kind": "code",
+          "source": "device/config/device.json:75-81; device/CMakeLists.txt:116-123; device/include/km3/hal/socketcan_device.hpp:1-2,31-38",
+          "summary": "只声明usb-can-1→can2；现有真实SocketCAN类明确为classic-CAN，不能算USB-CAN/FD实现。USB枚举属于OS能力，四个模块尚无完整适配证据。",
+          "occurredAt": null
+        },
+        {
+          "id": "usb-can-module-route",
+          "title": "CAN逻辑名与物理端口分层",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:280-302",
+          "summary": "can-1→can0、can-2→can1为主板经典CAN；usb-can-1→can2是独立USB-CAN/CANfd路线。主板CAN不能替代FD后端；设计8节点不等于已组网。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A8:E8"
+    },
+    {
+      "id": "g30-optical-link",
+      "name": "图传",
+      "model": "云卓G30光纤",
+      "category": "图传",
+      "quantity": 1,
+      "quantityUnit": "套",
+      "quantityLabel": "机器人端1套",
+      "bus": "eth1",
+      "protocol": "以太网（G30对接待核）",
+      "location": "机器人端",
+      "parentId": null,
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "G30光纤对接方式、协商速率与应用连接角色未定，历史eth1未接通。",
+      "nextAction": "记录G30实物网络与图传参数，明确对接角色后补本地配置与协议契约。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "g30-optical-link-inventory",
+          "title": "原清单：工作表1第12行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A12:E12",
+          "summary": "A12=\"图传\"；B12=\"云卓G30光纤\"；C12=\"机器人端1套\"；D12=\"eth1\"；E12=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "g30-optical-link-design",
+          "title": "G30直连接口仍待现场核对",
+          "kind": "design",
+          "source": "docs/架构设计/系统总体架构.md:62-72",
+          "summary": "设计分配eth1给G30；历史状态为DOWN未接线，千兆链路未测，对接与角色不能从接口名推断完成。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A12:E12"
+    },
+    {
+      "id": "recording-ssd",
+      "name": "录像固态盘",
+      "model": "未定",
+      "category": "存储",
+      "quantity": 1,
+      "quantityUnit": "个",
+      "quantityLabel": "1个存储目标",
+      "bus": "pcie（待确认）",
+      "protocol": "块存储（接口身份待核）",
+      "location": "录像存储目标；物理盘身份待核",
+      "parentId": null,
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "BOM写pcie，历史外接盘走SATA/sda且是否同盘待核；稳定挂载与录像容量策略未验。",
+      "nextAction": "核对目标盘身份及PCIe/SATA差异，明确UUID挂载、容量和保留策略；录像保持默认关闭。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "recording-ssd-inventory",
+          "title": "原清单：工作表1第13行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A13:E13",
+          "summary": "A13=\"录像固态盘\"；B13=\"未定\"；C13=\"1个存储目标\"；D13=\"pcie\"；E13=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "recording-ssd-history",
+          "title": "历史SATA盘不是本清单目标已确认",
+          "kind": "readback",
+          "source": "docs/架构设计/实测基线.md:51-63",
+          "summary": "2026-10-13历史快照有外接SSD /dev/sda1及SATA路径；不能认定就是原表pcie录像目标，未证明吞吐或掉电能力。",
+          "occurredAt": "2026-10-13T15:45:00+08:00"
+        },
+        {
+          "id": "recording-ssd-default-off",
+          "title": "录像默认关闭不算存储适配完成",
+          "kind": "code",
+          "source": "device/config/device.json:19-25",
+          "summary": "recording_enabled=false；声明数据目录与保留参数不等于目标SSD稳定挂载、容量或录像验收。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A13:E13"
+    },
+    {
+      "id": "l7p-climb-driver",
+      "name": "爬绳器伺服驱动器",
+      "model": "雷赛 L7P",
+      "category": "驱动器",
+      "quantity": 1,
+      "quantityUnit": "套",
+      "quantityLabel": "1套",
+      "bus": "rs485-1",
+      "protocol": "RS485厂商协议（待核）",
+      "location": "爬绳器；安装位置未注明",
+      "parentId": null,
+      "implementation": "partial",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "仅有Mock爬绳编排；L7P寄存器、方向与标度未核，真实串口后端及型号真机验收缺失。",
+      "nextAction": "取得L7P匹配手册，核对方向/标度/停机语义并补型号离线契约，不以占位发真机。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "l7p-climb-driver-inventory",
+          "title": "原清单：工作表1第14行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A14:E14",
+          "summary": "A14=\"爬绳器伺服驱动器\"；B14=\"雷赛 L7P\"；C14=\"1套\"；D14=\"RS485-1\"；E14=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "l7p-climb-driver-placeholder",
+          "title": "L7P爬绳寄存器与标度占位",
+          "kind": "code",
+          "source": "device/src/rt-control/motion_controller.cpp:73-115; device/include/km3/rt_control/motion_controller.hpp:78-85",
+          "summary": "已有速度限值及写寄存器编排；头文件明确标度为待核占位，核对前不得用于真机动作。partial仅表示这段编排存在。",
+          "occurredAt": null
+        },
+        {
+          "id": "l7p-climb-driver-mock",
+          "title": "现有控制编排仅有Mock契约覆盖",
+          "kind": "code",
+          "source": "device/tests/test_rt_control.cpp:1-6,38-52; device/src/apps/rt-controller/main.cpp:9-10,349-356",
+          "summary": "控制测试明确只验证限值、缺总线、能力拒绝等契约，不验证厂家字节；主进程仍待接入运动HAL。不能据此标型号完成或实机通过。",
+          "occurredAt": null
+        },
+        {
+          "id": "l7p-climb-driver-backend",
+          "title": "串口能力边界：接口与Mock不等于真实后端",
+          "kind": "code",
+          "source": "device/CMakeLists.txt:116-123; device/include/km3/hal/rs485_device.hpp:64-97; device/include/km3/hal/mock_devices.hpp:76-105",
+          "summary": "当前HAL构建只列Mock与经典SocketCAN；RS485有抽象及Mock，未落地真实串口后端。通用接口不能证明任一型号已适配或已测。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A14:E14"
+    },
+    {
+      "id": "im42-suspension-motor",
+      "name": "吊点位置电机",
+      "model": "IM42ET-P，RS485 闭环步进",
+      "category": "电机",
+      "quantity": 1,
+      "quantityUnit": "台",
+      "quantityLabel": "1台",
+      "bus": "rs485-1",
+      "protocol": "RS485（协议/标度待核）",
+      "location": "吊点位置",
+      "parentId": null,
+      "implementation": "partial",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "仅有Mock目标编排；16位低位截断、步数量纲与符号待核，真实串口及型号验收缺失。",
+      "nextAction": "核对IM42ET-P目标宽度、符号及反馈格式，替换占位并补协议向量。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "im42-suspension-motor-inventory",
+          "title": "原清单：工作表1第15行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A15:E15",
+          "summary": "A15=\"吊点位置电机\"；B15=\"IM42ET-P，RS485 闭环步进\"；C15=\"1台\"；D15=\"RS485-1\"；E15=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "im42-suspension-motor-placeholder",
+          "title": "吊点目标编排明确待核型号语义",
+          "kind": "code",
+          "source": "device/src/rt-control/motion_controller.cpp:118-133",
+          "summary": "MoveSuspensionPoint将目标低16位下发；源码明确说明量纲与符号须与IM42ET-P手册核对，不是型号完成。",
+          "occurredAt": null
+        },
+        {
+          "id": "im42-suspension-motor-mock",
+          "title": "现有控制编排仅有Mock契约覆盖",
+          "kind": "code",
+          "source": "device/tests/test_rt_control.cpp:1-6,38-52; device/src/apps/rt-controller/main.cpp:9-10,349-356",
+          "summary": "控制测试明确只验证限值、缺总线、能力拒绝等契约，不验证厂家字节；主进程仍待接入运动HAL。不能据此标型号完成或实机通过。",
+          "occurredAt": null
+        },
+        {
+          "id": "im42-suspension-motor-backend",
+          "title": "串口能力边界：接口与Mock不等于真实后端",
+          "kind": "code",
+          "source": "device/CMakeLists.txt:116-123; device/include/km3/hal/rs485_device.hpp:64-97; device/include/km3/hal/mock_devices.hpp:76-105",
+          "summary": "当前HAL构建只列Mock与经典SocketCAN；RS485有抽象及Mock，未落地真实串口后端。通用接口不能证明任一型号已适配或已测。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A15:E15"
+    },
+    {
+      "id": "suction-blowers",
+      "name": "吸盘鼓风机",
+      "model": "无刷，型号未注明",
+      "category": "鼓风机",
+      "quantity": 3,
+      "quantityUnit": "台",
+      "quantityLabel": "3台：前、中、后",
+      "bus": "rs485-2",
+      "protocol": "RS485（协议待核）",
+      "location": "前、中、后",
+      "parentId": null,
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "无刷鼓风机型号和协议未注明；未有该用途专用驱动及真实串口验证。",
+      "nextAction": "确认3台型号、站号与启停/调速/故障反馈协议，建立离线驱动契约。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "suction-blowers-inventory",
+          "title": "原清单：工作表1第16行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A16:E16",
+          "summary": "A16=\"吸盘鼓风机\"；B16=\"无刷，型号未注明\"；C16=\"3台：前、中、后\"；D16=\"RS485-2\"；E16=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "suction-blowers-route",
+          "title": "主板口与USB扩展口归属",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:524-536; docs/硬件设备清单.xlsx#工作表1!A40:A43",
+          "summary": "RS485-1/2为主板口；RS485模块-1/2/3/4为USB扩展口，逻辑名usb-rs485-1/2/3/4。继电器归扩展第4路；此为分配方案，不是在线验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "suction-blowers-backend",
+          "title": "串口能力边界：接口与Mock不等于真实后端",
+          "kind": "code",
+          "source": "device/CMakeLists.txt:116-123; device/include/km3/hal/rs485_device.hpp:64-97; device/include/km3/hal/mock_devices.hpp:76-105",
+          "summary": "当前HAL构建只列Mock与经典SocketCAN；RS485有抽象及Mock，未落地真实串口后端。通用接口不能证明任一型号已适配或已测。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A16:E16"
+    },
+    {
+      "id": "airknife-blowers",
+      "name": "风刀鼓风机",
+      "model": "无刷，型号未注明",
+      "category": "鼓风机",
+      "quantity": 2,
+      "quantityUnit": "台",
+      "quantityLabel": "2台",
+      "bus": "rs485-2",
+      "protocol": "RS485（协议待核）",
+      "location": "风刀；具体位置未注明",
+      "parentId": null,
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "2台风刀鼓风机型号和协议未注明，与吸盘组共口但未建立独立站号及驱动。",
+      "nextAction": "核对风刀型号与站号分配，单独建立控制/反馈协议及离线测试。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "airknife-blowers-inventory",
+          "title": "原清单：工作表1第17行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A17:E17",
+          "summary": "A17=\"风刀鼓风机\"；B17=\"无刷，型号未注明\"；C17=\"2台\"；D17=\"RS485-2\"；E17=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "airknife-blowers-route",
+          "title": "主板口与USB扩展口归属",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:524-536; docs/硬件设备清单.xlsx#工作表1!A40:A43",
+          "summary": "RS485-1/2为主板口；RS485模块-1/2/3/4为USB扩展口，逻辑名usb-rs485-1/2/3/4。继电器归扩展第4路；此为分配方案，不是在线验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "airknife-blowers-backend",
+          "title": "串口能力边界：接口与Mock不等于真实后端",
+          "kind": "code",
+          "source": "device/CMakeLists.txt:116-123; device/include/km3/hal/rs485_device.hpp:64-97; device/include/km3/hal/mock_devices.hpp:76-105",
+          "summary": "当前HAL构建只列Mock与经典SocketCAN；RS485有抽象及Mock，未落地真实串口后端。通用接口不能证明任一型号已适配或已测。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A17:E17"
+    },
+    {
+      "id": "thruster-esc",
+      "name": "推进风扇电调",
+      "model": "ESC，型号未注明",
+      "category": "电调",
+      "quantity": 2,
+      "quantityUnit": "台",
+      "quantityLabel": "2台：左、右",
+      "bus": "can-1",
+      "protocol": "CAN 2.0B（ESC报文待核）",
+      "location": "左、右",
+      "parentId": null,
+      "implementation": "partial",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "有Mock百分比帧编排但ESC型号、CAN ID/标度/反馈未核，左右真机均未验。",
+      "nextAction": "确认ESC型号及厂家报文，核对左右通道与停机值后补型号协议测试。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "thruster-esc-inventory",
+          "title": "原清单：工作表1第18行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A18:E18",
+          "summary": "A18=\"推进风扇电调\"；B18=\"ESC，型号未注明\"；C18=\"2台：左、右\"；D18=\"CAN-1\"；E18=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "thruster-esc-placeholder",
+          "title": "ESC只有通用百分比帧编排",
+          "kind": "code",
+          "source": "device/src/rt-control/motion_controller.cpp:136-159; device/include/km3/rt_control/motion_controller.hpp:87-90",
+          "summary": "现有2字节百分比编码和软限值为编排占位，缺匹配型号报文依据；不算专用驱动或实机验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "thruster-esc-mock",
+          "title": "现有控制编排仅有Mock契约覆盖",
+          "kind": "code",
+          "source": "device/tests/test_rt_control.cpp:1-6,38-52; device/src/apps/rt-controller/main.cpp:9-10,349-356",
+          "summary": "控制测试明确只验证限值、缺总线、能力拒绝等契约，不验证厂家字节；主进程仍待接入运动HAL。不能据此标型号完成或实机通过。",
+          "occurredAt": null
+        },
+        {
+          "id": "thruster-esc-route",
+          "title": "CAN逻辑名与物理端口分层",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:280-302",
+          "summary": "can-1→can0、can-2→can1为主板经典CAN；usb-can-1→can2是独立USB-CAN/CANfd路线。主板CAN不能替代FD后端；设计8节点不等于已组网。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A18:E18"
+    },
+    {
+      "id": "pmp4010-body-lift-a",
+      "name": "机身抬降电机A",
+      "model": "PMP4010",
+      "category": "电机",
+      "quantity": 4,
+      "quantityUnit": "台",
+      "quantityLabel": "4台",
+      "bus": "can-2",
+      "protocol": "CANopen",
+      "location": "机身抬降A；4台具体位置未注明",
+      "parentId": null,
+      "implementation": "partial",
+      "singleTest": "partial",
+      "multiTest": "not_tested",
+      "blocker": "专用非实时驱动已有但OD生产闸关、main未接运动HAL；历史节点1小角成功，后续-10mm未到位；4台/8节点/带载抱闸未验。",
+      "nextAction": "由人继续机械/厂家核查并留原始证据，补齐OD未确认项与HAL接线；另行授权完整单机及多机验收。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "pmp4010-body-lift-a-inventory",
+          "title": "原清单：工作表1第19行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A19:E19",
+          "summary": "A19=\"机身抬降电机A\"；B19=\"PMP4010\"；C19=\"4台\"；D19=\"CAN-2\"；E19=\"CANopen\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "pmp4010-body-lift-a-driver",
+          "title": "专用非实时实现与生产闸门分开",
+          "kind": "code",
+          "source": "device/drivers/pmp4010/driver/pmp4010_driver.hpp:1-6,94-115; device/drivers/pmp4010/driver/pmp4010_driver.cpp:93-100; device/CMakeLists.txt:152-164; device/src/apps/rt-controller/main.cpp:349-356",
+          "summary": "已有PMP4010专用C++非实时边界及工具；kOdVerified=false时运行守卫拒发，km3_driver_api缺失使生产目标未接入，main运动HAL仍TODO。因此实现仅partial。",
+          "occurredAt": null
+        },
+        {
+          "id": "pmp4010-body-lift-a-od",
+          "title": "OD置信度不是实机通过率",
+          "kind": "code",
+          "source": "device/drivers/pmp4010/driver/od.json:77-1911; device/drivers/pmp4010/CMakeLists.txt:59-70",
+          "summary": "仅统计当前entries数组：97条=90 verified、5 unverified、2 assumed。verified是有文献cite，不是实机完成；device元数据状态另计，不能混入97。未全核对，生产OD闸门继续关闭。",
+          "occurredAt": null
+        },
+        {
+          "id": "pmp4010-body-lift-a-pp-forward",
+          "title": "历史节点1：PP正向约0.7993°严格到位",
+          "kind": "motion",
+          "source": "docs/硬件手册/PMP4010/正常驱动验收-2026-10-19.md:3-20,236-280,332-334; docs/硬件手册/PMP4010/低速运动对照-2026-10-19-证据/board-live/live-06/result-summary.json:1-18,69-74",
+          "summary": "隔离Python d875包，can1节点1、PP1、1000 U/s，-1481→-1190（+291 U），连续两次位置=目标、零速、bit10=1，rc0。失能后回落，不证明保持/制动/负载，也不证明生产驱动完整通过。",
+          "occurredAt": "2026-10-19T07:04:00.453894+00:00"
+        },
+        {
+          "id": "pmp4010-body-lift-a-pp-reverse",
+          "title": "历史节点1：PP反向约0.0989°严格到位",
+          "kind": "motion",
+          "source": "docs/硬件手册/PMP4010/正常驱动验收-2026-10-19.md:3-20,282-334; docs/硬件手册/PMP4010/低速运动对照-2026-10-19-证据/board-live/live-07/result-summary.json:1-20,70-75",
+          "summary": "同一隔离Python包，节点1，-1429→-1465（-36 U）、1000 U/s，严格连续两次到位，rc0。只支持该单节点小步范围；未验PV3/CSV9、刹车或承载。",
+          "occurredAt": "2026-10-19T07:08:45.516914+00:00"
+        },
+        {
+          "id": "pmp4010-body-lift-a-later-timeout",
+          "title": "后续节点1：-10mm/100rpm实际未跟随到目标",
+          "kind": "motion",
+          "source": "docs/硬件手册/PMP4010/报警根因诊断-2026-10-19.md:193-223; docs/硬件手册/PMP4010/报警根因诊断-2026-10-19-证据/motion-live/local-live-verification-summary.json:1-4,73-112,124-131",
+          "summary": "UTC 2026-10-20一次试动：目标-329070 U，末实际-2903 U，未满足原到位判据，rc1；轨迹到目标不能冒充输出轴到位。清理true被退出摘要覆盖为false是独立软件缺陷，不解释机械未跟随，也不把整个型号改成failed。",
+          "occurredAt": "2026-10-20T00:39:36.875009+00:00"
+        },
+        {
+          "id": "pmp4010-body-lift-a-belt-human",
+          "title": "人工报告：松开同步带后可以转动",
+          "kind": "human",
+          "source": "docs/硬件手册/PMP4010/报警根因诊断-2026-10-19.md:357-365; docs/硬件手册/PMP4010/报警根因诊断-2026-10-19-证据/belt-observation-2026-10-20/observation.json:1-22",
+          "summary": "HUMAN REPORTED，无设备原始日志；只支持机械耦合/负载排查方向。归档核对UTC 10-20 01:46:32不是实际试转时刻；试转时间、位移、速度、版本与同参数对照均未知，不证明根因已解或抱闸健康。",
+          "occurredAt": null
+        },
+        {
+          "id": "pmp4010-body-lift-a-multi-scope",
+          "title": "4台PMP与8节点组网均未验收",
+          "kind": "design",
+          "source": "device/config/canopen_nodes.json:15-26,30-45; docs/硬件手册/PMP4010/正常驱动验收-2026-10-19.md:332-334",
+          "summary": "设计can-2包含PMP×4与毛刷/刮条各2台，配置仍是未分配节点占位；历史节点1不能推广成4台、8节点、带载或抱闸验收。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A19:E19"
+    },
+    {
+      "id": "yz-aim-brush-lift",
+      "name": "毛刷抬降电机",
+      "model": "直流一体化力矩伺服 YZ-AIM-CanOpen",
+      "category": "电机",
+      "quantity": 2,
+      "quantityUnit": "台",
+      "quantityLabel": "2台",
+      "bus": "can-2",
+      "protocol": "CANopen",
+      "location": "毛刷抬降",
+      "parentId": null,
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "与刮条同型号但用途独立；没有YZ-AIM专用驱动，节点归属与型号OD待核。",
+      "nextAction": "获取匹配YZ-AIM手册，单列毛刷2台节点及限位/反馈语义，不复用PMP结论。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "yz-aim-brush-lift-inventory",
+          "title": "原清单：工作表1第20行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A20:E20",
+          "summary": "A20=\"毛刷抬降电机\"；B20=\"直流一体化力矩伺服 YZ-AIM-CanOpen\"；C20=\"2台\"；D20=\"CAN-2\"；E20=\"CANopen\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "yz-aim-brush-lift-node-scope",
+          "title": "毛刷用途独立占2个待分配节点",
+          "kind": "design",
+          "source": "device/config/canopen_nodes.json:15-26,37-45",
+          "summary": "登记毛刷×2和刮条×2同型号但不得合并用途；节点号未确认。PMP专用驱动及通用CANopen能力不等于YZ-AIM型号实现。",
+          "occurredAt": null
+        },
+        {
+          "id": "yz-aim-brush-lift-route",
+          "title": "CAN逻辑名与物理端口分层",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:280-302",
+          "summary": "can-1→can0、can-2→can1为主板经典CAN；usb-can-1→can2是独立USB-CAN/CANfd路线。主板CAN不能替代FD后端；设计8节点不等于已组网。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A20:E20"
+    },
+    {
+      "id": "yz-aim-scraper-lift",
+      "name": "刮条抬降电机",
+      "model": "直流一体化力矩伺服 YZ-AIM-CanOpen",
+      "category": "电机",
+      "quantity": 2,
+      "quantityUnit": "台",
+      "quantityLabel": "2台",
+      "bus": "can-2",
+      "protocol": "CANopen",
+      "location": "刮条抬降",
+      "parentId": null,
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "与毛刷同型号但用途独立；没有YZ-AIM专用驱动，刮条节点与限位尚未核定。",
+      "nextAction": "确认刮条2台节点和机械方向/限位，建立本用途协议与离线验收。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "yz-aim-scraper-lift-inventory",
+          "title": "原清单：工作表1第21行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A21:E21",
+          "summary": "A21=\"刮条抬降电机\"；B21=\"直流一体化力矩伺服 YZ-AIM-CanOpen\"；C21=\"2台\"；D21=\"CAN-2\"；E21=\"CANopen\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "yz-aim-scraper-lift-node-scope",
+          "title": "刮条用途独立占2个待分配节点",
+          "kind": "design",
+          "source": "device/config/canopen_nodes.json:15-26,37-45",
+          "summary": "同型号的毛刷和刮条各自保留用途、数量和待分配节点；不能继承PMP历史单节点运动结论。",
+          "occurredAt": null
+        },
+        {
+          "id": "yz-aim-scraper-lift-route",
+          "title": "CAN逻辑名与物理端口分层",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:280-302",
+          "summary": "can-1→can0、can-2→can1为主板经典CAN；usb-can-1→can2是独立USB-CAN/CANfd路线。主板CAN不能替代FD后端；设计8节点不等于已组网。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A21:E21"
+    },
+    {
+      "id": "climb-drive-motor",
+      "name": "爬绳器配套电机（由驱动器控制）",
+      "model": "型号未注明",
+      "category": "电机",
+      "quantity": 1,
+      "quantityUnit": "台",
+      "quantityLabel": "1台",
+      "bus": "由L7P控制（无独立总线）",
+      "protocol": "驱动器配套控制（待核）",
+      "location": "爬绳器配套",
+      "parentId": "l7p-climb-driver",
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "配套电机型号、反馈与机械参数未注明；L7P的Mock编排不自动证明此电机已适配。",
+      "nextAction": "登记电机铭牌、驱动器匹配及反馈/抱闸接线，定义本用途验收边界。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "climb-drive-motor-inventory",
+          "title": "原清单：工作表1第25行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A25:E25",
+          "summary": "A25=\"爬绳器配套电机（由驱动器控制）\"；B25=\"型号未注明\"；C25=\"1台\"；D25=\"爬绳器伺服驱动器\"；E25=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "climb-drive-motor-parent-scope",
+          "title": "子对象不继承父级Mock进度",
+          "kind": "code",
+          "source": "device/src/rt-control/motion_controller.cpp:88-115; device/include/km3/rt_control/motion_controller.hpp:78-85",
+          "summary": "已有编排针对L7P占位寄存器，未定义本配套电机的型号、反馈或机械参数；parentId只描述控制关系，不传播状态。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A25:E25"
+    },
+    {
+      "id": "brush-spin-motor",
+      "name": "毛刷旋转电机",
+      "model": "直流有刷，型号未注明",
+      "category": "电机",
+      "quantity": 1,
+      "quantityUnit": "台",
+      "quantityLabel": "1台",
+      "bus": "继电器开关（无独立总线）",
+      "protocol": "开关量（无调速/无反馈）",
+      "location": "毛刷旋转",
+      "parentId": "relay-module",
+      "implementation": "partial",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "仅有继电器开关Mock编排，电机型号和输出映射未核；无调速、无实际状态反馈。",
+      "nextAction": "核对继电器输出及默认断开策略，补开关契约；状态只显示命令意图而非电机实况。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "brush-spin-motor-inventory",
+          "title": "原清单：工作表1第26行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A26:E26",
+          "summary": "A26=\"毛刷旋转电机\"；B26=\"直流有刷，型号未注明\"；C26=\"1台\"；D26=\"继电器模块\"；E26=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "brush-spin-motor-switch",
+          "title": "有刷开关只表达命令意图",
+          "kind": "code",
+          "source": "device/src/rt-control/motion_controller.cpp:225-243; device/include/km3/rt_control/motion_controller.hpp:127-128",
+          "summary": "SetBrushSpin已有通用通断编排，且明确无调速、无反馈，不维护电机实际状态；partial仅是该编排占位。",
+          "occurredAt": null
+        },
+        {
+          "id": "brush-spin-motor-mock",
+          "title": "现有控制编排仅有Mock契约覆盖",
+          "kind": "code",
+          "source": "device/tests/test_rt_control.cpp:1-6,38-52; device/src/apps/rt-controller/main.cpp:9-10,349-356",
+          "summary": "控制测试明确只验证限值、缺总线、能力拒绝等契约，不验证厂家字节；主进程仍待接入运动HAL。不能据此标型号完成或实机通过。",
+          "occurredAt": null
+        },
+        {
+          "id": "brush-spin-motor-design",
+          "title": "继电器子对象的反馈边界",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:533-536",
+          "summary": "毛刷旋转1台经继电器通断，安全与状态显示不得依赖位置/速度回读。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A26:E26"
+    },
+    {
+      "id": "thruster-left-fan",
+      "name": "左推进风扇（由电调控制）",
+      "model": "无刷，型号未注明",
+      "category": "推进风扇",
+      "quantity": 1,
+      "quantityUnit": "路",
+      "quantityLabel": "1路",
+      "bus": "由ESC控制（无独立总线）",
+      "protocol": "ESC输出（方式待核）",
+      "location": "左",
+      "parentId": "thruster-esc",
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "风扇型号与ESC输出方式未注明；父级百分比帧占位不代表左风扇推力/停机已验证。",
+      "nextAction": "确认左风扇与左ESC通道映射、方向及停机行为，独立记录本用途验收。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "thruster-left-fan-inventory",
+          "title": "原清单：工作表1第27行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A27:E27",
+          "summary": "A27=\"左推进风扇（由电调控制）\"；B27=\"无刷，型号未注明\"；C27=\"1路\"；D27=\"推进风扇电调\"；E27=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "thruster-left-fan-parent-scope",
+          "title": "左风扇不继承ESC的Mock进度",
+          "kind": "code",
+          "source": "device/src/rt-control/motion_controller.cpp:136-159; device/include/km3/rt_control/motion_controller.hpp:27-28",
+          "summary": "现有编排只有Left/Right意图和ESC帧，缺风扇型号、输出接口及机械反馈依据；子对象保持not_started。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A27:E27"
+    },
+    {
+      "id": "thruster-right-fan",
+      "name": "右推进风扇（由电调控制）",
+      "model": "无刷，型号未注明",
+      "category": "推进风扇",
+      "quantity": 1,
+      "quantityUnit": "路",
+      "quantityLabel": "1路",
+      "bus": "由ESC控制（无独立总线）",
+      "protocol": "ESC输出（方式待核）",
+      "location": "右",
+      "parentId": "thruster-esc",
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "风扇型号与ESC输出方式未注明；父级帧占位不代表右风扇方向/推力/停机已验证。",
+      "nextAction": "确认右风扇及右ESC通道映射，单列方向、停机和反馈验收条件。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "thruster-right-fan-inventory",
+          "title": "原清单：工作表1第28行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A28:E28",
+          "summary": "A28=\"右推进风扇（由电调控制）\"；B28=\"无刷，型号未注明\"；C28=\"1路\"；D28=\"推进风扇电调\"；E28=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "thruster-right-fan-parent-scope",
+          "title": "右风扇不继承ESC的Mock进度",
+          "kind": "code",
+          "source": "device/src/rt-control/motion_controller.cpp:136-159; device/include/km3/rt_control/motion_controller.hpp:27-28",
+          "summary": "Right仅为控制意图枚举，没有本风扇型号或机械性能实现证据；左侧数据也不能自动复用为右侧通过。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A28:E28"
+    },
+    {
+      "id": "usb-cameras",
+      "name": "USB 摄像头",
+      "model": "未定",
+      "category": "摄像头",
+      "quantity": 6,
+      "quantityUnit": "台",
+      "quantityLabel": "6台",
+      "bus": "USB",
+      "protocol": "USB视频（能力待核）",
+      "location": "HUB下游；各摄像头位置未注明",
+      "parentId": "usb-hub",
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "6台型号及视频参数未定；配置列表为空，USB/UVC/V4L2通用能力不算六路适配完成。",
+      "nextAction": "登记6台身份与端口，确定可配置格式/分辨率/帧率，再核对供电和共享带宽。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "usb-cameras-inventory",
+          "title": "原清单：工作表1第29行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A29:E29",
+          "summary": "A29=\"USB 摄像头\"；B29=\"未定\"；C29=\"6台\"；D29=\"USB 集线器\"；E29=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "usb-cameras-config",
+          "title": "摄像头清单数量与接入状态分开",
+          "kind": "code",
+          "source": "device/config/device.json:84-86",
+          "summary": "cameras为空，说明当前六路未接入；数量来自清单，不是已发现6台或六路视频已验证。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A29:E29"
+    },
+    {
+      "id": "p65max-body-lift-b",
+      "name": "机身抬降电机B",
+      "model": "P65MAX-S",
+      "category": "电机",
+      "quantity": 4,
+      "quantityUnit": "台",
+      "quantityLabel": "4台",
+      "bus": "usb-can-1",
+      "protocol": "CANfd（厂家协议待核）",
+      "location": "机身抬降B；4台具体位置未注明",
+      "parentId": "usb-can-module",
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "P65私有命令字仍占位，不能算型号实现；真实FD后端缺失，4台均未验。",
+      "nextAction": "取得P65MAX-S原厂协议，先验证字节/标度/反馈并实现FD后端，不沿用猜测命令。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "p65max-body-lift-b-inventory",
+          "title": "原清单：工作表1第30行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A30:E30",
+          "summary": "A30=\"机身抬降电机B\"；B30=\"P65MAX-S\"；C30=\"4台\"；D30=\"usb转can模块-1\"；E30=\"CANfd\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "p65max-body-lift-b-placeholder",
+          "title": "私有报文占位不计型号实现",
+          "kind": "code",
+          "source": "device/src/rt-control/motion_controller.cpp:185-222; device/CMakeLists.txt:116-123; device/include/km3/hal/socketcan_device.hpp:1-2",
+          "summary": "命令字0x01明确待与P65MAX-S手册核对；能力拒绝测试不是型号协议实现，经典SocketCAN不能承担FD后端。故implementation保守not_started。",
+          "occurredAt": null
+        },
+        {
+          "id": "p65max-body-lift-b-route",
+          "title": "CAN逻辑名与物理端口分层",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:280-302",
+          "summary": "can-1→can0、can-2→can1为主板经典CAN；usb-can-1→can2是独立USB-CAN/CANfd路线。主板CAN不能替代FD后端；设计8节点不等于已组网。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A30:E30"
+    },
+    {
+      "id": "ks114-body-distance",
+      "name": "机身超声波测距传感器",
+      "model": "KS114-V100",
+      "category": "传感器",
+      "quantity": 2,
+      "quantityUnit": "台",
+      "quantityLabel": "2台：机身前、后",
+      "bus": "usb-rs485-1",
+      "protocol": "RS485（协议待核）",
+      "location": "机身前、后",
+      "parentId": "usb-rs485-module",
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "KS114-V100型号协议与两台站号未核；无专用采集驱动及真实串口实现。",
+      "nextAction": "核对前后站号、测距单位/无效值及采样时序，建立离线解码向量。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "ks114-body-distance-inventory",
+          "title": "原清单：工作表1第31行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A31:E31",
+          "summary": "A31=\"机身超声波测距传感器\"；B31=\"KS114-V100\"；C31=\"2台：机身前、后\"；D31=\"RS485模块-1\"；E31=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "ks114-body-distance-route",
+          "title": "主板口与USB扩展口归属",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:524-536; docs/硬件设备清单.xlsx#工作表1!A40:A43",
+          "summary": "RS485-1/2为主板口；RS485模块-1/2/3/4为USB扩展口，逻辑名usb-rs485-1/2/3/4。继电器归扩展第4路；此为分配方案，不是在线验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "ks114-body-distance-backend",
+          "title": "串口能力边界：接口与Mock不等于真实后端",
+          "kind": "code",
+          "source": "device/CMakeLists.txt:116-123; device/include/km3/hal/rs485_device.hpp:64-97; device/include/km3/hal/mock_devices.hpp:76-105",
+          "summary": "当前HAL构建只列Mock与经典SocketCAN；RS485有抽象及Mock，未落地真实串口后端。通用接口不能证明任一型号已适配或已测。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A31:E31"
+    },
+    {
+      "id": "sht30-temperature-humidity",
+      "name": "温湿度传感器",
+      "model": "SHT30 RS485 模块",
+      "category": "传感器",
+      "quantity": 1,
+      "quantityUnit": "台",
+      "quantityLabel": "1台",
+      "bus": "usb-rs485-2",
+      "protocol": "RS485模块协议（待核）",
+      "location": "未注明",
+      "parentId": "usb-rs485-module",
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "清单是SHT30的RS485模块，不可按裸SHT30接口猜协议；模块寄存器与后端未核。",
+      "nextAction": "确认RS485模块厂商、站号及温湿度编码/校验，编写型号离线测试。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "sht30-temperature-humidity-inventory",
+          "title": "原清单：工作表1第32行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A32:E32",
+          "summary": "A32=\"温湿度传感器\"；B32=\"SHT30 RS485 模块\"；C32=\"1台\"；D32=\"RS485模块-2\"；E32=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "sht30-temperature-humidity-route",
+          "title": "主板口与USB扩展口归属",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:524-536; docs/硬件设备清单.xlsx#工作表1!A40:A43",
+          "summary": "RS485-1/2为主板口；RS485模块-1/2/3/4为USB扩展口，逻辑名usb-rs485-1/2/3/4。继电器归扩展第4路；此为分配方案，不是在线验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "sht30-temperature-humidity-backend",
+          "title": "串口能力边界：接口与Mock不等于真实后端",
+          "kind": "code",
+          "source": "device/CMakeLists.txt:116-123; device/include/km3/hal/rs485_device.hpp:64-97; device/include/km3/hal/mock_devices.hpp:76-105",
+          "summary": "当前HAL构建只列Mock与经典SocketCAN；RS485有抽象及Mock，未落地真实串口后端。通用接口不能证明任一型号已适配或已测。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A32:E32"
+    },
+    {
+      "id": "sindt-imu",
+      "name": "姿态传感器／IMU",
+      "model": "SINDT-485",
+      "category": "传感器",
+      "quantity": 1,
+      "quantityUnit": "台",
+      "quantityLabel": "1台",
+      "bus": "usb-rs485-1",
+      "protocol": "RS485（协议待核）",
+      "location": "姿态采集；安装方向未注明",
+      "parentId": "usb-rs485-module",
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "SINDT-485数据帧、坐标轴与安装方向未核；无专用解码和真实串口验证。",
+      "nextAction": "取得匹配协议，确认量纲/坐标系与站号，补原始帧到姿态的离线向量。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "sindt-imu-inventory",
+          "title": "原清单：工作表1第33行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A33:E33",
+          "summary": "A33=\"姿态传感器／IMU\"；B33=\"SINDT-485\"；C33=\"1台\"；D33=\"RS485模块-1\"；E33=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "sindt-imu-route",
+          "title": "主板口与USB扩展口归属",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:524-536; docs/硬件设备清单.xlsx#工作表1!A40:A43",
+          "summary": "RS485-1/2为主板口；RS485模块-1/2/3/4为USB扩展口，逻辑名usb-rs485-1/2/3/4。继电器归扩展第4路；此为分配方案，不是在线验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "sindt-imu-backend",
+          "title": "串口能力边界：接口与Mock不等于真实后端",
+          "kind": "code",
+          "source": "device/CMakeLists.txt:116-123; device/include/km3/hal/rs485_device.hpp:64-97; device/include/km3/hal/mock_devices.hpp:76-105",
+          "summary": "当前HAL构建只列Mock与经典SocketCAN；RS485有抽象及Mock，未落地真实串口后端。通用接口不能证明任一型号已适配或已测。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A33:E33"
+    },
+    {
+      "id": "water-pressure-transmitter",
+      "name": "液压／水压传感器",
+      "model": "RS485 Modbus RTU 变送器，型号未注明",
+      "category": "传感器",
+      "quantity": 1,
+      "quantityUnit": "路",
+      "quantityLabel": "1路",
+      "bus": "usb-rs485-1",
+      "protocol": "Modbus RTU",
+      "location": "液压／水压；具体位置未注明",
+      "parentId": "usb-rs485-module",
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "变送器型号、量程、站号与Modbus寄存器未知，不能仅凭协议名实现正确压力值。",
+      "nextAction": "登记实物型号和量程，核对寄存器/字节序/异常值并补离线采集契约。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "water-pressure-transmitter-inventory",
+          "title": "原清单：工作表1第34行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A34:E34",
+          "summary": "A34=\"液压／水压传感器\"；B34=\"RS485 Modbus RTU 变送器，型号未注明\"；C34=\"1路\"；D34=\"RS485模块-1\"；E34=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "water-pressure-transmitter-route",
+          "title": "主板口与USB扩展口归属",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:524-536; docs/硬件设备清单.xlsx#工作表1!A40:A43",
+          "summary": "RS485-1/2为主板口；RS485模块-1/2/3/4为USB扩展口，逻辑名usb-rs485-1/2/3/4。继电器归扩展第4路；此为分配方案，不是在线验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "water-pressure-transmitter-backend",
+          "title": "串口能力边界：接口与Mock不等于真实后端",
+          "kind": "code",
+          "source": "device/CMakeLists.txt:116-123; device/include/km3/hal/rs485_device.hpp:64-97; device/include/km3/hal/mock_devices.hpp:76-105",
+          "summary": "当前HAL构建只列Mock与经典SocketCAN；RS485有抽象及Mock，未落地真实串口后端。通用接口不能证明任一型号已适配或已测。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A34:E34"
+    },
+    {
+      "id": "nvvv-24v-supply",
+      "name": "24V电源",
+      "model": "NVVV-RS485开关电源",
+      "category": "电源",
+      "quantity": 1,
+      "quantityUnit": "台",
+      "quantityLabel": "1台",
+      "bus": "usb-rs485-2",
+      "protocol": "RS485（协议待核）",
+      "location": "24V供电",
+      "parentId": "usb-rs485-module",
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "NVVV具体规格及24V电源站号/监测寄存器未核；未有型号驱动或串口验收。",
+      "nextAction": "确认24V型号与只读监测表，区分48V站号，先补电压/电流/故障离线解码。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "nvvv-24v-supply-inventory",
+          "title": "原清单：工作表1第35行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A35:E35",
+          "summary": "A35=\"24V电源\"；B35=\"NVVV-RS485开关电源\"；C35=\"1台\"；D35=\"RS485模块-2\"；E35=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "nvvv-24v-supply-route",
+          "title": "主板口与USB扩展口归属",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:524-536; docs/硬件设备清单.xlsx#工作表1!A40:A43",
+          "summary": "RS485-1/2为主板口；RS485模块-1/2/3/4为USB扩展口，逻辑名usb-rs485-1/2/3/4。继电器归扩展第4路；此为分配方案，不是在线验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "nvvv-24v-supply-backend",
+          "title": "串口能力边界：接口与Mock不等于真实后端",
+          "kind": "code",
+          "source": "device/CMakeLists.txt:116-123; device/include/km3/hal/rs485_device.hpp:64-97; device/include/km3/hal/mock_devices.hpp:76-105",
+          "summary": "当前HAL构建只列Mock与经典SocketCAN；RS485有抽象及Mock，未落地真实串口后端。通用接口不能证明任一型号已适配或已测。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A35:E35"
+    },
+    {
+      "id": "nvvv-48v-supply",
+      "name": "48V电源",
+      "model": "NVVV-RS485开关电源",
+      "category": "电源",
+      "quantity": 1,
+      "quantityUnit": "台",
+      "quantityLabel": "1台",
+      "bus": "usb-rs485-2",
+      "protocol": "RS485（协议待核）",
+      "location": "48V供电",
+      "parentId": "usb-rs485-module",
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "NVVV具体规格及48V电源站号/监测寄存器未核；不能复用24V结论充当已实现。",
+      "nextAction": "登记48V型号与独立站号，核对监测范围和故障码后补离线解码。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "nvvv-48v-supply-inventory",
+          "title": "原清单：工作表1第36行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A36:E36",
+          "summary": "A36=\"48V电源\"；B36=\"NVVV-RS485开关电源\"；C36=\"1台\"；D36=\"RS485模块-2\"；E36=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "nvvv-48v-supply-route",
+          "title": "主板口与USB扩展口归属",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:524-536; docs/硬件设备清单.xlsx#工作表1!A40:A43",
+          "summary": "RS485-1/2为主板口；RS485模块-1/2/3/4为USB扩展口，逻辑名usb-rs485-1/2/3/4。继电器归扩展第4路；此为分配方案，不是在线验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "nvvv-48v-supply-backend",
+          "title": "串口能力边界：接口与Mock不等于真实后端",
+          "kind": "code",
+          "source": "device/CMakeLists.txt:116-123; device/include/km3/hal/rs485_device.hpp:64-97; device/include/km3/hal/mock_devices.hpp:76-105",
+          "summary": "当前HAL构建只列Mock与经典SocketCAN；RS485有抽象及Mock，未落地真实串口后端。通用接口不能证明任一型号已适配或已测。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A36:E36"
+    },
+    {
+      "id": "jc102-suction-pressure",
+      "name": "吸盘气压传感器",
+      "model": "JC-102-RS485",
+      "category": "传感器",
+      "quantity": 3,
+      "quantityUnit": "台",
+      "quantityLabel": "3台：前、中、后",
+      "bus": "usb-rs485-3",
+      "protocol": "RS485（协议待核）",
+      "location": "前、中、后",
+      "parentId": "usb-rs485-module",
+      "implementation": "not_started",
+      "singleTest": "not_tested",
+      "multiTest": "not_tested",
+      "blocker": "JC-102-RS485三台站号、气压单位/符号与异常状态未核；专用采集和真实后端未实现。",
+      "nextAction": "确认前中后映射、量程及压力编码，补三站离线向量和断联语义。",
+      "owner": "",
+      "evidence": [
+        {
+          "id": "jc102-suction-pressure-inventory",
+          "title": "原清单：工作表1第37行",
+          "kind": "inventory",
+          "source": "docs/硬件设备清单.xlsx#工作表1!A37:E37",
+          "summary": "A37=\"吸盘气压传感器\"；B37=\"JC-102-RS485\"；C37=\"3台：前、中、后\"；D37=\"RS485模块-3\"；E37=\"\"。原始空备注保留，不由空格推断协议或验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "jc102-suction-pressure-route",
+          "title": "主板口与USB扩展口归属",
+          "kind": "design",
+          "source": "docs/架构设计/设备端程序架构.md:524-536; docs/硬件设备清单.xlsx#工作表1!A40:A43",
+          "summary": "RS485-1/2为主板口；RS485模块-1/2/3/4为USB扩展口，逻辑名usb-rs485-1/2/3/4。继电器归扩展第4路；此为分配方案，不是在线验收。",
+          "occurredAt": null
+        },
+        {
+          "id": "jc102-suction-pressure-backend",
+          "title": "串口能力边界：接口与Mock不等于真实后端",
+          "kind": "code",
+          "source": "device/CMakeLists.txt:116-123; device/include/km3/hal/rs485_device.hpp:64-97; device/include/km3/hal/mock_devices.hpp:76-105",
+          "summary": "当前HAL构建只列Mock与经典SocketCAN；RS485有抽象及Mock，未落地真实串口后端。通用接口不能证明任一型号已适配或已测。",
+          "occurredAt": null
+        }
+      ],
+      "source": "docs/硬件设备清单.xlsx#工作表1!A37:E37"
+    }
+  ]
+}

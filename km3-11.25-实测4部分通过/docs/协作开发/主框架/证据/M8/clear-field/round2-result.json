@@ -1,0 +1,124 @@
+{
+  "audit": {
+    "exists": true,
+    "records": 2,
+    "sha256": "c7a78f9cdb5da9b8275787651a1cee0e4bd9ce3c587724073fbe34c0400ec434",
+    "metadata": {
+      "uid": 999,
+      "gid": 999,
+      "mode": 384,
+      "nlink": 1
+    },
+    "rows": [
+      {
+        "action": "durable_clear_intent",
+        "command_id": "01a1c3c2-0bcd-7a70-8ad8-8f1a8981f7ba",
+        "original_reasons": [
+          "signed_estop"
+        ],
+        "timestamp_us": 1794285637474368,
+        "key_prefix": "0221f9"
+      },
+      {
+        "action": "durable_clear_intent",
+        "command_id": "01a1c3ce-2171-736d-bf59-8dc433b51ecb",
+        "original_reasons": [
+          "shutdown",
+          "persistent_latch"
+        ],
+        "timestamp_us": 1794286429437375,
+        "key_prefix": "0221f9"
+      }
+    ]
+  },
+  "current_RT_state": {
+    "mode": "mock",
+    "boot_id": "a519ba04-15ab-4a8f-878b-1d1e53eced9d",
+    "targets": [
+      {
+        "target": {
+          "output_percent": "0.000000"
+        },
+        "boot_id": "a519ba04-15ab-4a8f-878b-1d1e53eced9d",
+        "measured": {
+          "output_percent": "0.000000"
+        },
+        "validity": "VALIDITY_VALID",
+        "target_id": "thruster.left",
+        "error_code": "EOK",
+        "max_age_ms": 1000,
+        "sample_seq": "12916",
+        "clock_domain": "device_monotonic",
+        "valid_fields": [
+          "target.output_percent",
+          "measured.output_percent"
+        ],
+        "sample_mono_us": "186525438100",
+        "received_mono_us": "186525438100"
+      },
+      {
+        "target": {
+          "speed_mps": "0.000000"
+        },
+        "boot_id": "a519ba04-15ab-4a8f-878b-1d1e53eced9d",
+        "measured": {
+          "speed_mps": "0.000000"
+        },
+        "validity": "VALIDITY_VALID",
+        "target_id": "climb.main",
+        "error_code": "EOK",
+        "max_age_ms": 1000,
+        "sample_seq": "12916",
+        "clock_domain": "device_monotonic",
+        "valid_fields": [
+          "target.speed_mps",
+          "measured.speed_mps"
+        ],
+        "sample_mono_us": "186525438100",
+        "received_mono_us": "186525438100"
+      }
+    ],
+    "validity": "VALIDITY_VALID",
+    "max_age_ms": 3000,
+    "sample_seq": "32",
+    "clock_domain": "device_monotonic",
+    "estop_latched": null,
+    "estop_reasons": null,
+    "sample_mono_us": "186525439323",
+    "schema_version": 2,
+    "received_mono_us": "186525439323",
+    "estop_state_known": true,
+    "estop_clear_supported": true,
+    "estop_latched_proto3_default": false,
+    "estop_reasons_proto3_default": []
+  },
+  "ui_exact_card": {
+    "classification": "PUBLIC_CONTROL_RECEIPT",
+    "node_count": 63,
+    "editable_count": 1,
+    "command_id_sha256": "80b7066ac875d11f6f07b311ba33b48b982a3b40427695dfcfe9611cff8476e9",
+    "same_card_ack_accepted": true,
+    "same_card_result_confirmed_feedback": true,
+    "contains_other_command_uuid": false
+  },
+  "final_ui": {
+    "classification": "PUBLIC_APP",
+    "path_a": true,
+    "path_b": false,
+    "offline_notice": false,
+    "session_ui": "PRESENT",
+    "status_page": true,
+    "freshness": "FRESH",
+    "age_seconds": 0,
+    "mode": "UNKNOWN",
+    "estop_enabled": true,
+    "latched_banner": false,
+    "unlatched": true,
+    "clear_visible": false,
+    "confirm_dialog": false
+  },
+  "new_RT_pid": "24701",
+  "new_RT_boot": "a519ba04-15ab-4a8f-878b-1d1e53eced9d",
+  "root_audit_records": 3,
+  "accepted": true
+}

@@ -1,0 +1,32 @@
+P1 device implementation handoff (local only, 2026-11-09)
+
+Changed source and before/after hashes: source-changes.json. Reversible full-file before snapshots:
+/home/zakiu/km3-artifacts/M7/p1-device-before/SHA256.json
+Unified diff outside repository: /home/zakiu/km3-artifacts/M7/p1-device-source.diff
+
+Device configuration:
+- command.timeout_max_ms default 60000 and command.future_skew_ms default 30000, matching server limits leaf values.
+- network.direct_allowed_peers: <=64 distinct canonical literal IPv4 strings. Empty/missing parses for inactive templates but accepts no direct sessions. Board site must explicitly merge [192.168.144.11] before activation.
+- optional network.direct_takeover_idle_ms defaults to heartbeat_timeout_ms. Valid interval is heartbeat_interval_ms through heartbeat_timeout_ms. Existing active peer is preserved; allowed peer can replace only an idle session. Before replacement old ordinary routes become Unknown and source generations prevent delayed old dispatch/ACK/result reaching a replacement. Already received valid signed STOP dispatch remains before all ordinary gates.
+
+Private key policy/lifetime:
+- Same IsRootOwnedTrustEntry predicate as authorized_users; every ancestor root-controlled, no group/other writable parent; final regular root-owned leaf 0600/0640, no executable/other-read bits, single link, O_NOFOLLOW traversal.
+- OpenRootControlledTrustFile validates final opened inode (no path-stat/read gap). Read uses bounded 65-byte stack buffer and second seed expansion buffer; both have sodium_memzero destructors on success/error/exception.
+- DeviceKey is move-only and owns the sole vector, erasing on Clear/destructor/overwriting move. No raw-key string copy and no Runtime key member.
+- Startup preflight key clears immediately. Each challenge reloads and signs on existing PersistenceWorker, then immediately Clear before returning completion; completion holds signature/public challenge only. Generation rejects stale auth completion. Production RunCore has no config, CLI or network hook override. Only explicit test-only core_fixture_main injects user-owned synthetic fixture key loader.
+
+Realtime:
+- rt-controller unit adds existing --require-realtime flag.
+- Missing priority/CPU fields retain priority90/CPU4-7 and boundaryCPU0-3, with explicit startup notices before RT setup. default-runtime-notice logs show rc0 and four assertions, --validate-config-only creates no thread/hardware ownership.
+- No RTStep, pipeline or IPC implementation modified.
+
+Replay behavior source audit:
+- device/src/apps/core/main.cpp initializes only inside explicit --initialize-security-state branch; default calls RunCore.
+- RunCore loads root-owned authorized trust, then the same RunCoreWithTrustedKeys Runtime path used by runtime unit tests.
+- Runtime startup ignores processor.Open failure only to poison ordinary admission while retaining signed STOP ingress; no Initialize call exists in runtime/processor.
+- AtomicFileStore.Load opens existing O_NOFOLLOW only; Save requires a trusted existing final inode and never recreates missing state.
+- Existing core_security assertions prove missing Load cannot initialize, explicit Initialize uses O_EXCL, repeat Initialize refuses overwrite, missing Save refuses recreation, symlink rejects. Existing oversized_replay runtime case proves ordinary EINTERNAL with live signed STOP listener. Existing corrupted store cases prove poisoned processor. No new replay initialization path added.
+
+Verification: commands-rc.json and raw logs. config250/0, core_security260/0, core_admission148/0, ipc_core_shutdown15/0. Initial fixture failures retained with final corrected runs. Assertion statement audit across before snapshot device/tests:1693->1767, removed0. No existing expectation migrations.
+
+Final acceptance update: narrow preflight fix snapshots only key validity and erases before URL parsing/audit. New runtime SHA256 750bae24ef31d4483e8830f917344aa46cfaa52f11dc1d3c19b178be712ed017. Three targeted regressions returned0 again. Full builds host/ASan/TSan returned0; all32 tests passed in each mode (host48.14s, ASan65.60s, TSan70.02s), no sanitizer diagnostics; TSan loaded exact instrumented ZeroMQ88ed5... with setarch-R and no suppressions. Four ARM64 targets built0. Source before/after identical for 130 device source/config/CMake files. Nine final production/fixture binaries copied outside repo with verified SHA; final-binaries.json records exact boundaries. Parent final three-process/F4 integration and deployment acceptance remain separate work. No 100k rerun. No git, SSH, ADB, deployment, CAN frames, SYNC or hardware actions were performed here. No harness paths were accessed. Unit temp directories removed by fixtures; default-notice temporary configs removed; build-host intentionally retained; external before copies and source diff intentionally retained.

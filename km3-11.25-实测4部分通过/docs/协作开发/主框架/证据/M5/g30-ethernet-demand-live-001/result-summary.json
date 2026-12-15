@@ -1,0 +1,80 @@
+{
+  "outcome": "diagnostic_complete_without_lease_M5_NOT_PASSED",
+  "supervisor_rc": 0,
+  "request_count": 1,
+  "request_hold_ms": 25001,
+  "callback_events": [],
+  "lease_observed": false,
+  "network_available": false,
+  "capture_packet_count": 0,
+  "capture_rc": 124,
+  "capture_sha256": "d11347c92c7c4b1d860fa21a6cc9122fa0779939ec7054947cac258fa2af6daa",
+  "capture_transport_elapsed_seconds": 28.364791870117188,
+  "capture_ready_to_finish_seconds": 27.996837377548218,
+  "ready_to_instrument_launch_ms": 0.5896091461181641,
+  "instrument_host_interval_seconds": 25.65054702758789,
+  "remote_capture_timeout_seconds": 28,
+  "remote_forced_kill_bound_seconds": 30,
+  "capture_interval_note": "Host timing envelopes are transport observations. Ready precedes instrument; capture rc124 reached its 28s remote timeout after instrument ended, supporting entire single 25001ms hold covered; no pcap frame timestamps exist to measure packet-level overlap.",
+  "eth1_counter_deltas": {
+    "rx_packets": 0,
+    "rx_bytes": 0,
+    "rx_errors": 0,
+    "rx_dropped": 0,
+    "tx_packets": 0,
+    "tx_bytes": 0,
+    "tx_errors": 0,
+    "tx_dropped": 0
+  },
+  "postflight_lease_text": "",
+  "restoration": {
+    "main_sha": "2be970c783f4421f7866a35d67a0230f80e4568e3239cc63031f7ec7348ad7c8",
+    "test_sha": "6610eea2bbcdadaa9d918dac18c1ed6d5fb53ecabd7bc5a7596225911a851eb1",
+    "policy_sha": "3e4b699e50b4feb9bab72aebdc9119340d131d8756f2efa8dc222c8725af26a6"
+  },
+  "abnormal_force_stop_performed": false,
+  "errors": [],
+  "new_remote_operations_after_postflight": 0,
+  "business_and_app_counters_observed": false,
+  "timezone": "Asia/Shanghai",
+  "board_eth1_counter_before_after": {
+    "rx_packets": {
+      "before": 77,
+      "after": 77
+    },
+    "rx_bytes": {
+      "before": 16994,
+      "after": 16994
+    },
+    "rx_errors": {
+      "before": 0,
+      "after": 0
+    },
+    "rx_dropped": {
+      "before": 0,
+      "after": 0
+    },
+    "tx_packets": {
+      "before": 64,
+      "after": 64
+    },
+    "tx_bytes": {
+      "before": 7188,
+      "after": 7188
+    },
+    "tx_errors": {
+      "before": 0,
+      "after": 0
+    },
+    "tx_dropped": {
+      "before": 0,
+      "after": 0
+    }
+  },
+  "g30_eth0_rx_tx_counters": "not measured; plain ip addr snapshot omits counters",
+  "root_independent_checks": {
+    "passed": 17,
+    "total": 17,
+    "rc": 0
+  }
+}

@@ -1,0 +1,34 @@
+$ sh -n tools/lift_bench/run.sh
+exit=0
+$ git diff --cached --check
+exit=0
+$ python3 -m unittest discover -s tools/lift_bench/tests  # host mock DSOs
+exit=0
+----------------------------------------------------------------------
+Ran 523 tests in 33.723s
+
+OK
+$ python3 -m unittest discover -s tools/testing/lift-bench-delivery/tests  # verified vendor libusb
+exit=0
+----------------------------------------------------------------------
+Ran 46 tests in 1.192s
+
+OK
+$ sha256sum -c SHA256SUMS  # source-frozen release
+exit=0
+libkm3_lift_bench.so.2.0.0: 成功
+libkm3_ts5009_bench.so.1.0.0: 成功
+libpmp4010_velocity.so.1.0.0: 成功
+run.sh: 成功
+tools/lift_bench/run.sh: 成功
+tools/lift_bench/startup_picker.py: 成功
+tools/ts5009_bench/run.sh: 成功
+$ verify_remote.py --phase preflight; verify_remote.py --phase guard; network-isolated ARM PTY
+exit=0
+preflight 0
+guard 0
+can0 same full state: True
+can0 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+can1 same full state: True
+can1 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+spaced sections at [7, 14, 19, 22, 25] old running PID(s) before/after [] []

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "build-host/km3-rt-controller",
+    "--config",
+    "/tmp/km3-p1-default-notice-mcuuvlb5/device.json",
+    "--require-config",
+    "--validate-config-only"
+  ],
+  "rc": 0,
+  "assertions": {
+    "runtime.rt_priority 缺失，使用 90": true,
+    "runtime.rt_cpus 缺失，使用 CPUs=4,5,6,7": true,
+    "runtime.boundary_cpus 缺失，使用 CPUs=0,1,2,3": true,
+    "configuration valid (no threads or hardware opened)": true
+  },
+  "cleanup": "temporary config removed; no threads or hardware opened"
+}

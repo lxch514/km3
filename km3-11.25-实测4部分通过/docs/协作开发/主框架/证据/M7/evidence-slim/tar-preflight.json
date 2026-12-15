@@ -1,0 +1,57 @@
+{
+  "archives": [
+    {
+      "path": "M5/board/apply-20261106T080213Z/release-package.tar.gz",
+      "regular_members_scanned": 36,
+      "credential_filename_or_real_private_block_hits": []
+    },
+    {
+      "path": "M5/board/candidate-package.tar.gz",
+      "regular_members_scanned": 36,
+      "credential_filename_or_real_private_block_hits": []
+    },
+    {
+      "path": "M5/g30-vendor-public.tar.gz",
+      "regular_members_scanned": 7,
+      "credential_filename_or_real_private_block_hits": []
+    },
+    {
+      "path": "M6/server-source-repro-001/external-inputs-complete.tar.gz",
+      "regular_members_scanned": 2144,
+      "credential_filename_or_real_private_block_hits": []
+    },
+    {
+      "path": "M6/server-source-repro-001/external-inputs-materialized.tar.gz",
+      "regular_members_scanned": 2176,
+      "credential_filename_or_real_private_block_hits": [
+        "lib/x86_64-linux-gnu/libgnutls.so.30"
+      ]
+    },
+    {
+      "path": "M6/server-source-repro-001/external-source-inputs.tar.gz",
+      "regular_members_scanned": 2062,
+      "credential_filename_or_real_private_block_hits": []
+    },
+    {
+      "path": "M6/server-source-repro-001/source-snapshot.tar.gz",
+      "regular_members_scanned": 46,
+      "credential_filename_or_real_private_block_hits": []
+    }
+  ],
+  "libgnutls_exception_primary_evidence": {
+    "member": "lib/x86_64-linux-gnu/libgnutls.so.30",
+    "magic": "7f454c46",
+    "installed_path": "/lib/x86_64-linux-gnu/libgnutls.so.30",
+    "installed_same_sha256": true,
+    "sha256": "dcadda7f0f82c54ca157b6ca0a5fdc8e1128db4d778109c8e197e2f84c2ac9ba",
+    "package_owner": "",
+    "realpath": "/usr/lib/x86_64-linux-gnu/libgnutls.so.30.31.0",
+    "dpkg_owner": "libgnutls30:amd64",
+    "dpkg_version": "3.7.3-4ubuntu1.9",
+    "package_md5_manifest": "/var/lib/dpkg/info/libgnutls30:amd64.md5sums",
+    "package_manifest_md5": "06e37549297dd23b0b8335962efd9fd5",
+    "actual_md5": "06e37549297dd23b0b8335962efd9fd5",
+    "classification": "exact byte equality with installed package-owned ELF, package MD5 matches; embedded private key marker is part of this public library binary, not a site private key"
+  },
+  "limit": "Pattern scan cannot prove absence of every possible secret. All unresolved literal candidates left in original location and excluded from archive/delete."
+}

@@ -1,0 +1,97 @@
+{
+  "session": "20261118T055330.178249Z-7043",
+  "mtime": "2026-11-18T13:54:29.616739+08:00",
+  "bytes": 872853,
+  "errors": [
+    {
+      "event": "action",
+      "node": 1,
+      "action": 2,
+      "error": 2004,
+      "audit": [
+        {
+          "id": "0x141",
+          "hex": "9A 00 00 00 00 00 00 00",
+          "mono_us": 18996439136,
+          "hal_error": 0
+        },
+        {
+          "id": "0x141",
+          "hex": "9C 00 00 00 00 00 00 00",
+          "mono_us": 18996439664,
+          "hal_error": 0
+        },
+        {
+          "id": "0x141",
+          "hex": "8C 10 00 00 00 00 00 00",
+          "mono_us": 18996440161,
+          "hal_error": 0
+        },
+        {
+          "id": "0x141",
+          "hex": "92 00 00 00 00 00 00 00",
+          "mono_us": 18996440658,
+          "hal_error": 0
+        },
+        {
+          "id": "0x141",
+          "hex": "88 00 00 00 00 00 00 00",
+          "mono_us": 18996441160,
+          "hal_error": 0
+        },
+        {
+          "id": "0x141",
+          "hex": "9A 00 00 00 00 00 00 00",
+          "mono_us": 18996441173,
+          "hal_error": 0
+        },
+        {
+          "id": "0x141",
+          "hex": "81 00 00 00 00 00 00 00",
+          "mono_us": 18996641907,
+          "hal_error": 0
+        }
+      ],
+      "rows": [
+        {
+          "node": 1,
+          "last_error": 2004,
+          "abort_reason": 1,
+          "brake": "未知",
+          "brake_tainted": false,
+          "motion_active": true,
+          "valid": {
+            "0x30": false,
+            "0x33": false,
+            "0x37": false,
+            "0x8C": false,
+            "0x90": false,
+            "0x92": false,
+            "0x94": false,
+            "0x9A": false,
+            "0x9C": false
+          }
+        },
+        {
+          "node": 3,
+          "last_error": 0,
+          "abort_reason": 0,
+          "brake": "刹住",
+          "brake_tainted": false,
+          "motion_active": false,
+          "valid": {
+            "0x30": false,
+            "0x33": false,
+            "0x37": false,
+            "0x8C": true,
+            "0x90": true,
+            "0x92": true,
+            "0x94": true,
+            "0x9A": true,
+            "0x9C": true
+          }
+        }
+      ]
+    }
+  ]
+}

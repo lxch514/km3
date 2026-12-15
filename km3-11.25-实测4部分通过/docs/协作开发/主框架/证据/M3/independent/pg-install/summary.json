@@ -1,0 +1,44 @@
+{
+  "at_utc": "2026-11-06T05:39:35.804010+00:00",
+  "user_confirmation": "已安装",
+  "user_installer_evidence": "/var/tmp/km3-pg16-setup.Yr7amrb0",
+  "probes": [
+    {
+      "argv": [
+        "psql",
+        "host=/var/run/postgresql port=5432 dbname=km3_framework_test user=zakiu",
+        "-X",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-P",
+        "pager=off",
+        "-c",
+        "SELECT current_setting('server_version_num') AS server_version_num, current_user, current_database(); SELECT rolname, rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolbypassrls FROM pg_roles WHERE rolname=current_user; SELECT pg_get_userbyid(datdba) AS owner FROM pg_database WHERE datname=current_database(); SHOW listen_addresses;"
+      ],
+      "rc": 0,
+      "log": "probe-01.log"
+    },
+    {
+      "argv": [
+        "pg_lsclusters"
+      ],
+      "rc": 0,
+      "log": "probe-02.log"
+    },
+    {
+      "argv": [
+        "dpkg-query",
+        "-W",
+        "-f=${binary:Package} ${Version} ${db:Status-Abbrev}\n",
+        "libpq5:amd64",
+        "libpq5:arm64",
+        "libpq-dev",
+        "postgresql-16",
+        "postgresql-client-16"
+      ],
+      "rc": 0,
+      "log": "probe-03.log"
+    }
+  ],
+  "boundary": "Root read-only post-install verification; user executed sudo; no production administrator or private keys created."
+}

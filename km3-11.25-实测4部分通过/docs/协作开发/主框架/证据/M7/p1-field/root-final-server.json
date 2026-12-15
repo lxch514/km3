@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "root@47.102.210.95",
+    "python3 -"
+  ],
+  "rc": 0,
+  "stdout": "{\"argv\": [\"systemctl\", \"show\", \"km3-server.service\", \"-p\", \"ActiveState\", \"-p\", \"SubState\", \"-p\", \"UnitFileState\", \"-p\", \"MainPID\", \"-p\", \"User\"], \"rc\": 0, \"stdout\": \"MainPID=1473806\\nUser=km3\\nActiveState=active\\nSubState=running\\nUnitFileState=enabled\\n\", \"stderr\": \"\"}\n{\"current\": \"releases/m7-p1-20261109\", \"binary_and_process_sha256\": \"694fd69b688ceaf1a84535cbe3541f7dd9a640a3e78265fe3ed340c78a7dba45\", \"config_sha256\": \"e4a9ce936ea078562fcf8a4079d8ae64db941172251bc93463712cff1842fe49\", \"timeout_max_ms_effective\": 60000, \"future_skew_ms_effective\": 30000}\n{\"argv\": [\"curl\", \"--noproxy\", \"*\", \"--silent\", \"--show-error\", \"--max-time\", \"15\", \"--output\", \"/dev/null\", \"--write-out\", \"%{http_code}\\n\", \"http://172.17.0.1:18080/readyz\"], \"rc\": 0, \"stdout\": \"200\\n\", \"stderr\": \"\"}\n{\"argv\": [\"ss\", \"-ltnp\", \"sport\", \":18080\"], \"rc\": 0, \"stdout\": \"State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\\nLISTEN 0      4096      172.17.0.1:18080      0.0.0.0:*    users:((\\\"km3-server\\\",pid=1473806,fd=8))\\n\", \"stderr\": \"\"}\n{\"argv\": [\"runuser\", \"-u\", \"km3\", \"--\", \"psql\", \"-X\", \"-At\", \"-d\", \"km3\", \"-v\", \"ON_ERROR_STOP=1\", \"-c\", \"BEGIN READ ONLY; SELECT device_id,status,last_seen_at,EXTRACT(EPOCH FROM(clock_timestamp()-last_seen_at)) FROM devices WHERE device_id='km3-test-17362708709642891524'; COMMIT;\"], \"rc\": 0, \"stdout\": \"BEGIN\\nkm3-test-17362708709642891524|online|2026-11-09 23:21:48.469+08|0.310790\\nCOMMIT\\n\", \"stderr\": \"\"}\n{\"device_online\": true, \"heartbeat_age_seconds\": 0.31079}\n",
+  "stderr": ""
+}

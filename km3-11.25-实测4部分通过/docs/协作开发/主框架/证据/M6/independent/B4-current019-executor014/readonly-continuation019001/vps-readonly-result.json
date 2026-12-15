@@ -1,0 +1,117 @@
+{
+  "guard": {
+    "elf_sha256": "9d55e3371078c8f4d8448423ea3101c4b8ed7ad037a50426c1b26595ec64fb5a",
+    "hostname": "iZuf6blyuuekyivahbj131Z",
+    "memory_available_kib": 1452860,
+    "pid": 1274335,
+    "starttime_ticks": 1832117254,
+    "utc": "2026-11-09T01:26:06.571811+00:00"
+  },
+  "query": [
+    {
+      "attempts": [
+        {
+          "ack_accepted": false,
+          "acked_at": "2026-11-09T09:21:05.903836+08:00",
+          "attempt": 1,
+          "error_code": "EUNAUTHORIZED",
+          "error_message": null,
+          "sent_at": "2026-11-09T09:21:05.84+08:00",
+          "source": "97d5713c-1285-4fe3-b948-6eb1cf94818b"
+        }
+      ],
+      "audit": [
+        {
+          "action": "b4_server_rewrite_019",
+          "detail": {
+            "altered_sha256": "58ce5837b506ab1ba306ca4b0116e72e14d61d1be75df8400629f0c80763bb5f",
+            "experiment_id": "e6a37a71-3f16-4c79-a099-0eb541763cce",
+            "original_sha256": "d78a9039bcbf7ab8b1218d16df536169d24f491d7d5359712528fbd66b8d8f22",
+            "retention": "preserve terminal row and attempt; no automatic deletion"
+          },
+          "id": 22,
+          "target": "01a1bde4-ec28-79cd-94dc-33ea81d9f977",
+          "ts": "2026-11-09T09:21:04.99232+08:00"
+        },
+        {
+          "action": "device_authenticated",
+          "detail": {},
+          "id": 23,
+          "target": "km3-test-17362708709642891524",
+          "ts": "2026-11-09T09:21:05.838716+08:00"
+        }
+      ],
+      "command": {
+        "attempts": 1,
+        "command_data": {
+          "id": "90883369-c706-4e3f-b388-50b3fcc81db8",
+          "payload": {
+            "command_id": "01a1bde4-ec28-79cd-94dc-33ea81d9f977",
+            "command_seq": "10",
+            "command_type": "thruster.set_output",
+            "device_id": "km3-test-17362708709642891524",
+            "key_id": "0221f9798d83445e8e26f71c112641d6fc1ff35f14c04872866eade5084a76e9",
+            "params": {
+              "output_percent": "0",
+              "target_id": "thruster.left"
+            },
+            "priority": 3,
+            "sig": "MEYCIQDlxbEduDJeZYS9NffuRsu2hN0Kv02s0r7qV6GhRh6+cQIhALxXWxfNrwmpM8IrhqiM3g9xiRgB2sc+imwYFEgvveM5",
+            "sig_alg": "ECDSA_P256_SHA256_DER",
+            "timeout_ms": 30000,
+            "ts": "2026-11-09T01:20:58.920Z"
+          },
+          "ts": "2026-11-09T01:20:58.920Z",
+          "type": "command"
+        },
+        "command_id": "01a1bde4-ec28-79cd-94dc-33ea81d9f977",
+        "command_type": "thruster.set_output",
+        "completed_at": "2026-11-09T09:21:05.903836+08:00",
+        "deadline_us": 1794187288920000,
+        "device_id": "km3-test-17362708709642891524",
+        "envelope_b64": "eyJ0eXBlIjoiY29tbWFuZCIsImlkIjoiOTA4ODMzNjktYzcwNi00ZTNmLWIzODgtNTBiM2ZjYzgx\nZGI4IiwidHMiOiIyMDI2LTExLTA5VDAxOjIwOjU4LjkyMFoiLCJwYXlsb2FkIjp7ImNvbW1hbmRf\naWQiOiIwMWExYmRlNC1lYzI4LTc5Y2QtOTRkYy0zM2VhODFkOWY5NzciLCJjb21tYW5kX3NlcSI6\nIjEwIiwiY29tbWFuZF90eXBlIjoidGhydXN0ZXIuc2V0X291dHB1dCIsImRldmljZV9pZCI6Imtt\nMy10ZXN0LTE3MzYyNzA4NzA5NjQyODkxNTI0Iiwia2V5X2lkIjoiMDIyMWY5Nzk4ZDgzNDQ1ZThl\nMjZmNzFjMTEyNjQxZDZmYzFmZjM1ZjE0YzA0ODcyODY2ZWFkZTUwODRhNzZlOSIsInBhcmFtcyI6\neyJvdXRwdXRfcGVyY2VudCI6IjAuMCIsInRhcmdldF9pZCI6InRocnVzdGVyLmxlZnQifSwicHJp\nb3JpdHkiOjMsInRpbWVvdXRfbXMiOjMwMDAwLCJ0cyI6IjIwMjYtMTEtMDlUMDE6MjA6NTguOTIw\nWiIsInNpZyI6Ik1FWUNJUURseGJFZHVESmVaWVM5TmZmdVJzdTJoTjBLdjAyczByN3FWNkdoUmg2\nK2NRSWhBTHhYV3hmTnJ3bXBNOElyaHFpTTNnOXhpUmdCMnNjK2ltd1lGRWd2dmVNNSIsInNpZ19h\nbGciOiJFQ0RTQV9QMjU2X1NIQTI1Nl9ERVIifX0=",
+        "error_code": "EUNAUTHORIZED",
+        "error_message": "",
+        "priority": 3,
+        "result": null,
+        "result_received_at": null,
+        "sent_at": "2026-11-09T09:21:05.84+08:00",
+        "status": "failed",
+        "user_id": null
+      },
+      "db_utc": "2026-11-09T09:26:06.623666+08:00",
+      "other_total": 2,
+      "pending": 0
+    }
+  ],
+  "steps": [
+    {
+      "argv": [
+        "runuser",
+        "-u",
+        "km3",
+        "--",
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "--no-password",
+        "--host=/var/run/postgresql",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-d",
+        "km3",
+        "-f",
+        "-"
+      ],
+      "rc": 0,
+      "source_template_sha256": "0292562d5690c7d7f283f97ab41561131e1f3332cfcfb9840f87e0d4284cde83",
+      "stderr": "",
+      "stdin_sha256": "c5d447f13c69d5e49199999e7ea0aa2787b4d24b248a3881335ee8b4bcdd5748",
+      "stdout": "{\"command\" : {\"command_id\" : \"01a1bde4-ec28-79cd-94dc-33ea81d9f977\", \"device_id\" : \"km3-test-17362708709642891524\", \"user_id\" : null, \"command_type\" : \"thruster.set_output\", \"priority\" : 3, \"status\" : \"failed\", \"attempts\" : 1, \"error_code\" : \"EUNAUTHORIZED\", \"error_message\" : \"\", \"result\" : null, \"result_received_at\" : null, \"sent_at\" : \"2026-11-09T09:21:05.84+08:00\", \"completed_at\" : \"2026-11-09T09:21:05.903836+08:00\", \"deadline_us\" : 1794187288920000, \"envelope_b64\" : \"eyJ0eXBlIjoiY29tbWFuZCIsImlkIjoiOTA4ODMzNjktYzcwNi00ZTNmLWIzODgtNTBiM2ZjYzgx\\nZGI4IiwidHMiOiIyMDI2LTExLTA5VDAxOjIwOjU4LjkyMFoiLCJwYXlsb2FkIjp7ImNvbW1hbmRf\\naWQiOiIwMWExYmRlNC1lYzI4LTc5Y2QtOTRkYy0zM2VhODFkOWY5NzciLCJjb21tYW5kX3NlcSI6\\nIjEwIiwiY29tbWFuZF90eXBlIjoidGhydXN0ZXIuc2V0X291dHB1dCIsImRldmljZV9pZCI6Imtt\\nMy10ZXN0LTE3MzYyNzA4NzA5NjQyODkxNTI0Iiwia2V5X2lkIjoiMDIyMWY5Nzk4ZDgzNDQ1ZThl\\nMjZmNzFjMTEyNjQxZDZmYzFmZjM1ZjE0YzA0ODcyODY2ZWFkZTUwODRhNzZlOSIsInBhcmFtcyI6\\neyJvdXRwdXRfcGVyY2VudCI6IjAuMCIsInRhcmdldF9pZCI6InRocnVzdGVyLmxlZnQifSwicHJp\\nb3JpdHkiOjMsInRpbWVvdXRfbXMiOjMwMDAwLCJ0cyI6IjIwMjYtMTEtMDlUMDE6MjA6NTguOTIw\\nWiIsInNpZyI6Ik1FWUNJUURseGJFZHVESmVaWVM5TmZmdVJzdTJoTjBLdjAyczByN3FWNkdoUmg2\\nK2NRSWhBTHhYV3hmTnJ3bXBNOElyaHFpTTNnOXhpUmdCMnNjK2ltd1lGRWd2dmVNNSIsInNpZ19h\\nbGciOiJFQ0RTQV9QMjU2X1NIQTI1Nl9ERVIifX0=\", \"command_data\" : {\"id\": \"90883369-c706-4e3f-b388-50b3fcc81db8\", \"ts\": \"2026-11-09T01:20:58.920Z\", \"type\": \"command\", \"payload\": {\"ts\": \"2026-11-09T01:20:58.920Z\", \"sig\": \"MEYCIQDlxbEduDJeZYS9NffuRsu2hN0Kv02s0r7qV6GhRh6+cQIhALxXWxfNrwmpM8IrhqiM3g9xiRgB2sc+imwYFEgvveM5\", \"key_id\": \"0221f9798d83445e8e26f71c112641d6fc1ff35f14c04872866eade5084a76e9\", \"params\": {\"target_id\": \"thruster.left\", \"output_percent\": \"0\"}, \"sig_alg\": \"ECDSA_P256_SHA256_DER\", \"priority\": 3, \"device_id\": \"km3-test-17362708709642891524\", \"command_id\": \"01a1bde4-ec28-79cd-94dc-33ea81d9f977\", \"timeout_ms\": 30000, \"command_seq\": \"10\", \"command_type\": \"thruster.set_output\"}}}, \"attempts\" : [{\"attempt\" : 1, \"source\" : \"97d5713c-1285-4fe3-b948-6eb1cf94818b\", \"sent_at\" : \"2026-11-09T09:21:05.84+08:00\", \"acked_at\" : \"2026-11-09T09:21:05.903836+08:00\", \"ack_accepted\" : false, \"error_code\" : \"EUNAUTHORIZED\", \"error_message\" : null}], \"audit\" : [{\"id\" : 22, \"action\" : \"b4_server_rewrite_019\", \"target\" : \"01a1bde4-ec28-79cd-94dc-33ea81d9f977\", \"detail\" : {\"retention\": \"preserve terminal row and attempt; no automatic deletion\", \"experiment_id\": \"e6a37a71-3f16-4c79-a099-0eb541763cce\", \"altered_sha256\": \"58ce5837b506ab1ba306ca4b0116e72e14d61d1be75df8400629f0c80763bb5f\", \"original_sha256\": \"d78a9039bcbf7ab8b1218d16df536169d24f491d7d5359712528fbd66b8d8f22\"}, \"ts\" : \"2026-11-09T09:21:04.99232+08:00\"}, {\"id\" : 23, \"action\" : \"device_authenticated\", \"target\" : \"km3-test-17362708709642891524\", \"detail\" : {}, \"ts\" : \"2026-11-09T09:21:05.838716+08:00\"}], \"pending\" : 0, \"other_total\" : 2, \"db_utc\" : \"2026-11-09T09:26:06.623666+08:00\"}\n",
+      "timeout_s": 5,
+      "utc": "2026-11-09T01:26:06.571845+00:00"
+    }
+  ]
+}
