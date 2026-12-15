@@ -1,0 +1,77 @@
+--- v1/nm_restore_apply.py
++++ v2/nm_restore_apply.py
+@@ -152,6 +152,19 @@
+         routes=json.loads(self.run(['ip','-j','-4','route','show','default']))
+         require(any(r.get('dev')==site['iface'] and r.get('metric')==site['route_metric'] and r.get('gateway') for r in routes),'backup default missing/wrong metric')
+ 
++def validate_unconfigured_ipv4(raw,iface):
++    """Accept iproute2's [] only after caller verified target sysfs and rc=0.
++
++    A per-device -4 query can return either [] or one device with addr_info=[].
++    Reject every other shape and every address; an unknown result is not empty.
++    """
++    devices=json.loads(raw)
++    require(type(devices) is list and len(devices)<=1,'malformed backup IPv4 device array')
++    for device in devices:
++        require(type(device) is dict and device.get('ifname')==iface,'backup IPv4 interface mismatch')
++        require('addr_info' in device and type(device['addr_info']) is list,'malformed backup IPv4 address array')
++        require(not device['addr_info'],'backup already configured')
++
+ def preflight(io,site,plan):
+     import re
+     require(os.geteuid()==0,'root required')
+@@ -161,7 +174,7 @@
+     io.check_safety()
+     for raw in plan['files']:
+         for p in [Path(raw),Path(raw+'.km3-m8-tmp')]:require(not p.exists() and not p.is_symlink(),'owned destination/temp already exists')
+-    p=Path('/sys/class/net')/site['iface'];control=(p/'device').resolve();usb=control.parent
++    p=Path('/sys/class/net')/site['iface'];require(p.exists(),'backup target sysfs missing');control=(p/'device').resolve();usb=control.parent
+     require((control/'driver').resolve()==Path('/sys/bus/usb/drivers/cdc_ether'),'wrong driver')
+     require(control.name.endswith(':1.'+str(int(site['usb_interface_number'],16))),'wrong control interface')
+     require((control/'bInterfaceClass').read_text().strip()=='02' and (control/'bInterfaceSubClass').read_text().strip()=='06','not ECM control')
+@@ -182,7 +195,7 @@
+     routes=json.loads(io.run(['ip','-j','-4','route','show','default']))
+     require(len(routes)==1 and routes[0]['dev']==site['main_iface'],'expected sole main default')
+     require(site['route_metric']>routes[0].get('metric',0),'backup metric not lower-priority')
+-    require(not json.loads(io.run(['ip','-j','-4','addr','show','dev',site['iface']]))[0].get('addr_info'),'backup already configured')
++    validate_unconfigured_ipv4(io.run(['ip','-j','-4','addr','show','dev',site['iface']]),site['iface'])
+     mainuuid=io.run(['nmcli','-g','GENERAL.CON-UUID','device','show',site['main_iface']]).strip()
+     peer=os.environ.get('SSH_CONNECTION','').split()
+     require(peer,'must run through the reviewed SSH channel')
+--- v1/test_nm_restore_design.py
++++ v2/test_nm_restore_design.py
+@@ -97,6 +97,34 @@
+         fake=FakeIO(fail='CAN_SYNC_service_guard')
+         with self.assertRaises(ValueError):apply.orchestrate(fake,SITE,'/data/km3-maintenance/m8-network-fixture',design.render(SITE),SNAPSHOT)
+         self.assertFalse(any(k=='driver' for k,v in fake.events))
++
++class IPv4PreflightRegressionTests(unittest.TestCase):
++    def test_linux_no_ipv4_query_empty_array_is_unconfigured(self):
++        self.assertIsNone(apply.validate_unconfigured_ipv4('[]','usb0'))
++    def test_linux_device_object_with_no_ipv4_is_unconfigured(self):
++        fixture='[{"ifindex":9,"ifname":"usb0","flags":["BROADCAST","MULTICAST","UP","LOWER_UP"],"mtu":1500,"addr_info":[]}]'
++        self.assertIsNone(apply.validate_unconfigured_ipv4(fixture,'usb0'))
++    def test_existing_ipv4_is_rejected(self):
++        fixture='[{"ifindex":9,"ifname":"usb0","addr_info":[{"family":"inet","local":"192.0.2.100","prefixlen":24,"scope":"global"}]}]'
++        with self.assertRaisesRegex(ValueError,'already configured'):apply.validate_unconfigured_ipv4(fixture,'usb0')
++    def test_malformed_json_is_rejected(self):
++        for fixture in ['', '[', 'not-json']:
++            with self.subTest(fixture=fixture),self.assertRaises(ValueError):apply.validate_unconfigured_ipv4(fixture,'usb0')
++    def test_non_list_is_rejected(self):
++        for fixture in ['null','true','0','{}','{"ifname":"usb0","addr_info":[]}']:
++            with self.subTest(fixture=fixture),self.assertRaises(ValueError):apply.validate_unconfigured_ipv4(fixture,'usb0')
++    def test_wrong_interface_is_rejected_even_without_ipv4(self):
++        with self.assertRaisesRegex(ValueError,'interface mismatch'):apply.validate_unconfigured_ipv4('[{"ifname":"eth0","addr_info":[]}]','usb0')
++    def test_malformed_records_and_address_arrays_are_rejected(self):
++        for fixture in ['[null]','[[]]','[{}]','[{"ifname":"usb0"}]','[{"ifname":"usb0","addr_info":null}]','[{"ifname":"usb0","addr_info":{}}]','[{"ifname":"usb0","addr_info":""}]']:
++            with self.subTest(fixture=fixture),self.assertRaises(ValueError):apply.validate_unconfigured_ipv4(fixture,'usb0')
++    def test_additional_device_cannot_hide_existing_ipv4(self):
++        fixture='[{"ifname":"usb0","addr_info":[]},{"ifname":"usb0","addr_info":[{"family":"inet","local":"192.0.2.100"}]}]'
++        with self.assertRaises(ValueError):apply.validate_unconfigured_ipv4(fixture,'usb0')
++    def test_failed_ip_command_cannot_be_accepted_as_empty_array(self):
++        io=apply.LiveIO();args=['ip','-j','-4','addr','show','dev','usb0']
++        with patch.object(apply.subprocess,'run',return_value=subprocess.CompletedProcess(args,1,'[]','device missing')),self.assertRaisesRegex(ValueError,'command failed'):
++            apply.validate_unconfigured_ipv4(io.run(args),'usb0')
+ 
+ class RollbackTests(unittest.TestCase):
+     def fixture(self,base,unbound=False,edit=False,primary_drift=False):

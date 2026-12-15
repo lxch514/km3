@@ -1,0 +1,533 @@
+diff --git a/device/drivers/p65max_s/driver/p65max_s_driver.cpp b/device/drivers/p65max_s/driver/p65max_s_driver.cpp
+index fe73330..336db72 100644
+--- a/device/drivers/p65max_s/driver/p65max_s_driver.cpp
++++ b/device/drivers/p65max_s/driver/p65max_s_driver.cpp
+@@ -23,6 +23,8 @@ bool PositiveControlGains(double kp, double kd) {
+     return (bytes[6] || bytes[7]) && (bytes[8] || bytes[9]);
+ }
+ Controller::Controller(ICanDevice& can, Config config) : can_(can), config_(config) {
++    active_speed_rad_s_ = config_.max_speed_rad_s;
++    host_max_step_rad_ = config_.max_step_rad;
+     const auto& l = config_.lift;
+     configured_ =
+         can_.Capabilities().supports_fd && config_.joint_id >= 1 && config_.joint_id <= 6 &&
+@@ -37,8 +39,8 @@ Controller::Controller(ICanDevice& can, Config config) : can_(can), config_(conf
+         config_.max_step_rad >= kPositionMaxRad / 32767 &&
+         config_.max_step_rad <= kPositionMaxRad && Positive(config_.torque_limit_nm) &&
+         config_.torque_limit_nm <= kTorqueMaxNm &&
+-        Between(config_.feedforward_nm, -config_.torque_limit_nm, config_.torque_limit_nm) &&
+-        config_.native_arrival_timeout_us >= 1000000 &&
++        Between(config_.feedforward_nm, -kTorqueMaxNm, kTorqueMaxNm) &&
++        TorqueAllowed(config_.feedforward_nm) && config_.native_arrival_timeout_us >= 1000000 &&
+         config_.native_arrival_timeout_us <= 600000000 && config_.period_us >= 1000 &&
+         config_.period_us <= 1000000 && config_.reply_timeout_us >= config_.period_us &&
+         config_.reply_timeout_us <= 1000000 &&
+@@ -74,6 +76,14 @@ double Controller::ToMotor(double deg) const {
+ double Controller::FromMotor(double rad) const {
+     return RadToDeg(rad - zero_rad_) * config_.lift.direction;
+ }
++bool Controller::TorqueAllowed(double torque) const {
++    return TorqueAllowed(torque, config_.torque_limit_nm);
++}
++bool Controller::TorqueAllowed(double torque, double limit) const {
++    // Debug skips only the host budget comparison, never numeric validity.
++    return std::isfinite(torque) &&
++           (!config_.host_torque_limit_enabled || std::abs(torque) <= limit);
++}
+ double Controller::PredictedTorque(double position) const {
+     const auto frame =
+         Encode(config_.joint_id, 1, {position, 0, config_.kp, config_.kd, config_.feedforward_nm})
+@@ -90,6 +100,9 @@ double Controller::PredictedTorque(double position) const {
+ }
+ void Controller::Anchor() {
+     goal_rad_ = setpoint_rad_ = state_.feedback.position_rad;
++    ramp_budget_rad_ = 0;
++    state_.reference_sent = state_.reference_complete = false;
++    state_.final_reference_tx_us = 0;
+     state_.native_target_sent = state_.native_arrival_observed = false;
+     state_.native_arrival_deadline_us = 0;
+     mode_ = Mode::Hold;
+@@ -105,6 +118,7 @@ Status Controller::QueueSpecial(Special special, std::uint64_t now) {
+         return Status(ErrorCode::EDeviceBusy);
+     special_ = special;
+     special_queued_ = true;
++    state_.final_reference_tx_us = 0;
+     return Status::Ok();
+ }
+ Status Controller::Enable(std::uint64_t now) {
+@@ -113,7 +127,7 @@ Status Controller::Enable(std::uint64_t now) {
+     if (!Fresh(now) || state_.feedback.FaultBits())
+         return Status(ErrorCode::ECommandRejected);
+     if (!FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-        std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm)
++        !TorqueAllowed(state_.feedback.torque_nm))
+         return Status(ErrorCode::ECommandRejected);
+     auto status = QueueSpecial(Special::Enable, now);
+     if (status) {
+@@ -152,7 +166,7 @@ Status Controller::RecoverFault(std::uint64_t now, bool reviewed, bool confirmed
+         return Status(ErrorCode::EDeviceBusy);
+     if (Fresh(now) &&
+         (state_.feedback.temperature_c >= 85 || std::abs(state_.feedback.velocity_rad_s) > 0.01 ||
+-         std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm))
++         !TorqueAllowed(state_.feedback.torque_nm)))
+         return Status(ErrorCode::ECommandRejected);
+     const auto status = QueueSpecial(Special::Enable, now);
+     if (status) {
+@@ -185,8 +199,7 @@ bool Controller::ZeroCapture() const {
+ }
+ bool Controller::ZeroSafe(const Feedback& feedback) const {
+     return !feedback.Enabled() && (feedback.FaultBits() == 0U) &&
+-           std::abs(feedback.velocity_rad_s) <= 0.01 &&
+-           std::abs(feedback.torque_nm) <= config_.torque_limit_nm;
++           std::abs(feedback.velocity_rad_s) <= 0.01 && TorqueAllowed(feedback.torque_nm);
+ }
+ void Controller::FinishZero(driver::Phase phase, ErrorCode error) {
+     auto& op = state_.zero_operation;
+@@ -282,24 +295,48 @@ Result<Review> Controller::ReviewTargetDeg(double goal, std::uint64_t now) {
+     state_.native_rejection_reason = 0;
+     if (!configured_)
+         return Result<Review>::Err(ErrorCode::EInvalidConfig);
+-    if (!Between(goal, config_.lift.deg.range_min, config_.lift.deg.range_max) ||
++    if ((config_.software_position_limits_enabled &&
++         !Between(goal, config_.lift.deg.range_min, config_.lift.deg.range_max)) ||
+         !Between(ToMotor(goal), -kPositionMaxRad, kPositionMaxRad))
+         return Result<Review>::Err(ErrorCode::EInvalidRequest);
+     if (!Ready(now) || state_.safety_latched || (mode_ != Mode::Hold && mode_ != Mode::Move) ||
+         special_queued_)
+         return Result<Review>::Err(ErrorCode::ECommandRejected);
+     if (!FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-        std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm)
++        !TorqueAllowed(state_.feedback.torque_nm))
+         return Result<Review>::Err(ErrorCode::ECommandRejected);
+     const double final = QuantizePositionRad(ToMotor(goal)).value();
+     state_.quantized_final_deg = FromMotor(final);
+     state_.final_predicted_nm = PredictedTorque(final);
+-    if (std::abs(state_.final_predicted_nm) > config_.torque_limit_nm) {
++    if (!TorqueAllowed(state_.final_predicted_nm)) {
+         state_.native_rejection_reason = 1;
+         return Result<Review>::Err(ErrorCode::ECommandRejected);
+     }
+-    // Native position has no velocity profile; an arrival ETA is unavailable.
+-    return Result<Review>::Ok({goal, final, 0, zero_rad_});
++    // This is reference travel time only, never physical arrival time. Fractional
++    // credit is bounded by max_step and late ticks earn just one period.
++    double reference_seconds = 0;
++    if (motion_mode_ == MotionMode::HostStep) {
++        const double step = std::min(host_max_step_rad_,
++                                    active_speed_rad_s_ * config_.period_us / 1000000.0);
++        const double q_max = kPositionMaxRad / 32767, q_min = kPositionMaxRad / 32768;
++        const double quanta_per_tick = std::floor(step / q_max);
++        const double distance = std::abs(final - setpoint_rad_);
++        // Credit saturates at max_step BEFORE the next quantization. Distance /
++        // nominal speed can therefore UNDERESTIMATE travel (e.g. .001 rad per
++        // frame admits only two wire quanta). Bound the actual historical ramp:
++        // integer quanta per tick, or one quantum per ceil(q_max/step) ticks.
++        const double ticks = quanta_per_tick >= 1
++            ? std::ceil(distance / (quanta_per_tick * q_min)) + 2
++            : std::ceil(distance / q_min) * std::ceil(q_max / step) + 2;
++        reference_seconds = ticks * config_.period_us / 1000000.0;
++        if (!std::isfinite(reference_seconds) ||
++            reference_seconds * std::max(config_.period_us, config_.reply_timeout_us) /
++                config_.period_us + config_.native_arrival_timeout_us / 1000000.0 > 3600) {
++            state_.native_rejection_reason = 4;  // exceeds finite session budget
++            return Result<Review>::Err(ErrorCode::EInvalidRequest);
++        }
++    }
++    return Result<Review>::Ok({goal, final, reference_seconds, zero_rad_});
+ }
+ Status Controller::SetSpeedDegS(double, std::uint64_t) {
+     // Legacy source/ABI compatibility only. Vcmd is a damping target, never a limit.
+@@ -312,7 +349,10 @@ Status Controller::SetTargetDeg(double goal, std::uint64_t now) {
+     goal_rad_ = QuantizePositionRad(review.value().motor_rad).value();
+     mode_ = Mode::Move;
+     state_.native_target_sent = state_.native_arrival_observed = false;
+-    state_.native_arrival_deadline_us = now + config_.native_arrival_timeout_us;
++    state_.reference_sent = state_.reference_complete = false;
++    state_.final_reference_tx_us = 0;
++    ramp_budget_rad_ = 0;
++    state_.native_arrival_deadline_us = now + ArrivalBudgetUs(review.value());
+     ResetStability();
+     state_.phase = driver::Phase::Accepted;
+     state_.error = ErrorCode::Ok;
+@@ -332,6 +372,7 @@ Status Controller::Stop(std::uint64_t now) {
+             return Status(ErrorCode::EDeviceBusy);
+         (void)CancelPrepared(prepared_.token);
+     }
++    state_.final_reference_tx_us = 0;
+     // Cancels all unsent special/motion work. An already sent command remains in-flight;
+     // the next HOLD waits at most its reply deadline. FD is never used for Stop.
+     special_queued_ = false;
+@@ -381,6 +422,7 @@ Status Controller::SetSoftwareZero(std::uint64_t now) {
+         std::abs(state_.feedback.velocity_rad_s) > 0.01 || mode_ == Mode::Move)
+         return Status(ErrorCode::ECommandRejected);
+     zero_rad_ = state_.feedback.position_rad;
++    state_.final_reference_tx_us = 0;
+     return Status::Ok();
+ }
+ Status Controller::MechanicalZero(std::uint64_t now, bool reviewed, bool confirmed) {
+@@ -461,8 +503,7 @@ Status Controller::ValidatePrepared(std::uint64_t token, std::uint64_t now) cons
+         feedback_frame.data[3] = prepared_.frame.data[offset + 1];
+         const double final = Decode(config_.joint_id, feedback_frame).value().position_rad;
+         if (!Ready(now) || !FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-            std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm ||
+-            std::abs(PredictedTorque(final)) > config_.torque_limit_nm ||
++            !TorqueAllowed(state_.feedback.torque_nm) || !TorqueAllowed(PredictedTorque(final)) ||
+             (mode_ == Mode::Move && now >= state_.native_arrival_deadline_us))
+             return Status(ErrorCode::ECommandRejected);
+     }
+@@ -475,6 +516,9 @@ Status Controller::AdmitPrepared(std::uint64_t token, std::uint64_t now) {
+     const auto kind = prepared_kind_;
+     now_us_ = prepared_us_ = now;
+     prepared_admitted_ = true;
++    if (kind == Pending::Control && mode_ == Mode::Move &&
++        !state_.final_reference_tx_us && std::abs(setpoint_rad_ - goal_rad_) < 1e-12)
++        state_.final_reference_tx_us = now;
+     // This is the wire admission boundary, after Tick's cancellation checks.
+     // A failed HAL call may already have delivered FD/FC. An unsent queue item
+     // cancelled by Stop never reaches this point and cannot wash an old barrier.
+@@ -529,8 +573,12 @@ Status Controller::CompletePrepared(std::uint64_t token, Status status) {
+     if (kind == Pending::Control) {
+         // Admission is irreversible even if the HAL later reports uncertainty.
+         // Cancellation of an unadmitted proposal never commits these values.
+-        if (mode_ == Mode::Move)
+-            state_.native_target_sent = true;
++        if (mode_ == Mode::Move) {
++            state_.reference_sent = true;
++            state_.reference_complete = std::abs(setpoint_rad_ - goal_rad_) < 1e-12;
++            // Frozen ABI field still means FINAL target actually admitted.
++            state_.native_target_sent = state_.reference_complete;
++        }
+         state_.trajectory_torque_limited = prepared_torque_limited_;
+         state_.requested_predicted_nm = prepared_requested_predicted_nm_;
+         state_.applied_predicted_nm = prepared_applied_predicted_nm_;
+@@ -613,6 +661,7 @@ Status Controller::CancelPrepared(std::uint64_t token) {
+         special_queued_ = true;
+     else if (prepared_restore_target_ && !state_.safety_latched) {
+         setpoint_rad_ = prepared_old_setpoint_;
++        ramp_budget_rad_ = prepared_old_budget_;
+         mode_ = prepared_old_mode_;
+     }
+     prepared_ = {};
+@@ -640,7 +689,7 @@ Status Controller::SetTuning(double kp, double kd, double torque_limit, std::uin
+     // Preserve the existing positive HOLD-gain contract and the manufacturer
+     // encoding bounds. This changes neither a hardware register nor the target.
+     if (!PositiveControlGains(kp, kd) || !Positive(torque_limit) || torque_limit > kTorqueMaxNm ||
+-        std::abs(config_.feedforward_nm) > torque_limit)
++        !TorqueAllowed(config_.feedforward_nm, torque_limit))
+         return Status(ErrorCode::EInvalidRequest);
+     const auto observed = Snapshot(now);
+     // Existing healthy own-FD Idle authority already permits only neutral bytes,
+@@ -655,18 +704,57 @@ Status Controller::SetTuning(double kp, double kd, double torque_limit, std::uin
+         (pending_ != Pending::None && pending_ != Pending::Control) ||
+         (mode_ != Mode::Idle && mode_ != Mode::Hold) ||
+         !FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-        std::abs(state_.feedback.torque_nm) > torque_limit)
++        !TorqueAllowed(state_.feedback.torque_nm, torque_limit))
+         return Status(ErrorCode::ECommandRejected);
+     const auto previous = config_;
+     config_.kp = kp;
+     config_.kd = kd;
+     config_.torque_limit_nm = torque_limit;
+-    if (mode_ == Mode::Hold && std::abs(PredictedTorque(setpoint_rad_)) > torque_limit) {
++    if (mode_ == Mode::Hold && !TorqueAllowed(PredictedTorque(setpoint_rad_), torque_limit)) {
+         config_ = previous;
+         return Status(ErrorCode::ECommandRejected);
+     }
+     return Status::Ok();
+ }
++std::uint64_t Controller::ArrivalBudgetUs(const Review& review) const {
++    return config_.native_arrival_timeout_us +
++           static_cast<std::uint64_t>(std::ceil(review.estimated_seconds * 1000000 *
++               std::max(config_.period_us, config_.reply_timeout_us) / config_.period_us));
++}
++bool Controller::MotionModeHoldOnly() const {
++    return !prepared_.token && !special_queued_ && capture_ == Capture::None &&
++           !state_.recovery_active && (mode_ == Mode::Idle || mode_ == Mode::Hold) &&
++           (pending_ == Pending::None || pending_ == Pending::Control);
++}
++Status Controller::ValidateMotionMode(MotionMode mode, double speed, double step,
++                                      std::uint64_t now) const {
++    if (config_.software_position_limits_enabled || config_.host_torque_limit_enabled)
++        return Status(ErrorCode::ECommandRejected);
++    if ((mode != MotionMode::NativePosition && mode != MotionMode::HostStep) ||
++        !Positive(DegToRad(speed)) || DegToRad(speed) > config_.max_speed_rad_s || !Positive(step) ||
++        DegToRad(step) < kPositionMaxRad / 32767 || DegToRad(step) > kPositionMaxRad)
++        return Status(ErrorCode::EInvalidRequest);
++    // Unlike gain edits, mode changes never cross an outstanding normal frame.
++    // The owner drains and cancels unsent HOLD proposals before this boundary.
++    const auto observed = Snapshot(now);
++    if (!configured_ || !observed.fresh || observed.fault || state_.safety_latched ||
++        state_.error != ErrorCode::Ok || prepared_.token || pending_ != Pending::None ||
++        special_queued_ || capture_ != Capture::None || state_.recovery_active ||
++        (mode_ != Mode::Idle && mode_ != Mode::Hold) ||
++        (observed.enabled && !observed.stationary_observed))
++        return Status(ErrorCode::ECommandRejected);
++    return Status::Ok();
++}
++Status Controller::SetMotionMode(MotionMode mode, double speed, double step, std::uint64_t now) {
++    const auto status = ValidateMotionMode(mode, speed, step, now);
++    if (!status)
++        return status;
++    motion_mode_ = mode;
++    active_speed_rad_s_ = DegToRad(speed);
++    host_max_step_rad_ = DegToRad(step);
++    ramp_budget_rad_ = 0;
++    return Status::Ok();
++}
+ void Controller::RetireSpecial(driver::Phase phase) {
+     state_.special_phase = phase;
+     if (pending_ == Pending::CaptureDisable)
+@@ -690,9 +778,8 @@ void Controller::ResetStability() {
+ void Controller::ObserveStability(const Feedback& feedback, std::uint64_t now, bool normal_match,
+                                   bool disable_observation) {
+     const bool healthy = !feedback.FaultBits() && NearZero(feedback.velocity_rad_s) &&
+-                         std::abs(feedback.torque_nm) <= config_.torque_limit_nm &&
+-                         !state_.safety_latched && state_.error == ErrorCode::Ok &&
+-                         mode_ != Mode::Move;
++                         TorqueAllowed(feedback.torque_nm) && !state_.safety_latched &&
++                         state_.error == ErrorCode::Ok && mode_ != Mode::Move;
+     if (!healthy ||
+         (state_.stable_last_us && (now < state_.stable_last_us ||
+                                    now - state_.stable_last_us > config_.feedback_max_age_us)) ||
+@@ -722,7 +809,7 @@ void Controller::ObserveStability(const Feedback& feedback, std::uint64_t now, b
+ void Controller::Observe(const Feedback& feedback, std::uint64_t now) {
+     const bool healthy_disabled = !feedback.Enabled() && !feedback.FaultBits() &&
+                                   FeedbackSpeedAllowed(feedback.velocity_rad_s) &&
+-                                  std::abs(feedback.torque_nm) <= config_.torque_limit_nm;
++                                  TorqueAllowed(feedback.torque_nm);
+     // Even a nonmatching frame can revoke neutral carry; it cannot establish it.
+     if (!healthy_disabled)
+         disabled_carry_authorized_ = false;
+@@ -747,8 +834,7 @@ void Controller::Observe(const Feedback& feedback, std::uint64_t now) {
+     const bool disable_observation =
+         pending_ == Pending::Disable && current_window && (matches || special_observation);
+     if (mode_ == Mode::Move && state_.native_target_sent && normal_match && !feedback.FaultBits() &&
+-        NearZero(feedback.velocity_rad_s) &&
+-        std::abs(feedback.torque_nm) <= config_.torque_limit_nm &&
++        NearZero(feedback.velocity_rad_s) && TorqueAllowed(feedback.torque_nm) &&
+         std::abs(FromMotor(feedback.position_rad) - FromMotor(goal_rad_)) <=
+             config_.lift.deg.tolerance) {
+         mode_ = Mode::Hold;
+@@ -770,8 +856,7 @@ void Controller::Observe(const Feedback& feedback, std::uint64_t now) {
+     }
+     if (state_.recovery_active && pending_ == Pending::Control &&
+         (feedback.FaultBits() || !feedback.Enabled() || feedback.temperature_c >= 85 ||
+-         std::abs(feedback.velocity_rad_s) > 0.01 ||
+-         std::abs(feedback.torque_nm) > config_.torque_limit_nm)) {
++         std::abs(feedback.velocity_rad_s) > 0.01 || !TorqueAllowed(feedback.torque_nm))) {
+         // A new dangerous MID0 observation before the first HOLD match is
+         // terminal too. A later healthy reply cannot wash it into reset success.
+         pending_ = Pending::None;
+@@ -791,7 +876,7 @@ void Controller::Observe(const Feedback& feedback, std::uint64_t now) {
+             feedback.FaultBits() || !FeedbackSpeedAllowed(feedback.velocity_rad_s) ||
+             (state_.recovery_active &&
+              (feedback.temperature_c >= 85 || std::abs(feedback.velocity_rad_s) > 0.01)) ||
+-            std::abs(feedback.torque_nm) > config_.torque_limit_nm ||
++            !TorqueAllowed(feedback.torque_nm) ||
+             (pending_ == Pending::Enable ? !feedback.Enabled() : feedback.Enabled()) ||
+             (ZeroCapture() && !ZeroSafe(feedback)) ||
+             (tracked_zero && std::abs(feedback.position_rad) > kPositionMaxRad / 32767);
+@@ -810,8 +895,7 @@ void Controller::Observe(const Feedback& feedback, std::uint64_t now) {
+              (ZeroSafe(feedback) && std::abs(feedback.position_rad) <= kPositionMaxRad / 32767));
+         state_.phase = expected ? driver::Phase::Confirmed : driver::Phase::Failed;
+         if (kind == Pending::Control && expected && feedback.Enabled() &&
+-            FeedbackSpeedAllowed(feedback.velocity_rad_s) &&
+-            std::abs(feedback.torque_nm) <= config_.torque_limit_nm) {
++            FeedbackSpeedAllowed(feedback.velocity_rad_s) && TorqueAllowed(feedback.torque_nm)) {
+             ++state_.matched_reply_count;
+             state_.matched_reply_mono_us = now;
+             FinishRecovery(driver::Phase::Confirmed);
+@@ -932,7 +1016,7 @@ Status Controller::TickImpl(std::uint64_t now) {
+         if (!state_.recovery_active && kind == Pending::Enable &&
+             config_.special_reply_policy == SpecialReplyPolicy::Strict && Ready(now) &&
+             FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) &&
+-            std::abs(state_.feedback.torque_nm) <= config_.torque_limit_nm)
++            TorqueAllowed(state_.feedback.torque_nm))
+             Anchor();  // Preserve the explicitly selected legacy strict/MID0 behavior.
+         else {
+             if (kind == Pending::Enable)
+@@ -990,7 +1074,7 @@ Status Controller::TickImpl(std::uint64_t now) {
+                                                     : state_.feedback.Enabled()) ||
+                  state_.feedback.FaultBits() ||
+                  !FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-                 std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm ||
++                 !TorqueAllowed(state_.feedback.torque_nm) ||
+                  (ZeroCapture() && !ZeroSafe(state_.feedback)))) {
+                 return FailCapture(ErrorCode::ECommandRejected);
+             }
+@@ -1033,7 +1117,7 @@ Status Controller::TickImpl(std::uint64_t now) {
+         state_.sample_seq > capture_sample_seq_) {
+         if (!Fresh(now) || state_.feedback.Enabled() || state_.feedback.FaultBits() ||
+             !FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-            std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm ||
++            !TorqueAllowed(state_.feedback.torque_nm) ||
+             (ZeroCapture() && !ZeroSafe(state_.feedback))) {
+             return FailCapture(ErrorCode::ECommandRejected);
+         }
+@@ -1070,7 +1154,7 @@ Status Controller::TickImpl(std::uint64_t now) {
+             ((!state_.recovery_active && (!Fresh(now) || state_.feedback.FaultBits())) ||
+              (Fresh(now) && ((state_.recovery_active && state_.feedback.temperature_c >= 85) ||
+                              !FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-                             std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm)) ||
++                             !TorqueAllowed(state_.feedback.torque_nm))) ||
+              (capture_ == Capture::QueuedEnable && state_.feedback.Enabled()) ||
+              (special_ == Special::MechanicalZero &&
+               (state_.feedback.Enabled() || std::abs(state_.feedback.velocity_rad_s) > 0.01)))) {
+@@ -1109,7 +1193,7 @@ Status Controller::TickImpl(std::uint64_t now) {
+     if (last_tx_us_ && now - last_tx_us_ < config_.period_us)
+         return Status::Ok();
+     const bool excessive = !FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-                           std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm;
++                           !TorqueAllowed(state_.feedback.torque_nm);
+     if (excessive) {
+         state_.native_rejection_reason = 2;
+         Anchor();
+@@ -1117,15 +1201,26 @@ Status Controller::TickImpl(std::uint64_t now) {
+         state_.error = ErrorCode::ECommandRejected;
+     }
+     prepared_old_setpoint_ = setpoint_rad_;
++    prepared_old_budget_ = ramp_budget_rad_;
+     prepared_old_mode_ = mode_;
+     prepared_restore_target_ = true;
+-    const double next = mode_ == Mode::Move ? goal_rad_ : setpoint_rad_;
++    double next = mode_ == Mode::Move ? goal_rad_ : setpoint_rad_;
++    if (mode_ == Mode::Move && motion_mode_ == MotionMode::HostStep) {
++        const double step = std::min(host_max_step_rad_,
++                                    active_speed_rad_s_ * config_.period_us / 1000000.0);
++        ramp_budget_rad_ = std::min(host_max_step_rad_, ramp_budget_rad_ + step);
++        const double direction = goal_rad_ >= setpoint_rad_ ? 1 : -1;
++        next = QuantizePositionRad(setpoint_rad_ +
++                std::clamp(goal_rad_ - setpoint_rad_, -ramp_budget_rad_, ramp_budget_rad_)).value();
++        if (std::abs(next - setpoint_rad_) > ramp_budget_rad_ + 1e-12)
++            next = QuantizePositionRad(next - direction * kPositionMaxRad / 32767).value();
++    }
+     prepared_torque_limited_ = false;
+     prepared_requested_predicted_nm_ = prepared_applied_predicted_nm_ = PredictedTorque(next);
+     const double candidate_predicted = PredictedTorque(next);
+-    if (!state_.native_rejection_reason)
++    if (!state_.native_rejection_reason && motion_mode_ == MotionMode::NativePosition)
+         state_.final_predicted_nm = candidate_predicted;
+-    if (std::abs(candidate_predicted) > config_.torque_limit_nm) {
++    if (!TorqueAllowed(candidate_predicted)) {
+         state_.final_predicted_nm = candidate_predicted;
+         // Reject the final wire target. Never advance a partial goal or alter gains.
+         state_.native_rejection_reason = 1;
+@@ -1136,7 +1231,7 @@ Status Controller::TickImpl(std::uint64_t now) {
+     }
+     const double hold_predicted =
+         -config_.kd * state_.feedback.velocity_rad_s + config_.feedforward_nm;
+-    if (std::abs(hold_predicted) > config_.torque_limit_nm) {
++    if (!TorqueAllowed(hold_predicted)) {
+         // Even current-position HOLD would exceed the configured predicted torque
+         // budget. Do not silently clip gains or send a disabling FD on a loaded axis.
+         mode_ = Mode::Suspended;
+@@ -1151,6 +1246,7 @@ Status Controller::TickImpl(std::uint64_t now) {
+         return Status(frame.code());
+     if (CaptureCancelled())
+         return Stop(now);
++    ramp_budget_rad_ = std::max(0.0, ramp_budget_rad_ - std::abs(next - setpoint_rad_));
+     setpoint_rad_ = next;
+     return SendFrame(frame.value(), Pending::Control, now);
+ }
+@@ -1164,17 +1260,17 @@ CarryPermit Controller::CarryAuthorization(std::uint64_t now) const {
+         (pending_ == Pending::Control &&
+          (now < pending_since_us_ || now - pending_since_us_ >= config_.reply_timeout_us)) ||
+         !FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-        std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm)
++        !TorqueAllowed(state_.feedback.torque_nm))
+         return permit;
+     Command command;
+     if (state_.feedback.Enabled()) {
+         if (!Fresh(now) ||
+-            (mode_ != Mode::Hold && !(mode_ == Mode::Move && state_.native_target_sent)) ||
++            (mode_ != Mode::Hold && !(mode_ == Mode::Move && state_.reference_sent)) ||
+             disable_admitted_)
+             return permit;
+         command = {setpoint_rad_, 0, config_.kp, config_.kd, config_.feedforward_nm};
+         const double predicted = PredictedTorque(setpoint_rad_);
+-        if (std::abs(predicted) > config_.torque_limit_nm)
++        if (!TorqueAllowed(predicted))
+             return permit;
+     } else if (mode_ != Mode::Idle || pending_ != Pending::None || !disabled_carry_authorized_) {
+         return permit;
+@@ -1192,6 +1288,7 @@ State Controller::Snapshot(std::uint64_t now) const {
+     // Retain historical counts and admitted predictions after a failure, but
+     // never present a suspended/ended trajectory as currently torque-limited.
+     out.trajectory_torque_limited = state_.trajectory_torque_limited && mode_ == Mode::Move;
++    out.motion_mode = motion_mode_;
+     out.disable_admitted = disable_admitted_;
+     out.feedback_speed_guard_enabled = config_.feedback_speed_guard_enabled;
+     out.enable_capture_active = capture_ != Capture::None && !ZeroCapture();
+diff --git a/device/drivers/p65max_s/driver/p65max_s_driver.hpp b/device/drivers/p65max_s/driver/p65max_s_driver.hpp
+index 22467c0..efe769d 100644
+--- a/device/drivers/p65max_s/driver/p65max_s_driver.hpp
++++ b/device/drivers/p65max_s/driver/p65max_s_driver.hpp
+@@ -7,6 +7,7 @@ namespace km3::drivers::p65max_s {
+ // Controller HOLD requires both actual encoded gains to remain positive. The
+ // protocol itself still allows zero for explicit neutral slots.
+ bool PositiveControlGains(double kp, double kd);
++enum class MotionMode { NativePosition = 0, HostStep = 1 };
+ enum class SpecialReplyPolicy { Strict, StateObservation };
+ enum class ObservationSource { None, ZeroMsgid, MatchedReply, SpecialReply };
+ enum class SpecialCommand { None, Enable, Disable, CaptureDisable, MechanicalZero };
+@@ -46,6 +47,11 @@ struct Config {
+     double max_speed_rad_s = 0.10;
+     double max_step_rad = 0.001;
+     double torque_limit_nm = 2.1;
++    // Startup-frozen host policy. Defaults retain all production constraints.
++    // Only the explicit manual bench debug factory disables these guards; wire
++    // encoding, fault, freshness, cancellation and carry ownership remain active.
++    bool software_position_limits_enabled = true;
++    bool host_torque_limit_enabled = true;
+     double feedforward_nm = 0;
+     // Explicit host observation upper bound, not a physical arrival estimate.
+     std::uint64_t native_arrival_timeout_us = 30000000;
+@@ -71,6 +77,11 @@ struct State {
+     bool trajectory_active = false;  // native target pending physical arrival
+     double requested_target_deg = 0, quantized_final_deg = 0, final_predicted_nm = 0;
+     bool native_target_sent = false, native_arrival_observed = false;
++    bool reference_sent = false, reference_complete = false;
++    // First irreversible admission of this intent's final reference. Not an ACK
++    // or arrival claim; retained across repeated final HOLD and HAL uncertainty.
++    std::uint64_t final_reference_tx_us = 0;
++    MotionMode motion_mode = MotionMode::NativePosition;
+     std::uint32_t native_rejection_reason = 0;
+     std::uint64_t native_arrival_deadline_us = 0;
+     // Latest admitted normal candidate, not measured torque or an arrival claim.
+@@ -194,6 +205,17 @@ public:
+     // Owner-only host configuration. No IO, target change or recovery. A pending
+     // normal HOLD retains its admitted bytes; only future control uses new gains.
+     Status SetTuning(double kp, double kd, double torque_limit_nm, std::uint64_t now_us);
++    // Owner-only, no IO or anchoring. Validate every group member before applying
++    // any member. Only an explicit debug policy may change these session values.
++    Status ValidateMotionMode(MotionMode mode, double speed_deg_s, double max_step_deg,
++                              std::uint64_t now_us) const;
++    Status SetMotionMode(MotionMode mode, double speed_deg_s, double max_step_deg,
++                         std::uint64_t now_us);
++    bool MotionModeHoldOnly() const;
++    MotionMode CurrentMotionMode() const { return motion_mode_; }
++    double StepSpeedDegS() const { return RadToDeg(active_speed_rad_s_); }
++    double MaxStepDeg() const { return RadToDeg(host_max_step_rad_); }
++    std::uint64_t ArrivalBudgetUs(const Review& review) const;
+     State Snapshot(std::uint64_t now_us) const;
+     // The owner re-reads at the common aggregate admission time. This never
+     // admits a command, changes phase, extends freshness, or acknowledges carry RX.
+@@ -222,6 +244,8 @@ private:
+     bool Ready(std::uint64_t now_us) const;
+     bool FeedbackSpeedAllowed(double velocity_rad_s) const;
+     double PredictedTorque(double position_rad) const;
++    bool TorqueAllowed(double torque_nm) const;
++    bool TorqueAllowed(double torque_nm, double limit_nm) const;
+     void Anchor();
+     Status QueueSpecial(Special special, std::uint64_t now_us);
+     Status SendFrame(CanFrame frame, Pending kind, std::uint64_t now_us);
+@@ -266,6 +290,9 @@ private:
+     double zero_rad_ = 0;
+     double setpoint_rad_ = 0;
+     double goal_rad_ = 0;
++    MotionMode motion_mode_ = MotionMode::NativePosition;
++    double active_speed_rad_s_ = 0.1, host_max_step_rad_ = 0.001;
++    double ramp_budget_rad_ = 0, prepared_old_budget_ = 0;
+     double stable_position_rad_ = 0;
+     PreparedTransmission prepared_{};
+     Pending prepared_kind_ = Pending::None;

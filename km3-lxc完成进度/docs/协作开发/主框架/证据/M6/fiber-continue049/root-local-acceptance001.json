@@ -1,0 +1,38 @@
+{
+  "schema": "km3-root-fiber-continue049-local-acceptance-v1",
+  "reviewed_utc": "2026-11-09T04:16:37.960406+00:00",
+  "accepted_for_new_port_only_scope": true,
+  "code_pins": {
+    "/home/zakiu/km3/tools/testing/fiber-continue049/continue049.py": "5fde7af5da19e1ae2fcbad5c3ea76effacd8c3e4626f1580d49fdea8ee7f8f99",
+    "/home/zakiu/km3/tools/testing/fiber-continue049/test_continue049.py": "8a6d98364418078e75808baafd7dac8ae31366e9d07ba202c74ecc5fa0a2de25",
+    "/home/zakiu/km3/tools/testing/fiber-continue049/plan.json": "b4caba98d0d984e986f3b428b2d1731ec9e9988452f4d90a28a594dcc6818c20",
+    "/home/zakiu/km3/tools/testing/fiber-continue049/freeze.json": "c201aa2adaaf9de3e9e565f3b1f3b58d69608c01a7853a0a0b40bb028a186b50"
+  },
+  "root_independent_tests": {
+    "command": "python3 -B -m unittest discover -s /home/zakiu/km3/tools/testing/fiber-continue049 -p test_*.py -v",
+    "exit_code": 0,
+    "tests": 16,
+    "raw_path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-continue049/root-tests001.txt",
+    "raw_sha256": "e5e46cf8f9bf465c139b829fa66d31f76a87261495fce9acb78d79de3d620239"
+  },
+  "reviewed_behaviors": [
+    "exact045 or exactnormalpartial initial state",
+    "port only fixed8888; knownIME input followed by BACK",
+    "full8andfullkey scans before and after edit and afterSave",
+    "fresh B immediately before Save",
+    "shared005 global privacylock+hold plus ownscope lock+marker",
+    "knownsourceheader transient offline/stale only afterSave readonly wait/statusnavigation",
+    "3fresh progressingA samples and finalA identity/settings checks",
+    "PW-first ALLpackages; no unknown/raw UI output persistence",
+    "all device calls latched after failure"
+  ],
+  "readiness": "await successful fresh048 raw measured board/VPS proof and newrootgate",
+  "claims_not_yet_established": [
+    "actual A connectivity",
+    "oneHz",
+    "A signedmock ACK/RESULT",
+    "unplug/replug",
+    "ESTOP UI"
+  ],
+  "actual_adb_calls_at_review": 0
+}

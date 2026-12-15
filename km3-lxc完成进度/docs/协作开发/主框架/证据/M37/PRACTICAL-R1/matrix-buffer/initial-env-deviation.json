@@ -1,0 +1,8 @@
+{
+  "commands": [
+    {"argv": ["git", "diff", "--exit-code", "1aa68eb7b2ff4d994a900a1520e705a067215fd9", "--", "device", "common", "tools"], "rc": 0, "PYTHONDONTWRITEBYTECODE": "not explicitly set"},
+    {"argv": ["git", "diff", "--exit-code", "d58bd4cecd8095bbd56c9d5c830e7124d7809877", "--", "device", "common"], "rc": 0, "PYTHONDONTWRITEBYTECODE": "not explicitly set"},
+    {"argv": ["git", "diff", "--name-only", "d58bd4cecd8095bbd56c9d5c830e7124d7809877", "--", "tools"], "rc": 0, "PYTHONDONTWRITEBYTECODE": "not explicitly set", "stdout": "tools/ts5009_bench/abi.py\\ntools/ts5009_bench/tests/test_abi.py\\n"}
+  ],
+  "note": "Initial read-only Git checks completed; no tests, builds, or packaging were performed. Root authorized a clean rerun with the required environment."
+}

@@ -1,0 +1,32 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "docs/协作开发/主框架/证据/M5/g30-dhcp-readonly-001/decode_pcap.py"
+      ],
+      "rc": 0,
+      "key_output": "pcap v2.4 EN10MB snaplen600 bytes24 packets0 DHCP0"
+    },
+    {
+      "argv": [
+        "python3",
+        "docs/协作开发/主框架/证据/M5/g30-dhcp-readonly-001/verify.py"
+      ],
+      "rc": 0,
+      "key_output": "35/35 assertions passed"
+    }
+  ],
+  "remote_collection_stopped_after": "2026-11-06T10:09:18.306593+00:00",
+  "cleanup": "SSH commands finished, own tcpdump absent in post snapshot; ADB existing server retained; no remote artifacts created; local evidence retained",
+  "routing": {
+    "requested_role": "laborer",
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "high",
+    "actual_resolved_model": "unknown",
+    "actual_resolved_effort": "unknown",
+    "last_token_usage_input_tokens": "unknown",
+    "initial_estimate_tokens": 30000,
+    "estimate_source": "parent fresh focused packet estimate, not runtime usage"
+  }
+}

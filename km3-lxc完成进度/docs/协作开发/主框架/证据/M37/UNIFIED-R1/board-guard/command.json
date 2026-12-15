@@ -1,0 +1,9 @@
+[
+  "ssh",
+  "-o",
+  "BatchMode=yes",
+  "-o",
+  "ConnectTimeout=10",
+  "root@192.168.0.246",
+  "sh -c 'set -eu\ncd /data/km3/hwtools/lift-bench-ee6120c2bbd7\nexport PYTHONDONTWRITEBYTECODE=1\nguard_host_state() {\nreadlink /proc/self/ns/mnt\nstat -c '\"'\"'%n mode=%a uid=%u gid=%g'\"'\"' /data /data/km3 /data/km3/hwtools \"$PWD\"\n}\nprintf '\"'\"'GUARD_HOST_BEFORE\\n'\"'\"'\nguard_host_state\ntrap '\"'\"'printf \"GUARD_HOST_AFTER\\n\"; guard_host_state'\"'\"' EXIT\nset +e\n./load-guard --test-socket\nsocket_rc=$?\nset -e\nprintf '\"'\"'SOCKET_SELFTEST_EXIT=%s EXPECTED=120\\n'\"'\"' \"$socket_rc\"\n[ \"$socket_rc\" -eq 120 ]\n./load-guard --test-usb\nLD_LIBRARY_PATH=\"$PWD${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\" ./load-guard python3 tools/testing/lift-bench-delivery/load_only.py .\ncat /sys/class/net/can0/operstate /sys/class/net/can1/operstate\n'"
+]

@@ -1,0 +1,582 @@
+$ clang-tidy --config-file=/home/zakiu/km3-worktrees/ts5009-lift/.clang-tidy device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp -- -std=c++17 -Idevice/include -Icommon/include -Idevice/drivers/ts5009_36b/driver -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -isystem /usr/include/c++/11/backward -isystem /usr/lib/gcc/x86_64-linux-gnu/11/include -isystem /usr/local/include -isystem /usr/include/x86_64-linux-gnu -isystem /usr/include
+--- stdout ---
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:28:8: warning: class 'BusyGuard' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions]
+struct BusyGuard {
+       ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:29:52: warning: 'busy_' should be initialized in a member initializer of the constructor [cppcoreguidelines-prefer-member-initializer]
+    explicit BusyGuard(bool& busy) : busy_(busy) { busy_ = true; }
+                                                   ^~~~~~~~~~~~~~
+                                                , busy_(true)
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:90:53: warning: implicit conversion 'km3::drivers::ts5009_36b::Clock' (aka 'unsigned long (*)() noexcept') -> bool [readability-implicit-bool-conversion]
+    : bus_(bus), config_(std::move(config)), clock_(clock ? clock : SteadyMicros) {
+                                                    ^
+                                                          != nullptr
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:92:57: warning: statement should be inside braces [readability-braces-around-statements]
+        if (c.node_id == 0 || c.node_id > nodes_.size())
+                                                        ^
+                                                         {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:94:22: warning: do not use array subscript when the index is not an integer constant expression [cppcoreguidelines-pro-bounds-constant-array-index]
+        auto& node = nodes_[c.node_id - 1];
+                     ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:108:20: warning: function 'Validate' has cognitive complexity of 29 (threshold 25) [readability-function-cognitive-complexity]
+Status Controller::Validate() const noexcept {
+                   ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:109:5: note: +1, including nesting penalty of 0, nesting level increased to 1
+    if ((config_.rx_origin_policy != RxOriginPolicy::Unknown &&
+    ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:111:31: note: +1
+        config_.nodes.empty() || config_.nodes.size() > nodes_.size())
+                              ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:109:62: note: +1
+    if ((config_.rx_origin_policy != RxOriginPolicy::Unknown &&
+                                                             ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:114:5: note: +1, including nesting penalty of 0, nesting level increased to 1
+    for (const auto& c : config_.nodes) {
+    ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:115:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+        if (c.node_id == 0 || c.node_id > seen.size() || seen[c.node_id - 1])
+        ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:115:55: note: +1
+        if (c.node_id == 0 || c.node_id > seen.size() || seen[c.node_id - 1])
+                                                      ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:118:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+        if ((c.role != Role::Unassigned && c.role != Role::Brush && c.role != Role::Scraper) ||
+        ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:128:85: note: +1
+            c.max_preflight_age.count() <= 0 || c.max_preflight_age.count() > 60000 ||
+                                                                                    ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:118:66: note: +1
+        if ((c.role != Role::Unassigned && c.role != Role::Brush && c.role != Role::Scraper) ||
+                                                                 ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:119:66: note: +1
+            (c.side != Side::Unspecified && c.side != Side::Left && c.side != Side::Right) ||
+                                                                 ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:120:49: note: +1
+            (c.direction != Direction::Positive && c.direction != Direction::Negative) ||
+                                                ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:129:47: note: +1
+            (c.soft_min_raw && c.soft_max_raw && *c.soft_min_raw >= *c.soft_max_raw))
+                                              ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:131:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+        if ((c.motor_state_profile != MotorStateProfile::Pdf00Enabled10Disabled &&
+        ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:132:87: note: +1
+             c.motor_state_profile != MotorStateProfile::Firmware20Disabled30Enabled) ||
+                                                                                      ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:131:81: note: +1
+        if ((c.motor_state_profile != MotorStateProfile::Pdf00Enabled10Disabled &&
+                                                                                ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:133:86: note: +1
+            (c.motor_state_profile == MotorStateProfile::Firmware20Disabled30Enabled &&
+                                                                                     ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:138:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+        if (c.allow_identical_read_responses != has_rx_evidence ||
+        ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:138:65: note: +1
+        if (c.allow_identical_read_responses != has_rx_evidence ||
+                                                                ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:139:47: note: +1
+            (c.allow_identical_read_responses &&
+                                              ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:140:78: note: +1
+             (config_.rx_origin_policy != RxOriginPolicy::NoLocalTxReception ||
+                                                                             ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:143:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+        switch (c.response_policy) {
+        ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:148:13: note: +3, including nesting penalty of 2, nesting level increased to 3
+            if (c.response_evidence.find_first_not_of(" \t\r\n") == std::string::npos)
+            ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:111:71: warning: statement should be inside braces [readability-braces-around-statements]
+        config_.nodes.empty() || config_.nodes.size() > nodes_.size())
+                                                                      ^
+                                                                       {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:115:58: warning: do not use array subscript when the index is not an integer constant expression [cppcoreguidelines-pro-bounds-constant-array-index]
+        if (c.node_id == 0 || c.node_id > seen.size() || seen[c.node_id - 1])
+                                                         ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:115:78: warning: statement should be inside braces [readability-braces-around-statements]
+        if (c.node_id == 0 || c.node_id > seen.size() || seen[c.node_id - 1])
+                                                                             ^
+                                                                              {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:117:9: warning: do not use array subscript when the index is not an integer constant expression [cppcoreguidelines-pro-bounds-constant-array-index]
+        seen[c.node_id - 1] = true;
+        ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:129:86: warning: statement should be inside braces [readability-braces-around-statements]
+            (c.soft_min_raw && c.soft_max_raw && *c.soft_min_raw >= *c.soft_max_raw))
+                                                                                     ^
+                                                                                      {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:134:90: warning: statement should be inside braces [readability-braces-around-statements]
+             c.state_profile_evidence.find_first_not_of(" \t\r\n") == std::string::npos))
+                                                                                         ^
+                                                                                          {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:141:70: warning: statement should be inside braces [readability-braces-around-statements]
+              c.response_policy == ResponsePolicy::RejectRequestId)))
+                                                                     ^
+                                                                      {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:148:87: warning: statement should be inside braces [readability-braces-around-statements]
+            if (c.response_evidence.find_first_not_of(" \t\r\n") == std::string::npos)
+                                                                                      ^
+                                                                                       {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:159:45: warning: do not use array subscript when the index is not an integer constant expression [cppcoreguidelines-pro-bounds-constant-array-index]
+    return id > 0 && id <= nodes_.size() && nodes_[id - 1].present ? &nodes_[id - 1] : nullptr;
+                                            ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:159:71: warning: do not use array subscript when the index is not an integer constant expression [cppcoreguidelines-pro-bounds-constant-array-index]
+    return id > 0 && id <= nodes_.size() && nodes_[id - 1].present ? &nodes_[id - 1] : nullptr;
+                                                                      ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:162:45: warning: do not use array subscript when the index is not an integer constant expression [cppcoreguidelines-pro-bounds-constant-array-index]
+    return id > 0 && id <= nodes_.size() && nodes_[id - 1].present ? &nodes_[id - 1] : nullptr;
+                                            ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:162:71: warning: do not use array subscript when the index is not an integer constant expression [cppcoreguidelines-pro-bounds-constant-array-index]
+    return id > 0 && id <= nodes_.size() && nodes_[id - 1].present ? &nodes_[id - 1] : nullptr;
+                                                                      ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:165:40: warning: statement should be inside braces [readability-braces-around-statements]
+    for (const auto& c : config_.nodes)
+                                       ^
+                                        {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:166:29: warning: statement should be inside braces [readability-braces-around-statements]
+        if (c.node_id == id)
+                            ^
+                             {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:192:39: warning: statement should be inside braces [readability-braces-around-statements]
+        f.data[0] != request.bytes[0])
+                                      ^
+                                       {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:205:26: warning: statement should be inside braces [readability-braces-around-statements]
+    if (f.id != expected)
+                         ^
+                          {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:210:42: warning: statement should be inside braces [readability-braces-around-statements]
+          IdenticalReadAllowed(request)))
+                                         ^
+                                          {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:247:18: warning: method 'Isolate' can be made static [readability-convert-member-functions-to-static]
+void Controller::Isolate(NodeState& node, ErrorCode error, AbortReason reason) noexcept {
+                 ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:256:87: warning: statement should be inside braces [readability-braces-around-statements]
+                         &s.pid_sample, &s.acceleration_sample, &s.max_torque_sample})
+                                                                                      ^
+                                                                                       {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:269:16: warning: statement should be inside braces [readability-braces-around-statements]
+    if (status)
+               ^
+                {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:285:20: warning: statement should be inside braces [readability-braces-around-statements]
+    if (s.isolated)
+                   ^
+                    {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:321:61: warning: statement should be inside braces [readability-braces-around-statements]
+            if (ResponseValid(received.value(), request, c))
+                                                            ^
+                                                             {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:335:18: warning: method 'UpdateUnits' can be made const [readability-make-member-function-const]
+void Controller::UpdateUnits(NodeState& node) {
+                 ^
+                                              const
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:406:18: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!request)
+                 ^
+                  {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:409:19: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!response)
+                  ^
+                   {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:414:25: warning: method 'Hazard' can be made static [readability-convert-member-functions-to-static]
+AbortReason Controller::Hazard(const NodeState& node) const {
+                        ^                             ~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:417:95: warning: statement should be inside braces [readability-braces-around-statements]
+        (s.motion_active && !EnabledMotorState(s.motor_state_profile, s.status1.motor_state)))
+                                                                                              ^
+                                                                                               {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:419:30: warning: statement should be inside braces [readability-braces-around-statements]
+    if (s.status1.error != 0)
+                             ^
+                              {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:422:42: warning: statement should be inside braces [readability-braces-around-statements]
+    if (temperature >= kTemperatureLimit)
+                                         ^
+                                          {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:425:85: warning: statement should be inside braces [readability-braces-around-statements]
+        std::abs(temperature - *node.baseline_temperature) > kTemperatureDeltaLimit)
+                                                                                    ^
+                                                                                     {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:428:98: warning: statement should be inside braces [readability-braces-around-statements]
+        std::abs(int(s.status2.speed_dps)) * 100LL > std::int64_t(node.motion_speed_dps) * 105LL)
+                                                                                                 ^
+                                                                                                  {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:430:87: warning: statement should be inside braces [readability-braces-around-statements]
+    if (s.motion_active && (s.brake != BrakeState::Released || !s.brake_sample.valid))
+                                                                                      ^
+                                                                                       {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:437:20: warning: statement should be inside braces [readability-braces-around-statements]
+    if (s.isolated)
+                   ^
+                    {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:445:92: warning: statement should be inside braces [readability-braces-around-statements]
+        (need_running && !EnabledMotorState(s.motor_state_profile, s.status1.motor_state)))
+                                                                                           ^
+                                                                                            {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:450:20: warning: function 'RefreshInternal' has cognitive complexity of 39 (threshold 25) [readability-function-cognitive-complexity]
+Status Controller::RefreshInternal(NodeState& node, RefreshKind kind) {
+                   ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:451:5: note: +1, including nesting penalty of 0, nesting level increased to 1
+    for (auto read :
+    ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:454:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+        if (!status)
+        ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:459:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+        if (read == ReadKind::Status1) {
+        ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:460:13: note: +3, including nesting penalty of 2, nesting level increased to 3
+            if (!KnownMotorState(s.motor_state_profile, s.status1.motor_state) ||
+            ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:460:80: note: +1
+            if (!KnownMotorState(s.motor_state_profile, s.status1.motor_state) ||
+                                                                               ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:461:34: note: +1
+                (s.motion_active &&
+                                 ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:464:18: note: +1, nesting level increased to 3
+            else if (s.status1.error)
+                 ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:466:18: note: +1, nesting level increased to 3
+            else if (s.status1.temperature_c >= kTemperatureLimit)
+                 ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:468:18: note: +1, nesting level increased to 3
+            else if (node.baseline_temperature &&
+                 ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:468:48: note: +1
+            else if (node.baseline_temperature &&
+                                               ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:472:16: note: +1, nesting level increased to 2
+        } else if (read == ReadKind::Status2) {
+               ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:473:13: note: +3, including nesting penalty of 2, nesting level increased to 3
+            if (s.status2.temperature_c >= kTemperatureLimit)
+            ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:475:18: note: +1, nesting level increased to 3
+            else if (node.baseline_temperature &&
+                 ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:475:48: note: +1
+            else if (node.baseline_temperature &&
+                                               ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:479:18: note: +1, nesting level increased to 3
+            else if (s.motion_active && std::abs(int(s.status2.speed_dps)) * 100LL >
+                 ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:479:38: note: +1
+            else if (s.motion_active && std::abs(int(s.status2.speed_dps)) * 100LL >
+                                     ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:482:16: note: +1, nesting level increased to 2
+        } else if (read == ReadKind::Brake && s.motion_active && s.brake != BrakeState::Released) {
+               ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:482:63: note: +1
+        } else if (read == ReadKind::Brake && s.motion_active && s.brake != BrakeState::Released) {
+                                                              ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:485:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+        if (reason != AbortReason::None && s.motion_active) {
+        ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:485:41: note: +1
+        if (reason != AbortReason::None && s.motion_active) {
+                                        ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:491:5: note: +1, including nesting penalty of 0, nesting level increased to 1
+    if (!node.baseline_temperature && Hazard(node) == AbortReason::None)
+    ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:491:36: note: +1
+    if (!node.baseline_temperature && Hazard(node) == AbortReason::None)
+                                   ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:494:5: note: +1, including nesting penalty of 0, nesting level increased to 1
+    if (s.motion_active && s.status2.speed_dps == 0 &&
+    ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:494:53: note: +1
+    if (s.motion_active && s.status2.speed_dps == 0 &&
+                                                    ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:495:30: note: +1
+        (node.stop_requested || s.multi_angle_raw == s.motion_target_raw)) {
+                             ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:499:5: note: +1, including nesting penalty of 0, nesting level increased to 1
+    if (kind == RefreshKind::Full) {
+    ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:502:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+        for (auto read : {ReadKind::Encoder, ReadKind::SingleAngle, ReadKind::Acceleration,
+        ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:505:13: note: +3, including nesting penalty of 2, nesting level increased to 3
+            if (!status)
+            ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:509:54: note: +1, including nesting penalty of 0, nesting level increased to 1
+    s.last_error = Hazard(node) == AbortReason::None ? ErrorCode::Ok : ErrorCode::EDeviceError;
+                                                     ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:454:21: warning: statement should be inside braces [readability-braces-around-statements]
+        if (!status)
+                    ^
+                     {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:462:84: warning: statement should be inside braces [readability-braces-around-statements]
+                 !EnabledMotorState(s.motor_state_profile, s.status1.motor_state)))
+                                                                                   ^
+                                                                                    {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:464:22: warning: implicit conversion 'std::uint8_t' (aka 'unsigned char') -> bool [readability-implicit-bool-conversion]
+            else if (s.status1.error)
+                     ^
+                                     != 0u
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:464:38: warning: statement should be inside braces [readability-braces-around-statements]
+            else if (s.status1.error)
+                                     ^
+                                      {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:466:67: warning: statement should be inside braces [readability-braces-around-statements]
+            else if (s.status1.temperature_c >= kTemperatureLimit)
+                                                                  ^
+                                                                   {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:470:49: warning: statement should be inside braces [readability-braces-around-statements]
+                         kTemperatureDeltaLimit)
+                                                ^
+                                                 {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:473:62: warning: statement should be inside braces [readability-braces-around-statements]
+            if (s.status2.temperature_c >= kTemperatureLimit)
+                                                             ^
+                                                              {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:477:49: warning: statement should be inside braces [readability-braces-around-statements]
+                         kTemperatureDeltaLimit)
+                                                ^
+                                                 {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:480:89: warning: statement should be inside braces [readability-braces-around-statements]
+                                            std::int64_t(node.motion_speed_dps) * 105LL)
+                                                                                        ^
+                                                                                         {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:491:73: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!node.baseline_temperature && Hazard(node) == AbortReason::None)
+                                                                        ^
+                                                                         {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:505:25: warning: statement should be inside braces [readability-braces-around-statements]
+            if (!status)
+                        ^
+                         {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:515:5: warning: replace loop by 'std::any_of()' [readability-use-anyofallof]
+    for (const auto& node : nodes_)
+    ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:515:36: warning: statement should be inside braces [readability-braces-around-statements]
+    for (const auto& node : nodes_)
+                                   ^
+                                    {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:516:41: warning: statement should be inside braces [readability-braces-around-statements]
+        if (node.snapshot.motion_active)
+                                        ^
+                                         {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:527:21: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!Validate())
+                    ^
+                     {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:530:10: warning: implicit conversion 'const Controller::NodeState *' -> bool [readability-implicit-bool-conversion]
+    if (!node)
+        ~^
+              == nullptr
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:530:15: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!node)
+              ^
+               {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:538:93: warning: statement should be inside braces [readability-braces-around-statements]
+          &snapshot.pid_sample, &snapshot.acceleration_sample, &snapshot.max_torque_sample})
+                                                                                            ^
+                                                                                             {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:540:38: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!snapshot.brake_sample.valid)
+                                     ^
+                                      {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:552:21: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!Validate())
+                    ^
+                     {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:554:15: warning: statement should be inside braces [readability-braces-around-statements]
+    if (busy_)
+              ^
+               {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:557:10: warning: implicit conversion 'Controller::NodeState *' -> bool [readability-implicit-bool-conversion]
+    if (!node)
+        ~^
+              == nullptr
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:557:15: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!node)
+              ^
+               {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:561:60: warning: statement should be inside braces [readability-braces-around-statements]
+    if (AnyMotionActive() && !node->snapshot.motion_active)
+                                                           ^
+                                                            {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:563:66: warning: statement should be inside braces [readability-braces-around-statements]
+    if (kind != RefreshKind::Safety && kind != RefreshKind::Full)
+                                                                 ^
+                                                                  {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:567:17: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!status)
+                ^
+                 {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:572:44: warning: 2 adjacent parameters of 'SubmitJog' of convertible types are easily swapped by mistake [bugprone-easily-swappable-parameters]
+Result<ActionResult> Controller::SubmitJog(std::uint8_t id, std::int64_t delta,
+                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:572:57: note: the first parameter in the range is 'id'
+Result<ActionResult> Controller::SubmitJog(std::uint8_t id, std::int64_t delta,
+                                                        ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:572:74: note: the last parameter in the range is 'delta'
+Result<ActionResult> Controller::SubmitJog(std::uint8_t id, std::int64_t delta,
+                                                                         ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:572:44: note: 
+Result<ActionResult> Controller::SubmitJog(std::uint8_t id, std::int64_t delta,
+                                           ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:572:61: note: 'std::uint8_t' and 'std::int64_t' may be implicitly converted: 'std::uint8_t' (as 'unsigned char') -> 'std::int64_t' (as 'long'), 'std::int64_t' (as 'long') -> 'std::uint8_t' (as 'unsigned char')
+Result<ActionResult> Controller::SubmitJog(std::uint8_t id, std::int64_t delta,
+                                                            ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:574:21: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!Validate())
+                    ^
+                     {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:576:15: warning: statement should be inside braces [readability-braces-around-statements]
+    if (busy_)
+              ^
+               {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:579:10: warning: implicit conversion 'Controller::NodeState *' -> bool [readability-implicit-bool-conversion]
+    if (!node)
+        ~^
+              == nullptr
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:579:15: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!node)
+              ^
+               {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:584:61: warning: statement should be inside braces [readability-braces-around-statements]
+        speed > 65535 || !ObservedSafety(*node, true, true))
+                                                            ^
+                                                             {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:588:59: warning: statement should be inside braces [readability-braces-around-statements]
+        amount > kSessionBudget - session_cumulative_raw_)
+                                                          ^
+                                                           {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:592:20: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!refreshed)
+                   ^
+                    {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:594:44: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!ObservedSafety(*node, true, true))
+                                           ^
+                                            {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:598:83: warning: statement should be inside braces [readability-braces-around-statements]
+        (delta < 0 && current < std::numeric_limits<std::int64_t>::min() - delta))
+                                                                                  ^
+                                                                                   {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:604:54: warning: statement should be inside braces [readability-braces-around-statements]
+        (c.soft_max_raw && target > *c.soft_max_raw))
+                                                     ^
+                                                      {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:608:18: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!request)
+                 ^
+                  {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:619:19: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!response)
+                  ^
+                   {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:636:21: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!Validate())
+                    ^
+                     {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:638:15: warning: statement should be inside braces [readability-braces-around-statements]
+    if (busy_)
+              ^
+               {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:641:10: warning: implicit conversion 'Controller::NodeState *' -> bool [readability-implicit-bool-conversion]
+    if (!node)
+        ~^
+              == nullptr
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:641:15: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!node)
+              ^
+               {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:643:66: warning: statement should be inside braces [readability-braces-around-statements]
+    if (AnyMotionActive() || !ObservedSafety(*node, false, true))
+                                                                 ^
+                                                                  {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:647:17: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!status)
+                ^
+                 {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:649:45: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!ObservedSafety(*node, false, true))
+                                            ^
+                                             {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:652:18: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!request)
+                 ^
+                  {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:662:17: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!status)
+                ^
+                 {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:666:17: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!status)
+                ^
+                 {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:673:37: warning: statement should be inside braces [readability-braces-around-statements]
+        hazard != AbortReason::None)
+                                    ^
+                                     {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:680:21: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!Validate())
+                    ^
+                     {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:682:15: warning: statement should be inside braces [readability-braces-around-statements]
+    if (busy_)
+              ^
+               {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:685:10: warning: implicit conversion 'Controller::NodeState *' -> bool [readability-implicit-bool-conversion]
+    if (!node)
+        ~^
+              == nullptr
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:685:15: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!node)
+              ^
+               {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:688:46: warning: statement should be inside braces [readability-braces-around-statements]
+        !ObservedSafety(*node, false, false))
+                                             ^
+                                              {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:692:17: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!status)
+                ^
+                 {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:694:46: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!ObservedSafety(*node, false, false))
+                                             ^
+                                              {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:697:18: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!request)
+                 ^
+                  {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:712:21: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!Validate())
+                    ^
+                     {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:714:15: warning: statement should be inside braces [readability-braces-around-statements]
+    if (busy_)
+              ^
+               {
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:717:10: warning: implicit conversion 'Controller::NodeState *' -> bool [readability-implicit-bool-conversion]
+    if (!node)
+        ~^
+              == nullptr
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:717:15: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!node)
+              ^
+               {
+device/drivers/ts5009_36b/driver/ts5009_36b_controller.hpp:172:18: warning: function 'km3::drivers::ts5009_36b::Controller::Action' has a definition with different parameter names [readability-inconsistent-declaration-parameter-name]
+    ActionResult Action(const NodeState& node, bool observation) const;
+                 ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp:520:26: note: the definition seen here
+ActionResult Controller::Action(const NodeState& node, bool observed) const {
+                         ^
+device/drivers/ts5009_36b/driver/ts5009_36b_controller.hpp:172:18: note: differing parameters are named here: ('observation'), in definition: ('observed')
+    ActionResult Action(const NodeState& node, bool observation) const;
+                 ^                                  ~~~~~~~~~~~
+                                                    observed
+
+--- stderr ---
+30444 warnings generated.
+Suppressed 30340 warnings (30340 in non-user code).
+Use -header-filter=.* to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+
+rc=0

@@ -1,0 +1,96 @@
+{
+  "version": "final-plan",
+  "status": "LOCAL_ONLY_FROZEN_FOR_ROOT_REVIEW_LIVE_HOLD",
+  "immutable_v2_manifest_sha256": "f0a37090377a70120aecae803398d23046b6fed4827a550a875157b03e0ba1cd",
+  "immutable_v2_inputs_sha256": {
+    "nm_restore_design.py": "a895c88ba4dc60b0ff303e759b54e43b96fe88d812abe64bfa5865f64f836c04",
+    "nm_restore_apply.py": "3c60fd372088bbe9aa5f1c3ba59b2029c6700856bf3947863d4ef2f773270afd",
+    "nm_restore_rollback.py": "bd425a3cc7b5db98ca7bbffc7fe2d2eadc71638cc1d302c813dab3493461be5e",
+    "test_nm_restore_design.py": "e471fe15031cb04c424bdd70ade09bb1a049be41add044ad05f13841198283ea",
+    "site.json": "48daf8403520c0a5e648b9fa633a93ef0851186fa94819b8ef7f207211c96edf"
+  },
+  "files_sha256": {
+    "nm_restore_design.py": "75417f8261b13bab1c1fafcae754120a8aa5e11f57eead5eb061eb53d00f7b24",
+    "nm_restore_apply.py": "6925c3a96f7c6d416cbe00c1ccdb89e64e05e811b13281d66f38e52289a6a218",
+    "nm_restore_rollback.py": "5c71472eafa0af1e74ba51d20d90c0c42028cf0dc8c18a374592e4e97bdc73f8",
+    "test_nm_restore_design.py": "b186d3b761b196759c7a9e37f58c716602ab454486bc94c67185cf329d0819df",
+    "site.json": "a1107b7b08d115ffa77cb2e64c8099111a7a37cf56b0b2b506e37fd2e36d2436"
+  },
+  "renderer_sha256": "75417f8261b13bab1c1fafcae754120a8aa5e11f57eead5eb061eb53d00f7b24",
+  "site_external_only": "/home/zakiu/km3-artifacts/M8/network/final-plan/site.json",
+  "site_delta_only": {
+    "run_id": {
+      "before": "20261110-02",
+      "after": "20261110-03"
+    },
+    "udev_rules_dir": {
+      "before": null,
+      "after": "/usr/lib/udev/rules.d"
+    }
+  },
+  "production_rule_path": "/usr/lib/udev/rules.d/99-km3-backup-uplink.rules",
+  "same_basename_shadows_must_be_absent": [
+    "/etc/udev/rules.d/99-km3-backup-uplink.rules",
+    "/run/udev/rules.d/99-km3-backup-uplink.rules",
+    "/usr/local/lib/udev/rules.d/99-km3-backup-uplink.rules"
+  ],
+  "profile_rule_bytes_and_profile_uuid_unchanged": true,
+  "rendered_content_sha256_only": {
+    "profile": "bc67ee9d8a24f3a0f6a00d44bdd4349c7b7009991c10416fb2f64cfab075f15d",
+    "rule": "aff2fd8dceac75ddb8a0773f73b4dda6583a2d507a84927d724011bc82cd2af5"
+  },
+  "assertion_audit": {
+    "old_test_methods_ast_unchanged": 30,
+    "old_v1_method_count_retained_through_v2": 21,
+    "new_test_methods": 14,
+    "total_test_methods": 44,
+    "old_test_assertion_call_sites": 71,
+    "final_test_assertion_call_sites": 113,
+    "runtime_ast_assert_statements": {
+      "nm_restore_design.py": 0,
+      "nm_restore_apply.py": 0,
+      "nm_restore_rollback.py": 0
+    },
+    "fixture_only_changes": "FakeIO adds destination-preflight event; rollback fixture explicitly chmods generated fake files0600 and reports emulated root GID0 in addition to UID0; all 30 test method ASTs identical",
+    "root_uid_gid_emulation": "TemporaryDirectory path mapping uses real files and directory modes; lstat UID/GID overridden to0 only in fakefilesystem; individual unsafe metadata injected; no sudo/chown/host system calls"
+  },
+  "validation": [
+    {
+      "command": "python3 -m unittest -v test_nm_restore_design.py",
+      "rc": 0,
+      "tests": 44,
+      "log": "mock-final-normal.log"
+    },
+    {
+      "command": "python3 -O -m unittest -v test_nm_restore_design.py",
+      "rc": 0,
+      "tests": 44,
+      "log": "mock-final-optimized.log"
+    }
+  ],
+  "patch_sha256": "66b89b36a28d093abc7503db4684365f6d3438565e9dfa3c37ce3fed4bdfde36",
+  "retained_failed_local_attempt": {
+    "log_external_only": "local-normal-attempt001.log",
+    "rc": 1,
+    "tests": 30,
+    "failures": 5,
+    "reason": "New strict file metadata guard exposed old fake files default0664; fixture helper now explicitly models generated0600 files. No production guard relaxed and all30test method ASTs unchanged."
+  },
+  "retry_accounting": {
+    "user_rule": "同一种做法最多重试2次",
+    "interpretation": "initial execution plus at most two retries",
+    "initial_attempt": "001 failed during read-only IPv4 preflight",
+    "retry1": "002 failed before rule publication; exact profile rolled back; timer cancelled",
+    "final_retry2": "third execution ONLY after root final read-only full preflight and review; no further retry if it fails",
+    "actual_driver_rebind_count_before_final": 0
+  },
+  "limits": [
+    "No SSH/ADB/network/hardware/systemd commands executed by this worker",
+    "No existing rule/dir chmod/chown or content modification authorized",
+    "No actual site or rendered production profile/rule bodies copied into repo",
+    "Vendor kernel event ordering, DHCP/4G health200 and backup DNS remain field-unproven",
+    "Root must read-only verify all production paths including usr/local shadow before any final apply",
+    "Historical v2 field report is immutable; its old two-call cap is superseded only by root clarified initial+two-retry accounting"
+  ],
+  "cleanup": "No owned live process, timer, worktree, remote stage or hardware action created. Local failed logs and frozen review artifacts intentionally retained."
+}

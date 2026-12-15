@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "curl",
+    "--silent",
+    "--show-error",
+    "--fail",
+    "--connect-timeout",
+    "5",
+    "--max-time",
+    "20",
+    "--resolve",
+    "api.km3.robot.klnzz.com:80:47.102.210.95",
+    "http://api.km3.robot.klnzz.com/.well-known/acme-challenge/km3-m5-867a570493a36172"
+  ],
+  "rc": 0,
+  "stdout": "f1e123b1ec7a0d893f50cf44f26af9460887fc9be3f5bfa0d05e4e660c6a3aa5",
+  "stderr": "",
+  "expected": "f1e123b1ec7a0d893f50cf44f26af9460887fc9be3f5bfa0d05e4e660c6a3aa5",
+  "exact_match": true
+}

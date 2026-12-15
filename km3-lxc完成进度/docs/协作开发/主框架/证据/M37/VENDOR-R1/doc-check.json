@@ -1,0 +1,25 @@
+{
+  "command": [
+    "bash",
+    "tools/check-docs.sh"
+  ],
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "date_utc": "2026-11-17T06:51:18.897383+00:00",
+  "rc": 0,
+  "stdout": "  markdown 引用：检查 184 处（其中 5 处含占位符、110 处来自 docs/硬件手册/ 下的文档，两者均豁免存在性）\n  仓库内路径引用：检查 304 处（其中 2 处位于 docs/硬件手册/ 内，按未投喂资料豁免）\n  CAN 写法歧义：检查 210 个文件，命中 0 处\n  tools 索引：磁盘 28 个脚本，表内 28 个，未列 0 个\n  systemd 单元：检查 4 个，问题 0 处\n  目录树：检查 90 项（单向：文档提到 -> 磁盘存在）\n结果：文档与仓库一致\n",
+  "stderr": "",
+  "runtime_metadata": {
+    "model": "unknown",
+    "effort": "unknown",
+    "last_token_usage_input_tokens": "unknown",
+    "conservative_context_estimate": "<140K, parent estimate, not measured"
+  },
+  "vendor_r1_report_evidence_checks": {
+    "build_rc0_distinct_from_process_rc0_and_acceptance_rc1": true,
+    "no_response_and_empty_capture": true,
+    "one_application_path_physical_attempts_unmeasured": true,
+    "no_c_abi_no_proof_of_other_driver_behaviors": true,
+    "original_50ms_and_1000ms": true
+  },
+  "vendor_r1_review_method": "Read report and original compile, process, capture, summary, source evidence; string assertions plus manual semantic review."
+}

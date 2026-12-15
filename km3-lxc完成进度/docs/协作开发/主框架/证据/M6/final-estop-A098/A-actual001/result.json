@@ -1,0 +1,1068 @@
+{
+  "status": "FORMAL_APP_SOFTWARE_ESTOP_A_ACK_RESULT_CONFIRMED",
+  "command_id": "01a1bf66-a865-7675-8b08-1bfe8d493d58",
+  "timeline": [
+    {
+      "command_id": "01a1bf66-a865-7675-8b08-1bfe8d493d58",
+      "steps": [
+        "1. 等待签名与派发",
+        "2. 已发出 · 等待 ACK",
+        "3. ACK · 已受理",
+        "4. RESULT · 反馈达到（按上报来源）",
+        "execution_state=confirmed · completion_basis=feedback_reached"
+      ],
+      "terminal_visible": true,
+      "same_card_eok_visible": true,
+      "utc": "2026-11-09T08:22:21.301355+00:00"
+    }
+  ],
+  "comparison": {
+    "before_last": {
+      "boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "2",
+      "driver_submit_count": "2",
+      "message_ts_us": "1794212534645802",
+      "observed_mono_us": "112627567449",
+      "observed_wall_us": "1794212534646000",
+      "received_mono_us": "112627567301",
+      "sample_mono_us": "112627567301",
+      "sample_seq": "74345",
+      "sequence": "74345",
+      "stop_request_count": "6"
+    },
+    "after_first": {
+      "boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "2",
+      "driver_submit_count": "2",
+      "message_ts_us": "1794212542650392",
+      "observed_mono_us": "112635572178",
+      "observed_wall_us": "1794212542650731",
+      "received_mono_us": "112635571899",
+      "sample_mono_us": "112635571899",
+      "sample_seq": "74362",
+      "sequence": "74362",
+      "stop_request_count": "8"
+    },
+    "delta": {
+      "driver_submit_count": 0,
+      "driver_dispatch_count": 0,
+      "stop_request_count": 2
+    },
+    "nominal_expected": {
+      "driver_submit_count": 0,
+      "driver_dispatch_count": 0,
+      "stop_request_count": 2
+    },
+    "nominal_match": true,
+    "units": "RT epoch cumulative requests/dispatches; before-last to after-first passive sample",
+    "extra_stops": "Any delta other than nominal fails this isolated acceptance; watchdog is a source possibility, not an attribution."
+  },
+  "physical_frames": 0,
+  "cleanup": "NO_DEVICE_CLEANUP",
+  "rt_latch_clear_actions": 0,
+  "retry_allowed": false,
+  "ended_utc": "2026-11-09T08:22:30.674939+00:00",
+  "counts": {
+    "adb": 45,
+    "board": 2,
+    "vps": 2,
+    "navigation": 0,
+    "estop": 1,
+    "history": 0
+  },
+  "deviceops_latched": false,
+  "events": [
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-09T08:22:04.136684+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:06.546191+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-09T08:22:06.628270+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:06.728726+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "get-state"
+      ],
+      "started_utc": "2026-11-09T08:22:06.834156+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:06.835977+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.boot.Board"
+      ],
+      "started_utc": "2026-11-09T08:22:06.899176+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:07.020910+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.build.fingerprint"
+      ],
+      "started_utc": "2026-11-09T08:22:07.090847+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:07.149570+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "started_utc": "2026-11-09T08:22:07.209984+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:07.262639+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.product.cpu.abi"
+      ],
+      "started_utc": "2026-11-09T08:22:07.333968+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:07.387846+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.product.manufacturer"
+      ],
+      "started_utc": "2026-11-09T08:22:07.451321+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:07.508753+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.product.model"
+      ],
+      "started_utc": "2026-11-09T08:22:07.570518+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:07.625927+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "id",
+        "-u"
+      ],
+      "started_utc": "2026-11-09T08:22:07.683711+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:07.741930+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "id",
+        "-u"
+      ],
+      "started_utc": "2026-11-09T08:22:07.809299+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:07.856639+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "pm",
+        "path",
+        "com.km3.console"
+      ],
+      "started_utc": "2026-11-09T08:22:07.925783+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:08.003237+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "sha256sum",
+        "/data/app/~~dGvi4LS9ixTgiuYNvFu4Kg==/com.km3.console-RujxCJaUbqDz22Jc9k41YA==/base.apk"
+      ],
+      "started_utc": "2026-11-09T08:22:08.060221+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:08.169882+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "pm",
+        "path",
+        "com.km3.console.test"
+      ],
+      "started_utc": "2026-11-09T08:22:08.227442+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:08.302229+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "sha256sum",
+        "/data/app/~~s31pn3wqxWCU0W22UKGHiQ==/com.km3.console.test-OU9SEHA5lnN3o7B9SU3mKA==/base.apk"
+      ],
+      "started_utc": "2026-11-09T08:22:08.360584+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:08.411829+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "stat",
+        "-c",
+        "%u:%a:%F",
+        "no_backup/signing-policy.json"
+      ],
+      "started_utc": "2026-11-09T08:22:08.480768+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:08.556442+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "sha256sum",
+        "no_backup/signing-policy.json"
+      ],
+      "started_utc": "2026-11-09T08:22:08.623945+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:08.695102+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "pidof",
+        "com.km3.console"
+      ],
+      "started_utc": "2026-11-09T08:22:08.752931+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:08.817413+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "window",
+        "policy"
+      ],
+      "started_utc": "2026-11-09T08:22:08.875218+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:08.937055+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-09T08:22:09.023115+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:11.468527+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-09T08:22:11.548340+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:11.627147+00:00"
+    },
+    {
+      "argv": [
+        "ssh",
+        "-F",
+        "/dev/null",
+        "-T",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UserKnownHostsFile=/home/zakiu/km3/docs/协作开发/主框架/证据/M6/B4-live-prep-015/root-known-hosts-001",
+        "-o",
+        "GlobalKnownHostsFile=/dev/null",
+        "-o",
+        "UpdateHostKeys=no",
+        "-o",
+        "ConnectTimeout=3",
+        "-o",
+        "ConnectionAttempts=1",
+        "-o",
+        "ControlMaster=no",
+        "-o",
+        "ControlPath=none",
+        "root@192.168.0.246",
+        "timeout",
+        "40s",
+        "python3",
+        "-I",
+        "-"
+      ],
+      "started_utc": "2026-11-09T08:22:11.720383+00:00",
+      "rc": 0,
+      "private_memory_only": false,
+      "ended_utc": "2026-11-09T08:22:14.699163+00:00"
+    },
+    {
+      "argv": [
+        "ssh",
+        "-F",
+        "/dev/null",
+        "-T",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UserKnownHostsFile=/home/zakiu/km3/docs/协作开发/主框架/证据/M6/B4-live-prep-015/root-known-hosts-001",
+        "-o",
+        "GlobalKnownHostsFile=/dev/null",
+        "-o",
+        "UpdateHostKeys=no",
+        "-o",
+        "ConnectTimeout=3",
+        "-o",
+        "ConnectionAttempts=1",
+        "-o",
+        "ControlMaster=no",
+        "-o",
+        "ControlPath=none",
+        "root@47.102.210.95",
+        "timeout",
+        "40s",
+        "python3",
+        "-I",
+        "-"
+      ],
+      "started_utc": "2026-11-09T08:22:14.826944+00:00",
+      "rc": 0,
+      "private_memory_only": false,
+      "ended_utc": "2026-11-09T08:22:15.767758+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-09T08:22:15.916437+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:18.335734+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-09T08:22:18.417154+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:18.478991+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "tap",
+        "1788",
+        "135"
+      ],
+      "started_utc": "2026-11-09T08:22:18.565945+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:18.678358+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-09T08:22:18.769908+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:21.134953+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-09T08:22:21.214625+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:21.288230+00:00"
+    },
+    {
+      "argv": [
+        "ssh",
+        "-F",
+        "/dev/null",
+        "-T",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UserKnownHostsFile=/home/zakiu/km3/docs/协作开发/主框架/证据/M6/B4-live-prep-015/root-known-hosts-001",
+        "-o",
+        "GlobalKnownHostsFile=/dev/null",
+        "-o",
+        "UpdateHostKeys=no",
+        "-o",
+        "ConnectTimeout=3",
+        "-o",
+        "ConnectionAttempts=1",
+        "-o",
+        "ControlMaster=no",
+        "-o",
+        "ControlPath=none",
+        "root@192.168.0.246",
+        "timeout",
+        "40s",
+        "python3",
+        "-I",
+        "-"
+      ],
+      "started_utc": "2026-11-09T08:22:21.384098+00:00",
+      "rc": 0,
+      "private_memory_only": false,
+      "ended_utc": "2026-11-09T08:22:24.694271+00:00"
+    },
+    {
+      "argv": [
+        "ssh",
+        "-F",
+        "/dev/null",
+        "-T",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UserKnownHostsFile=/home/zakiu/km3/docs/协作开发/主框架/证据/M6/B4-live-prep-015/root-known-hosts-001",
+        "-o",
+        "GlobalKnownHostsFile=/dev/null",
+        "-o",
+        "UpdateHostKeys=no",
+        "-o",
+        "ConnectTimeout=3",
+        "-o",
+        "ConnectionAttempts=1",
+        "-o",
+        "ControlMaster=no",
+        "-o",
+        "ControlPath=none",
+        "root@47.102.210.95",
+        "timeout",
+        "40s",
+        "python3",
+        "-I",
+        "-"
+      ],
+      "started_utc": "2026-11-09T08:22:24.822674+00:00",
+      "rc": 0,
+      "private_memory_only": false,
+      "ended_utc": "2026-11-09T08:22:25.277843+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "get-state"
+      ],
+      "started_utc": "2026-11-09T08:22:25.406612+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:25.408093+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.boot.Board"
+      ],
+      "started_utc": "2026-11-09T08:22:25.460202+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:25.555288+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.build.fingerprint"
+      ],
+      "started_utc": "2026-11-09T08:22:25.623539+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:25.700606+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "started_utc": "2026-11-09T08:22:25.758366+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:25.846877+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.product.cpu.abi"
+      ],
+      "started_utc": "2026-11-09T08:22:25.905485+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:25.981277+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.product.manufacturer"
+      ],
+      "started_utc": "2026-11-09T08:22:26.042498+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:26.123982+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.product.model"
+      ],
+      "started_utc": "2026-11-09T08:22:26.192554+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:26.263917+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "id",
+        "-u"
+      ],
+      "started_utc": "2026-11-09T08:22:26.322066+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:26.406903+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "id",
+        "-u"
+      ],
+      "started_utc": "2026-11-09T08:22:26.470672+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:26.556851+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "pm",
+        "path",
+        "com.km3.console"
+      ],
+      "started_utc": "2026-11-09T08:22:26.616877+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:26.710995+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "sha256sum",
+        "/data/app/~~dGvi4LS9ixTgiuYNvFu4Kg==/com.km3.console-RujxCJaUbqDz22Jc9k41YA==/base.apk"
+      ],
+      "started_utc": "2026-11-09T08:22:26.779654+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:26.901999+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "pm",
+        "path",
+        "com.km3.console.test"
+      ],
+      "started_utc": "2026-11-09T08:22:26.959635+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:27.067132+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "sha256sum",
+        "/data/app/~~s31pn3wqxWCU0W22UKGHiQ==/com.km3.console.test-OU9SEHA5lnN3o7B9SU3mKA==/base.apk"
+      ],
+      "started_utc": "2026-11-09T08:22:27.133411+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:27.334464+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "stat",
+        "-c",
+        "%u:%a:%F",
+        "no_backup/signing-policy.json"
+      ],
+      "started_utc": "2026-11-09T08:22:27.392593+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:27.493072+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "sha256sum",
+        "no_backup/signing-policy.json"
+      ],
+      "started_utc": "2026-11-09T08:22:27.551907+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:27.642346+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "pidof",
+        "com.km3.console"
+      ],
+      "started_utc": "2026-11-09T08:22:27.699014+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:27.809949+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "window",
+        "policy"
+      ],
+      "started_utc": "2026-11-09T08:22:27.881680+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:27.968831+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-09T08:22:28.051391+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:30.498158+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-09T08:22:30.577405+00:00",
+      "rc": 0,
+      "private_memory_only": true,
+      "ended_utc": "2026-11-09T08:22:30.663146+00:00"
+    }
+  ],
+  "raw_ui_saved_or_hashed": false
+}

@@ -1,0 +1,24 @@
+{
+  "review_utc": "2026-11-18T03:02:40.451016+00:00",
+  "reviewer": "Root independent source/protocol read",
+  "source_sha": "ee6120c2bbd7b7249660cd035a3bedd996bb1acf",
+  "helper_sha256": "584bb98535ea1025633fc57d6ea6f4ef1b5d5b85f7976816e84b33d34fe6dce1",
+  "config_sha256": "18dcf4b4c6a10f9293be2e07f87639b9a1ec59d656346fa4ef2fa4880d4b7bf1",
+  "approved_scope": "one TS-only real readonly after exact deployment and no-device checks; no retries/no control/no power/interface changes",
+  "allowed_reads": {
+    "0x9A": "9A 00 00 00 00 00 00 00",
+    "0x9C": "9C 00 00 00 00 00 00 00",
+    "0x92": "92 00 00 00 00 00 00 00",
+    "0x90": "90 00 00 00 00 00 00 00",
+    "0x94": "94 00 00 00 00 00 00 00",
+    "0x8C": "8C 10 00 00 00 00 00 00"
+  },
+  "caveats": [
+    "HAL TX echo disabled; do not claim wire-TX timestamps",
+    "native final tx_audit covers last refresh only",
+    "new physical movement remains skipped; pending motion pins unchanged"
+  ],
+  "offline_tests": 10,
+  "execution_count": 1,
+  "execution_start_utc": "2026-11-18T03:20:29.110625+00:00"
+}

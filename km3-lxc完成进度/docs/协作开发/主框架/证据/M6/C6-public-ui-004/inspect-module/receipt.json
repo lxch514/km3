@@ -1,0 +1,110 @@
+{
+  "phase": "inspect-module",
+  "started_utc": "2026-11-08T16:49:53.823357+00:00",
+  "runner_sha256": "a8d0ace6627662d338b73a5e0ce40b3a79d72d384cd5bc3fb5adf300554c0295",
+  "plan_sha256": "7a77a855539ca72aa1baf54fdbe7159f92bdda82a4d48e54741ea02255763eb8",
+  "gate_sha256": "b3ae511a47b78702bf8fcf62b7289960ce5979362a00db0337d647328844f34f",
+  "facts": {
+    "samples": [
+      {
+        "boot_id": "79b3c033-1bf9-41f6-a19c-f0da07e703cf",
+        "sequence": 7056,
+        "observed_utc": "2026-11-08T16:50:17.189013+00:00"
+      },
+      {
+        "boot_id": "79b3c033-1bf9-41f6-a19c-f0da07e703cf",
+        "sequence": 7064,
+        "observed_utc": "2026-11-08T16:50:20.688089+00:00"
+      }
+    ],
+    "c6_samples": [
+      {
+        "boot_id": "79b3c033-1bf9-41f6-a19c-f0da07e703cf",
+        "sequence": 3263815,
+        "observed_utc": "2026-11-08T16:50:26.144003+00:00"
+      },
+      {
+        "boot_id": "79b3c033-1bf9-41f6-a19c-f0da07e703cf",
+        "sequence": 3269365,
+        "observed_utc": "2026-11-08T16:50:31.919579+00:00"
+      },
+      {
+        "boot_id": "79b3c033-1bf9-41f6-a19c-f0da07e703cf",
+        "sequence": 3273991,
+        "observed_utc": "2026-11-08T16:50:37.695749+00:00"
+      },
+      {
+        "boot_id": "79b3c033-1bf9-41f6-a19c-f0da07e703cf",
+        "sequence": 3289720,
+        "observed_utc": "2026-11-08T16:50:53.966459+00:00"
+      },
+      {
+        "boot_id": "79b3c033-1bf9-41f6-a19c-f0da07e703cf",
+        "sequence": 3294343,
+        "observed_utc": "2026-11-08T16:50:59.848653+00:00"
+      },
+      {
+        "boot_id": "79b3c033-1bf9-41f6-a19c-f0da07e703cf",
+        "sequence": 3299896,
+        "observed_utc": "2026-11-08T16:51:05.652426+00:00"
+      }
+    ],
+    "final_page": "c6",
+    "c6_public_facts": {
+      "required_public_literals_present": [
+        "上报来源 / 原因：mock",
+        "有效性：VALIDITY_VALID",
+        "目标：c6.probe",
+        "确认依据：feedback_reached",
+        "能力可用：是",
+        "能力：c6_probe",
+        "设备状态：新鲜"
+      ],
+      "valid_measured_fields": [
+        "模拟反馈 · output_percent：0.000000"
+      ],
+      "target_sample_diagnostics": [
+        "目标样本：新鲜（上报时 1 ms）"
+      ],
+      "missing_public_facts": [],
+      "UI_infers_clock_domain": false,
+      "limits": "Only fields explicitly displayed by the frozen module are asserted. Raw target clock_domain/valid_fields, RT instance and server payload require independent root evidence."
+    },
+    "status_cards_not_asserted": true,
+    "status_full_body_scan_performed": false,
+    "independent_runtime_proof": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/C6-current008/root-candidate-runtime-acceptance001.json",
+      "sha256": "b59e9f83578131450e7d13d1a0314e052c10cd37bd7c5ebb7058ad73833b9ec0"
+    },
+    "prior_history": {
+      "baseline_receipt": {
+        "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/C6-public-ui-002/phase1/receipt.json",
+        "sha256": "d8b40bcfbc44f29afd57e979bb43413e684674767e1bd1175e5cd4b8d60d0f78"
+      },
+      "stopped_attempt_receipt": {
+        "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/C6-public-ui-002/phase2/receipt.json",
+        "sha256": "c8f1479a8f4026316270a4790cae75dd4a5cd1bfd5636540e759b79427c9f428"
+      },
+      "candidate_acceptance": {
+        "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/C6-current008/root-candidate-runtime-acceptance001.json",
+        "sha256": "b59e9f83578131450e7d13d1a0314e052c10cd37bd7c5ebb7058ad73833b9ec0"
+      },
+      "candidate_source_boot_id": "79b3c033-1bf9-41f6-a19c-f0da07e703cf",
+      "stopped_continuation_receipt": {
+        "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/C6-public-ui-003/phase2-continuation/receipt.json",
+        "sha256": "622a4cbbadac806b31a3971f6244b3d1e7bf04240899cad08fa06069aa52e140"
+      }
+    }
+  },
+  "status": "PHASE_COMPLETE",
+  "postguard": "IDENTICAL",
+  "ended_utc": "2026-11-08T16:51:27.713494+00:00",
+  "adb_calls": 106,
+  "navigation_taps": 1,
+  "content_scrolls": 11,
+  "command_calls": 0,
+  "strict_1Hz_proof": false,
+  "raw_xml_saved": false,
+  "field_values_saved": false,
+  "board_proof": "Independent root evidence required; this runner has no board/network/RT/config API"
+}

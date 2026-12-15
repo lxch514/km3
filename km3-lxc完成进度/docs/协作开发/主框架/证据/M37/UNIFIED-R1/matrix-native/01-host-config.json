@@ -1,0 +1,22 @@
+{
+  "command": [
+    "cmake",
+    "-S",
+    "device",
+    "-B",
+    "build-host",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DKM3_SANITIZER=none",
+    "-DKM3_BUILD_TESTS=ON",
+    "-DKM3_BENCH_SANITIZER=none"
+  ],
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "start": "2026-11-18T02:08:33.933435+00:00",
+  "end": "2026-11-18T02:08:34.245639+00:00",
+  "rc": 0,
+  "stdout": "01-host-config.stdout",
+  "stderr": "01-host-config.stderr",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

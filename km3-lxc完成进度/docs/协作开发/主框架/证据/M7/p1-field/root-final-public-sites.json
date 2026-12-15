@@ -1,0 +1,140 @@
+[
+  {
+    "argv": [
+      "curl",
+      "--noproxy",
+      "*",
+      "--tlsv1.3",
+      "--tls-max",
+      "1.3",
+      "--silent",
+      "--show-error",
+      "--max-time",
+      "20",
+      "--output",
+      "/dev/null",
+      "--write-out",
+      "%{http_code}\\n",
+      "https://api.km3.robot.klnzz.com/readyz"
+    ],
+    "rc": 0,
+    "stdout": "200\n",
+    "stderr": "",
+    "expected": 200
+  },
+  {
+    "argv": [
+      "curl",
+      "--noproxy",
+      "*",
+      "--tlsv1.3",
+      "--tls-max",
+      "1.3",
+      "--silent",
+      "--show-error",
+      "--max-time",
+      "20",
+      "--output",
+      "/dev/null",
+      "--write-out",
+      "%{http_code}\\n",
+      "https://dev.robot.klnzz.com/"
+    ],
+    "rc": 0,
+    "stdout": "200\n",
+    "stderr": "",
+    "expected": 200
+  },
+  {
+    "argv": [
+      "curl",
+      "--noproxy",
+      "*",
+      "--tlsv1.3",
+      "--tls-max",
+      "1.3",
+      "--silent",
+      "--show-error",
+      "--max-time",
+      "20",
+      "--output",
+      "/dev/null",
+      "--write-out",
+      "%{http_code}\\n",
+      "https://staging.robot.klnzz.com/"
+    ],
+    "rc": 0,
+    "stdout": "200\n",
+    "stderr": "",
+    "expected": 200
+  },
+  {
+    "argv": [
+      "curl",
+      "--noproxy",
+      "*",
+      "--tlsv1.3",
+      "--tls-max",
+      "1.3",
+      "--silent",
+      "--show-error",
+      "--max-time",
+      "20",
+      "--output",
+      "/dev/null",
+      "--write-out",
+      "%{http_code}\\n",
+      "https://prod.robot.klnzz.com/"
+    ],
+    "rc": 0,
+    "stdout": "200\n",
+    "stderr": "",
+    "expected": 200
+  },
+  {
+    "argv": [
+      "curl",
+      "--noproxy",
+      "*",
+      "--tlsv1.3",
+      "--tls-max",
+      "1.3",
+      "--silent",
+      "--show-error",
+      "--max-time",
+      "20",
+      "--output",
+      "/dev/null",
+      "--write-out",
+      "%{http_code}\\n",
+      "https://admin.robot.klnzz.com/"
+    ],
+    "rc": 0,
+    "stdout": "302\n",
+    "stderr": "",
+    "expected": 302
+  },
+  {
+    "argv": [
+      "curl",
+      "--noproxy",
+      "*",
+      "--tlsv1.3",
+      "--tls-max",
+      "1.3",
+      "--silent",
+      "--show-error",
+      "--max-time",
+      "20",
+      "--output",
+      "/dev/null",
+      "--write-out",
+      "%{http_code}\\n",
+      "https://km3.robot.klnzz.com/"
+    ],
+    "rc": 0,
+    "stdout": "200\n",
+    "stderr": "",
+    "expected": 200
+  }
+]

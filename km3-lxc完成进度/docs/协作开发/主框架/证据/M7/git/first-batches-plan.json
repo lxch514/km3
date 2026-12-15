@@ -1,0 +1,20 @@
+{
+  "phase": "ROOT GO for first seven local batches only; P1 remains HOLD",
+  "frozen_report_sha256": "fcd48771a5e77ba0a0fed79f270e876999526b3baf2b1e810b09fa771c50ca2f",
+  "fixture_allowlist_sha256": "55c0d198a8bef8f134bd85d4d1fefc12eccc96cda38b72987492fb311a67d65a",
+  "approved_fixture_file_count": 45,
+  "patch_format_preservation_exceptions": {
+    "docs/协作开发/主框架/证据/M6/fiber-status074/normalized-runner-delta.patch": "0fe01101cd4300e0f7736e9278bf43ffccabeb54be85db736c1befcd5a226e29",
+    "docs/协作开发/主框架/证据/M7/p0-deploytools/changes.diff": "7ca008f66bd27e4f559f65ba620cc5f37194978955944a93109cc69fcb8d73ec",
+    "server/cmake/libpqxx-6.4.5-pgresult-raii.patch": "e16c1f1d20662ec6c79a469fc9ab2cf2f3401a04c80e47dc5f1e39c46fdf97f8"
+  },
+  "exception_rule": "Exact SHA and every trailing-whitespace line must be the one-byte unified-diff empty-context marker. All other file/path/size/magic/secret/hash checks remain active; every other file uses strict git diff --check.",
+  "bin_rule": "Reject .bin outputs; required M0 status-porcelain-v1.z machine receipt remains allowed",
+  "preservation_before_sha256": "ad42b42bf81fe6708d5b3d54969dd156dc4288c65242ba83f167a6be940f3211",
+  "manual_split_dependencies": [
+    "device/config/device.json and device/include/km3/config.hpp excluded: committed device sources may not compile/run from clean HEAD until human separates framework configuration changes",
+    "device/tests/test_config.cpp excluded: dirty-tree test coverage is not clean-commit reproducibility",
+    "tools/deploy_board.py, tools/deploy_board_remote.py and tools/tests/test_deploy_board.py excluded: deployment fixes remain dirty until human split",
+    "Protocol/architecture revisions remain dirty in excluded whole files; commits are not complete authoritative design snapshot"
+  ]
+}

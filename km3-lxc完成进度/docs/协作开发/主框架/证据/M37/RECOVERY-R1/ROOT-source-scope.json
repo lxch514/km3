@@ -1,0 +1,43 @@
+{
+  "commands": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "79e0ef972bc76680faaaf8a2346e501dadc9b641",
+        "--",
+        "device",
+        "common",
+        "tools"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "fabcba046178ad60ce93d253f47385703828a76e",
+        "--",
+        "docs/架构设计"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "rc": 0,
+      "stdout": "feat/ts5009-lift-drivers\n",
+      "stderr": ""
+    }
+  ],
+  "note": "No production changes/rebuild/redeploy. Evidence scripts and docs only. Raw evidence whitespace preserved."
+}

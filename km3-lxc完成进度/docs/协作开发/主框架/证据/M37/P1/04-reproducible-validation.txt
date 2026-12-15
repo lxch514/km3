@@ -1,0 +1,52 @@
+2026-11-17T09:39:41.627517+08:00
+命令（worktree 根目录执行；末尾去除 PDF 换页与换行）：
+python3 - <<'CHECK'
+from pathlib import Path
+import hashlib, json, re, subprocess
+root=Path('/home/zakiu/km3/docs/硬件手册/TS5009-36B/协议')
+out=Path('docs/硬件手册/TS5009-36B/协议')
+specs=[('电机CAN协议说明 V2.35.pdf','电机CAN协议说明-V2.35-摘录.md',range(5,19)),('电机用户手册.pdf','电机用户手册-摘录.md',[2,5,6,7,8,9,10,11]),('01-穆维度电机命令行相关指令.pdf','电机命令行相关指令-摘录.md',range(1,4))]
+for source,name,pages in specs:
+ text=(out/name).read_text(encoding='utf-8')
+ for p in pages:
+  raw=subprocess.run(['pdftotext','-f',str(p),'-l',str(p),'-layout',str(root/source),'-'],capture_output=True,text=True,check=True).stdout.rstrip('\f\n')
+  match=re.search(rf'<a id="p{p}"></a>\n\n## p{p}\n\n```text\n(.*?)\n```',text,re.S)
+  assert match and match.group(1)==raw, (name,p)
+  print(name, 'p'+str(p), hashlib.sha256(raw.encode()).hexdigest(), 'MATCH')
+entries=json.loads((out/'事实账本.json').read_text(encoding='utf-8'))['entries']
+for e in entries:
+ assert e['field_evidence']=='none' and e['status'] in ('verified','unverified','assumed')
+ assert (bool(e['cite']) if e['status']=='verified' else e['cite'] is None)
+ if e['cite']:
+  file,anchor=e['cite'].split('#')
+  assert f'<a id="{anchor}"></a>' in Path(file).read_text(encoding='utf-8')
+print('facts and cite anchors:',len(entries),'PASS')
+CHECK
+输出：
+电机CAN协议说明-V2.35-摘录.md p5 313604feb809fd772f607f6478d2607324dca85d532e0f4c506ebe4ca1bfb08d MATCH
+电机CAN协议说明-V2.35-摘录.md p6 da473e81b5f18cac94cf787e8950def6521bd2a84f56ad1f8262c2d1fba74a3c MATCH
+电机CAN协议说明-V2.35-摘录.md p7 906990c72d2403ed67e5ccda4419dd5682c4f35d2a2ccf8639ad913f0ce0936f MATCH
+电机CAN协议说明-V2.35-摘录.md p8 fe81aa804965748b4eb8ed109dcf7080ae3c5ae9bb97549a62e5a2f0b1cb74f4 MATCH
+电机CAN协议说明-V2.35-摘录.md p9 8679cf88fffc6a01999f10bac9cc057f3b4913b2ef61258c8f69440342dc86e6 MATCH
+电机CAN协议说明-V2.35-摘录.md p10 dbfdf37b2a6d48757ba13bffd08905e00d04c80168e60c108aeca093bfd0f2f0 MATCH
+电机CAN协议说明-V2.35-摘录.md p11 9d368a82553f7ad3122e4d2061d25afb40ba8f4d5d7f08ef9464b6881f118429 MATCH
+电机CAN协议说明-V2.35-摘录.md p12 ce9dcbc32a363f6fc336afbc14ddea9423a9fd35cefd14c4da64a7b8b8a70f85 MATCH
+电机CAN协议说明-V2.35-摘录.md p13 fe39539fbf8b08491117284b1c8b8adef5469e96438b9b659ed8f9b1346c7145 MATCH
+电机CAN协议说明-V2.35-摘录.md p14 93ab3ef9d8e05ebfee327b2430e0c7fba7410cd2eea54c773034a96ab82097f5 MATCH
+电机CAN协议说明-V2.35-摘录.md p15 816b60de8e1e4a06aead62b2dadef14fe6397b3ad1365301390e1bd3d21e8bec MATCH
+电机CAN协议说明-V2.35-摘录.md p16 d037251d9257152fe10d1d7739cf8d719774bd3228985eedf62c5fde6a1b899e MATCH
+电机CAN协议说明-V2.35-摘录.md p17 823a3e9c17c89e7718616739486f14d5dc7593a8b9cf1d40a33c1ede2b4b87a2 MATCH
+电机CAN协议说明-V2.35-摘录.md p18 d6fab6e26198bfbff16fecc29f0a97601562afb79dbd4eec6cb6eb2cef4143cb MATCH
+电机用户手册-摘录.md p2 6b60b0c5ad177c4331a39179f3b83ee8d55acc39c91b6ce77442373cc4b75191 MATCH
+电机用户手册-摘录.md p5 838bf58fbcb9893b4257688daff80a450985d66cd0541f6bdc4ffacc15a10a9c MATCH
+电机用户手册-摘录.md p6 ef801fbdd7bd354efb06a56c2f6f1d07c7b751182147f36a7e8b49c2daeec6f4 MATCH
+电机用户手册-摘录.md p7 1a00337ceb909474d6c002efb878f55a9a19f4d046ad7d765442ab73d0c567d0 MATCH
+电机用户手册-摘录.md p8 a2958d9506c22849552071aaa71f4272a062bbb17106f2740cd1319cb9b3edac MATCH
+电机用户手册-摘录.md p9 033b5573bc28cf565e6dd7b2e45b7bc24997cc0a536f345a2d66fa0ba2b1f6ea MATCH
+电机用户手册-摘录.md p10 ddd589fc7c09a96d0f729ee2f9297c8344e89f4fa7e3643b5120ace5d7fc5059 MATCH
+电机用户手册-摘录.md p11 a7142e9648e283e40a24c242b1d0755e5a91680b9ba3fc798d7d04b5e835ccfd MATCH
+电机命令行相关指令-摘录.md p1 bc97ffff45e73ca9a90f552cbffccbb50c10820b04be1b7cf774ad6392bc90e1 MATCH
+电机命令行相关指令-摘录.md p2 53d0a5fb5b666397f186ee8de5435aceaf71be9eac0c2b13f1a0f3dce3ea4d05 MATCH
+电机命令行相关指令-摘录.md p3 e03c0ac6d650d3d6c50c9d88dd493b00b56631da884818a28a960c299dad6a18 MATCH
+facts and cite anchors: 38 PASS
+rc=0

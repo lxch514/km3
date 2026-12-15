@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "km3 墙面/绳索作业机器人 — 系统总体架构",
+    "output": "km3-overview.html",
+    "locale": "zh-CN",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "op",
+      "type": "external",
+      "label": "操作员",
+      "sublabel": "现场控制",
+      "pos": [
+        30,
+        500
+      ],
+      "size": [
+        100,
+        58
+      ]
+    },
+    {
+      "id": "g30",
+      "type": "frontend",
+      "label": "云卓 G30",
+      "sublabel": "Kotlin 控制台",
+      "pos": [
+        158,
+        500
+      ],
+      "size": [
+        128,
+        62
+      ]
+    },
+    {
+      "id": "core",
+      "type": "backend",
+      "label": "km3-core",
+      "sublabel": "网络·配置·日志·OTA",
+      "pos": [
+        400,
+        500
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "rt",
+      "type": "backend",
+      "label": "km3-rt-controller",
+      "sublabel": "SCHED_FIFO 90 · 实时控制",
+      "pos": [
+        625,
+        380
+      ],
+      "size": [
+        150,
+        260
+      ]
+    },
+    {
+      "id": "video",
+      "type": "backend",
+      "label": "km3-video",
+      "sublabel": "H.264 硬件编码",
+      "pos": [
+        625,
+        720
+      ],
+      "size": [
+        150,
+        58
+      ]
+    },
+    {
+      "id": "can2",
+      "type": "messagebus",
+      "label": "CAN-2",
+      "sublabel": "主板 CAN · 2.0B",
+      "pos": [
+        820,
+        400
+      ],
+      "size": [
+        112,
+        54
+      ]
+    },
+    {
+      "id": "can1",
+      "type": "messagebus",
+      "label": "CAN-1",
+      "sublabel": "主板 CAN · 2.0B",
+      "pos": [
+        820,
+        470
+      ],
+      "size": [
+        112,
+        54
+      ]
+    },
+    {
+      "id": "usbfd",
+      "type": "messagebus",
+      "label": "USB 转 CAN",
+      "sublabel": "仅此口支持 CANfd",
+      "pos": [
+        820,
+        540
+      ],
+      "size": [
+        112,
+        54
+      ]
+    },
+    {
+      "id": "rs485",
+      "type": "messagebus",
+      "label": "RS485",
+      "sublabel": "Modbus RTU",
+      "pos": [
+        820,
+        610
+      ],
+      "size": [
+        112,
+        54
+      ]
+    },
+    {
+      "id": "motors",
+      "type": "external",
+      "label": "抬降与刮刷执行器",
+      "sublabel": "PMP4010×4 · 毛刷 · 刮条",
+      "pos": [
+        970,
+        400
+      ],
+      "size": [
+        150,
+        58
+      ]
+    },
+    {
+      "id": "esc",
+      "type": "external",
+      "label": "推进风扇电调",
+      "sublabel": "ESC ×2（左右）",
+      "pos": [
+        970,
+        470
+      ],
+      "size": [
+        150,
+        58
+      ]
+    },
+    {
+      "id": "p65",
+      "type": "external",
+      "label": "抬降电机 B",
+      "sublabel": "P65MAX-S ×4",
+      "pos": [
+        970,
+        540
+      ],
+      "size": [
+        150,
+        58
+      ]
+    },
+    {
+      "id": "rss",
+      "type": "external",
+      "label": "RS485 从站",
+      "sublabel": "传感器 · 爬绳器 · 吊点 · 风机",
+      "pos": [
+        970,
+        610
+      ],
+      "size": [
+        150,
+        58
+      ]
+    },
+    {
+      "id": "cam",
+      "type": "external",
+      "label": "USB 摄像头",
+      "sublabel": "V4L2 / ISP · 6 路",
+      "pos": [
+        860,
+        720
+      ],
+      "size": [
+        130,
+        56
+      ]
+    },
+    {
+      "id": "admin",
+      "type": "frontend",
+      "label": "管理端 Web",
+      "sublabel": "Vue 3 · 静态托管",
+      "pos": [
+        30,
+        190
+      ],
+      "size": [
+        140,
+        58
+      ]
+    },
+    {
+      "id": "server",
+      "type": "backend",
+      "label": "服务器端",
+      "sublabel": "C++17 · Asio / Beast",
+      "pos": [
+        400,
+        190
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "pg",
+      "type": "database",
+      "label": "PostgreSQL 16",
+      "sublabel": "单库 · 分区表 · 会话",
+      "pos": [
+        620,
+        190
+      ],
+      "size": [
+        140,
+        58
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "设备端 TL3588 · Ubuntu 22.04 + PREEMPT_RT",
+      "wraps": [
+        "core",
+        "rt",
+        "video"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "op-g30",
+      "from": "op",
+      "to": "g30"
+    },
+    {
+      "id": "path-a",
+      "from": "g30",
+      "to": "core",
+      "label": "路径 A 直连",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path-c",
+      "from": "core",
+      "to": "server",
+      "label": "路径 C 上报",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path-b",
+      "from": "server",
+      "to": "core",
+      "label": "路径 B 转发",
+      "variant": "dashed"
+    },
+    {
+      "id": "admin-server",
+      "from": "admin",
+      "to": "server",
+      "label": "REST / WS"
+    },
+    {
+      "id": "server-pg",
+      "from": "server",
+      "to": "pg",
+      "label": "SQL"
+    },
+    {
+      "id": "core-rt",
+      "from": "core",
+      "to": "rt",
+      "label": "环形缓冲",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "rt-can2",
+      "from": "rt",
+      "to": "can2"
+    },
+    {
+      "id": "rt-can1",
+      "from": "rt",
+      "to": "can1"
+    },
+    {
+      "id": "rt-usbfd",
+      "from": "rt",
+      "to": "usbfd"
+    },
+    {
+      "id": "rt-rs485",
+      "from": "rt",
+      "to": "rs485"
+    },
+    {
+      "id": "can2-motors",
+      "from": "can2",
+      "to": "motors"
+    },
+    {
+      "id": "can1-esc",
+      "from": "can1",
+      "to": "esc"
+    },
+    {
+      "id": "usbfd-p65",
+      "from": "usbfd",
+      "to": "p65"
+    },
+    {
+      "id": "rs485-rss",
+      "from": "rs485",
+      "to": "rss"
+    },
+    {
+      "id": "video-cam",
+      "from": "video",
+      "to": "cam",
+      "label": "V4L2"
+    },
+    {
+      "id": "video-rtsp",
+      "from": "video",
+      "to": "g30",
+      "label": "RTSP 视频流",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "四条网络路径（任一时刻只有一条命令通道生效）",
+      "items": [
+        "A 主：G30 直连设备（光纤 / GbE，低延迟）",
+        "B 降级：G30 → 服务器 → 设备",
+        "C 主：设备 → 服务器（出站 Internet）",
+        "D 降级：设备 → G30 → 服务器（隧道桥接）",
+        "桥接态下上位机本地操作优先；服务器只许读类与配置类命令，运动类被拒并回执 EBUSY_LOCAL_AUTHORITY",
+        "切换时在途命令标记「结果未知」；看门狗阈值随通道变化（直连 500ms，中转 / 桥接 3s）"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "设备端三进程",
+      "items": [
+        "km3-rt-controller：RT 线程 + 边界线程，CAP_SYS_NICE + CAP_IPC_LOCK，CPU 4-7 大核",
+        "km3-core：网络、配置、日志、OTA、数据采集，CPU 0-3",
+        "km3-video：独立进程，因视频会背压",
+        "RT 线程内不做动态分配、文件 IO、日志格式化与锁等待；跨边界用预分配无锁环形缓冲"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "三条 CAN 路径互不相通（关键约束）",
+      "items": [
+        "主板 CAN 仅 CAN 2.0B（SPI + SIT2515T），内核无 CONFIG_CAN_MCP251XFD —— 本板不支持 CAN FD",
+        "CAN-2：抬降电机 A PMP4010 ×4 + 毛刷 / 刮条抬降 YZ-AIM ×2，共 8 节点，CANopen @1Mbps",
+        "CAN-1：推进风扇电调 ESC ×2",
+        "CANfd 设备必须走 USB 转 CAN：抬降电机 B P65MAX-S ×4 只在此口",
+        "板端内核里 can2 指的是 USB 转 CAN 模块，不是 CAN-2 —— 两者索引错位，勿混"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "RS485 与未定案",
+      "items": [
+        "RS485 挂传感器：超声波测距 ×2、温湿度 SHT30、姿态 IMU、液压/水压、吸盘气压 ×3",
+        "RS485 亦挂执行器：爬绳器伺服驱动器 雷赛 L7P、吊点位置电机 IM42ET-P、吸盘/风刀鼓风机、继电器模块",
+        "视频参数（分辨率/帧率/编码/码率）未定案；实测 6 路摄像头当前未接入，全走配置项",
+        "千兆链路未实测（eth0 当前 100Mb/s）；USB 带宽与 4G/WiFi/串口模块共享，是瓶颈",
+        "明确不引入：Docker、Kubernetes、Redis、InfluxDB、RabbitMQ、NATS、gRPC、ORM、微服务"
+      ]
+    }
+  ]
+}

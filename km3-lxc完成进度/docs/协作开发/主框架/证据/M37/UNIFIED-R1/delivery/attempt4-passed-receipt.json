@@ -1,0 +1,86 @@
+{
+  "scope": "pure Python logic, file fixtures and readelf existing vendor/host files; no compile/native load/SSH/hardware",
+  "steps": [
+    {
+      "label": "unified-fixtures",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/testing/lift-bench-delivery/tests",
+        "-p",
+        "test_unified_delivery.py",
+        "-v"
+      ],
+      "vendor_libusb": "/tmp/km3-lift-debug-deploy-20261116/vendor/libusb-1.0.so.0",
+      "exit_code": 0,
+      "start_utc": "2026-11-18T02:12:25.812223+00:00",
+      "end_utc": "2026-11-18T02:12:25.868291+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "98328dd409a6af2ea161ef3bfc75f45f503111788806d9ef373bfe1f972e68bc"
+    },
+    {
+      "label": "legacy-pure-contracts",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import sys,unittest\nsys.path.insert(0,'tools/testing/lift-bench-delivery/tests')\nimport test_bundle_libusb as tests\nsuite=unittest.defaultTestLoader.loadTestsFromModule(tests)\ndef flatten(value):\n    for item in value:\n        if isinstance(item,unittest.TestSuite):yield from flatten(item)\n        else:yield item\nselected=unittest.TestSuite(t for t in flatten(suite) if 'test_real_elf' not in t.id())\nresult=unittest.TextTestRunner(verbosity=2).run(selected)\nraise SystemExit(not result.wasSuccessful())\n"
+      ],
+      "vendor_libusb": "/tmp/km3-lift-debug-deploy-20261116/vendor/libusb-1.0.so.0",
+      "exit_code": 0,
+      "start_utc": "2026-11-18T02:12:25.868315+00:00",
+      "end_utc": "2026-11-18T02:12:25.997210+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1501ef3c6423f103c511cbebd727f8f96fb82c9413ed4d745c6b40339a0d187c"
+    },
+    {
+      "label": "ts-delivery-fixtures",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/testing/ts5009-bench-delivery/tests",
+        "-p",
+        "test_delivery.py",
+        "-v"
+      ],
+      "vendor_libusb": "/tmp/km3-lift-debug-deploy-20261116/vendor/libusb-1.0.so.0",
+      "exit_code": 0,
+      "start_utc": "2026-11-18T02:12:25.997229+00:00",
+      "end_utc": "2026-11-18T02:12:26.065656+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "eaf0195068e14971a4af000e781fcb62c203d6edb4c029a2d368fefe6b978146"
+    },
+    {
+      "label": "syntax",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "py_compile",
+        "tools/testing/lift-bench-delivery/deploy_reviewed.py",
+        "tools/testing/lift-bench-delivery/load_only.py",
+        "tools/testing/lift-bench-delivery/migration.py",
+        "tools/testing/lift-bench-delivery/package_release.py",
+        "tools/testing/lift-bench-delivery/remote_install.py",
+        "tools/testing/lift-bench-delivery/verify_remote.py",
+        "tools/testing/ts5009-bench-delivery/deploy_reviewed.py",
+        "tools/testing/ts5009-bench-delivery/field_probe.py",
+        "tools/testing/ts5009-bench-delivery/package_release.py",
+        "tools/testing/ts5009-bench-delivery/remote_install.py",
+        "tools/testing/ts5009-bench-delivery/remote_probe.py",
+        "tools/testing/ts5009-bench-delivery/ts5009_contract.py",
+        "tools/testing/ts5009-bench-delivery/verify_remote.py"
+      ],
+      "vendor_libusb": "/tmp/km3-lift-debug-deploy-20261116/vendor/libusb-1.0.so.0",
+      "exit_code": 0,
+      "start_utc": "2026-11-18T02:12:26.065679+00:00",
+      "end_utc": "2026-11-18T02:12:26.090748+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "actual-commit",
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "UserKnownHostsFile=/home/zakiu/km3/docs/协作开发/主框架/证据/M6/B4-live-prep-015/root-known-hosts-001",
+    "-o",
+    "ConnectTimeout=5",
+    "root@192.168.0.246",
+    "/run/km3-m7-network-cleanup/network_guard.py commit"
+  ],
+  "started_epoch": 1794228571.6081197,
+  "started_monotonic": 1852935.671159905,
+  "ended_monotonic": 1852936.163464806,
+  "elapsed": 0.4923051951918751,
+  "rc": 0,
+  "stdout": "{\"event\": \"command\", \"utc\": \"2026-11-09T12:49:32.014654+00:00\", \"monotonic\": 128664.936126725, \"argv\": [\"ip\", \"-4\", \"route\", \"get\", \"192.168.1.131\"], \"rc\": 0, \"output\": \"192.168.1.131 dev eth0 src 192.168.0.246 uid 0 \\n    cache \\n\"}\n{\"event\": \"command\", \"utc\": \"2026-11-09T12:49:32.023730+00:00\", \"monotonic\": 128664.945197923, \"argv\": [\"ss\", \"-Htn\", \"state\", \"established\", \"( sport = :8888 )\"], \"rc\": 0, \"output\": \"0      0      192.168.144.10:8888 192.168.144.11:45406\\n\"}\n{\"event\": \"command\", \"utc\": \"2026-11-09T12:49:32.055050+00:00\", \"monotonic\": 128664.976520844, \"argv\": [\"nmcli\", \"-g\", \"ipv4.addresses\", \"connection\", \"show\", \"c9dc9dbe-39e4-5e50-b8bf-b083708c7b32\"], \"rc\": 0, \"output\": \"192.168.144.10/24\\n\"}\n{\"event\": \"command\", \"utc\": \"2026-11-09T12:49:32.057515+00:00\", \"monotonic\": 128664.978981948, \"argv\": [\"ip\", \"-4\", \"-o\", \"address\", \"show\", \"dev\", \"eth1\"], \"rc\": 0, \"output\": \"5: eth1    inet 192.168.144.10/24 brd 192.168.144.255 scope global noprefixroute eth1\\\\       valid_lft forever preferred_lft forever\\n\"}\n{\"event\": \"command\", \"utc\": \"2026-11-09T12:49:32.066398+00:00\", \"monotonic\": 128664.98786502, \"argv\": [\"systemctl\", \"is-active\", \"km3-m7-eth1-rollback.timer\"], \"rc\": 0, \"output\": \"active\\n\"}\n{\"event\": \"command\", \"utc\": \"2026-11-09T12:49:32.083246+00:00\", \"monotonic\": 128665.004712407, \"argv\": [\"systemctl\", \"stop\", \"km3-m7-eth1-rollback.timer\"], \"rc\": 0, \"output\": \"\"}\n{\"event\": \"committed\", \"utc\": \"2026-11-09T12:49:32.083680+00:00\", \"monotonic\": 128665.005140577, \"elapsed\": 3.0571333760017296, \"fresh_proof\": {\"fresh\": true, \"path\": \"A\", \"observed_epoch\": 1794228571.6078613, \"raw_sha256\": \"e31fa80f271cd711dc75bc118ad5dc64b56b914dca087185da1a121283adce24\"}}\n",
+  "stderr": ""
+}

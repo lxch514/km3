@@ -1,0 +1,76 @@
+{
+  "version": "database-evidence/v1",
+  "object_ref": "database://km3-server-migrations/public/environments",
+  "engine": "postgresql",
+  "source_id": "km3-server-migrations",
+  "database": "km3_migration_schema",
+  "namespace": "public",
+  "name": "environments",
+  "kind": "base_table",
+  "columns": [
+    {
+      "ordinal": 1,
+      "name": "id",
+      "native_type": "smallint",
+      "canonical_type": "smallint",
+      "nullable": false,
+      "default_expression": "nextval('environments_id_seq'::regclass)",
+      "serial": true
+    },
+    {
+      "ordinal": 2,
+      "name": "code",
+      "native_type": "character varying(20)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 3,
+      "name": "name",
+      "native_type": "character varying(50)",
+      "canonical_type": "character varying",
+      "nullable": false
+    }
+  ],
+  "primary_key": {
+    "name": "environments_pkey",
+    "columns": [
+      "id"
+    ]
+  },
+  "unique_constraints": [
+    {
+      "name": "environments_code_key",
+      "columns": [
+        "code"
+      ]
+    }
+  ],
+  "foreign_keys": [],
+  "checks": [],
+  "indexes": [
+    {
+      "name": "environments_code_key",
+      "unique": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "code"
+        }
+      ]
+    },
+    {
+      "name": "environments_pkey",
+      "unique": true,
+      "primary": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "id"
+        }
+      ]
+    }
+  ]
+}

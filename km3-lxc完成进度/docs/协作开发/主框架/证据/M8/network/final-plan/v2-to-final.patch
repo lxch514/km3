@@ -1,0 +1,372 @@
+--- v2/nm_restore_design.py
++++ final-plan/nm_restore_design.py
+@@ -4,13 +4,21 @@
+ 
+ PROFILE='/etc/NetworkManager/system-connections/km3-backup-uplink.nmconnection'
+ RULE='/etc/udev/rules.d/99-km3-backup-uplink.rules'
++RULE_DIRS=('/etc/udev/rules.d','/usr/lib/udev/rules.d')
++RULE_BASENAME='99-km3-backup-uplink.rules'
++
++def rule_path(site):
++    directory=site.get('udev_rules_dir',RULE_DIRS[0])
++    require(type(directory) is str and directory in RULE_DIRS,'unsupported udev_rules_dir')
++    return directory+'/'+RULE_BASENAME
+ FIELDS={'expected_serial','expected_boot','expected_config_sha256','iface','main_iface','direct_iface','direct_cidr','usb_vendor','usb_product','usb_driver','usb_id_path','usb_interface_number','route_metric','dns_priority','autoconnect_priority','health_url','rollback_seconds','run_id'}
+ 
+ def require(ok,message):
+     if not ok:raise ValueError(message)
+ 
+ def render(site):
+-    require(set(site)==FIELDS,'site fields differ from review schema')
++    require(set(site) in [FIELDS,FIELDS|{'udev_rules_dir'}],'site fields differ from review schema')
++    selected_rule=rule_path(site)
+     for key in ['iface','main_iface','direct_iface']:
+         require(isinstance(site[key],str) and re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]{0,14}',site[key]),'invalid interface')
+     require(len({site[k] for k in ['iface','main_iface','direct_iface']})==3,'interfaces overlap')
+@@ -56,4 +64,4 @@
+           'ENV{{ID_USB_INTERFACE_NUM}}=="{usb_interface_number}", '
+           'ATTRS{{idVendor}}=="{usb_vendor}", ATTRS{{idProduct}}=="{usb_product}", '
+           'ENV{{ID_MM_CANDIDATE}}:="0", ENV{{ID_MM_PORT_IGNORE}}:="1"\n').format(**site)
+-    return {'profile_uuid':ident,'files':{PROFILE:profile,RULE:rule},'rollback_runtime_policy':'stop only target backup connection; no backup IPv4/default route; restore exact two generated files; preserve main/direct/AT/security; target may remain an NM-disconnected object with a new ifindex'}
++    return {'profile_uuid':ident,'files':{PROFILE:profile,selected_rule:rule},'rollback_runtime_policy':'stop only target backup connection; no backup IPv4/default route; restore exact two generated files; preserve main/direct/AT/security; target may remain an NM-disconnected object with a new ifindex'}
+--- v2/nm_restore_apply.py
++++ final-plan/nm_restore_apply.py
+@@ -6,11 +6,13 @@
+ """
+ import hashlib,json,os,stat,subprocess,sys,time
+ from pathlib import Path
+-from nm_restore_design import PROFILE,RULE,render,require
++from nm_restore_design import PROFILE,RULE,RULE_DIRS,RULE_BASENAME,rule_path,render,require
+ 
+ def orchestrate(io,site,stage,plan,snapshot):
+     """IO is injected so every ordered mutation/rollback can be tested offline."""
+     unit='km3-m8-network-rollback-'+site['run_id']
++    # Recheck every destination together before staging or creating a timer.
++    io.validate_destinations(site,plan)
+     io.stage_rollback(stage,site,plan,snapshot)
+     io.run(['systemd-run','--unit='+unit,'--on-active='+str(site['rollback_seconds'])+'s','--timer-property=AccuracySec=1s','/usr/bin/python3',stage+'/nm_restore_rollback.py',stage])
+     timer=io.run(['systemctl','show',unit+'.timer','-p','ActiveState','-p','SubState'])
+@@ -77,12 +79,10 @@
+         require(len(raw)==2 and raw[0]=='t','invalid timer monotonic property')
+         return int(raw[1])/1e6-time.monotonic()
+     def write_generated(self,raw,contents,mode):
+-        p=Path(raw)
+-        for parent in p.parents:
+-            s=parent.lstat();require(not stat.S_ISLNK(s.st_mode) and s.st_uid==0 and not s.st_mode&0o022,'unsafe generated parent')
+-        # Small complete file is written and fsynced before atomic publication.
+-        # Use a sibling temporary file on the same filesystem; an interrupted
+-        # write never publishes a prefix at the root-controlled destination.
++        require(mode==(0o600 if raw==PROFILE else 0o644),'unexpected generated mode')
++        p=validate_generated_path(raw,absent=True,writable=True,path_factory=Path)
++        # Defense in depth after the complete transaction preflight. Publication
++        # still uses O_EXCL + NOFOLLOW and link-without-replacement.
+         tmp=p.with_name(p.name+'.km3-m8-tmp')
+         fd=os.open(tmp,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,mode)
+         try:
+@@ -92,6 +92,8 @@
+         directory=os.open(p.parent,os.O_RDONLY|os.O_DIRECTORY)
+         try:os.fsync(directory)
+         finally:os.close(directory)
++    def validate_destinations(self,site,plan):
++        validate_destinations(site,plan)
+     def udev_test(self,path):
+         args=['udevadm','test',path]
+         p=subprocess.run(args,text=True,capture_output=True,timeout=30)
+@@ -152,6 +154,35 @@
+         routes=json.loads(self.run(['ip','-j','-4','route','show','default']))
+         require(any(r.get('dev')==site['iface'] and r.get('metric')==site['route_metric'] and r.get('gateway') for r in routes),'backup default missing/wrong metric')
+ 
++def validate_generated_path(raw,absent=True,writable=False,path_factory=Path):
++    """Only reviewed literal destinations; inspect metadata, never foreign bytes."""
++    allowed={PROFILE,*(directory+'/'+RULE_BASENAME for directory in RULE_DIRS)}
++    require(type(raw) is str and raw in allowed,'generated path not allowlisted')
++    p=path_factory(raw)
++    for parent in p.parents:
++        st=parent.lstat()
++        require(stat.S_ISDIR(st.st_mode) and st.st_uid==0 and st.st_gid==0 and not st.st_mode&0o022,'unsafe generated parent')
++    require(p.parent.resolve()==p.parent,'noncanonical generated parent')
++    if writable:
++        require(not os.statvfs(p.parent).f_flag & os.ST_RDONLY,'read-only generated filesystem')
++    for target in [p,path_factory(raw+'.km3-m8-tmp')]:
++        if absent:
++            require(not target.exists() and not target.is_symlink(),'owned destination/temp already exists')
++        elif target.exists() or target.is_symlink():
++            st=target.lstat()
++            require(stat.S_ISREG(st.st_mode) and st.st_uid==0 and st.st_gid==0 and not st.st_mode&0o022 and st.st_nlink in [1,2],'unsafe owned generated file')
++    return p
++
++def validate_destinations(site,plan):
++    require(plan==render(site),'plan differs from approved renderer')
++    # Both targets, sibling temps and *all* ancestors precede any publication.
++    for raw in plan['files']:validate_generated_path(raw,absent=True,writable=True,path_factory=Path)
++    if rule_path(site).startswith('/usr/lib/'):
++        for directory in ['/etc/udev/rules.d','/run/udev/rules.d','/usr/local/lib/udev/rules.d']:
++            shadow=Path(directory+'/'+RULE_BASENAME)
++            require(not shadow.exists() and not shadow.is_symlink(),'higher-priority udev rule or mask exists')
++
++
+ def validate_unconfigured_ipv4(raw,iface):
+     """Accept iproute2's [] only after caller verified target sysfs and rc=0.
+ 
+@@ -172,8 +203,7 @@
+     require(Path('/proc/sys/kernel/random/boot_id').read_text().strip()==site['expected_boot'],'boot drift')
+     require(hashlib.sha256(Path('/etc/km3/device.json').read_bytes()).hexdigest()==site['expected_config_sha256'],'config drift')
+     io.check_safety()
+-    for raw in plan['files']:
+-        for p in [Path(raw),Path(raw+'.km3-m8-tmp')]:require(not p.exists() and not p.is_symlink(),'owned destination/temp already exists')
++    io.validate_destinations(site,plan)
+     p=Path('/sys/class/net')/site['iface'];require(p.exists(),'backup target sysfs missing');control=(p/'device').resolve();usb=control.parent
+     require((control/'driver').resolve()==Path('/sys/bus/usb/drivers/cdc_ether'),'wrong driver')
+     require(control.name.endswith(':1.'+str(int(site['usb_interface_number'],16))),'wrong control interface')
+@@ -217,6 +247,7 @@
+ if __name__=='__main__':
+     stage=str(Path(__file__).resolve().parent);io=LiveIO();site=json.loads((Path(stage)/'site.json').read_text());plan=render(site)
+     try:
++        require('udev_rules_dir' in site,'final controller requires explicit udev_rules_dir')
+         snapshot=preflight(io,site,plan)
+         result=orchestrate(io,site,stage,plan,snapshot)
+     except Exception as error:
+--- v2/nm_restore_rollback.py
++++ final-plan/nm_restore_rollback.py
+@@ -1,6 +1,12 @@
+ """Onboard-only conservative rollback for the exact M8 network transaction."""
+ import json,os,stat,subprocess,sys,time
+ from pathlib import Path
++from nm_restore_design import PROFILE,render
++import nm_restore_apply as apply
++
++def validate_generated_path(raw,absent=False):
++    # Pass Path explicitly so tests can map absolute paths into an isolated root.
++    return apply.validate_generated_path(raw,absent=absent,path_factory=Path)
+ 
+ def need(ok,message):
+     if not ok:raise ValueError(message)
+@@ -11,6 +17,11 @@
+     for p in [base,*base.parents]:
+         s=p.lstat();need(not stat.S_ISLNK(s.st_mode) and s.st_uid==0 and not s.st_mode&0o022,'unsafe rollback parent')
+     manifest=json.loads((base/'rollback.json').read_text());site=manifest['site'];errors=[];records=[]
++    approved=render(site)
++    need(manifest['installed_files']==approved['files'] and manifest['profile_uuid']==approved['profile_uuid'],'rollback manifest differs from approved site plan')
++    need(manifest['original_files']=={raw:'absent' for raw in approved['files']},'rollback original state differs')
++    # Reject arbitrary manifest paths and unsafe ownership before any command.
++    for raw in approved['files']:validate_generated_path(raw,absent=False)
+     need(Path('/proc/device-tree/serial-number').read_text().strip('\0\n')==site['expected_serial'],'rollback serial drift')
+     need(Path('/proc/sys/kernel/random/boot_id').read_text().strip()==site['expected_boot'],'rollback boot drift')
+     def run(args,allowed=(0,)):
+@@ -63,7 +74,8 @@
+     for raw,expected in manifest['installed_files'].items():
+         try:
+             path=Path(raw)
+-            need(raw in ['/etc/udev/rules.d/99-km3-backup-uplink.rules','/etc/NetworkManager/system-connections/km3-backup-uplink.nmconnection'],'rollback path not allowlisted')
++            need(raw in approved['files'],'rollback path not allowlisted')
++            validate_generated_path(raw,absent=False)
+             need(not path.is_symlink(),'rollback target symlink')
+             if path.exists():
+                 # Do not destroy another actor's edits, including during rollback.
+--- v2/test_nm_restore_design.py
++++ final-plan/test_nm_restore_design.py
+@@ -22,6 +22,7 @@
+     def event(self,kind,value=None):
+         self.events.append((kind,value))
+         if self.fail is not None and (self.fail==kind or self.fail==value):raise ValueError('injected '+kind)
++    def validate_destinations(self,*args):self.event('destination_preflight')
+     def stage_rollback(self,*args):self.event('stage')
+     def timer_remaining(self,*args):self.event('timer_deadline');return 600
+     def run(self,args,expect_stdout=None):
+@@ -137,6 +138,7 @@
+         if edit:real(design.RULE).write_text('changed by another actor')
+         for p in [base,*base.rglob('*')]:
+             if p.is_dir():p.chmod(0o700)
++            elif p.is_file():p.chmod(0o600)
+         class FakePath:
+             def __init__(self,raw):self.raw=PurePosixPath(str(raw))
+             def __str__(self):return str(self.raw)
+@@ -154,7 +156,7 @@
+                 return self
+             def is_symlink(self):return real(self.raw).is_symlink()
+             def lstat(self):
+-                x=real(self.raw).lstat();return types.SimpleNamespace(st_mode=x.st_mode,st_uid=0,st_nlink=x.st_nlink)
++                x=real(self.raw).lstat();return types.SimpleNamespace(st_mode=x.st_mode,st_uid=0,st_gid=0,st_nlink=x.st_nlink)
+             def read_text(self):return real(self.raw).read_text()
+             def write_text(self,text):
+                 calls.append(['file-write',str(self.raw),text]);q=real(self.raw);q.parent.mkdir(parents=True,exist_ok=True);q.write_text(text)
+@@ -226,4 +228,179 @@
+             with patch.object(rollback,'Path',fakepath),patch.object(rollback.subprocess,'run',side_effect=fail_once):self.assertEqual(rollback.main(stage),1)
+             self.assertFalse(real(design.RULE).exists());self.assertFalse(real(design.PROFILE).exists())
+ 
++# Real filesystem operations are confined to TemporaryDirectory. Absolute paths
++# are mapped into it; metadata UID/GID are explicitly emulated as root (no sudo).
++# Per-path overrides represent the real UID1001/GID1001/mode0775 failure.
++class GuardFilesystem:
++    def __init__(self,base):
++        self.base=base;self.overrides={}
++        for raw in ['/etc/NetworkManager/system-connections','/etc/udev/rules.d','/run/udev/rules.d','/usr/lib/udev/rules.d','/usr/local/lib/udev/rules.d']:
++            self.real(raw).mkdir(parents=True,exist_ok=True)
++        for directory in [base,*base.rglob('*')]:directory.chmod(0o755)
++        owner=self
++        class MappedPath:
++            def __init__(self,raw):self.raw=PurePosixPath(str(raw))
++            def __str__(self):return str(self.raw)
++            def __fspath__(self):return str(owner.real(self.raw))
++            def __eq__(self,other):return isinstance(other,MappedPath) and self.raw==other.raw
++            @property
++            def parent(self):return MappedPath(self.raw.parent)
++            @property
++            def parents(self):return [MappedPath(x) for x in self.raw.parents]
++            @property
++            def name(self):return self.raw.name
++            def with_name(self,name):return MappedPath(self.raw.with_name(name))
++            def exists(self):return owner.real(self.raw).exists()
++            def is_symlink(self):return owner.real(self.raw).is_symlink()
++            def resolve(self):
++                actual=owner.real(self.raw).resolve()
++                return MappedPath('/'+str(actual.relative_to(owner.base.resolve())))
++            def lstat(self):
++                x=owner.real(self.raw).lstat()
++                fields=dict(st_mode=x.st_mode,st_uid=0,st_gid=0,st_nlink=x.st_nlink)
++                fields.update(owner.overrides.get(str(self.raw),{}))
++                return types.SimpleNamespace(**fields)
++        self.Path=MappedPath
++    def real(self,raw):return self.base/str(raw).lstrip('/')
++
++class FinalDirectoryTests(unittest.TestCase):
++    def site(self):return {**SITE,'udev_rules_dir':'/usr/lib/udev/rules.d'}
++    def test_usr_renderer_changes_only_rule_path(self):
++        old=design.render(SITE);new=design.render(self.site())
++        self.assertEqual(new['profile_uuid'],old['profile_uuid'])
++        self.assertEqual(new['files'][design.PROFILE],old['files'][design.PROFILE])
++        self.assertEqual(new['files'][design.rule_path(self.site())],old['files'][design.RULE])
++        self.assertEqual(set(new['files']),{design.PROFILE,'/usr/lib/udev/rules.d/99-km3-backup-uplink.rules'})
++        self.assertEqual(design.render({**SITE,'udev_rules_dir':'/etc/udev/rules.d'}),old)
++    def test_invalid_rule_directory_and_injections_rejected(self):
++        for directory in ['',None,[], '/tmp/rules.d','/run/udev/rules.d','/usr/local/lib/udev/rules.d','/usr/lib/udev/rules.d/','/usr/lib/udev/../udev/rules.d','/usr/lib/udev/rules.d;id','/usr/lib/udev/rules.d\n']:
++            with self.subTest(directory=directory),self.assertRaises(ValueError):design.render({**SITE,'udev_rules_dir':directory})
++    def transaction(self,fs,site):
++        class CheckedIO(FakeIO):
++            def validate_destinations(self,site,plan):
++                self.event('destination_preflight')
++                apply.validate_destinations(site,plan)
++        fake=CheckedIO()
++        with patch.object(apply,'Path',fs.Path):
++            apply.orchestrate(fake,site,'/data/km3-maintenance/m8-network-fixture',design.render(site),SNAPSHOT)
++        return fake
++    def test_all_parents_complete_before_stage_timer_and_first_publication(self):
++        with tempfile.TemporaryDirectory() as folder:
++            fs=GuardFilesystem(Path(folder));checked=[];real=apply.validate_generated_path
++            def audit(raw,**kwargs):
++                checked.append(raw);return real(raw,**kwargs)
++            with patch.object(apply,'validate_generated_path',side_effect=audit):fake=self.transaction(fs,self.site())
++            self.assertEqual(checked,[design.PROFILE,design.rule_path(self.site())])
++            self.assertEqual([k for k,v in fake.events[:2]],['destination_preflight','stage'])
++            deadline=next(i for i,(k,v) in enumerate(fake.events) if k=='timer_deadline')
++            self.assertTrue(all(i>deadline for i,(k,v) in enumerate(fake.events) if k in ['file','driver','test']))
++    def test_600_second_timer_boundary_570_allowed_569_blocks_all_network_mutations(self):
++        for remaining in [569,570]:
++            with self.subTest(remaining=remaining):
++                fake=FakeIO()
++                with patch.object(fake,'timer_remaining',return_value=remaining):
++                    if remaining==569:
++                        with self.assertRaisesRegex(ValueError,'deadline'):apply.orchestrate(fake,SITE,'/data/km3-maintenance/m8-network-fixture',design.render(SITE),SNAPSHOT)
++                        self.assertFalse(any(k in ['file','driver','test'] for k,v in fake.events))
++                        self.assertFalse(any(k=='run' and v[0] in ['nmcli','udevadm'] for k,v in fake.events))
++                    else:self.assertEqual(apply.orchestrate(fake,SITE,'/data/km3-maintenance/m8-network-fixture',design.render(SITE),SNAPSHOT)['apply_rc'],0)
++                self.assertTrue(any(k=='run' and v[0]=='systemd-run' and '--on-active=600s' in v for k,v in fake.events))
++    def test_uid1001_rule_directory_refused_before_any_stage_or_profile_mutation(self):
++        with tempfile.TemporaryDirectory() as folder:
++            fs=GuardFilesystem(Path(folder));fs.overrides['/etc/udev/rules.d']={'st_uid':1001,'st_gid':1001,'st_mode':stat.S_IFDIR|0o775}
++            fake=FakeIO()
++            def checked(site,plan):
++                fake.event('destination_preflight');apply.validate_destinations(site,plan)
++            with patch.object(apply,'Path',fs.Path),patch.object(fake,'validate_destinations',side_effect=checked),self.assertRaisesRegex(ValueError,'unsafe generated parent'):
++                apply.orchestrate(fake,SITE,'/data/km3-maintenance/m8-network-fixture',design.render(SITE),SNAPSHOT)
++            self.assertEqual(fake.events,[('destination_preflight',None)])
++            self.assertFalse(fs.real(design.PROFILE).exists())
++            self.assertEqual(fs.overrides['/etc/udev/rules.d']['st_uid'],1001)
++    def test_every_ancestor_uid_gid_mode_and_symlink_guard(self):
++        for raw,override in [('/usr',{'st_uid':1001}),('/usr/lib',{'st_gid':1001}),('/usr/lib/udev',{'st_mode':stat.S_IFDIR|0o777}),('/usr/lib/udev/rules.d',{'st_mode':stat.S_IFLNK|0o755}),('/',{'st_uid':1001}),('/etc/NetworkManager',{'st_uid':1001})]:
++            with self.subTest(raw=raw),tempfile.TemporaryDirectory() as folder:
++                fs=GuardFilesystem(Path(folder));fs.overrides[raw]=override
++                with patch.object(apply,'Path',fs.Path),self.assertRaisesRegex(ValueError,'unsafe generated parent'):
++                    apply.validate_destinations(self.site(),design.render(self.site()))
++                self.assertFalse(fs.real(design.PROFILE).exists())
++    def test_readonly_filesystem_refused_before_publication(self):
++        with tempfile.TemporaryDirectory() as folder:
++            fs=GuardFilesystem(Path(folder))
++            with patch.object(apply,'Path',fs.Path),patch.object(apply.os,'statvfs',return_value=types.SimpleNamespace(f_flag=os.ST_RDONLY)),self.assertRaisesRegex(ValueError,'read-only'):
++                apply.validate_destinations(self.site(),design.render(self.site()))
++            self.assertFalse(fs.real(design.PROFILE).exists())
++    def test_all_higher_priority_shadows_and_broken_masks_refused_without_read(self):
++        for directory in ['/etc/udev/rules.d','/run/udev/rules.d','/usr/local/lib/udev/rules.d']:
++            for broken in [False,True]:
++                with self.subTest(directory=directory,broken=broken),tempfile.TemporaryDirectory() as folder:
++                    fs=GuardFilesystem(Path(folder));shadow=fs.real(directory+'/'+design.RULE_BASENAME)
++                    if broken:shadow.symlink_to('missing-mask-target')
++                    else:shadow.write_text('foreign rule - must retain')
++                    before=shadow.lstat()
++                    with patch.object(apply,'Path',fs.Path),self.assertRaisesRegex(ValueError,'higher-priority'):
++                        apply.validate_destinations(self.site(),design.render(self.site()))
++                    self.assertEqual(shadow.lstat(),before)
++                    if not broken:self.assertEqual(shadow.read_text(),'foreign rule - must retain')
++                    self.assertFalse(fs.real(design.PROFILE).exists())
++    def test_existing_target_temp_and_broken_symlink_block_preflight(self):
++        for raw in [design.PROFILE,design.PROFILE+'.km3-m8-tmp',design.rule_path(self.site()),design.rule_path(self.site())+'.km3-m8-tmp']:
++            for broken in [False,True]:
++                with self.subTest(raw=raw,broken=broken),tempfile.TemporaryDirectory() as folder:
++                    fs=GuardFilesystem(Path(folder));target=fs.real(raw)
++                    if broken:target.symlink_to('missing')
++                    else:target.write_text('foreign')
++                    with patch.object(apply,'Path',fs.Path),self.assertRaisesRegex(ValueError,'already exists'):
++                        apply.validate_destinations(self.site(),design.render(self.site()))
++                    self.assertTrue(target.exists() or target.is_symlink())
++    def test_write_generated_retains_parent_guard_and_path_allowlist(self):
++        with tempfile.TemporaryDirectory() as folder:
++            fs=GuardFilesystem(Path(folder));fs.overrides['/usr']={'st_uid':1001}
++            with patch.object(apply,'Path',fs.Path),patch.object(apply.os,'open',side_effect=AssertionError('must not open file')):
++                with self.assertRaisesRegex(ValueError,'unsafe generated parent'):apply.LiveIO().write_generated(design.rule_path(self.site()),'rule',0o644)
++                with self.assertRaisesRegex(ValueError,'allowlisted'):apply.LiveIO().write_generated('/tmp/injected','x',0o644)
++    def test_plan_cannot_inject_destination_or_rule_content(self):
++        for change in ['path','content']:
++            with self.subTest(change=change),tempfile.TemporaryDirectory() as folder:
++                fs=GuardFilesystem(Path(folder));plan=design.render(self.site())
++                if change=='path':plan['files']['/tmp/injected']='x'
++                else:plan['files'][design.rule_path(self.site())]='foreign'
++                with patch.object(apply,'Path',fs.Path),self.assertRaisesRegex(ValueError,'approved renderer'):
++                    apply.validate_destinations(self.site(),plan)
++
++class FinalRollbackTests(unittest.TestCase):
++    def fixture(self,folder):
++        site={**SITE,'udev_rules_dir':'/usr/lib/udev/rules.d'}
++        with patch.dict(globals(),{'SITE':site}):return RollbackTests().fixture(folder)
++    def test_usr_rule_and_crash_temps_removed_idempotently_no_foreign_rule_or_dir_edits(self):
++        with tempfile.TemporaryDirectory() as folder:
++            stage,calls,fakepath,run,real=self.fixture(Path(folder))
++            rule='/usr/lib/udev/rules.d/'+design.RULE_BASENAME
++            for raw in [rule,design.PROFILE]:
++                tmp=real(raw+'.km3-m8-tmp');tmp.write_text('incomplete');tmp.chmod(0o600)
++            foreign=real('/usr/lib/udev/rules.d/50-foreign.rules');foreign.write_text('retain');before=foreign.parent.stat()
++            with patch.object(rollback,'Path',fakepath),patch.object(rollback.subprocess,'run',side_effect=run):
++                self.assertEqual(rollback.main(stage),0);self.assertEqual(rollback.main(stage),0)
++            for raw in [rule,design.PROFILE,rule+'.km3-m8-tmp',design.PROFILE+'.km3-m8-tmp']:self.assertFalse(real(raw).exists())
++            self.assertEqual(foreign.read_text(),'retain')
++            self.assertEqual((foreign.parent.stat().st_uid,foreign.parent.stat().st_gid,foreign.parent.stat().st_mode),(before.st_uid,before.st_gid,before.st_mode))
++            self.assertFalse(any(x[0] in ['chmod','chown'] for x in calls))
++            self.assertFalse(any(x[:3]==['nmcli','connection','reload'] for x in calls))
++    def test_usr_foreign_rule_edit_retained_as_partial(self):
++        with tempfile.TemporaryDirectory() as folder:
++            stage,calls,fakepath,run,real=self.fixture(Path(folder));rule='/usr/lib/udev/rules.d/'+design.RULE_BASENAME
++            real(rule).write_text('changed by another actor')
++            with patch.object(rollback,'Path',fakepath),patch.object(rollback.subprocess,'run',side_effect=run):self.assertEqual(rollback.main(stage),1)
++            self.assertEqual(real(rule).read_text(),'changed by another actor')
++    def test_manifest_cannot_supply_arbitrary_paths_originals_or_contents(self):
++        for change in ['path','content','original','site']:
++            with self.subTest(change=change),tempfile.TemporaryDirectory() as folder:
++                stage,calls,fakepath,run,real=self.fixture(Path(folder));manifest=json.loads(real(stage+'/rollback.json').read_text())
++                if change=='path':manifest['installed_files']['/tmp/injected']='x'
++                elif change=='content':manifest['installed_files'][design.PROFILE]='evil'
++                elif change=='original':manifest['original_files'][design.PROFILE]='existing'
++                else:manifest['site']['udev_rules_dir']='/tmp'
++                real(stage+'/rollback.json').write_text(json.dumps(manifest))
++                with patch.object(rollback,'Path',fakepath),patch.object(rollback.subprocess,'run',side_effect=run),self.assertRaises(ValueError):rollback.main(stage)
++                self.assertEqual(calls,[])
++
+ if __name__=='__main__':unittest.main()

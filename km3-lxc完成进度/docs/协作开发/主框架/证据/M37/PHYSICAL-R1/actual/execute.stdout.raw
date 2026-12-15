@@ -1,0 +1,36 @@
+SCRIPT_EVIDENCE=/data/km3/ts5009-lift/20261117T091748.765546Z-physical-script
+COMMAND mountpoint -q /data
+EVIDENCE /data/km3/ts5009-lift/20261117T091748.808129Z-physical-accept
+COMMAND hostname
+COMMAND uname -m
+COMMAND cat /sys/firmware/devicetree/base/serial-number
+COMMAND cat /proc/sys/kernel/random/boot_id
+COMMAND ip -j -details -statistics link show can0
+COMMAND ip -j -details -statistics link show can1
+COMMAND cat /proc/net/can/rcvlist_all
+COMMAND cat /proc/net/can/rcvlist_fil
+COMMAND cat /proc/net/can/rcvlist_inv
+COMMAND cat /proc/net/can/rcvlist_sff
+COMMAND cat /proc/net/can/rcvlist_eff
+COMMAND cat /proc/net/can/rcvlist_err
+COMMAND systemctl is-active km3-core km3-rt-controller km3-video
+COMMAND candump -t a -x can1
+API create readonly
+API readonly close
+API create control
+API release
+COMMAND terminate own candump pid=6204
+COMMAND hostname
+COMMAND uname -m
+COMMAND cat /sys/firmware/devicetree/base/serial-number
+COMMAND cat /proc/sys/kernel/random/boot_id
+COMMAND ip -j -details -statistics link show can0
+COMMAND ip -j -details -statistics link show can1
+COMMAND cat /proc/net/can/rcvlist_all
+COMMAND cat /proc/net/can/rcvlist_fil
+COMMAND cat /proc/net/can/rcvlist_inv
+COMMAND cat /proc/net/can/rcvlist_sff
+COMMAND cat /proc/net/can/rcvlist_eff
+COMMAND cat /proc/net/can/rcvlist_err
+COMMAND systemctl is-active km3-core km3-rt-controller km3-video
+{"success": false, "evidence": "/data/km3/ts5009-lift/20261117T091748.808129Z-physical-accept", "failure": "AcceptanceError: speed exceeds 1.05 limit", "postcheck_failure": null}

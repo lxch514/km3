@@ -1,0 +1,30 @@
+{
+  "status": "STOPPED_NO_RETRY",
+  "raw_saved_or_hashed": false,
+  "cleanup": "NO_DEVICE_CLEANUP",
+  "events": [
+    {
+      "phase": "INITIAL",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "rc": 0,
+      "started_utc": "2026-11-09T07:10:31.131282+00:00",
+      "ended_utc": "2026-11-09T07:10:33.582093+00:00"
+    }
+  ],
+  "samples": [],
+  "navigation": 0,
+  "failure_code": "UNTRUSTED_UI_STOP"
+}

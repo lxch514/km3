@@ -1,0 +1,124 @@
+{
+  "status": "PUBLIC_READONLY_COMPLETE",
+  "phase": "COMPLETE",
+  "failure_code": null,
+  "commands": [
+    {
+      "phase": "XML",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-09T04:37:19.004484+00:00",
+      "ended_utc": "2026-11-09T04:37:21.367653+00:00",
+      "rc": 0
+    },
+    {
+      "phase": "FOREGROUND",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-09T04:37:21.381675+00:00",
+      "ended_utc": "2026-11-09T04:37:21.456550+00:00",
+      "rc": 0
+    },
+    {
+      "phase": "IME",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "input_method"
+      ],
+      "started_utc": "2026-11-09T04:37:21.468478+00:00",
+      "ended_utc": "2026-11-09T04:37:21.544864+00:00",
+      "rc": 0
+    }
+  ],
+  "raw_saved_or_hashed": false,
+  "public": {
+    "source_settings": true,
+    "guards": {
+      "normal_app_frame": true,
+      "header_fresh_B": true,
+      "header_known_fresh_false": true,
+      "source_normal_geometry": true,
+      "settings_viewport": true,
+      "observed_fields_fulltarget": true,
+      "existing_full_key": true,
+      "save_target": false
+    },
+    "save_predicates": {
+      "label_unique": true,
+      "source_body_contains_label": true,
+      "nearest_clickable_ancestor_found": true,
+      "source_body_contains_ancestor": true,
+      "enabled_true": true,
+      "nonempty_descendant_texts_exact": true,
+      "target_bounds_inside_viewport": false
+    },
+    "save_label": {
+      "enabled": true,
+      "clickable": false,
+      "class": "android.widget.TextView",
+      "bounds": [
+        90,
+        406,
+        249,
+        425
+      ],
+      "tag": ""
+    },
+    "save_nearest_clickable_ancestor": {
+      "enabled": true,
+      "clickable": true,
+      "class": "android.view.View",
+      "bounds": [
+        36,
+        352,
+        303,
+        459
+      ],
+      "tag": ""
+    },
+    "settings_viewport_bounds": [
+      0,
+      406,
+      1920,
+      1092
+    ],
+    "previous_all8_scan_freshness": "NOT_RESTAMPED"
+  },
+  "main_foreground": true,
+  "ime": {
+    "mInputShown": false,
+    "mIsInputViewShown": true,
+    "mDecorViewVisible": false
+  }
+}

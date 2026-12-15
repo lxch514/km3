@@ -1,0 +1,720 @@
+{
+  "source_sha": "ee6120c2bbd7b7249660cd035a3bedd996bb1acf",
+  "cpp_input_count": 429,
+  "cpp_input_aggregate_sha256": "18975ba54873c91b33bda2ea95a5d22e51b8fac4923014e3b4c1b35751ac2b39",
+  "inputs_unchanged": true,
+  "tests": {
+    "03-host-ctest": {
+      "rc": 0,
+      "total": 104,
+      "passed": 104,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_seconds": 207.82
+    },
+    "06-standalone-ctest": {
+      "rc": 0,
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_seconds": 48.38
+    },
+    "10-tsan-ctest": {
+      "rc": 8,
+      "total": 104,
+      "passed": 102,
+      "failed": 2,
+      "skipped": 0,
+      "elapsed_seconds": 303.7
+    },
+    "10d-tsan-isolated-repro": {
+      "rc": 0,
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_seconds": 16.38
+    },
+    "10f-tsan-full-quiet": {
+      "rc": 0,
+      "total": 104,
+      "passed": 104,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_seconds": 302.49
+    }
+  },
+  "commands": {
+    "00-input-hashes-before.json": {
+      "rc": 0,
+      "command": [
+        "python3",
+        "docs/协作开发/主框架/证据/M37/UNIFIED-R1/matrix-native/hash_inputs.py",
+        "before"
+      ]
+    },
+    "00b-external-inputs.json": {
+      "rc": 0,
+      "command": [
+        "python3",
+        "docs/协作开发/主框架/证据/M37/UNIFIED-R1/matrix-native/inspect_external_inputs.py"
+      ]
+    },
+    "01-host-config.json": {
+      "rc": 0,
+      "command": [
+        "cmake",
+        "-S",
+        "device",
+        "-B",
+        "build-host",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DKM3_SANITIZER=none",
+        "-DKM3_BUILD_TESTS=ON",
+        "-DKM3_BENCH_SANITIZER=none"
+      ]
+    },
+    "02-host-build.json": {
+      "rc": 0,
+      "command": [
+        "cmake",
+        "--build",
+        "build-host",
+        "-j8"
+      ]
+    },
+    "03-host-ctest.json": {
+      "rc": 0,
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build-host",
+        "--output-on-failure"
+      ]
+    },
+    "03b-host-elf.json": {
+      "rc": 0,
+      "command": [
+        "python3",
+        "docs/协作开发/主框架/证据/M37/UNIFIED-R1/matrix-native/audit_elf.py",
+        "host",
+        "build-host"
+      ]
+    },
+    "03c-host-elf-closure.json": {
+      "rc": 0,
+      "command": [
+        "python3",
+        "docs/协作开发/主框架/证据/M37/UNIFIED-R1/matrix-native/audit_elf.py",
+        "host",
+        "build-host"
+      ]
+    },
+    "04-standalone-config.json": {
+      "rc": 0,
+      "command": [
+        "cmake",
+        "-S",
+        "device/tools/lift_bench",
+        "-B",
+        "build-lift-bench-unified",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DKM3_BENCH_SANITIZER=none",
+        "-DKM3_SANITIZER=none",
+        "-DKM3_BUILD_TESTS=ON"
+      ]
+    },
+    "05-standalone-build.json": {
+      "rc": 0,
+      "command": [
+        "cmake",
+        "--build",
+        "build-lift-bench-unified",
+        "-j8"
+      ]
+    },
+    "06-standalone-ctest.json": {
+      "rc": 0,
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build-lift-bench-unified",
+        "--output-on-failure"
+      ]
+    },
+    "07-standalone-elf.json": {
+      "rc": 0,
+      "command": [
+        "/usr/bin/python3",
+        "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/UNIFIED-R1/matrix-native/audit_elf.py",
+        "standalone",
+        "build-lift-bench-unified"
+      ]
+    },
+    "08-tsan-config.json": {
+      "rc": 0,
+      "command": [
+        "env",
+        "PKG_CONFIG_PATH=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib/pkgconfig",
+        "cmake",
+        "-S",
+        "device",
+        "-B",
+        "build-tsan",
+        "-U",
+        "*ZMQ*",
+        "-U",
+        "*ZeroMQ*",
+        "-U",
+        "*zmq*",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DKM3_SANITIZER=thread",
+        "-DKM3_BUILD_TESTS=ON",
+        "-DKM3_BENCH_SANITIZER=none",
+        "-DCMAKE_EXE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12",
+        "-DCMAKE_SHARED_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12",
+        "-DCMAKE_MODULE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12",
+        "-DCMAKE_BUILD_RPATH=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib"
+      ]
+    },
+    "09-tsan-build.json": {
+      "rc": 0,
+      "command": [
+        "cmake",
+        "--build",
+        "build-tsan",
+        "-j8"
+      ]
+    },
+    "09a-tsan-compiler-progress.json": {
+      "rc": 0,
+      "command": [
+        "ps",
+        "-p",
+        "3168427",
+        "-o",
+        "pid,ppid,etime,time,pcpu,pmem,stat,wchan:24,args"
+      ]
+    },
+    "10-tsan-ctest.json": {
+      "rc": 8,
+      "command": [
+        "setarch",
+        "x86_64",
+        "-R",
+        "ctest",
+        "--test-dir",
+        "build-tsan",
+        "--output-on-failure"
+      ]
+    },
+    "10b-tsan-elf.json": {
+      "rc": 0,
+      "command": [
+        "python3",
+        "docs/协作开发/主框架/证据/M37/UNIFIED-R1/matrix-native/audit_elf.py",
+        "tsan",
+        "build-tsan"
+      ]
+    },
+    "10c-input-hashes-interim.json": {
+      "rc": 0,
+      "command": [
+        "python3",
+        "docs/协作开发/主框架/证据/M37/UNIFIED-R1/matrix-native/hash_inputs.py",
+        "after"
+      ]
+    },
+    "10d-tsan-isolated-repro.json": {
+      "rc": 0,
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "setarch",
+        "x86_64",
+        "-R",
+        "ctest",
+        "--test-dir",
+        "build-tsan",
+        "-R",
+        "^(lift_p3g_estop_after_admit|lift_runtime)$",
+        "--output-on-failure",
+        "-V"
+      ]
+    },
+    "10e-quiet-start.json": {
+      "rc": 0,
+      "command": [
+        "/usr/bin/python3",
+        "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/UNIFIED-R1/matrix-native/quiet_snapshot.py"
+      ]
+    },
+    "10f-tsan-full-quiet.json": {
+      "rc": 0,
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "setarch",
+        "x86_64",
+        "-R",
+        "ctest",
+        "--test-dir",
+        "build-tsan",
+        "--output-on-failure"
+      ]
+    },
+    "10g-quiet-end.json": {
+      "rc": 0,
+      "command": [
+        "/usr/bin/python3",
+        "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/UNIFIED-R1/matrix-native/quiet_snapshot.py"
+      ]
+    },
+    "12-arm-config.json": {
+      "rc": 0,
+      "command": [
+        "cmake",
+        "-S",
+        "device",
+        "-B",
+        "build-arm64",
+        "-DCMAKE_TOOLCHAIN_FILE=/home/zakiu/km3-worktrees/ts5009-lift/device/cmake/aarch64-linux-gnu.cmake",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DKM3_SANITIZER=none",
+        "-DKM3_BUILD_TESTS=ON",
+        "-DKM3_BENCH_SANITIZER=none",
+        "-DKM3_LYS_SYSTEM_LIBUSB=/tmp/km3-lift-debug-deploy-20261116/vendor/libusb-1.0.so.0"
+      ]
+    },
+    "13-arm-build.json": {
+      "rc": 0,
+      "command": [
+        "cmake",
+        "--build",
+        "build-arm64",
+        "-j8"
+      ]
+    },
+    "13c-arm-live-health.json": {
+      "rc": 0,
+      "command": [
+        "python3",
+        "-c",
+        "import pathlib,subprocess,datetime; print(datetime.datetime.now(datetime.timezone.utc).isoformat()); subprocess.run([\"ps\",\"-p\",\"3184795,3184809,3184810,3184814,3186242,3186259,3186261,3186263\",\"-o\",\"pid,ppid,stat,etime,time,pcpu,pmem,rss,vsz,wchan:24,comm\"],check=True); subprocess.run([\"free\",\"-h\"],check=True); print(pathlib.Path(\"/proc/pressure/memory\").read_text()); print(pathlib.Path(\"/proc/3186261/status\").read_text())"
+      ]
+    },
+    "13d-arm-live-health.json": {
+      "rc": 0,
+      "command": [
+        "python3",
+        "-c",
+        "import pathlib,subprocess,datetime; print(datetime.datetime.now(datetime.timezone.utc).isoformat(),flush=True); subprocess.run([\"ps\",\"-p\",\"3184795,3184809,3184810,3184814,3186242,3186259,3186261,3186263\",\"-o\",\"pid,ppid,stat,etime,time,pcpu,pmem,rss,wchan:24,comm\"],check=True); subprocess.run([\"free\",\"-h\"],check=True); print(pathlib.Path(\"/proc/pressure/memory\").read_text()); print(pathlib.Path(\"/proc/3186261/io\").read_text()); p=pathlib.Path(\"build-arm64/CMakeFiles/km3_lift_p3g_fixture.dir/tests/lift_p3g_fixture.cpp.o\"); print(\"object bytes\",p.stat().st_size)"
+      ]
+    },
+    "14-arm-elf-receipt.json": {
+      "rc": 0,
+      "command": [
+        "python3",
+        "docs/协作开发/主框架/证据/M37/UNIFIED-R1/matrix-native/audit_elf.py",
+        "arm",
+        "build-arm64"
+      ]
+    },
+    "15-input-hashes-after.json": {
+      "rc": 0,
+      "command": [
+        "python3",
+        "docs/协作开发/主框架/证据/M37/UNIFIED-R1/matrix-native/hash_inputs.py",
+        "after"
+      ]
+    },
+    "16-frozen-source-match.json": {
+      "rc": 0,
+      "command": [
+        "python3",
+        "docs/协作开发/主框架/证据/M37/UNIFIED-R1/matrix-native/verify_frozen.py"
+      ]
+    },
+    "17-external-inputs-final.json": {
+      "rc": 0,
+      "command": [
+        "python3",
+        "docs/协作开发/主框架/证据/M37/UNIFIED-R1/matrix-native/inspect_external_inputs.py"
+      ]
+    },
+    "18-bind-arm-receipt.json": {
+      "rc": 0,
+      "command": [
+        "python3",
+        "docs/协作开发/主框架/证据/M37/UNIFIED-R1/matrix-native/bind_receipt.py"
+      ]
+    }
+  },
+  "first_tsan_failure_retained": true,
+  "tsan_root_cause": "unconfirmed",
+  "delivery_elf_inventories": {
+    "host": [
+      {
+        "entry_path": "build-host/tools/lift_bench/libkm3_lift_bench.so",
+        "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/libkm3_lift_bench.so.2.0.0",
+        "relative_to_build": "tools/lift_bench/libkm3_lift_bench.so.2.0.0",
+        "sha256": "d0addf62fefb9c568f4fd376a16f9f7d76dd8e7d4d8906f5350b6414c22b6f55",
+        "machine": "Advanced Micro Devices X86-64",
+        "needed": [
+          "libpmp4010_velocity.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "rpath": [
+          "/home/zakiu/km3-worktrees/ts5009-lift/build-host:"
+        ]
+      },
+      {
+        "entry_path": "build-host/tools/lift_bench/libkm3_ts5009_bench.so",
+        "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+        "relative_to_build": "tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+        "sha256": "b748aa135608228bc913fabb11b06d3e09127859eaaa702c19826b531efe10c9",
+        "machine": "Advanced Micro Devices X86-64",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "rpath": []
+      },
+      {
+        "entry_path": "build-host/tools/lift_bench/km3-lift-can-helper",
+        "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/km3-lift-can-helper",
+        "relative_to_build": "tools/lift_bench/km3-lift-can-helper",
+        "sha256": "e0a13188373362b561bec83046316cfdfdb7407450b5dfc998a8219e111e80aa",
+        "machine": "Advanced Micro Devices X86-64",
+        "needed": [
+          "libkm3_lift_bench.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "rpath": [
+          "$ORIGIN:/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench:"
+        ]
+      },
+      {
+        "entry_path": "build-host/libpmp4010_velocity.so.1.0.0",
+        "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-host/libpmp4010_velocity.so.1.0.0",
+        "relative_to_build": "libpmp4010_velocity.so.1.0.0",
+        "sha256": "e09a7aff0c9888eaa1e9632c0029b6f34ddbce254e23762a5afa8e888f0e693a",
+        "machine": "Advanced Micro Devices X86-64",
+        "needed": [
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "rpath": []
+      }
+    ],
+    "standalone": [
+      {
+        "entry_path": "build-lift-bench-unified/libkm3_lift_bench.so",
+        "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-lift-bench-unified/libkm3_lift_bench.so.2.0.0",
+        "relative_to_build": "libkm3_lift_bench.so.2.0.0",
+        "sha256": "a6e81a49fc83ea176ca871ded5ad7b52e5f9b466e9ee211a0bc27c4f8e05962a",
+        "machine": "Advanced Micro Devices X86-64",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "rpath": []
+      },
+      {
+        "entry_path": "build-lift-bench-unified/libkm3_ts5009_bench.so",
+        "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-lift-bench-unified/libkm3_ts5009_bench.so.1.0.0",
+        "relative_to_build": "libkm3_ts5009_bench.so.1.0.0",
+        "sha256": "21268422114426656e4a0450748f7333ef8c25b03d77c35f96f2aede37813578",
+        "machine": "Advanced Micro Devices X86-64",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "rpath": []
+      },
+      {
+        "entry_path": "build-lift-bench-unified/km3-lift-can-helper",
+        "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-lift-bench-unified/km3-lift-can-helper",
+        "relative_to_build": "km3-lift-can-helper",
+        "sha256": "01e55f222e6c42366d57f639d4bb9b73a5cad5fe05d2f64262fce5bfc65e9aff",
+        "machine": "Advanced Micro Devices X86-64",
+        "needed": [
+          "libkm3_lift_bench.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "rpath": [
+          "$ORIGIN:/home/zakiu/km3-worktrees/ts5009-lift/build-lift-bench-unified:"
+        ]
+      }
+    ],
+    "tsan": [
+      {
+        "entry_path": "build-tsan/tools/lift_bench/libkm3_lift_bench.so",
+        "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/tools/lift_bench/libkm3_lift_bench.so.2.0.0",
+        "relative_to_build": "tools/lift_bench/libkm3_lift_bench.so.2.0.0",
+        "sha256": "c953a129e8d6962a1542676fac8dfb0b2d03dbba97d0ac3fde0dc0581ad9a9e9",
+        "machine": "Advanced Micro Devices X86-64",
+        "needed": [
+          "libtsan.so.2",
+          "libpmp4010_velocity.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "rpath": [
+          "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib:/home/zakiu/km3-worktrees/ts5009-lift/build-tsan:"
+        ],
+        "soname": [
+          "libkm3_lift_bench.so.2"
+        ],
+        "symlinks": [
+          {
+            "path": "tools/lift_bench/libkm3_lift_bench.so",
+            "target": "libkm3_lift_bench.so.2"
+          },
+          {
+            "path": "tools/lift_bench/libkm3_lift_bench.so.2",
+            "target": "libkm3_lift_bench.so.2.0.0"
+          }
+        ]
+      },
+      {
+        "entry_path": "build-tsan/tools/lift_bench/libkm3_ts5009_bench.so",
+        "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+        "relative_to_build": "tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+        "sha256": "e8e230dcb54ca8c0afe9e9c05ed6d6fe49249df1df3af5ceddde23732690672d",
+        "machine": "Advanced Micro Devices X86-64",
+        "needed": [
+          "libtsan.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "rpath": [
+          "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib:"
+        ],
+        "soname": [
+          "libkm3_ts5009_bench.so.1"
+        ],
+        "symlinks": [
+          {
+            "path": "tools/lift_bench/libkm3_ts5009_bench.so",
+            "target": "libkm3_ts5009_bench.so.1"
+          },
+          {
+            "path": "tools/lift_bench/libkm3_ts5009_bench.so.1",
+            "target": "libkm3_ts5009_bench.so.1.0.0"
+          }
+        ]
+      },
+      {
+        "entry_path": "build-tsan/tools/lift_bench/km3-lift-can-helper",
+        "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/tools/lift_bench/km3-lift-can-helper",
+        "relative_to_build": "tools/lift_bench/km3-lift-can-helper",
+        "sha256": "286213ebfba7aa7b195d8384baa0a88bce9b1694b1563859e5ec98600582529f",
+        "machine": "Advanced Micro Devices X86-64",
+        "needed": [
+          "libtsan.so.2",
+          "libkm3_lift_bench.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "rpath": [
+          "$ORIGIN:/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/tools/lift_bench:"
+        ],
+        "soname": [],
+        "symlinks": []
+      },
+      {
+        "entry_path": "build-tsan/libpmp4010_velocity.so.1.0.0",
+        "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/libpmp4010_velocity.so.1.0.0",
+        "relative_to_build": "libpmp4010_velocity.so.1.0.0",
+        "sha256": "4f823357652170556aed921974ec0e697bb2407fd9153a12c69ac97874cc878e",
+        "machine": "Advanced Micro Devices X86-64",
+        "needed": [
+          "libtsan.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "rpath": [
+          "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib:"
+        ],
+        "soname": [
+          "libpmp4010_velocity.so.1"
+        ],
+        "symlinks": [
+          {
+            "path": "libpmp4010_velocity.so",
+            "target": "libpmp4010_velocity.so.1"
+          },
+          {
+            "path": "libpmp4010_velocity.so.1",
+            "target": "libpmp4010_velocity.so.1.0.0"
+          }
+        ]
+      }
+    ],
+    "arm": [
+      {
+        "entry_path": "build-arm64/tools/lift_bench/libkm3_lift_bench.so",
+        "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/lift_bench/libkm3_lift_bench.so.2.0.0",
+        "relative_to_build": "tools/lift_bench/libkm3_lift_bench.so.2.0.0",
+        "sha256": "f7788ca2c35226490cb40c9f448f4612ffdcfa23ac5d965ac6c1ba78e13b91ba",
+        "machine": "AArch64",
+        "needed": [
+          "liblyscan.so",
+          "libusb-1.0.so.0",
+          "libpmp4010_velocity.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-aarch64.so.1"
+        ],
+        "rpath": [
+          "/home/zakiu/km3-worktrees/ts5009-lift/device/vendor/lys-sdk/lib:/tmp/km3-lift-debug-deploy-20261116/vendor:/home/zakiu/km3-worktrees/ts5009-lift/build-arm64:"
+        ],
+        "soname": [
+          "libkm3_lift_bench.so.2"
+        ],
+        "symlinks": [
+          {
+            "path": "tools/lift_bench/libkm3_lift_bench.so",
+            "target": "libkm3_lift_bench.so.2"
+          },
+          {
+            "path": "tools/lift_bench/libkm3_lift_bench.so.2",
+            "target": "libkm3_lift_bench.so.2.0.0"
+          }
+        ]
+      },
+      {
+        "entry_path": "build-arm64/tools/lift_bench/libkm3_ts5009_bench.so",
+        "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+        "relative_to_build": "tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+        "sha256": "a61a9fc82faf091ae5837fee52ec5c95bfca554c8d2dc605b2197bdbf40bb3f9",
+        "machine": "AArch64",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-aarch64.so.1"
+        ],
+        "rpath": [],
+        "soname": [
+          "libkm3_ts5009_bench.so.1"
+        ],
+        "symlinks": [
+          {
+            "path": "tools/lift_bench/libkm3_ts5009_bench.so",
+            "target": "libkm3_ts5009_bench.so.1"
+          },
+          {
+            "path": "tools/lift_bench/libkm3_ts5009_bench.so.1",
+            "target": "libkm3_ts5009_bench.so.1.0.0"
+          }
+        ]
+      },
+      {
+        "entry_path": "build-arm64/tools/lift_bench/km3-lift-can-helper",
+        "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/lift_bench/km3-lift-can-helper",
+        "relative_to_build": "tools/lift_bench/km3-lift-can-helper",
+        "sha256": "b809a620c93362b8ee5732fe611bc58162f498df088ce7a86389880042d79b62",
+        "machine": "AArch64",
+        "needed": [
+          "libkm3_lift_bench.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-aarch64.so.1"
+        ],
+        "rpath": [
+          "$ORIGIN:/home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/lift_bench:"
+        ],
+        "soname": [],
+        "symlinks": []
+      },
+      {
+        "entry_path": "build-arm64/libpmp4010_velocity.so.1.0.0",
+        "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-arm64/libpmp4010_velocity.so.1.0.0",
+        "relative_to_build": "libpmp4010_velocity.so.1.0.0",
+        "sha256": "59ab5e0554b12cc21d47ea8b8113387bd4c02c0766ada28def0051986b726404",
+        "machine": "AArch64",
+        "needed": [
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-aarch64.so.1"
+        ],
+        "rpath": [],
+        "soname": [
+          "libpmp4010_velocity.so.1"
+        ],
+        "symlinks": [
+          {
+            "path": "libpmp4010_velocity.so",
+            "target": "libpmp4010_velocity.so.1"
+          },
+          {
+            "path": "libpmp4010_velocity.so.1",
+            "target": "libpmp4010_velocity.so.1.0.0"
+          }
+        ]
+      }
+    ]
+  },
+  "quiet_start_end": {
+    "binary_sha256_unchanged": true,
+    "start_loadavg": [
+      0.1796875,
+      0.60498046875,
+      0.7763671875
+    ],
+    "end_loadavg": [
+      0.78076171875,
+      0.8466796875,
+      0.84912109375
+    ],
+    "start_utc": "2026-11-18T02:34:24.354167+00:00",
+    "end_utc": "2026-11-18T02:39:27.191741+00:00"
+  },
+  "ts_dso_path_candidates": {
+    "host": {
+      "build-host/tools/lift_bench/libkm3_ts5009_bench.so": "build-host/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+      "build-host/tools/lift_bench/ts5009_bench/libkm3_ts5009_bench.so": "build-host/tools/lift_bench/ts5009_bench/libkm3_ts5009_bench.so.1.0.0",
+      "build-host/tools/ts5009_bench/libkm3_ts5009_bench.so": "build-host/tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0"
+    },
+    "tsan": {
+      "build-tsan/tools/lift_bench/libkm3_ts5009_bench.so": "build-tsan/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+      "build-tsan/tools/ts5009_bench/libkm3_ts5009_bench.so": "build-tsan/tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0"
+    },
+    "arm": {
+      "build-arm64/tools/ts5009_bench/libkm3_ts5009_bench.so": "build-arm64/tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0",
+      "build-arm64/tools/lift_bench/libkm3_ts5009_bench.so": "build-arm64/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0"
+    }
+  }
+}

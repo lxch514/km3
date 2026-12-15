@@ -1,0 +1,144 @@
+{
+  "status": "PUBLIC_READONLY_COMPLETE",
+  "commands": [
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-09T04:04:41.924984+00:00",
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-09T04:04:44.361656+00:00",
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "input_method"
+      ],
+      "started_utc": "2026-11-09T04:04:44.438506+00:00",
+      "rc": 0
+    }
+  ],
+  "raw_saved_or_hashed": false,
+  "public": {
+    "status": "PUBLIC_SETTINGS_OBSERVED",
+    "password": "ABSENT",
+    "packages": "APP_ONLY",
+    "source_settings": true,
+    "offscreen_ignored_count": 0,
+    "fields": {
+      "settings-server": {
+        "tag": "settings-server",
+        "label": "服务器地址（HTTPS）",
+        "bounds": [
+          36,
+          298,
+          1476,
+          442
+        ],
+        "focused": false,
+        "value": "https://api.km3.robot.klnzz.com"
+      },
+      "settings-host": {
+        "tag": "settings-host",
+        "label": "设备直连主机",
+        "bounds": [
+          36,
+          469,
+          1476,
+          613
+        ],
+        "focused": true,
+        "value": "192.168.144.10"
+      },
+      "settings-port": {
+        "tag": "settings-port",
+        "label": "设备直连端口",
+        "bounds": [
+          36,
+          640,
+          1476,
+          784
+        ],
+        "focused": false,
+        "value": ""
+      }
+    },
+    "guards": {
+      "HEADER": "MISMATCH",
+      "NORMAL_FRAME": "MISMATCH",
+      "SETTINGS_VIEWPORT": "MISMATCH",
+      "VISIBLE_FIELDS": "MISMATCH"
+    },
+    "normal_frame_matches": false,
+    "app_root_bounds": [
+      [
+        0,
+        0,
+        1920,
+        894
+      ]
+    ],
+    "known_structure": {
+      "nav": [
+        [
+          0,
+          0,
+          1920,
+          18
+        ]
+      ],
+      "body": [
+        [
+          0,
+          100,
+          1920,
+          786
+        ]
+      ]
+    }
+  },
+  "foreground": {
+    "main_foreground": true
+  },
+  "ime": {
+    "mInputShown": true,
+    "mIsInputViewShown": true,
+    "mCurTokenDisplayId": 0,
+    "mCurId": "KNOWN_PINYIN"
+  }
+}

@@ -1,0 +1,56 @@
+M37 TS5009 discovery and group brake — 2026-11-18T16:32:11+08:00
+
+Host CTest (rc=0), exact output excerpts:
+71: 1052 check(s), 0 failure(s)
+72: 76 check(s), 0 failure(s)
+73:   group_brake_preflight_requires_every_selected_node_contract ok
+73:   group_brake_write_ack_without_independent_readback_is_uncertain_and_stops_writes ok
+73: 5293 check(s), 0 failure(s)
+88: TS5009 C ABI assertions=1816
+100% tests passed, 0 tests failed out of 4
+
+Initial Host CTest (rc=8) had an overlapping test-only fault ID; fixed and rerun:
+88: 265: action["brake"] == "刹住"
+75% tests passed, 1 tests failed out of 4
+
+TSan controller and C ABI (rc=0), exact summary:
+88: TS5009 C ABI assertions=1816
+100% tests passed, 0 tests failed out of 2
+
+ARM release build (rc=0), final lines:
+[ 50%] Linking CXX shared library ../libkm3_ts5009_bench.so
+[100%] Built target km3_ts5009_bench
+
+lift-python-final (rc=0)
+Ran 489 tests in 33.224s
+OK
+
+ts-python (rc=0)
+Ran 65 tests in 0.402s
+OK
+
+lift-delivery-final (rc=0)
+Ran 45 tests in 1.164s
+OK
+
+ts-delivery (rc=0)
+Ran 29 tests in 0.023s
+OK
+
+Initial delivery tests lacked the vendor libusb fixture (rc=1); rerun used verified KM3_LIFT_VENDOR_LIBUSB:
+FileNotFoundError: [Errno 2] No such file or directory: '/home/zakiu/km3-worktrees/ts5009-lift/docs/硬件手册/六叶树USBCANFD-2/liblyscan.aarch64-linux-gnu.7.4-2019.02.20260529/lib/libusb-1.0.so.0'
+FileNotFoundError: [Errno 2] No such file or directory: '/home/zakiu/km3-worktrees/ts5009-lift/docs/硬件手册/六叶树USBCANFD-2/liblyscan.aarch64-linux-gnu.7.4-2019.02.20260529/lib/libusb-1.0.so.0'
+FAILED (errors=2)
+
+Board installation and validation, exact output (rc=0):
+old installation and board protection rechecked ['10320']
+/data/km3/hwtools/lift-bench-c00b4fa3ccad c00b4fa3ccad303df7424cb56400e5fae1590511 dadf9b2d6d95b3b30ab071f9d56815139a67f7b9d248882bdbfc1956c1b810e9
+preflight 0
+guard 0
+can0 same full state: True
+can0 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+can1 same full state: False
+can1 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+ARM TS-only speed persistence sessions: 2
+ARM selected brake toggle PTY: 2 directions; 12 checks
+spaced sections at [7, 14, 19, 22, 25] old running PID(s) before/after ['10320'] ['10320']

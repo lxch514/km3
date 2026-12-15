@@ -1,0 +1,32 @@
+# L7P 型号参数样例（不是实机值）
+#
+# 用法：复制到 /etc/km3/l7p.conf，或用 KM3_L7P_CONF 指到本文件。
+# 每一条都必须由现场核定后填写；带「待核定」的项填错会让机器按错误速度或错误方向爬。
+# 解析器不提供任何默认值：缺一条就是拒绝启动。
+# 本文件只提供设备与机械参数。停止策略批准不在这里：整机看 device.json 的实例配置，
+# 台架看命令行 --stop-policy-approved。写 stop_policy_approved 会被当成未知键拒绝。
+#
+# 转速阈值与单位一律以简易机（snappy climber）为准，不另立一套：
+#   - 上限 3000 rpm（snappy `max_speed_rpm{3000}` 默认值）
+#   - 停稳阈值 1 rpm（snappy `kStopSpeedRpm = 1`，0.1 rpm/LSB → 10 个原始单位）
+#   - 停稳要求连续两个样本都满足（snappy `stable_samples >= 2`）
+#   - 停止路径自己按 20 ms 轮询（snappy `stop_poll_period{20}`），减速检测与两个样本之间的
+#     间隔都走它，不受下面的 poll_interval_us 影响；poll_interval_us 只决定空闲待命快照的刷新
+#   - 停止总预算：snappy 是 1000 ms（`stop_timeout{1000}`）；驱动侧上限 2 s，
+#     实际窗口取 min(2 s, 票据预算 − 200 ms 收尾预留)
+#   - 加减速沿用伺服现有 P03.12 = 100 / P03.13 = 1（已实测读回一致）
+# 驱动内部**全部按 rpm 计算与判定**；只有 IDriver 边界是米每秒（冻结的 Climb 载荷），
+# 换算靠 metres_per_motor_revolution，所以那一项必须由机械侧核定，否则阈值就偏了。
+
+instance_id                     = 2       # 实例号，与 device.json 的 instances[].instance_id 一致
+slave                           = 2       # 站号，P05.31；手册建议 RS485 不超过 31
+metres_per_motor_revolution     = 0.6     # 待核定：电机轴每转对应的绳长（米）
+up_sign                         = 1       # 待核定：Up 对应 +1 rpm 还是 -1 rpm
+max_rpm                         = 3000    # 允许的最大 |rpm|，取简易机 max_speed_rpm 默认值
+servo_on_di_index               = 4       # SRV-ON 接在 DI1..DI8 的哪一个，0 表示 DI1
+max_climb_speed_mps             = 30.0    # 由 3000 rpm 反算：3000 × 0.6 ÷ 60 = 30.0；待核定后改回真实爬升上限
+max_age_ms                      = 500     # 样本新鲜度窗口
+poll_interval_us                = 100000  # 空闲采样间隔（微秒）；停止路径另有 20 ms 固定间隔
+brake_release_margin_us         = 200000  # 抱闸释放余量，叠在 P04.38 之上
+feedback_tolerance_rpm          = 1.0     # 到速容差，1 rpm（与简易机停稳阈值同量级）
+stopped_tolerance_rpm           = 1.0     # 停稳容差，1 rpm（snappy kStopSpeedRpm = 1），上限 1

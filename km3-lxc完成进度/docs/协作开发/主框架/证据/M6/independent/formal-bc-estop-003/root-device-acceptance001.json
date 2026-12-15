@@ -1,0 +1,31 @@
+{
+  "schema": "km3-root-formal-bc-estop003-device-acceptance-v1",
+  "utc": "2026-11-08T17:31:53.072617+00:00",
+  "device_stop_and_bc_delivery_accepted": true,
+  "full_ui_ack_result_acceptance": false,
+  "command_id": "01a1bc35-8eaa-73ad-9f2f-b2b073cb174a",
+  "raw_tool_rc": 0,
+  "one_tap": true,
+  "same_rt_epoch": true,
+  "same_runtime": true,
+  "passive_samples": 6,
+  "delta": {
+    "driver_submit_count": 0,
+    "driver_dispatch_count": 0,
+    "stop_request_count": 2
+  },
+  "vps_one_attempt_ack_accepted": true,
+  "vps_result": "confirmed/feedback_reached/EOK",
+  "ui_observation": "Unknown/unconfirmed in first capture; no ACK/RESULT visible. Tool terminal_visible includes Unknown and tool rc0 must not be interpreted as UI confirmed. Investigate without resending.",
+  "evidence": {
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/formal-bc-estop-003/execute-once-003/result.json": "cb34161dac03c00ab8a62565e7ac06eba78606f6c9fa388698e27d623b31847b",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/formal-bc-estop-003/execute-once-003/counter-comparison.json": "fb8f21fd2c7a7874eb4c73a3444e9e5b3e81d957c4931ac1ee5550e2297c51a7",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/formal-bc-estop-003/execute-once-003/vps-correlation.json": "43e1942899b9225be3d4f7b243dd19f39b1061e42bc29d371892c05880ac7f64",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/formal-bc-estop-003/execute-once-003/ui-timeline.json": "d1972bfbc16aa7429432130fb07078cfbfecc4bc15705e4691af3aa180971aa8",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/formal-bc-estop-003/execute-once-003/board-before.json": "f00e1b02f2145200e24944c2b3f57f502c06d2056428bc1e04c7fc265a75fcdf",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/formal-bc-estop-003/execute-once-003/board-after.json": "e1b17958910a55d7571da3b30ad130c45d5d5b4c47b6fefd16ad68cc54b5adf9",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/formal-bc-estop-003/execute-once-003/pre-estop-nodes.json": "26bd20fa58a02d8eae0aec631a3369724dcb42bcd0654750de98a2e4bb94ba76"
+  },
+  "prior001002": "Both preclick stopped0ESTOP/issuedfalse preserved; no repeat of003 permitted",
+  "physical_A": "Deferred by user; not tested"
+}

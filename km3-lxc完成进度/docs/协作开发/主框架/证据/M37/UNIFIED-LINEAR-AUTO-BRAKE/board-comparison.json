@@ -1,0 +1,122 @@
+{
+  "before": "/data/km3/hwtools/lift-bench-cdd91c43e5d6",
+  "after": "/data/km3/hwtools/lift-bench-ac6c388b7be9",
+  "unchanged": {
+    "serial": true,
+    "boot": true,
+    "config": true,
+    "state": true,
+    "ts_stable": true,
+    "protected": true,
+    "services": true
+  },
+  "active_before": [
+    "7326"
+  ],
+  "active_after": [
+    "7326"
+  ],
+  "can": {
+    "can0": {
+      "metadata_unchanged": true,
+      "pre_stats": {
+        "rx": {
+          "bytes": 0,
+          "packets": 0,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 0,
+          "packets": 0,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      },
+      "post_stats": {
+        "rx": {
+          "bytes": 0,
+          "packets": 0,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 0,
+          "packets": 0,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      }
+    },
+    "can1": {
+      "metadata_unchanged": true,
+      "pre_stats": {
+        "rx": {
+          "bytes": 2481736,
+          "packets": 310217,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 0,
+          "packets": 310224,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      },
+      "post_stats": {
+        "rx": {
+          "bytes": 2505256,
+          "packets": 313157,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 0,
+          "packets": 313164,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      }
+    }
+  },
+  "arm_mock": [
+    {
+      "cols": 80,
+      "rows": 24,
+      "exit_code": 0,
+      "terminal_restored": true,
+      "step_count": 47
+    },
+    {
+      "cols": 60,
+      "rows": 20,
+      "exit_code": 0,
+      "terminal_restored": true,
+      "step_count": 47
+    },
+    {
+      "cols": 0,
+      "rows": 0,
+      "exit_code": 0,
+      "terminal_restored": true,
+      "step_count": 47
+    }
+  ]
+}

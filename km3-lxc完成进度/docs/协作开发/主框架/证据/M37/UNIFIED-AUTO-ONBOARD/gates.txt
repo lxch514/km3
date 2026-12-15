@@ -1,0 +1,40 @@
+M37 TS5009 automatic onboarding — 2026-11-18T17:23:52+08:00
+
+Host CTest (rc=0):
+88: TS5009 C ABI assertions=1816
+100% tests passed, 0 tests failed out of 4
+
+TSan CTest (rc=0):
+100% tests passed, 0 tests failed out of 2
+
+lift-python (rc=0):
+Ran 504 tests in 33.494s
+OK
+
+ts-python (rc=0):
+Ran 65 tests in 0.429s
+OK
+
+lift-delivery (rc=0):
+Ran 45 tests in 1.103s
+OK
+
+ts-delivery (rc=0):
+Ran 29 tests in 0.023s
+OK
+
+Host first dedicated PTY (rc=1): Ctrl+U not handled while editing I; fixed and rerun (rc=0)
+Final Host: 3 sessions; active sets [1,3], [1,3,4], [1,2,3,4]
+
+Board installation and validation, exact output (rc=0):
+old installation and board protection rechecked ['2572']
+/data/km3/hwtools/lift-bench-65d59bb0ed05 65d59bb0ed05b6ca7f707815eacebce76da2a49a 6be0732da31c3698e470b66d8a78650b1a6578e3a6cbc2c6f0914fcfb7afe862
+preflight 0
+guard 0
+can0 same full state: True
+can0 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+can1 same full state: False
+can1 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+ARM TS-only speed persistence sessions: 2
+ARM auto-onboarding PTY: 3 sessions; active nodes [1, 2, 3, 4]
+spaced sections at [7, 14, 19, 22, 25] old running PID(s) before/after ['2572'] ['2572']

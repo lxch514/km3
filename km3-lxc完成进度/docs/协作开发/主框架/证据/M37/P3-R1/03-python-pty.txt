@@ -1,0 +1,198 @@
+
+DATE: 2026-11-17T11:40:06+08:00
+COMMAND: env PYTHONPATH=tools KM3_TS5009_TEST_LIBRARY=/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/libkm3_ts5009_bench.so python3 -m unittest discover -s tools/ts5009_bench/tests -p test_\*.py -v
+test_action_boundaries (test_abi.AdapterTests) ... ok
+test_action_rejects_invalid_without_native_call (test_abi.AdapterTests) ... ok
+test_close_idempotent_and_failure_code_retained (test_abi.AdapterTests) ... ok
+test_close_success_and_destroy_failure_code (test_abi.AdapterTests) ... ok
+test_destroy_failure_does_not_replace_snapshot_failure (test_abi.AdapterTests) ... ok
+test_refresh_validation (test_abi.AdapterTests) ... ok
+test_snapshot_failure_retained_and_destroy_once (test_abi.AdapterTests) ... ok
+test_all_speed_and_raw_boundaries (test_native.NativeTests) ... ok
+test_origin_and_brake_unknown (test_native.NativeTests) ... ok
+test_per_node_profile_and_native_labels (test_native.NativeTests) ... ok
+test_raw_units_and_readonly_exit (test_native.NativeTests) ... ok
+test_active_refresh_only (test_ui.UiTests) ... ok
+test_config_pages (test_ui.UiTests) ... ok
+test_default_once_without_library (test_ui.UiTests) ... ok
+test_esc_during_entry_exits (test_ui.UiTests) ... ok
+test_exception_and_sigint_close (test_ui.UiTests) ... ok
+test_help_keys_are_real (test_ui.UiTests) ... ok
+test_help_safety_page_and_input_replacement (test_ui.UiTests) ... ok
+test_jog_limits (test_ui.UiTests) ... ok
+test_origin_cannot_bypass_limits (test_ui.UiTests) ... ok
+test_readonly_actions_zero_calls (test_ui.UiTests) ... ok
+test_readonly_json_exit (test_ui.UiTests) ... ok
+test_state_label_and_policy_are_native_supplied (test_ui.UiTests) ... ok
+test_stop_and_brake_one_confirmation (test_ui.UiTests) ... ok
+test_term_hup_handlers_close (test_ui.UiTests) ... ok
+test_width_and_chinese_contents (test_ui.UiTests) ... ok
+test_zero_size_fallback (test_ui.UiTests) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.065s
+
+OK
+RC: 0
+
+DATE: 2026-11-17T11:40:06+08:00
+COMMAND: python3 -m unittest discover -s tools/testing/ts5009-bench-delivery/tests -v
+test_configuration_comparison_excludes_counters (test_delivery.DeliveryTests) ... ok
+test_declared_exports_required (test_delivery.DeliveryTests) ... ok
+test_directional_frames_keep_identical_tx_and_rx_distinct (test_delivery.DeliveryTests) ... ok
+test_directional_frames_reject_unknown_and_nonclassic_format (test_delivery.DeliveryTests) ... ok
+test_exact_paths_and_hostkey (test_delivery.DeliveryTests) ... ok
+test_fake_ssh_timeout_keeps_partial_receipt (test_delivery.DeliveryTests) ... ok
+test_generated_config_alternate_profile_requires_nonempty_evidence (test_delivery.DeliveryTests) ... ok
+test_generated_config_bool_and_rx_evidence_must_be_paired (test_delivery.DeliveryTests) ... ok
+test_generated_config_defaults_reset_permissive_template (test_delivery.DeliveryTests) ... ok
+test_generated_config_profile_and_rx_policy_are_per_node (test_delivery.DeliveryTests) ... ok
+test_generated_config_unknown_keys_nodes_and_bad_global_proof_rejected (test_delivery.DeliveryTests) ... ok
+test_interrupt_and_restoration_signal_guard (test_delivery.DeliveryTests) ... ok
+test_inventory_dead_capture_stops_before_send (test_delivery.DeliveryTests) ... ok
+test_inventory_requires_matching_rx_and_preserves_raw (test_delivery.DeliveryTests) ... ok
+test_nonread_frames_hard_rejected (test_delivery.DeliveryTests) ... ok
+test_nonrequest_response_and_rx_evidence (test_delivery.DeliveryTests) ... ok
+test_probe_failed_sends_follow_evidence_and_restore (test_delivery.DeliveryTests) ... ok
+test_probe_plan_is_pure (test_delivery.DeliveryTests) ... ok
+test_receive_tables_do_not_claim_ownership (test_delivery.DeliveryTests) ... ok
+test_tar_path_rejections (test_delivery.DeliveryTests) ... ok
+test_wrong_archive_source_rejected (test_delivery.DeliveryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.013s
+
+OK
+RC: 0
+
+DATE: 2026-11-17T11:40:06+08:00
+COMMAND: env PYTHONPATH=tools python3 tools/ts5009_bench/tests/verify_pty.py --library /home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/libkm3_ts5009_bench.so --output /home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/P3-R1/pty-output
+[
+  {
+    "scenario": "80x24-q",
+    "exit_code": 0,
+    "terminal_restored": true,
+    "bytes": 3276
+  },
+  {
+    "scenario": "80x24-help",
+    "exit_code": 0,
+    "terminal_restored": true,
+    "bytes": 5694
+  },
+  {
+    "scenario": "80x24-esc",
+    "exit_code": 0,
+    "terminal_restored": true,
+    "bytes": 3367
+  },
+  {
+    "scenario": "80x24-sigint",
+    "exit_code": 130,
+    "terminal_restored": true,
+    "bytes": 3326
+  },
+  {
+    "scenario": "80x24-sigterm",
+    "exit_code": 143,
+    "terminal_restored": true,
+    "bytes": 3334
+  },
+  {
+    "scenario": "80x24-sighup",
+    "exit_code": 129,
+    "terminal_restored": true,
+    "bytes": 3333
+  },
+  {
+    "scenario": "80x24-exception",
+    "exit_code": 1,
+    "terminal_restored": true,
+    "bytes": 1110
+  },
+  {
+    "scenario": "60x20-q",
+    "exit_code": 0,
+    "terminal_restored": true,
+    "bytes": 2546
+  },
+  {
+    "scenario": "60x20-help",
+    "exit_code": 0,
+    "terminal_restored": true,
+    "bytes": 4175
+  },
+  {
+    "scenario": "60x20-esc",
+    "exit_code": 0,
+    "terminal_restored": true,
+    "bytes": 2631
+  },
+  {
+    "scenario": "60x20-sigint",
+    "exit_code": 130,
+    "terminal_restored": true,
+    "bytes": 2596
+  },
+  {
+    "scenario": "60x20-sigterm",
+    "exit_code": 143,
+    "terminal_restored": true,
+    "bytes": 2604
+  },
+  {
+    "scenario": "60x20-sighup",
+    "exit_code": 129,
+    "terminal_restored": true,
+    "bytes": 2603
+  },
+  {
+    "scenario": "60x20-exception",
+    "exit_code": 1,
+    "terminal_restored": true,
+    "bytes": 1110
+  },
+  {
+    "scenario": "0x0-q",
+    "exit_code": 0,
+    "terminal_restored": true,
+    "bytes": 3276
+  },
+  {
+    "scenario": "0x0-help",
+    "exit_code": 0,
+    "terminal_restored": true,
+    "bytes": 5694
+  },
+  {
+    "scenario": "0x0-esc",
+    "exit_code": 0,
+    "terminal_restored": true,
+    "bytes": 3367
+  },
+  {
+    "scenario": "0x0-sigint",
+    "exit_code": 130,
+    "terminal_restored": true,
+    "bytes": 3326
+  },
+  {
+    "scenario": "0x0-sigterm",
+    "exit_code": 143,
+    "terminal_restored": true,
+    "bytes": 3334
+  },
+  {
+    "scenario": "0x0-sighup",
+    "exit_code": 129,
+    "terminal_restored": true,
+    "bytes": 3333
+  },
+  {
+    "scenario": "0x0-exception",
+    "exit_code": 1,
+    "terminal_restored": true,
+    "bytes": 1110
+  }
+]
+RC: 0

@@ -1,0 +1,1 @@
+clang-format --dry-run -Werror device/drivers/ts5009_36b/driver/ts5009_36b_controller.hpp device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp device/tools/ts5009_bench/ts5009_bench.cpp device/tools/ts5009_bench/tests/test_bench.cpp

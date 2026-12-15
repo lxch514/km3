@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "version": "m5-20261106",
+  "environment": "test",
+  "build_type": "Release",
+  "sanitizer": "none",
+  "pqxx_manifest": {
+    "schema": 1,
+    "version": "6.4.5",
+    "patch_id": "pgresult-encoding-raii-1",
+    "sanitizer": "none",
+    "source_commit": "a6b1d60e74c1427c8ac2324b85cd4a0dc2068332",
+    "source_url": "https://codeload.github.com/jtv/libpqxx/tar.gz/a6b1d60e74c1427c8ac2324b85cd4a0dc2068332",
+    "source_sha256": "077955ae3187a76ce8fc2166f07477eeca53a464363e6cedb686c22a6a556477",
+    "patch_sha256": "e16c1f1d20662ec6c79a469fc9ab2cf2f3401a04c80e47dc5f1e39c46fdf97f8",
+    "archive_sha256": "f70224883cc8605e88a1a611ef67de68d69170168ceb99bfc6455ad764ca2f04",
+    "patched_connection_sha256": "da40394849ddb9024cf4cb2bb0be7095df85581ed081736aebecf5867b72cff5",
+    "cxx_flags": "-O2 -g -fno-omit-frame-pointer",
+    "compiler": "c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "libpq_version": "16.15",
+    "prefix": "/tmp/km3-m3-pqxx-native/prefix",
+    "work_dir": "/tmp/km3-m3-pqxx-build-t7oTjJnd"
+  },
+  "sha256": {
+    "km3-server": "9d55e3371078c8f4d8448423ea3101c4b8ed7ad037a50426c1b26595ec64fb5a",
+    "migrations/0001_init.sql": "a5b1b2a556ac28ffd9daf1d9625d1a9787a67fa2131b65ca1e43f3e57f90a15d",
+    "migrations/0002_mainframework.sql": "85e3e9717df40a67e98ddf351afc231d021dbe352e5194b9e12d1bee2fb30e79"
+  }
+}

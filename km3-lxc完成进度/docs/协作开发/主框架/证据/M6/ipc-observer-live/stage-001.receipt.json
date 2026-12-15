@@ -1,0 +1,22 @@
+{
+  "utc": "2026-11-08T01:22:53.672210+00:00",
+  "duration_seconds": 0.429571698885411,
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=8",
+    "root@192.168.0.246",
+    "python3 -c '#!/usr/bin/env python3\n\"\"\"REVIEW ONLY until parent approves. Python -c source; artifact arrives on stdin.\"\"\"\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport pwd\nimport stat\nimport sys\n\nassert __debug__\nEXPECTED_SHA = '\"'\"'88945bb1fa5c0287fa7fe0ca6288aa1a94f4d64ffc41326ac2598512fa64178a'\"'\"'\nSIZE = 716768\nTARGET = '\"'\"'/data/km3/acceptance/ipc-observer-20261108T0045Z-88945bb1'\"'\"'\nassert os.geteuid() == 0\nassert Path('\"'\"'/sys/firmware/devicetree/base/serial-number'\"'\"').read_text().strip('\"'\"'\\0\\n'\"'\"') == '\"'\"'f0f4bb9470d87104'\"'\"'\nassert Path('\"'\"'/proc/sys/kernel/random/boot_id'\"'\"').read_text().strip() == '\"'\"'cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3'\"'\"'\ncbytes = Path('\"'\"'/etc/km3/device.json'\"'\"').read_bytes()\nassert hashlib.sha256(cbytes).hexdigest() == '\"'\"'054564a1c8e6799457e0039ce7c950d4cb37dcb6f35573aaa53476dd90120503'\"'\"'\nc = json.loads(cbytes)\nassert c['\"'\"'device'\"'\"']['\"'\"'id'\"'\"'] == '\"'\"'km3-test-17362708709642891524'\"'\"'\nassert c['\"'\"'ipc'\"'\"']['\"'\"'state_endpoint'\"'\"'] == '\"'\"'ipc:///data/km3/ipc/state.sock'\"'\"'\na = pwd.getpwnam('\"'\"'km3'\"'\"')\nassert (a.pw_uid, a.pw_gid) == (999, 999)\nblob = sys.stdin.buffer.read(SIZE + 1)\nassert len(blob) == SIZE and hashlib.sha256(blob).hexdigest() == EXPECTED_SHA\n# Descriptor-relative exclusive operations keep staging in the opened directories.\nflags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW\nfds = []\nparent_created = False\nchild_created = False\ntry:\n    fd = os.open('\"'\"'/'\"'\"', flags)\n    fds.append(fd)\n    for part, expected_uid, expected_gid, expected_mode in [('\"'\"'data'\"'\"',0,0,0o755), ('\"'\"'km3'\"'\"',999,999,0o750)]:\n        fd = os.open(part, flags, dir_fd=fd)\n        fds.append(fd)\n        st = os.fstat(fd)\n        assert (st.st_uid, st.st_gid, stat.S_IMODE(st.st_mode)) == (expected_uid,expected_gid,expected_mode)\n    try:\n        os.mkdir('\"'\"'acceptance'\"'\"', 0o750, dir_fd=fd)\n        parent_created = True\n    except FileExistsError:\n        pass\n    parent_fd = os.open('\"'\"'acceptance'\"'\"', flags, dir_fd=fd)\n    fds.append(parent_fd)\n    if parent_created:\n        os.fchown(parent_fd, 0, 999)\n        os.fchmod(parent_fd, 0o750)\n    st = os.fstat(parent_fd)\n    assert (st.st_uid, st.st_gid, stat.S_IMODE(st.st_mode)) == (0,999,0o750)\n    tag = Path(TARGET).name\n    os.mkdir(tag, 0o750, dir_fd=parent_fd)  # Existing child is a hard failure.\n    child_created = True\n    child_fd = os.open(tag, flags, dir_fd=parent_fd)\n    fds.append(child_fd)\n    os.fchown(child_fd,0,999)\n    os.fchmod(child_fd,0o750)\n    file_fd = os.open('\"'\"'ipc-state-observer'\"'\"', os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o500, dir_fd=child_fd)\n    with os.fdopen(file_fd, '\"'\"'wb'\"'\"') as f:\n        f.write(blob)\n        f.flush()\n        os.fsync(f.fileno())\n        os.fchown(f.fileno(),0,999)\n        os.fchmod(f.fileno(),0o550)\n    verify_fd = os.open('\"'\"'ipc-state-observer'\"'\"', os.O_RDONLY | os.O_NOFOLLOW, dir_fd=child_fd)\n    with os.fdopen(verify_fd, '\"'\"'rb'\"'\"') as f:\n        assert hashlib.sha256(f.read(SIZE+1)).hexdigest() == EXPECTED_SHA\n        st = os.fstat(f.fileno())\n        assert (st.st_uid,st.st_gid,stat.S_IMODE(st.st_mode),st.st_nlink) == (0,999,0o550,1)\n    print(json.dumps({'\"'\"'path'\"'\"':TARGET+'\"'\"'/ipc-state-observer'\"'\"','\"'\"'sha256'\"'\"':EXPECTED_SHA,'\"'\"'bytes'\"'\"':SIZE,'\"'\"'acceptance_parent_created'\"'\"':parent_created,'\"'\"'child_created'\"'\"':child_created,'\"'\"'uid'\"'\"':0,'\"'\"'gid'\"'\"':999,'\"'\"'binary_mode'\"'\"':'\"'\"'0550'\"'\"','\"'\"'directory_mode'\"'\"':'\"'\"'0750'\"'\"'}))\nfinally:\n    for fd in reversed(fds):\n        os.close(fd)\n# No automatic cleanup on failure: inspect and remove only known matching own files.\n'"
+  ],
+  "returncode": 0,
+  "timeout": false,
+  "timeout_budget_seconds": 30,
+  "stdin_sha256": "88945bb1fa5c0287fa7fe0ca6288aa1a94f4d64ffc41326ac2598512fa64178a",
+  "stdin_bytes": 716768,
+  "stdout_sha256": "e7727bd955c55e8e74dde3974b4fab6e94b460324fbcbd5ce7ff72644cdbaf12",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

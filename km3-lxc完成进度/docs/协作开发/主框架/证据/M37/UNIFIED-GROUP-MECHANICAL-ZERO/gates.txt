@@ -1,0 +1,46 @@
+M37 TS5009 group mechanical zero — 2026-11-18T17:41:35+08:00
+
+Host CTest (rc=0):
+71: 1052 check(s), 0 failure(s)
+72: 76 check(s), 0 failure(s)
+73:   group_mechanical_zero_checks_both_safety_samples_against_group_clock ok
+73:   group_mechanical_zero_hal_reject_still_interlocks_attempted_member ok
+73: 5326 check(s), 0 failure(s)
+88: TS5009 C ABI assertions=2085
+100% tests passed, 0 tests failed out of 4
+
+TSan (rc=0):
+100% tests passed, 0 tests failed out of 2
+
+ARM build (rc=0):
+[ 50%] Linking CXX shared library ../libkm3_ts5009_bench.so
+[100%] Built target km3_ts5009_bench
+
+lift-python (rc=0)
+Ran 512 tests in 33.248s
+OK
+
+ts-python (rc=0)
+Ran 65 tests in 0.426s
+OK
+
+lift-delivery (rc=0)
+Ran 46 tests in 1.167s
+OK
+
+ts-delivery (rc=0)
+Ran 29 tests in 0.023s
+OK
+
+Board deployment and mock-only evidence (rc=0):
+old installation and board protection rechecked []
+/data/km3/hwtools/lift-bench-775cc25c906d 775cc25c906d60baf2ec635839e40163e56fe0b5 14cd4d13430a05cbddc0590149321112204a31e295ffc2d22ec31d41d29d1724
+preflight 0
+guard 0
+can0 same full state: True
+can0 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+can1 same full state: True
+can1 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+ARM TS-only speed persistence sessions: 2
+ARM group mechanical zero PTY: 2 sessions; range and selected-subset verified
+spaced sections at [7, 14, 19, 22, 25] old running PID(s) before/after [] []

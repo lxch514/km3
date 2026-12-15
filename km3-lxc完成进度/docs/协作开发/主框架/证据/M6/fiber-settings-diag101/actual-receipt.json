@@ -1,0 +1,344 @@
+{
+  "schema": "km3-fiber-settings-diag101-v1",
+  "status": "FOUR_READ_PASSIVE_SETTINGS_DIAG_COMPLETE",
+  "events": [
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-09T08:31:12.233431+00:00",
+      "rc": 0,
+      "ended_utc": "2026-11-09T08:31:14.760500+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-09T08:31:14.765961+00:00",
+      "rc": 0,
+      "ended_utc": "2026-11-09T08:31:14.866027+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "input_method"
+      ],
+      "started_utc": "2026-11-09T08:31:14.867381+00:00",
+      "rc": 0,
+      "ended_utc": "2026-11-09T08:31:14.949091+00:00"
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "pidof",
+        "com.km3.console"
+      ],
+      "started_utc": "2026-11-09T08:31:14.955916+00:00",
+      "rc": 0,
+      "ended_utc": "2026-11-09T08:31:15.036700+00:00"
+    }
+  ],
+  "raw_ui_saved_or_hashed": false,
+  "device_action_count": 0,
+  "cleanup": "NO_DEVICE_CLEANUP",
+  "facts": {
+    "source_page": "settings",
+    "path": "A",
+    "source_frame_verified": true,
+    "body_bounds": [
+      0,
+      406,
+      1920,
+      1092
+    ],
+    "source_anchors": [
+      {
+        "label": "硬件保护级别",
+        "bounds": [
+          36,
+          455,
+          175,
+          487
+        ],
+        "visible": true,
+        "contained": true
+      },
+      {
+        "label": "本机签名自检",
+        "bounds": [
+          36,
+          571,
+          175,
+          603
+        ],
+        "visible": true,
+        "contained": true
+      },
+      {
+        "label": "签名策略",
+        "bounds": [
+          36,
+          687,
+          129,
+          719
+        ],
+        "visible": true,
+        "contained": true
+      },
+      {
+        "label": "证书与证明",
+        "bounds": [
+          36,
+          803,
+          152,
+          835
+        ],
+        "visible": true,
+        "contained": true
+      },
+      {
+        "label": "公钥须人工核对指纹后经 SSH 预置到设备。服务器副本不构成设备授权。",
+        "bounds": [
+          36,
+          910,
+          1041,
+          956
+        ],
+        "visible": true,
+        "contained": true
+      },
+      {
+        "label": "准备硬件签名密钥",
+        "bounds": [
+          90,
+          1018,
+          301,
+          1057
+        ],
+        "visible": true,
+        "contained": true
+      }
+    ],
+    "visible_textview_geometry": [
+      {
+        "body_node_index": 2,
+        "class": "android.widget.TextView",
+        "text_length": 64,
+        "bounds": [
+          36,
+          406,
+          975,
+          410
+        ],
+        "visible": true,
+        "contained": true,
+        "source_literal_anchor": null
+      },
+      {
+        "body_node_index": 3,
+        "class": "android.widget.TextView",
+        "text_length": 6,
+        "bounds": [
+          36,
+          455,
+          175,
+          487
+        ],
+        "visible": true,
+        "contained": true,
+        "source_literal_anchor": "硬件保护级别"
+      },
+      {
+        "body_node_index": 5,
+        "class": "android.widget.TextView",
+        "text_length": 19,
+        "bounds": [
+          36,
+          487,
+          352,
+          526
+        ],
+        "visible": true,
+        "contained": true,
+        "source_literal_anchor": null
+      },
+      {
+        "body_node_index": 6,
+        "class": "android.widget.TextView",
+        "text_length": 6,
+        "bounds": [
+          36,
+          571,
+          175,
+          603
+        ],
+        "visible": true,
+        "contained": true,
+        "source_literal_anchor": "本机签名自检"
+      },
+      {
+        "body_node_index": 8,
+        "class": "android.widget.TextView",
+        "text_length": 3,
+        "bounds": [
+          36,
+          603,
+          117,
+          642
+        ],
+        "visible": true,
+        "contained": true,
+        "source_literal_anchor": null
+      },
+      {
+        "body_node_index": 9,
+        "class": "android.widget.TextView",
+        "text_length": 4,
+        "bounds": [
+          36,
+          687,
+          129,
+          719
+        ],
+        "visible": true,
+        "contained": true,
+        "source_literal_anchor": "签名策略"
+      },
+      {
+        "body_node_index": 11,
+        "class": "android.widget.TextView",
+        "text_length": 11,
+        "bounds": [
+          36,
+          719,
+          328,
+          758
+        ],
+        "visible": true,
+        "contained": true,
+        "source_literal_anchor": null
+      },
+      {
+        "body_node_index": 12,
+        "class": "android.widget.TextView",
+        "text_length": 5,
+        "bounds": [
+          36,
+          803,
+          152,
+          835
+        ],
+        "visible": true,
+        "contained": true,
+        "source_literal_anchor": "证书与证明"
+      },
+      {
+        "body_node_index": 14,
+        "class": "android.widget.TextView",
+        "text_length": 19,
+        "bounds": [
+          36,
+          835,
+          508,
+          874
+        ],
+        "visible": true,
+        "contained": true,
+        "source_literal_anchor": null
+      },
+      {
+        "body_node_index": 15,
+        "class": "android.widget.TextView",
+        "text_length": 35,
+        "bounds": [
+          36,
+          910,
+          1041,
+          956
+        ],
+        "visible": true,
+        "contained": true,
+        "source_literal_anchor": "公钥须人工核对指纹后经 SSH 预置到设备。服务器副本不构成设备授权。"
+      },
+      {
+        "body_node_index": 17,
+        "class": "android.widget.TextView",
+        "text_length": 8,
+        "bounds": [
+          90,
+          1018,
+          301,
+          1057
+        ],
+        "visible": true,
+        "contained": true,
+        "source_literal_anchor": "准备硬件签名密钥"
+      }
+    ],
+    "visible_clickable_geometry": [
+      {
+        "body_node_index": 16,
+        "class": "android.view.View",
+        "bounds": [
+          36,
+          983,
+          355,
+          1091
+        ],
+        "visible": true,
+        "contained": true
+      }
+    ],
+    "fields_observed_labels": [],
+    "field_expected_match_count": 0,
+    "field_expected_total": 8,
+    "existing_key_source_verified": false,
+    "known_buttons": {
+      "关于 · km3 0.1.0": null,
+      "诊断工具": null,
+      "退出登录": null
+    },
+    "public_export_share_source_present": false,
+    "public_export_carrier_adjacent_scalar_candidates": [],
+    "public_export_carrier_not_identified_if_no_unique_source_adjacency": true
+  },
+  "task_id": 74,
+  "pid": 28215,
+  "ime_input_and_decor_false": true
+}

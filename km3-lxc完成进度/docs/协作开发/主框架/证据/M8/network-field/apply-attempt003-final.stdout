@@ -1,0 +1,494 @@
+{
+  "apply_rc": 0,
+  "rollback_timer": "km3-m8-network-rollback-20261110-03.timer",
+  "timer_intentionally_left_waiting": true,
+  "independent_ssh_acceptance_required": true,
+  "commands": [
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-rt-controller",
+        "km3-core",
+        "km3-video",
+        "km3-can",
+        "-p",
+        "ActiveState"
+      ],
+      "rc": 0,
+      "stdout": "ActiveState=active\n\nActiveState=active\n\nActiveState=active\n\nActiveState=active\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "udevadm",
+        "info",
+        "--query=property",
+        "--path=/sys/class/net/usb0"
+      ],
+      "rc": 0,
+      "stdout": "[withheld: exact public USB match checked]",
+      "stderr": "[withheld]"
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "rc": 0,
+      "stdout": "[{\"ifindex\":4,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.0.246\",\"prefixlen\":23,\"broadcast\":\"192.168.1.255\",\"scope\":\"global\",\"dynamic\":true,\"noprefixroute\":true,\"label\":\"eth0\",\"valid_life_time\":207894,\"preferred_life_time\":207894}]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth1"
+      ],
+      "rc": 0,
+      "stdout": "[{\"ifindex\":5,\"ifname\":\"eth1\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.144.10\",\"prefixlen\":24,\"broadcast\":\"192.168.144.255\",\"scope\":\"global\",\"noprefixroute\":true,\"label\":\"eth1\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "route",
+        "show",
+        "default"
+      ],
+      "rc": 0,
+      "stdout": "[{\"dst\":\"default\",\"gateway\":\"192.168.1.1\",\"dev\":\"eth0\",\"protocol\":\"dhcp\",\"metric\":100,\"flags\":[]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "usb0"
+      ],
+      "rc": 0,
+      "stdout": "[]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "nmcli",
+        "-g",
+        "GENERAL.CON-UUID",
+        "device",
+        "show",
+        "eth0"
+      ],
+      "rc": 0,
+      "stdout": "dd5206f4-843a-358a-8794-8a26b7268285\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "route",
+        "get",
+        "192.168.1.131"
+      ],
+      "rc": 0,
+      "stdout": "[{\"dst\":\"192.168.1.131\",\"dev\":\"eth0\",\"prefsrc\":\"192.168.0.246\",\"flags\":[],\"uid\":0,\"cache\":[]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mmcli",
+        "-m",
+        "0",
+        "-J"
+      ],
+      "rc": 0,
+      "selected_public_only": {
+        "device": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3",
+        "primary-port": "ttyUSB2",
+        "state": "registered",
+        "power-state": "on",
+        "registration-state": "home"
+      }
+    },
+    {
+      "argv": [
+        "systemd-run",
+        "--unit=km3-m8-network-rollback-20261110-03",
+        "--on-active=600s",
+        "--timer-property=AccuracySec=1s",
+        "/usr/bin/python3",
+        "/data/km3-maintenance/m8-network-20261110-03/nm_restore_rollback.py",
+        "/data/km3-maintenance/m8-network-20261110-03"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "Running timer as unit: km3-m8-network-rollback-20261110-03.timer\nWill run service as unit: km3-m8-network-rollback-20261110-03.service\n"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-m8-network-rollback-20261110-03.timer",
+        "-p",
+        "ActiveState",
+        "-p",
+        "SubState"
+      ],
+      "rc": 0,
+      "stdout": "ActiveState=active\nSubState=waiting\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "busctl",
+        "get-property",
+        "org.freedesktop.systemd1",
+        "/org/freedesktop/systemd1/unit/km3_2dm8_2dnetwork_2drollback_2d20261110_2d03_2etimer",
+        "org.freedesktop.systemd1.Timer",
+        "NextElapseUSecMonotonic"
+      ],
+      "rc": 0,
+      "stdout": "t 181515301803\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "udevadm",
+        "control",
+        "--reload-rules"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "udevadm",
+        "test",
+        "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3/5-1.3:1.0/net/usb0"
+      ],
+      "rc": 0,
+      "stdout": "[withheld: fixed property whitelist only]",
+      "stderr": "[withheld: test diagnostics]"
+    },
+    {
+      "argv": [
+        "nmcli",
+        "connection",
+        "load",
+        "/etc/NetworkManager/system-connections/km3-backup-uplink.nmconnection"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "rc": 0,
+      "stdout": "[{\"ifindex\":4,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.0.246\",\"prefixlen\":23,\"broadcast\":\"192.168.1.255\",\"scope\":\"global\",\"dynamic\":true,\"noprefixroute\":true,\"label\":\"eth0\",\"valid_life_time\":207894,\"preferred_life_time\":207894}]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth1"
+      ],
+      "rc": 0,
+      "stdout": "[{\"ifindex\":5,\"ifname\":\"eth1\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.144.10\",\"prefixlen\":24,\"broadcast\":\"192.168.144.255\",\"scope\":\"global\",\"noprefixroute\":true,\"label\":\"eth1\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "route",
+        "show",
+        "default"
+      ],
+      "rc": 0,
+      "stdout": "[{\"dst\":\"default\",\"gateway\":\"192.168.1.1\",\"dev\":\"eth0\",\"protocol\":\"dhcp\",\"metric\":100,\"flags\":[]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "nmcli",
+        "-g",
+        "GENERAL.CON-UUID",
+        "device",
+        "show",
+        "eth0"
+      ],
+      "rc": 0,
+      "stdout": "dd5206f4-843a-358a-8794-8a26b7268285\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "route",
+        "get",
+        "192.168.1.131"
+      ],
+      "rc": 0,
+      "stdout": "[{\"dst\":\"192.168.1.131\",\"dev\":\"eth0\",\"prefsrc\":\"192.168.0.246\",\"flags\":[],\"uid\":0,\"cache\":[]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-rt-controller",
+        "km3-core",
+        "km3-video",
+        "km3-can",
+        "-p",
+        "ActiveState"
+      ],
+      "rc": 0,
+      "stdout": "ActiveState=active\n\nActiveState=active\n\nActiveState=active\n\nActiveState=active\n",
+      "stderr": ""
+    },
+    {
+      "sysfs_write": "/sys/bus/usb/drivers/cdc_ether/unbind",
+      "value": "5-1.3:1.0",
+      "rc": 0
+    },
+    {
+      "argv": [
+        "mmcli",
+        "-m",
+        "0",
+        "-J"
+      ],
+      "rc": 0,
+      "selected_public_only": {
+        "device": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3",
+        "primary-port": "ttyUSB2",
+        "state": "registered",
+        "power-state": "on",
+        "registration-state": "home"
+      }
+    },
+    {
+      "sysfs_write": "/sys/bus/usb/drivers/cdc_ether/bind",
+      "value": "5-1.3:1.0",
+      "rc": 0
+    },
+    {
+      "argv": [
+        "udevadm",
+        "settle",
+        "--timeout=15"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "nmcli",
+        "--wait",
+        "50",
+        "connection",
+        "up",
+        "30ce1dfc-bc64-5a2d-9ee8-cd877d7c30fb",
+        "ifname",
+        "usb0"
+      ],
+      "rc": 0,
+      "stdout": "Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/7)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "rc": 0,
+      "stdout": "[{\"ifindex\":4,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.0.246\",\"prefixlen\":23,\"broadcast\":\"192.168.1.255\",\"scope\":\"global\",\"dynamic\":true,\"noprefixroute\":true,\"label\":\"eth0\",\"valid_life_time\":207893,\"preferred_life_time\":207893}]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth1"
+      ],
+      "rc": 0,
+      "stdout": "[{\"ifindex\":5,\"ifname\":\"eth1\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.144.10\",\"prefixlen\":24,\"broadcast\":\"192.168.144.255\",\"scope\":\"global\",\"noprefixroute\":true,\"label\":\"eth1\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "route",
+        "show",
+        "default"
+      ],
+      "rc": 0,
+      "stdout": "[{\"dst\":\"default\",\"gateway\":\"192.168.1.1\",\"dev\":\"eth0\",\"protocol\":\"dhcp\",\"metric\":100,\"flags\":[]},{\"dst\":\"default\",\"gateway\":\"192.168.43.1\",\"dev\":\"usb0\",\"protocol\":\"dhcp\",\"metric\":700,\"flags\":[]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "nmcli",
+        "-g",
+        "GENERAL.CON-UUID",
+        "device",
+        "show",
+        "eth0"
+      ],
+      "rc": 0,
+      "stdout": "dd5206f4-843a-358a-8794-8a26b7268285\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "route",
+        "get",
+        "192.168.1.131"
+      ],
+      "rc": 0,
+      "stdout": "[{\"dst\":\"192.168.1.131\",\"dev\":\"eth0\",\"prefsrc\":\"192.168.0.246\",\"flags\":[],\"uid\":0,\"cache\":[]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mmcli",
+        "-m",
+        "0",
+        "-J"
+      ],
+      "rc": 0,
+      "selected_public_only": {
+        "device": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3",
+        "primary-port": "ttyUSB2",
+        "state": "registered",
+        "power-state": "on",
+        "registration-state": "home"
+      }
+    },
+    {
+      "argv": [
+        "nmcli",
+        "-g",
+        "GENERAL.CON-UUID",
+        "device",
+        "show",
+        "usb0"
+      ],
+      "rc": 0,
+      "stdout": "30ce1dfc-bc64-5a2d-9ee8-cd877d7c30fb\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "usb0"
+      ],
+      "rc": 0,
+      "stdout": "[{\"ifindex\":10,\"ifname\":\"usb0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"pfifo_fast\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.43.100\",\"prefixlen\":24,\"broadcast\":\"192.168.43.255\",\"scope\":\"global\",\"dynamic\":true,\"noprefixroute\":true,\"label\":\"usb0\",\"valid_life_time\":86400,\"preferred_life_time\":86400}]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "route",
+        "show",
+        "default"
+      ],
+      "rc": 0,
+      "stdout": "[{\"dst\":\"default\",\"gateway\":\"192.168.1.1\",\"dev\":\"eth0\",\"protocol\":\"dhcp\",\"metric\":100,\"flags\":[]},{\"dst\":\"default\",\"gateway\":\"192.168.43.1\",\"dev\":\"usb0\",\"protocol\":\"dhcp\",\"metric\":700,\"flags\":[]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-rt-controller",
+        "km3-core",
+        "km3-video",
+        "km3-can",
+        "-p",
+        "ActiveState"
+      ],
+      "rc": 0,
+      "stdout": "ActiveState=active\n\nActiveState=active\n\nActiveState=active\n\nActiveState=active\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "curl",
+        "--silent",
+        "--show-error",
+        "--fail",
+        "--noproxy",
+        "*",
+        "--tlsv1.3",
+        "--interface",
+        "usb0",
+        "--max-time",
+        "15",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}\n",
+        "https://api.km3.robot.klnzz.com/api/v1/healthz"
+      ],
+      "rc": 0,
+      "stdout": "200\n",
+      "stderr": ""
+    }
+  ]
+}

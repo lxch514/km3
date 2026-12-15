@@ -1,0 +1,22 @@
+{
+  "schema": "km3-upgrade063-root-ui-source-review-v1",
+  "accepted": true,
+  "scope": "pure-ui-helper-diff-and-new-source-semantics",
+  "utc": "2026-11-09T05:32:29.667601+00:00",
+  "helper_sha256": "6216986660fab22f3b6f4c1dd49b6fc188bbca07ffa67b21e058275bd36fff93",
+  "new_manifest_sha256": "80a67e1245aa5ef1fa62c0379bb6d0fb2f25252ad18f770c08f3dd6149d675e5",
+  "source_semantic_sha256": "ec3ae1afa2b8bf5941c8349ad4850c265f039efee1d5a5c8c78dd1808f95bc12",
+  "review": [
+    "Compared pure UI extraction diff against immutable005 runner",
+    "Static144 host/port and actual freshA-or-B header allowed; old005 preserved",
+    "New ConsoleApp changes limited to lifecycle-aware status SideEffect and hidden debug trace actions; settings/header/navigation/control visual contracts retained",
+    "No trace activation or command action in upgrade scope",
+    "Password-first all packages, unknown or foreign UI latches all later device operations",
+    "Seq3 and cadence explicitly outside upgrade acceptance"
+  ],
+  "integration_review": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/app-status-trace056/integrated-v3-001/root-integration-acceptance001.json",
+    "sha256": "e18e16fd70feeaca82ae8a00d353e9c9b3c95b17ffc1c6bfd8cd65d86f2dafac"
+  },
+  "execution_authorized_by_this_proof": false
+}

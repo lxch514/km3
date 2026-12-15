@@ -1,0 +1,81 @@
+{
+  "frozen_utc": "2026-11-18T01:31:56.125452+00:00",
+  "source_sha": "1aa68eb7b2ff4d994a900a1520e705a067215fd9",
+  "directory": "docs/协作开发/主框架/证据/M37/PRACTICAL-R1/recovery-prep",
+  "state": "frozen; worker stops writes after this receipt",
+  "validation": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "docs/协作开发/主框架/证据/M37/PRACTICAL-R1/recovery-prep",
+      "-p",
+      "test_recovery.py",
+      "-v"
+    ],
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "begin_utc": "2026-11-18T01:31:07.834293+00:00",
+    "end_utc": "2026-11-18T01:31:08.174646+00:00",
+    "rc": 0,
+    "tests": 22,
+    "offline_only": true,
+    "hardware_executed": false,
+    "stdout": "final.stdout.raw",
+    "stderr": "final.stderr.raw"
+  },
+  "files": {
+    "README.md": {
+      "sha256": "b0567ecd04d83c5eaf5c74243c8a23aae27eb6f878ead4974680985fa75b8d6c",
+      "size": 3298
+    },
+    "fake_peer_reference.py": {
+      "sha256": "422a1b95c9c7e6feb7d81b94e5f90ada29e144cbfd3b169bc07fd4820a2aaa71",
+      "size": 65802
+    },
+    "frozen-pins.json": {
+      "sha256": "f98575909a2f627667d78b390c1ff8740376ddc39888e660886052b5a8350891",
+      "size": 532
+    },
+    "offline/final-receipt.json": {
+      "sha256": "8e3e967b43b5c3d77a536bdf6e20ea96dd37fbfee723e681bed875c0bc7aedc4",
+      "size": 536
+    },
+    "offline/final.stderr.raw": {
+      "sha256": "245229e4f21509aeed27bdc198dc455acaccfd6cbe2474234195560dd97c978c",
+      "size": 2192
+    },
+    "offline/final.stdout.raw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "offline/source-inspection.json": {
+      "sha256": "382661e5a49f4daea5b8731fbed607611ff15e3fe8fd0fd25007e81d6d1c27cf",
+      "size": 621
+    },
+    "offline-fixtures/base-config.json": {
+      "sha256": "81c80e8f0a33b71a0761f254b06c7c934e8ec04135d48f297c1c18d124f926de",
+      "size": 3255
+    },
+    "physical_acceptance.py": {
+      "sha256": "8524baf929cc5c7803586c1cb60b98ff3d69030e474b9a560a69f63927c8c70d",
+      "size": 66980
+    },
+    "recovery_sequence.py": {
+      "sha256": "caa47acff8508bac2d17e5303e1b771bcc62650ded36394c2ef4fd650d049eda",
+      "size": 10873
+    },
+    "reference-shas.json": {
+      "sha256": "73a39e1bb6a3cff6ca70184c7273bca0c685f480a1ded997cc5a2f6b05066ae0",
+      "size": 510
+    },
+    "test_recovery.py": {
+      "sha256": "22830a28554b303dd8d1fc8fb4eaaaa997c7f731b46dc86eb11f716928144c61",
+      "size": 15790
+    }
+  },
+  "hardware_acceptance": "not executed by this worker; Root owns execution and independent OS/capture/physical review"
+}

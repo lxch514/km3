@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-17T15:09:56+08:00",
+  "authorization": "user: 那试试0x240+id呢？",
+  "scope": "one readonly9A transmit at0x241, capture every response ID; no production mapping change",
+  "source": {
+    "path": "/home/zakiu/km3/docs/硬件手册/TS5009-36B/示例代码/mvd_motor2.cpp",
+    "sha256": "e76382a4cd35c968e5f9ba00361a8c9e84f804b115196dc930d03372d7cdd874",
+    "fact": "tx_id=0x140+id; rx_id=0x240+id; single example has no RX filter"
+  },
+  "sender": [
+    "cansend",
+    "can1",
+    "241#9A00000000000000"
+  ],
+  "receive_window_ms": 1000,
+  "controller_recovery": "one authorized temporary can1 down/up before first frame, same1M/sample.75",
+  "route": {
+    "task": "offset_id_probe_r1",
+    "role": "light_worker",
+    "requested_model": "gpt-6.1-terra",
+    "requested_effort": "high",
+    "fork_turns": "none",
+    "last_token_usage_input_tokens": "unknown",
+    "estimated_input": "<30K packet plus bounded references; expected <90K; not measured",
+    "actual_model": "unknown",
+    "actual_effort": "unknown"
+  }
+}

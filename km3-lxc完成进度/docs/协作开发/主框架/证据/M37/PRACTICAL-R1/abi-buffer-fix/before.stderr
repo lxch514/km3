@@ -1,0 +1,55 @@
+........F..E
+======================================================================
+ERROR: test_snapshot_growth_after_action_reads_again_without_repeating_action (test_abi.AdapterTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_abi.py", line 75, in test_snapshot_growth_after_action_reads_again_without_repeating_action
+    self.assertEqual(self.backend.snapshot(), {'fresh': False})
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/abi.py", line 65, in snapshot
+    return json.loads(self._read("snapshot_json"))
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/abi.py", line 56, in _read
+    raise BenchError(code, "C ABI输出读取失败")
+ts5009_bench.abi.BenchError: 台架返回错误 1005：C ABI输出读取失败
+
+======================================================================
+ERROR: test_success_must_report_complete_terminated_output (test_abi.AdapterTests) (reported=3, payload=b'{}X')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_abi.py", line 129, in test_success_must_report_complete_terminated_output
+    self.backend.snapshot()
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/abi.py", line 65, in snapshot
+    return json.loads(self._read("snapshot_json"))
+  File "/usr/lib/python3.10/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "/usr/lib/python3.10/json/decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 1 column 3 (char 2)
+
+======================================================================
+FAIL: test_output_growth_is_bounded (test_abi.AdapterTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_abi.py", line 89, in test_output_growth_is_bounded
+    self.assertGreater(len(calls), 2)
+AssertionError: 2 not greater than 2
+
+======================================================================
+FAIL: test_success_must_report_complete_terminated_output (test_abi.AdapterTests) (reported=0, payload=b'{}\x00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_abi.py", line 128, in test_success_must_report_complete_terminated_output
+    with self.subTest(reported=reported, payload=payload), self.assertRaises(BenchError):
+AssertionError: BenchError not raised
+
+======================================================================
+FAIL: test_success_must_report_complete_terminated_output (test_abi.AdapterTests) (reported=5, payload=b'{}\x00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_abi.py", line 128, in test_success_must_report_complete_terminated_output
+    with self.subTest(reported=reported, payload=payload), self.assertRaises(BenchError):
+AssertionError: BenchError not raised
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+FAILED (failures=3, errors=2)

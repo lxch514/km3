@@ -1,0 +1,140 @@
+{
+  "artifacts": {
+    "consumer/board-cycle.result.json": "0d88d3e271454429982bbbb8bbbb4e8633c23f6f2d8623bf88f187a53396c945",
+    "consumer/result.json": "bf21a9e0edb4a8950a83e16ce00f7360d7c1bd7d5733b65fb92d8262abe48703",
+    "consumer/vps-insert.result.json": "098822940fc391a9da47ea02733a6c3c74b03044cb6b206a65bcfd471ff3d478",
+    "derivation-basis.json": "f5ac2606d50088d9dda7df4a3a550adea816e7a97d30979ddb9db3ae51f91c43",
+    "operator-result.json": "f2ee3a386ccb6b4babf770ed2b02a2a13fcddf7638d2c7d566f82184bb36ca4a",
+    "preflight.json": "e912af5cadf18818fe3c195e3fa6067466d8218ddaa7ac45813633eee84ffba1",
+    "public-verification.json": "d95902c020345999fa890b040b78d7caaea3e70f11e997691e685d00e3505f93"
+  },
+  "board_error": "RuntimeError: original core identity after cycle",
+  "board_step_commands": [
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-core.service",
+        "--property=ActiveState,SubState,MainPID,UnitFileState,NRestarts,ExecMainStartTimestampMonotonic,FragmentPath"
+      ],
+      "rc": 0,
+      "stdout": "MainPID=5803\nNRestarts=0\nExecMainStartTimestampMonotonic=32481926222\nActiveState=active\nSubState=running\nFragmentPath=/etc/systemd/system/km3-core.service\nUnitFileState=enabled\n"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-rt-controller.service",
+        "--property=ActiveState,SubState,MainPID,UnitFileState,NRestarts,ExecMainStartTimestampMonotonic,FragmentPath"
+      ],
+      "rc": 0,
+      "stdout": "MainPID=9878\nNRestarts=0\nExecMainStartTimestampMonotonic=75350504178\nActiveState=active\nSubState=running\nFragmentPath=/etc/systemd/system/km3-rt-controller.service\nUnitFileState=enabled\n"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-video.service",
+        "--property=ActiveState,SubState,MainPID,UnitFileState,NRestarts,ExecMainStartTimestampMonotonic,FragmentPath"
+      ],
+      "rc": 0,
+      "stdout": "MainPID=2221\nNRestarts=0\nExecMainStartTimestampMonotonic=10873399\nActiveState=active\nSubState=running\nFragmentPath=/etc/systemd/system/km3-video.service\nUnitFileState=enabled\n"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-can.service",
+        "--property=ActiveState,SubState,MainPID,UnitFileState,NRestarts,ExecMainStartTimestampMonotonic,FragmentPath"
+      ],
+      "rc": 0,
+      "stdout": "MainPID=0\nNRestarts=0\nExecMainStartTimestampMonotonic=5141898\nActiveState=active\nSubState=exited\nFragmentPath=/etc/systemd/system/km3-can.service\nUnitFileState=enabled\n"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "restart",
+        "km3-core.service"
+      ],
+      "rc": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-core.service",
+        "--property=ActiveState,SubState,MainPID,UnitFileState,NRestarts,ExecMainStartTimestampMonotonic,FragmentPath"
+      ],
+      "rc": 0,
+      "stdout": "MainPID=11116\nNRestarts=0\nExecMainStartTimestampMonotonic=87358471337\nActiveState=active\nSubState=running\nFragmentPath=/etc/systemd/system/km3-core.service\nUnitFileState=enabled\n"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-rt-controller.service",
+        "--property=ActiveState,SubState,MainPID,UnitFileState,NRestarts,ExecMainStartTimestampMonotonic,FragmentPath"
+      ],
+      "rc": 0,
+      "stdout": "MainPID=9878\nNRestarts=0\nExecMainStartTimestampMonotonic=75350504178\nActiveState=active\nSubState=running\nFragmentPath=/etc/systemd/system/km3-rt-controller.service\nUnitFileState=enabled\n"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-video.service",
+        "--property=ActiveState,SubState,MainPID,UnitFileState,NRestarts,ExecMainStartTimestampMonotonic,FragmentPath"
+      ],
+      "rc": 0,
+      "stdout": "MainPID=2221\nNRestarts=0\nExecMainStartTimestampMonotonic=10873399\nActiveState=active\nSubState=running\nFragmentPath=/etc/systemd/system/km3-video.service\nUnitFileState=enabled\n"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-can.service",
+        "--property=ActiveState,SubState,MainPID,UnitFileState,NRestarts,ExecMainStartTimestampMonotonic,FragmentPath"
+      ],
+      "rc": 0,
+      "stdout": "MainPID=0\nNRestarts=0\nExecMainStartTimestampMonotonic=5141898\nActiveState=active\nSubState=exited\nFragmentPath=/etc/systemd/system/km3-can.service\nUnitFileState=enabled\n"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "is-active",
+        "km3-core.service"
+      ],
+      "rc": 0,
+      "stdout": "active\n"
+    }
+  ],
+  "cleanup": "all row audit markers raw failures retained; no retry or remote cleanup",
+  "command_id": "01a1bde4-ec28-79cd-94dc-33ea81d9f977",
+  "command_seq": "10",
+  "consumer_result_sha256": "bf21a9e0edb4a8950a83e16ce00f7360d7c1bd7d5733b65fb92d8262abe48703",
+  "db_commit_confirmed": true,
+  "external_calls_after_helper": 0,
+  "local_pins_unchanged": true,
+  "original_core_active": true,
+  "public_envelope_sha256": "d78a9039bcbf7ab8b1218d16df536169d24f491d7d5359712528fbd66b8d8f22",
+  "sql_transaction_phases": [
+    {
+      "attempts": null,
+      "command_id": "01a1bde4-ec28-79cd-94dc-33ea81d9f977",
+      "deadline_us": null,
+      "phase": "inserted-original",
+      "status": null
+    },
+    {
+      "attempts": 0,
+      "command_id": "01a1bde4-ec28-79cd-94dc-33ea81d9f977",
+      "deadline_us": 1794187288920000,
+      "phase": "altered-before-commit",
+      "status": "queued"
+    }
+  ],
+  "status": "FAILED_STOPPED_NO_RETRY",
+  "terminal_row_ack_delta_evidence": "NOT_COLLECTED_AFTER_BOARD_FAILURE",
+  "ts": "2026-11-09T01:20:58.920Z"
+}

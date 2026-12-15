@@ -1,0 +1,811 @@
+{
+  "stage": "probe",
+  "log_directory": "/data/km3/ts5009-lift/20261117T031527.059894Z-field",
+  "nonread_control_tx": 0,
+  "detected": {
+    "bitrate": 1000000,
+    "responses": [
+      {
+        "id": "141",
+        "hex": "9A1C600900000000"
+      },
+      {
+        "id": "141",
+        "hex": "9A1C600900000000"
+      },
+      {
+        "id": "141",
+        "hex": "9A1C600900000000"
+      },
+      {
+        "id": "143",
+        "hex": "9A1D5A0900003000"
+      },
+      {
+        "id": "143",
+        "hex": "9A1D5B0900003000"
+      },
+      {
+        "id": "143",
+        "hex": "9A1D5D0900003000"
+      }
+    ],
+    "rx_growth": true,
+    "send_attempts": [
+      {
+        "node": "141",
+        "attempt": 1,
+        "exit_code": 0
+      },
+      {
+        "node": "141",
+        "attempt": 2,
+        "exit_code": 0
+      },
+      {
+        "node": "141",
+        "attempt": 3,
+        "exit_code": 0
+      },
+      {
+        "node": "143",
+        "attempt": 1,
+        "exit_code": 0
+      },
+      {
+        "node": "143",
+        "attempt": 2,
+        "exit_code": 0
+      },
+      {
+        "node": "143",
+        "attempt": 3,
+        "exit_code": 0
+      }
+    ],
+    "error_counts_grew": false,
+    "before": [
+      {
+        "ifindex": 3,
+        "ifname": "can1",
+        "flags": [
+          "NOARP",
+          "UP",
+          "LOWER_UP",
+          "ECHO"
+        ],
+        "mtu": 16,
+        "qdisc": "pfifo_fast",
+        "operstate": "UP",
+        "linkmode": "DEFAULT",
+        "group": "default",
+        "txqlen": 10,
+        "link_type": "can",
+        "promiscuity": 0,
+        "min_mtu": 0,
+        "max_mtu": 0,
+        "linkinfo": {
+          "info_kind": "can",
+          "info_data": {
+            "state": "ERROR-ACTIVE",
+            "berr_counter": {
+              "tx": 0,
+              "rx": 0
+            },
+            "restart_ms": 0,
+            "bittiming": {
+              "bitrate": 1000000,
+              "sample_point": 0.75,
+              "tq": 25,
+              "prop_seg": 14,
+              "phase_seg1": 15,
+              "phase_seg2": 10,
+              "sjw": 1
+            },
+            "bittiming_const": {
+              "name": "mcp251xfd",
+              "tseg1": {
+                "min": 2,
+                "max": 256
+              },
+              "tseg2": {
+                "min": 1,
+                "max": 128
+              },
+              "sjw": {
+                "min": 1,
+                "max": 128
+              },
+              "brp": {
+                "min": 1,
+                "max": 256
+              },
+              "brp_inc": 1
+            },
+            "data_bittiming_const": {
+              "name": "mcp251xfd",
+              "tseg1": {
+                "min": 1,
+                "max": 32
+              },
+              "tseg2": {
+                "min": 1,
+                "max": 16
+              },
+              "sjw": {
+                "min": 1,
+                "max": 16
+              },
+              "brp": {
+                "min": 1,
+                "max": 256
+              },
+              "brp_inc": 1
+            },
+            "clock": 40000000
+          },
+          "info_xstats": {
+            "restarts": 0,
+            "bus_error": 0,
+            "arbitration_lost": 0,
+            "error_warning": 0,
+            "error_passive": 0,
+            "bus_off": 0
+          }
+        },
+        "num_tx_queues": 1,
+        "num_rx_queues": 1,
+        "gso_max_size": 65536,
+        "gso_max_segs": 65535,
+        "parentbus": "spi",
+        "parentdev": "spi0.1",
+        "stats64": {
+          "rx": {
+            "bytes": 0,
+            "packets": 0,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 0,
+            "packets": 0,
+            "errors": 0,
+            "dropped": 0,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "ifindex": 3,
+        "ifname": "can1",
+        "flags": [
+          "NOARP",
+          "UP",
+          "LOWER_UP",
+          "ECHO"
+        ],
+        "mtu": 16,
+        "qdisc": "pfifo_fast",
+        "operstate": "UP",
+        "linkmode": "DEFAULT",
+        "group": "default",
+        "txqlen": 10,
+        "link_type": "can",
+        "promiscuity": 0,
+        "min_mtu": 0,
+        "max_mtu": 0,
+        "linkinfo": {
+          "info_kind": "can",
+          "info_data": {
+            "state": "ERROR-ACTIVE",
+            "berr_counter": {
+              "tx": 0,
+              "rx": 0
+            },
+            "restart_ms": 0,
+            "bittiming": {
+              "bitrate": 1000000,
+              "sample_point": 0.75,
+              "tq": 25,
+              "prop_seg": 14,
+              "phase_seg1": 15,
+              "phase_seg2": 10,
+              "sjw": 1
+            },
+            "bittiming_const": {
+              "name": "mcp251xfd",
+              "tseg1": {
+                "min": 2,
+                "max": 256
+              },
+              "tseg2": {
+                "min": 1,
+                "max": 128
+              },
+              "sjw": {
+                "min": 1,
+                "max": 128
+              },
+              "brp": {
+                "min": 1,
+                "max": 256
+              },
+              "brp_inc": 1
+            },
+            "data_bittiming_const": {
+              "name": "mcp251xfd",
+              "tseg1": {
+                "min": 1,
+                "max": 32
+              },
+              "tseg2": {
+                "min": 1,
+                "max": 16
+              },
+              "sjw": {
+                "min": 1,
+                "max": 16
+              },
+              "brp": {
+                "min": 1,
+                "max": 256
+              },
+              "brp_inc": 1
+            },
+            "clock": 40000000
+          },
+          "info_xstats": {
+            "restarts": 0,
+            "bus_error": 0,
+            "arbitration_lost": 0,
+            "error_warning": 0,
+            "error_passive": 0,
+            "bus_off": 0
+          }
+        },
+        "num_tx_queues": 1,
+        "num_rx_queues": 1,
+        "gso_max_size": 65536,
+        "gso_max_segs": 65535,
+        "parentbus": "spi",
+        "parentdev": "spi0.1",
+        "stats64": {
+          "rx": {
+            "bytes": 96,
+            "packets": 12,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 48,
+            "packets": 6,
+            "errors": 0,
+            "dropped": 0,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      }
+    ]
+  },
+  "next_step": "交root审核应答ID后决定P5",
+  "protected_hashes_before": "44aaeaa2d7c7f3728cb2d93d18ce4f888dcaace73a0ebebfc89da4360f1f50c6  /etc/km3/device.json\n",
+  "protected_hashes_after": "44aaeaa2d7c7f3728cb2d93d18ce4f888dcaace73a0ebebfc89da4360f1f50c6  /etc/km3/device.json\n",
+  "can0_before": [
+    {
+      "ifindex": 2,
+      "ifname": "can0",
+      "flags": [
+        "NOARP",
+        "UP",
+        "LOWER_UP",
+        "ECHO"
+      ],
+      "mtu": 16,
+      "qdisc": "pfifo_fast",
+      "operstate": "UP",
+      "linkmode": "DEFAULT",
+      "group": "default",
+      "txqlen": 10,
+      "link_type": "can",
+      "promiscuity": 0,
+      "min_mtu": 0,
+      "max_mtu": 0,
+      "linkinfo": {
+        "info_kind": "can",
+        "info_data": {
+          "state": "ERROR-ACTIVE",
+          "berr_counter": {
+            "tx": 0,
+            "rx": 0
+          },
+          "restart_ms": 0,
+          "bittiming": {
+            "bitrate": 500000,
+            "sample_point": 0.875,
+            "tq": 25,
+            "prop_seg": 34,
+            "phase_seg1": 35,
+            "phase_seg2": 10,
+            "sjw": 1
+          },
+          "bittiming_const": {
+            "name": "mcp251xfd",
+            "tseg1": {
+              "min": 2,
+              "max": 256
+            },
+            "tseg2": {
+              "min": 1,
+              "max": 128
+            },
+            "sjw": {
+              "min": 1,
+              "max": 128
+            },
+            "brp": {
+              "min": 1,
+              "max": 256
+            },
+            "brp_inc": 1
+          },
+          "data_bittiming_const": {
+            "name": "mcp251xfd",
+            "tseg1": {
+              "min": 1,
+              "max": 32
+            },
+            "tseg2": {
+              "min": 1,
+              "max": 16
+            },
+            "sjw": {
+              "min": 1,
+              "max": 16
+            },
+            "brp": {
+              "min": 1,
+              "max": 256
+            },
+            "brp_inc": 1
+          },
+          "clock": 40000000
+        },
+        "info_xstats": {
+          "restarts": 0,
+          "bus_error": 0,
+          "arbitration_lost": 0,
+          "error_warning": 0,
+          "error_passive": 0,
+          "bus_off": 0
+        }
+      },
+      "num_tx_queues": 1,
+      "num_rx_queues": 1,
+      "gso_max_size": 65536,
+      "gso_max_segs": 65535,
+      "parentbus": "spi",
+      "parentdev": "spi0.0",
+      "stats64": {
+        "rx": {
+          "bytes": 0,
+          "packets": 0,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 0,
+          "packets": 0,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      }
+    }
+  ],
+  "can0_after": [
+    {
+      "ifindex": 2,
+      "ifname": "can0",
+      "flags": [
+        "NOARP",
+        "UP",
+        "LOWER_UP",
+        "ECHO"
+      ],
+      "mtu": 16,
+      "qdisc": "pfifo_fast",
+      "operstate": "UP",
+      "linkmode": "DEFAULT",
+      "group": "default",
+      "txqlen": 10,
+      "link_type": "can",
+      "promiscuity": 0,
+      "min_mtu": 0,
+      "max_mtu": 0,
+      "linkinfo": {
+        "info_kind": "can",
+        "info_data": {
+          "state": "ERROR-ACTIVE",
+          "berr_counter": {
+            "tx": 0,
+            "rx": 0
+          },
+          "restart_ms": 0,
+          "bittiming": {
+            "bitrate": 500000,
+            "sample_point": 0.875,
+            "tq": 25,
+            "prop_seg": 34,
+            "phase_seg1": 35,
+            "phase_seg2": 10,
+            "sjw": 1
+          },
+          "bittiming_const": {
+            "name": "mcp251xfd",
+            "tseg1": {
+              "min": 2,
+              "max": 256
+            },
+            "tseg2": {
+              "min": 1,
+              "max": 128
+            },
+            "sjw": {
+              "min": 1,
+              "max": 128
+            },
+            "brp": {
+              "min": 1,
+              "max": 256
+            },
+            "brp_inc": 1
+          },
+          "data_bittiming_const": {
+            "name": "mcp251xfd",
+            "tseg1": {
+              "min": 1,
+              "max": 32
+            },
+            "tseg2": {
+              "min": 1,
+              "max": 16
+            },
+            "sjw": {
+              "min": 1,
+              "max": 16
+            },
+            "brp": {
+              "min": 1,
+              "max": 256
+            },
+            "brp_inc": 1
+          },
+          "clock": 40000000
+        },
+        "info_xstats": {
+          "restarts": 0,
+          "bus_error": 0,
+          "arbitration_lost": 0,
+          "error_warning": 0,
+          "error_passive": 0,
+          "bus_off": 0
+        }
+      },
+      "num_tx_queues": 1,
+      "num_rx_queues": 1,
+      "gso_max_size": 65536,
+      "gso_max_segs": 65535,
+      "parentbus": "spi",
+      "parentdev": "spi0.0",
+      "stats64": {
+        "rx": {
+          "bytes": 0,
+          "packets": 0,
+          "errors": 0,
+          "dropped": 0,
+          "over_errors": 0,
+          "multicast": 0
+        },
+        "tx": {
+          "bytes": 0,
+          "packets": 0,
+          "errors": 0,
+          "dropped": 0,
+          "carrier_errors": 0,
+          "collisions": 0
+        }
+      }
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "hostname"
+      ],
+      "exit_code": 0,
+      "stdout": "0001.stdout.raw",
+      "stderr": "0001.stderr.raw"
+    },
+    {
+      "command": [
+        "uname",
+        "-m"
+      ],
+      "exit_code": 0,
+      "stdout": "0002.stdout.raw",
+      "stderr": "0002.stderr.raw"
+    },
+    {
+      "command": [
+        "cat",
+        "/proc/sys/kernel/random/boot_id"
+      ],
+      "exit_code": 0,
+      "stdout": "0003.stdout.raw",
+      "stderr": "0003.stderr.raw"
+    },
+    {
+      "command": [
+        "cat",
+        "/sys/firmware/devicetree/base/serial-number"
+      ],
+      "exit_code": 0,
+      "stdout": "0004.stdout.raw",
+      "stderr": "0004.stderr.raw"
+    },
+    {
+      "command": [
+        "sha256sum",
+        "/etc/km3/device.json",
+        "/etc/km3/can.env"
+      ],
+      "exit_code": 1,
+      "stdout": "0005.stdout.raw",
+      "stderr": "0005.stderr.raw"
+    },
+    {
+      "command": [
+        "ip",
+        "-j",
+        "-details",
+        "-statistics",
+        "link",
+        "show",
+        "can0"
+      ],
+      "exit_code": 0,
+      "stdout": "0006.stdout.raw",
+      "stderr": "0006.stderr.raw"
+    },
+    {
+      "command": [
+        "ip",
+        "-j",
+        "-details",
+        "-statistics",
+        "link",
+        "show",
+        "can1"
+      ],
+      "exit_code": 0,
+      "stdout": "0007.stdout.raw",
+      "stderr": "0007.stderr.raw"
+    },
+    {
+      "command": [
+        "ip",
+        "-details",
+        "-statistics",
+        "link",
+        "show",
+        "can1"
+      ],
+      "exit_code": 0,
+      "stdout": "0008.stdout.raw",
+      "stderr": "0008.stderr.raw"
+    },
+    {
+      "command": [
+        "cat",
+        "/proc/net/can/rcvlist_all"
+      ],
+      "exit_code": 0,
+      "stdout": "0009.stdout.raw",
+      "stderr": "0009.stderr.raw"
+    },
+    {
+      "command": [
+        "cat",
+        "/proc/net/can/rcvlist_fil"
+      ],
+      "exit_code": 0,
+      "stdout": "0010.stdout.raw",
+      "stderr": "0010.stderr.raw"
+    },
+    {
+      "command": [
+        "cat",
+        "/proc/net/can/rcvlist_inv"
+      ],
+      "exit_code": 0,
+      "stdout": "0011.stdout.raw",
+      "stderr": "0011.stderr.raw"
+    },
+    {
+      "command": [
+        "cat",
+        "/proc/net/can/rcvlist_sff"
+      ],
+      "exit_code": 0,
+      "stdout": "0012.stdout.raw",
+      "stderr": "0012.stderr.raw"
+    },
+    {
+      "command": [
+        "cat",
+        "/proc/net/can/rcvlist_eff"
+      ],
+      "exit_code": 0,
+      "stdout": "0013.stdout.raw",
+      "stderr": "0013.stderr.raw"
+    },
+    {
+      "command": [
+        "cat",
+        "/proc/net/can/rcvlist_err"
+      ],
+      "exit_code": 0,
+      "stdout": "0014.stdout.raw",
+      "stderr": "0014.stderr.raw"
+    },
+    {
+      "command": [
+        "systemctl",
+        "is-active",
+        "km3-core",
+        "km3-rt-controller",
+        "km3-video"
+      ],
+      "exit_code": 0,
+      "stdout": "0015.stdout.raw",
+      "stderr": "0015.stderr.raw"
+    },
+    {
+      "command": [
+        "ip",
+        "-j",
+        "-details",
+        "-statistics",
+        "link",
+        "show",
+        "can1"
+      ],
+      "exit_code": 0,
+      "stdout": "0016.stdout.raw",
+      "stderr": "0016.stderr.raw"
+    },
+    {
+      "command": [
+        "cansend",
+        "can1",
+        "141#9A00000000000000"
+      ],
+      "exit_code": 0,
+      "stdout": "0017.stdout.raw",
+      "stderr": "0017.stderr.raw"
+    },
+    {
+      "command": [
+        "cansend",
+        "can1",
+        "141#9A00000000000000"
+      ],
+      "exit_code": 0,
+      "stdout": "0018.stdout.raw",
+      "stderr": "0018.stderr.raw"
+    },
+    {
+      "command": [
+        "cansend",
+        "can1",
+        "141#9A00000000000000"
+      ],
+      "exit_code": 0,
+      "stdout": "0019.stdout.raw",
+      "stderr": "0019.stderr.raw"
+    },
+    {
+      "command": [
+        "cansend",
+        "can1",
+        "143#9A00000000000000"
+      ],
+      "exit_code": 0,
+      "stdout": "0020.stdout.raw",
+      "stderr": "0020.stderr.raw"
+    },
+    {
+      "command": [
+        "cansend",
+        "can1",
+        "143#9A00000000000000"
+      ],
+      "exit_code": 0,
+      "stdout": "0021.stdout.raw",
+      "stderr": "0021.stderr.raw"
+    },
+    {
+      "command": [
+        "cansend",
+        "can1",
+        "143#9A00000000000000"
+      ],
+      "exit_code": 0,
+      "stdout": "0022.stdout.raw",
+      "stderr": "0022.stderr.raw"
+    },
+    {
+      "command": [
+        "ip",
+        "-j",
+        "-details",
+        "-statistics",
+        "link",
+        "show",
+        "can1"
+      ],
+      "exit_code": 0,
+      "stdout": "0023.stdout.raw",
+      "stderr": "0023.stderr.raw"
+    },
+    {
+      "command": [
+        "ip",
+        "-j",
+        "-details",
+        "-statistics",
+        "link",
+        "show",
+        "can1"
+      ],
+      "exit_code": 0,
+      "stdout": "0024.stdout.raw",
+      "stderr": "0024.stderr.raw"
+    },
+    {
+      "command": [
+        "sha256sum",
+        "/etc/km3/device.json",
+        "/etc/km3/can.env"
+      ],
+      "exit_code": 1,
+      "stdout": "0025.stdout.raw",
+      "stderr": "0025.stderr.raw"
+    },
+    {
+      "command": [
+        "ip",
+        "-j",
+        "-details",
+        "-statistics",
+        "link",
+        "show",
+        "can0"
+      ],
+      "exit_code": 0,
+      "stdout": "0026.stdout.raw",
+      "stderr": "0026.stderr.raw"
+    }
+  ]
+}

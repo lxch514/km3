@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-17T16:04:44.431466+08:00",
+  "base_head": "5410222cec75834ea66faeba8d7b267f660ca4d6",
+  "controller_review": "Write ACK is consumed separately, then independent read with target match; explicit default-false contract and NoLocalTxReception; no arbitrary duplicate/injection guarantee. Candidate settling needs two post-command fresh matching positions and zero speed, previous candidate freshness bounded. Stop fixed stack path retained.",
+  "ui_review": "Global s cancels input and targets active set. Full batches are cancelled before ordinary dispatch so later queued s cannot be overtaken by Enter. Shared getch first-key path uses same priority. q/resize/signal finally path retained.",
+  "close_review": "Stops all nodes first; inherits prior blocked_; fault before Close yields no ordinary reads. Successful close observes active node first, two successful safety cycles, only then restores brake with separate readback; unknown/unrestored position nonzero; no implicit move. Idle Refresh may complete its current four-read cycle on status fault, but no later cycles/nodes/restore after unsafe return. Readonly strictly zero control writes.",
+  "development_results": {
+    "controller_checks": 3525,
+    "c_abi_assertions_latest": 472,
+    "python_first_native": 40,
+    "pty_first_development": 33,
+    "long_queue_regression_old_rc": 1,
+    "long_queue_old_failed_subcases": 21,
+    "long_queue_regression_fixed_rc": 0,
+    "delivery_tests": 27
+  },
+  "formal_matrix": "pending frozen commit; development results not final-matrix acceptance",
+  "remaining_field_constraints": "No J1 bypass or automatic release; current hardware contract/brake-state and physical loading remain unverified. Do not claim motion acceptance or manual readiness from mock alone."
+}

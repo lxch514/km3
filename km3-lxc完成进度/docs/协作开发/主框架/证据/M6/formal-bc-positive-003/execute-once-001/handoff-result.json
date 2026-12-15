@@ -1,0 +1,295 @@
+{
+  "utc": "2026-11-08T12:09:12.699246+00:00",
+  "result": "ONE_UI_SEND_EXECUTED_ACK_VISIBLE_RESULT_NOT_VISIBLE_NO_RETRY",
+  "shell_rc": 1,
+  "action_result": {
+    "status": "STOPPED",
+    "action": "execute-once",
+    "utc": "2026-11-08T12:07:01.064036+00:00",
+    "reason": "TERMINAL_NOT_VISIBLE_PENDING_READONLY_NEVER_RETRY",
+    "send_marker_exists": true,
+    "retry_send_allowed": false
+  },
+  "command_id": "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93",
+  "send_taps": 1,
+  "params": {
+    "target_id": "thruster.left",
+    "output_percent": "1"
+  },
+  "type": "thruster.set_output",
+  "issued_marker": "docs/协作开发/主框架/证据/M6/formal-bc-positive-003/issued.json",
+  "send_tap_receipt": "022-single-send-tap.command.json",
+  "new_uuid_timeline": {
+    "command_id": "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93",
+    "observations": [
+      {
+        "utc": "2026-11-08T12:06:35.890932+00:00",
+        "command_id": "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93",
+        "new_command_ids": [
+          "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93"
+        ],
+        "steps": [
+          "1. 等待签名与派发",
+          "2. 已发出 · 等待 ACK",
+          "3. 已发出 · 等待 ACK",
+          "4. 已发出 · 等待 ACK",
+          "5. 已发出 · 等待 ACK",
+          "6. ACK · 已受理"
+        ]
+      },
+      {
+        "utc": "2026-11-08T12:06:39.509115+00:00",
+        "command_id": "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93",
+        "new_command_ids": [
+          "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93"
+        ],
+        "steps": [
+          "1. 等待签名与派发",
+          "2. 已发出 · 等待 ACK",
+          "3. 已发出 · 等待 ACK",
+          "4. 已发出 · 等待 ACK",
+          "5. 已发出 · 等待 ACK",
+          "6. ACK · 已受理"
+        ]
+      },
+      {
+        "utc": "2026-11-08T12:06:43.167197+00:00",
+        "command_id": "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93",
+        "new_command_ids": [
+          "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93"
+        ],
+        "steps": [
+          "1. 等待签名与派发",
+          "2. 已发出 · 等待 ACK",
+          "3. 已发出 · 等待 ACK",
+          "4. 已发出 · 等待 ACK",
+          "5. 已发出 · 等待 ACK",
+          "6. ACK · 已受理"
+        ]
+      },
+      {
+        "utc": "2026-11-08T12:06:46.741591+00:00",
+        "command_id": "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93",
+        "new_command_ids": [
+          "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93"
+        ],
+        "steps": [
+          "1. 等待签名与派发",
+          "2. 已发出 · 等待 ACK",
+          "3. 已发出 · 等待 ACK",
+          "4. 已发出 · 等待 ACK",
+          "5. 已发出 · 等待 ACK",
+          "6. ACK · 已受理"
+        ]
+      },
+      {
+        "utc": "2026-11-08T12:06:50.319069+00:00",
+        "command_id": "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93",
+        "new_command_ids": [
+          "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93"
+        ],
+        "steps": [
+          "1. 等待签名与派发",
+          "2. 已发出 · 等待 ACK",
+          "3. 已发出 · 等待 ACK",
+          "4. 已发出 · 等待 ACK",
+          "5. 已发出 · 等待 ACK",
+          "6. ACK · 已受理"
+        ]
+      }
+    ],
+    "terminal_visible": false,
+    "wait_budget_seconds": 20,
+    "ack_origin": "UI ACK may map server acked; raw device ACK requires root server command_attempts correlation",
+    "retry_allowed": false
+  },
+  "ipc_before": [
+    {
+      "boot_id": "7f964b4d-1a6e-4f2c-ba39-d0b1efefa4e6",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "0",
+      "driver_submit_count": "0",
+      "message_ts_us": "1794139588599682",
+      "observed_mono_us": "39681521375",
+      "observed_wall_us": "1794139588599927",
+      "received_mono_us": "39681521104",
+      "sample_mono_us": "39681521104",
+      "sample_seq": "79127",
+      "sequence": "79127",
+      "stop_request_count": "0"
+    },
+    {
+      "boot_id": "7f964b4d-1a6e-4f2c-ba39-d0b1efefa4e6",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "0",
+      "driver_submit_count": "0",
+      "message_ts_us": "1794139589600255",
+      "observed_mono_us": "39682521896",
+      "observed_wall_us": "1794139589600448",
+      "received_mono_us": "39682521680",
+      "sample_mono_us": "39682521680",
+      "sample_seq": "79129",
+      "sequence": "79129",
+      "stop_request_count": "0"
+    },
+    {
+      "boot_id": "7f964b4d-1a6e-4f2c-ba39-d0b1efefa4e6",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "0",
+      "driver_submit_count": "0",
+      "message_ts_us": "1794139590600544",
+      "observed_mono_us": "39683522176",
+      "observed_wall_us": "1794139590600728",
+      "received_mono_us": "39683521969",
+      "sample_mono_us": "39683521969",
+      "sample_seq": "79131",
+      "sequence": "79131",
+      "stop_request_count": "0"
+    }
+  ],
+  "ipc_after": [
+    {
+      "boot_id": "7f964b4d-1a6e-4f2c-ba39-d0b1efefa4e6",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "1",
+      "driver_submit_count": "1",
+      "message_ts_us": "1794139614616636",
+      "observed_mono_us": "39707538409",
+      "observed_wall_us": "1794139614616962",
+      "received_mono_us": "39707538047",
+      "sample_mono_us": "39707538047",
+      "sample_seq": "79179",
+      "sequence": "79179",
+      "stop_request_count": "2"
+    },
+    {
+      "boot_id": "7f964b4d-1a6e-4f2c-ba39-d0b1efefa4e6",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "1",
+      "driver_submit_count": "1",
+      "message_ts_us": "1794139615617034",
+      "observed_mono_us": "39708538727",
+      "observed_wall_us": "1794139615617279",
+      "received_mono_us": "39708538453",
+      "sample_mono_us": "39708538453",
+      "sample_seq": "79181",
+      "sequence": "79181",
+      "stop_request_count": "2"
+    },
+    {
+      "boot_id": "7f964b4d-1a6e-4f2c-ba39-d0b1efefa4e6",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "1",
+      "driver_submit_count": "1",
+      "message_ts_us": "1794139616617711",
+      "observed_mono_us": "39709539399",
+      "observed_wall_us": "1794139616617952",
+      "received_mono_us": "39709539131",
+      "sample_mono_us": "39709539131",
+      "sample_seq": "79183",
+      "sequence": "79183",
+      "stop_request_count": "2"
+    }
+  ],
+  "counter_comparison": {
+    "before_last": {
+      "boot_id": "7f964b4d-1a6e-4f2c-ba39-d0b1efefa4e6",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "0",
+      "driver_submit_count": "0",
+      "message_ts_us": "1794139590600544",
+      "observed_mono_us": "39683522176",
+      "observed_wall_us": "1794139590600728",
+      "received_mono_us": "39683521969",
+      "sample_mono_us": "39683521969",
+      "sample_seq": "79131",
+      "sequence": "79131",
+      "stop_request_count": "0"
+    },
+    "after_first": {
+      "boot_id": "7f964b4d-1a6e-4f2c-ba39-d0b1efefa4e6",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "1",
+      "driver_submit_count": "1",
+      "message_ts_us": "1794139614616636",
+      "observed_mono_us": "39707538409",
+      "observed_wall_us": "1794139614616962",
+      "received_mono_us": "39707538047",
+      "sample_mono_us": "39707538047",
+      "sample_seq": "79179",
+      "sequence": "79179",
+      "stop_request_count": "2"
+    },
+    "delta": {
+      "driver_submit_count": 1,
+      "driver_dispatch_count": 1,
+      "stop_request_count": 2
+    },
+    "units": "cumulative driver requests/dispatches/stop requests; boundary is before last complete IPC sample to after first complete IPC sample",
+    "all_observed_board_differences": {},
+    "final_board_differences": {},
+    "other_business_concurrency": "No other action issued by this runner; absence of external concurrent business requires independent root server correlation",
+    "positive_submit_dispatch": true
+  },
+  "observations_rcs": [
+    {
+      "phase": "ipc-before",
+      "rc": 0,
+      "receipt": "019-ipc-before.command.json",
+      "started_utc": "2026-11-08T12:06:27.689290+00:00",
+      "ended_utc": "2026-11-08T12:06:30.637279+00:00"
+    },
+    {
+      "phase": "single-send-tap",
+      "rc": 0,
+      "receipt": "022-single-send-tap.command.json",
+      "started_utc": "2026-11-08T12:06:33.165147+00:00",
+      "ended_utc": "2026-11-08T12:06:33.328702+00:00"
+    },
+    {
+      "phase": "ipc-after",
+      "rc": 0,
+      "receipt": "036-ipc-after.command.json",
+      "started_utc": "2026-11-08T12:06:53.845948+00:00",
+      "ended_utc": "2026-11-08T12:06:56.655995+00:00"
+    }
+  ],
+  "nonzero_command_rcs": [
+    {
+      "phase": "ui-memory",
+      "rc": 124,
+      "receipt": "034-ui-memory.command.json"
+    }
+  ],
+  "all_command_receipts": 56,
+  "snapshot_differences": {
+    "pre_to_after_guard": {},
+    "pre_to_final": {}
+  },
+  "final_can_tx": {
+    "can0": {
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0,
+      "tx_dropped": 0
+    },
+    "can1": {
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0,
+      "tx_dropped": 0
+    }
+  },
+  "proof_limits": [
+    "UI ACK accepted may reflect server acked mapping; authenticated device ACK source pending root server correlation.",
+    "RESULT and execution_state/completion_basis not visible in current viewport during20s or finalreadonly snapshot; no inference of absence or business failure.",
+    "Cumulative counters show exactly+1 submit/+1 dispatch/+2 stop requests; reason for two stop requests is not inferred here.",
+    "External concurrent business exclusion pending root command_attempts evidence."
+  ],
+  "cleanup": "phase.lock released; issued marker retained permanently to prevent resend. No remote files/persistent processes or cleanup required. No further ADB/SSH after runner stop.",
+  "sources_unchanged": {
+    "runner.py": "f16ae9f820f41a89ff5611d30f1110c5d36c6659b001b9342c9bef1a400eedfe",
+    "plan.json": "b03e63781736d8a52f962f4b1bf2106572f2eee3e9183c51dbcf9346700f4f69",
+    "board_readonly.py": "b8a6430ab1a38105697cb1dd547b0bb0e743b4c17dd2bb9fca5ace6da0712913"
+  }
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.km3.console.router.CommandRouterTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-11-10T03:49:42" hostname="klnserver" time="0.025">
+  <properties/>
+  <testcase name="preparationPermitCannotCrossSwitchDuringSigning" classname="com.km3.console.router.CommandRouterTest" time="0.002"/>
+  <testcase name="switchMarksUnknownNeverResendsAndLateResultResolves" classname="com.km3.console.router.CommandRouterTest" time="0.002"/>
+  <testcase name="serverQueuedIsNotAckAndAckRejectionIsTerminal" classname="com.km3.console.router.CommandRouterTest" time="0.001"/>
+  <testcase name="ackAndResultSameTickPreserveOrderedTimelineAndRawUnknown" classname="com.km3.console.router.CommandRouterTest" time="0.001"/>
+  <testcase name="contradictoryResultNeverPromotesToKnownOutcomeAndProperResultCanResolve" classname="com.km3.console.router.CommandRouterTest" time="0.001"/>
+  <testcase name="queueRevalidatesImmediatelyBeforeDispatchAndHistoryPrecedesWrite" classname="com.km3.console.router.CommandRouterTest" time="0.003"/>
+  <testcase name="resultDeadlineIsFifteenSecondsAndOfflineStopFailsTruthfully" classname="com.km3.console.router.CommandRouterTest" time="0.002"/>
+  <testcase name="realRelaySentAckedAndCompletedSameFramePreserveAck" classname="com.km3.console.router.CommandRouterTest" time="0.002"/>
+  <testcase name="lateAcceptedAndRejectedAckRemainEvidenceWithoutClearingUnknown" classname="com.km3.console.router.CommandRouterTest" time="0.001"/>
+  <testcase name="queuedWriteIsCancelledOnDeviceOrAuthorityChange" classname="com.km3.console.router.CommandRouterTest" time="0.003"/>
+  <testcase name="stopBypassesNormalWriteQueueAndRetainsSignedObject" classname="com.km3.console.router.CommandRouterTest" time="0.003"/>
+  <testcase name="emergencyStopDoesNotWaitForOptionalHistoryJournal" classname="com.km3.console.router.CommandRouterTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

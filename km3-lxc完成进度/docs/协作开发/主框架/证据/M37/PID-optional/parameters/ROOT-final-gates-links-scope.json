@@ -1,0 +1,53 @@
+{
+  "final_gates": [
+    {
+      "command": [
+        "bash",
+        "tools/check-docs.sh"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "bash",
+        "tools/check-deps.sh"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "bash",
+        "tools/check-drivers.sh"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "bash",
+        "tools/check-manual-citations.sh"
+      ],
+      "rc": 0
+    }
+  ],
+  "links_checked": 163,
+  "missing": [],
+  "repository_root_links_resolved_correctly": 47,
+  "final_software_input_diff_rc": 0,
+  "registration_unchanged": true,
+  "prohibited_source_paths_changed": false,
+  "changed_software_paths": [
+    "device/drivers/ts5009_36b/CONTRACT.md",
+    "device/drivers/ts5009_36b/README.md",
+    "device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp",
+    "device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp",
+    "device/tools/ts5009_bench/tests/test_bench.cpp",
+    "tools/testing/ts5009-bench-delivery/README.md",
+    "tools/testing/ts5009-bench-delivery/field_probe.py",
+    "tools/testing/ts5009-bench-delivery/remote_probe.py",
+    "tools/testing/ts5009-bench-delivery/tests/test_delivery.py",
+    "tools/ts5009_bench/README.md",
+    "tools/ts5009_bench/tests/test_native.py"
+  ],
+  "scope": "action/source audit; no scan of user-maintained excluded directory; no remote push",
+  "raw_evidence_whitespace": "Original IP/readelf/PTY output includes trailing spaces and blank lines; preserved literally. Formatting check is scoped to source and authored docs."
+}

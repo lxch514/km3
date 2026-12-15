@@ -1,0 +1,56 @@
+[
+  {
+    "tag": "check-docs",
+    "command": [
+      "bash",
+      "tools/check-docs.sh"
+    ],
+    "exit_code": 0
+  },
+  {
+    "tag": "shell-syntax",
+    "command": [
+      "bash",
+      "-n",
+      "tools/deploy_board.sh"
+    ],
+    "exit_code": 0
+  },
+  {
+    "tag": "deploy-help",
+    "command": [
+      "python3",
+      "-B",
+      "tools/deploy_board.py",
+      "--help"
+    ],
+    "exit_code": 0
+  },
+  {
+    "tag": "provision-help",
+    "command": [
+      "python3",
+      "-B",
+      "tools/provision_board.py",
+      "--help"
+    ],
+    "exit_code": 0
+  },
+  {
+    "tag": "diff-check",
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "--",
+      "tools/board_backup_uplink.py",
+      "tools/provision_board_remote.py",
+      "tools/tests/test_backup_uplink.py",
+      "tools/tests/test_backup_uplink_v2.py",
+      "tools/backup-uplink-site-v2.example.json",
+      "tools/README.md",
+      "docs/\u90e8\u7f72/\u8bbe\u5907\u4e00\u952e\u90e8\u7f72.md"
+    ],
+    "exit_code": 0
+  }
+]

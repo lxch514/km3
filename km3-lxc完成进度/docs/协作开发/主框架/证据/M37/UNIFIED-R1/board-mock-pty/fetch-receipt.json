@@ -1,0 +1,70 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "root@192.168.0.246",
+    "tar -czf - --exclude=logs -C /data/km3/lift-bench-verification/unified-ee6120c2bbd7-root-pty ."
+  ],
+  "exit_code": 0,
+  "remote_raw_logs_retained": true,
+  "excluded": "large mock frame logs only; terminal streams, steps, state, summary copied",
+  "files": [
+    {
+      "path": "artifacts/summary.json",
+      "sha256": "9c2d794dc9a4aa5999039e8840f5c4b86e1ef56382e4188935ddb3b9ea5cc324"
+    },
+    {
+      "path": "artifacts/60x20/state.json",
+      "sha256": "4c752128d0713362f24008a5ef8921ec591b02b00aa02f9e34fdf9245474f023"
+    },
+    {
+      "path": "artifacts/60x20/command.json",
+      "sha256": "71dbb2f9b8f8ee144bd961400c90dea2383b3b015c4a3c3f5d9470b3a3ba7492"
+    },
+    {
+      "path": "artifacts/60x20/terminal.raw",
+      "sha256": "ba04ebaa674efd0bf73ff8a8a67cd6dcbf32f7dee934bd24ca816be7e2fe8f3e"
+    },
+    {
+      "path": "artifacts/60x20/result.json",
+      "sha256": "8ab10d30ad626e5de52599dc761cb873c4fb2254ad16258044cfb10110cf6b59"
+    },
+    {
+      "path": "artifacts/120x32/state.json",
+      "sha256": "57fed41f4c614d71f80550e5302d1b205f0096c066b4b11f488bfaac27337617"
+    },
+    {
+      "path": "artifacts/120x32/command.json",
+      "sha256": "ce73d6d37f99124748d3f219ac691d3740fddadb4460b5dd273f53e5d6d91754"
+    },
+    {
+      "path": "artifacts/120x32/terminal.raw",
+      "sha256": "57b10d7c939cacf2ecc24329d05c782835680846f3d9349f637370c81bbbe986"
+    },
+    {
+      "path": "artifacts/120x32/result.json",
+      "sha256": "e1022f7b948d1b42055cc2309254f293a6af1861f332b4cca5c9adce77a26f20"
+    },
+    {
+      "path": "artifacts/80x24/state.json",
+      "sha256": "8e2a7216cc76a7ff28c72527f8921f0c8c3a13b7fb06cec171933ffea870fe67"
+    },
+    {
+      "path": "artifacts/80x24/command.json",
+      "sha256": "226eca47f75adf1ac2c80193f2ba16bde4bdb8b8303b9be006397772f70d7f73"
+    },
+    {
+      "path": "artifacts/80x24/terminal.raw",
+      "sha256": "2388d2f295404ae3e28129b59097a3119addb9edfa112fa33dde2a737ea3cea7"
+    },
+    {
+      "path": "artifacts/80x24/result.json",
+      "sha256": "cb762acfe8bac8e73bc9495d921e26df8d7d7ed13eb692f539d1ea49110f6770"
+    }
+  ]
+}

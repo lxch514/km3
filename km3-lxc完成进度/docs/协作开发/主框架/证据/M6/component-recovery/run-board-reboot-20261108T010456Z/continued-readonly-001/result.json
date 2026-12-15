@@ -1,0 +1,35 @@
+{
+  "pass": true,
+  "stage": "board-reboot",
+  "validation_mode": "continued-readonly-after-initial-readiness-timeout",
+  "original_executor_pass": false,
+  "original_executor_rc": 1,
+  "original_failure": "18 readiness samples: four services active but NTPSynchronized=no; failed executor retained",
+  "canonical_sha256": "78aaca0d87bff5f771056c083d9581682310ec1a9ec2d2bd992832a347e69733",
+  "original_run": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/component-recovery/run-board-reboot-20261108T010456Z",
+  "original_operation_sha256": "ce5a761ffb1753e8532cefc19f724d190ec247ae286fdb2cc9a557898852bdf7",
+  "original_reviewed_plan_sha256": "599339298c87bf7e6e33dbd91a8e128840fedf77c7a490d64c265d9208053c53",
+  "board_boot_id_before": "a671cc17-9147-4232-8cc2-f02a0bbfc5ea",
+  "board_boot_id_after": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3",
+  "uptime_at_full_acceptance_seconds": 702.9,
+  "first_observed_NTP_yes_uptime_seconds": 637.38,
+  "fresh_auth": [
+    {
+      "status": "online",
+      "last_seen_epoch": 1794100613.689,
+      "server_epoch": 1794100614.191766,
+      "age_seconds": 0.502767
+    },
+    {
+      "auth_id": 8,
+      "auth_epoch": 1794099918.507181
+    }
+  ],
+  "evidence_directory": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/component-recovery/run-board-reboot-20261108T010456Z/continued-readonly-001",
+  "completed_utc": "2026-11-08T01:16:54.222458+00:00",
+  "evidence_sha256": {
+    "board.json": "772fce2068305b426683d37c028c1ee3f88f9136b3afd45f5d3a02c68dd3ecbd",
+    "vps.json": "bb46892ecadbdc12b717c9c43affab5816eb3008c9b42cfa554b1da987eb78b0",
+    "auth.json": "fd00f0ed3cd9069f5a893471730c41cf825d0693a33fe9460b7cdef02de55611"
+  }
+}

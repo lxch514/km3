@@ -1,0 +1,53 @@
+{
+  "exit_code": 0,
+  "remote_evidence_directory": "/data/km3/ts5009-lift/20261117T072258.361666Z-native-accept",
+  "success": true,
+  "failure": null,
+  "nodes": [
+    {
+      "node_id": 1,
+      "motor_state": 0,
+      "motor_state_label": "开启",
+      "motor_state_known": true,
+      "motor_enabled": true,
+      "error_state": 0,
+      "error_labels": [],
+      "brake": "刹住",
+      "speed_dps": 0,
+      "multi_angle_raw": -51869,
+      "motor_degrees": -518.69,
+      "output_degrees": -14.408055555555556
+    },
+    {
+      "node_id": 3,
+      "motor_state": 48,
+      "motor_state_label": "开启",
+      "motor_state_known": true,
+      "motor_enabled": true,
+      "error_state": 0,
+      "error_labels": [],
+      "brake": "刹住",
+      "speed_dps": 0,
+      "multi_angle_raw": 204275,
+      "motor_degrees": 2042.75,
+      "output_degrees": 56.74305555555556
+    }
+  ],
+  "j1": [
+    {
+      "node_id": 1,
+      "brake": "刹住",
+      "error_state": 0,
+      "error_labels": [],
+      "result": "motion skipped: brake applied or unknown"
+    },
+    {
+      "node_id": 3,
+      "brake": "刹住",
+      "error_state": 0,
+      "error_labels": [],
+      "result": "motion skipped: brake applied or unknown"
+    }
+  ],
+  "matched_rx": 12
+}

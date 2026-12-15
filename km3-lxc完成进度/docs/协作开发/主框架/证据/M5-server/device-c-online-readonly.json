@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "root@47.102.210.95",
+    "python3 -"
+  ],
+  "stdin_code": "import subprocess,json\nsql=\"SELECT d.device_id,d.name,d.model,e.name AS environment,d.status,d.last_seen_at,now()-d.last_seen_at AS last_seen_age FROM devices d JOIN environments e ON e.id=d.env_id WHERE d.device_id='km3-test-17362708709642891524'; SELECT action,target,detail,ts FROM audit_logs WHERE target='km3-test-17362708709642891524' ORDER BY id DESC LIMIT 8;\"\nargv=['runuser','-u','km3','--','psql','-X','-d','km3','-c',sql]\np=subprocess.run(argv,capture_output=True,text=True);print(json.dumps({'argv':argv,'rc':p.returncode,'stdout':p.stdout,'stderr':p.stderr}))\n",
+  "rc": 0,
+  "stdout": "{\"argv\": [\"runuser\", \"-u\", \"km3\", \"--\", \"psql\", \"-X\", \"-d\", \"km3\", \"-c\", \"SELECT d.device_id,d.name,d.model,e.name AS environment,d.status,d.last_seen_at,now()-d.last_seen_at AS last_seen_age FROM devices d JOIN environments e ON e.id=d.env_id WHERE d.device_id='km3-test-17362708709642891524'; SELECT action,target,detail,ts FROM audit_logs WHERE target='km3-test-17362708709642891524' ORDER BY id DESC LIMIT 8;\"], \"rc\": 0, \"stdout\": \"           device_id           |   name    | model | environment | status |        last_seen_at        |  last_seen_age  \\n-------------------------------+-----------+-------+-------------+--------+----------------------------+-----------------\\n km3-test-17362708709642891524 | km3 robot | km3   | \\u6d4b\\u8bd5        | online | 2026-11-06 16:11:31.685+08 | 00:00:00.851684\\n(1 row)\\n\\n        action         |            target             | detail |              ts               \\n-----------------------+-------------------------------+--------+-------------------------------\\n device_authenticated  | km3-test-17362708709642891524 | {}     | 2026-11-06 16:10:52.668693+08\\n device_key_registered | km3-test-17362708709642891524 | {}     | 2026-11-06 16:09:11.73375+08\\n device_registered     | km3-test-17362708709642891524 | {}     | 2026-11-06 16:09:11.713116+08\\n(3 rows)\\n\\n\", \"stderr\": \"\"}\n",
+  "stderr": ""
+}

@@ -1,0 +1,42 @@
+{
+  "verification": "offline only; no hardware or SSH",
+  "ast_parse": "pass",
+  "fake_cases": {
+    "success": {
+      "actions": [
+        "down",
+        "up"
+      ],
+      "success": true,
+      "may_left_down": false
+    },
+    "preflight": {
+      "actions": [],
+      "success": false,
+      "may_left_down": false
+    },
+    "down_failure": {
+      "actions": [
+        "down"
+      ],
+      "success": false,
+      "may_left_down": false
+    },
+    "up_failure": {
+      "actions": [
+        "down",
+        "up"
+      ],
+      "success": false,
+      "may_left_down": true
+    },
+    "exception": {
+      "actions": [
+        "down",
+        "up"
+      ],
+      "success": false,
+      "may_left_down": false
+    }
+  }
+}

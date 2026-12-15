@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=2",
+    ":app:testDebugUnitTest",
+    ":app:assembleDebug",
+    ":app:assembleDebugAndroidTest",
+    ":app:lintDebug"
+  ],
+  "cwd": "/home/zakiu/km3/android",
+  "environment_overrides": {
+    "JAVA_HOME": "/usr/lib/jvm/java-17-openjdk-amd64",
+    "ANDROID_HOME": "/home/zakiu/Android/Sdk",
+    "ANDROID_SDK_ROOT": "/home/zakiu/Android/Sdk"
+  },
+  "started_utc": "2026-11-08T04:36:07.374044+00:00",
+  "adb_allowed": false,
+  "rc": 0,
+  "elapsed_seconds": 68.089,
+  "finished_utc": "2026-11-08T04:37:15.463249+00:00"
+}

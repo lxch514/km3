@@ -1,0 +1,102 @@
+{
+  "isolation_root": "/tmp/km3-estop-ui-fix001-_72yp1lo",
+  "evidence_root": "/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/G30-estop-state-fix-001",
+  "source_manifest": {
+    "path": "/tmp/km3-header-age-_vtk912v/inputs.json",
+    "sha256": "8584162e96ea0a6a246a314fc6c345d739faa538b7dde625934e2cf9b538df1a",
+    "regular_files": 76,
+    "symlinks": 1,
+    "android_version_code_unchanged": 1
+  },
+  "production_file": "android/app/src/main/java/com/km3/console/router/CommandRouter.kt",
+  "production_original_sha256": "f9ca2185bd88426356b271eca098672d95b49ee901da0e6954a6e14964b17544",
+  "production_fixed_sha256": "3f9e03150cfb0805cba183f02bf6ebff41a35b0f45ef9f4ced9bcb4d34b497a3",
+  "new_test_file": "android/app/src/test/java/com/km3/console/router/CommandRouterServerStateTest.kt",
+  "new_test_sha256": "9e558efa90a9f99ae0b45da4084a84450bd6edf4475ce3003ffab4e9bf31feed",
+  "combined_patch_sha256": "2f189eb55325f3a230eb2801fa8f999f00c71d486936ebe651620479e520497b",
+  "test_results": {
+    "baseline": {
+      "tests": 111,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "red": {
+      "tests": 10,
+      "failures": 6,
+      "errors": 0,
+      "skipped": 0
+    },
+    "green": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "full_green": {
+      "counts": {
+        "tests": 121,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "actually_executed": 120,
+      "baseline_cases_preserved": 111,
+      "baseline_outcomes_unchanged": true,
+      "new_cases": [
+        [
+          "com.km3.console.router.CommandRouterServerStateTest",
+          "completedBeforeLatePendingAckedAndDuplicateResultsCannotRegressAcrossEitherLink"
+        ],
+        [
+          "com.km3.console.router.CommandRouterServerStateTest",
+          "disconnectKeepsUnknownThroughLatePlaceholderAndAckThenLateConfirmedResolvesWithoutRetry"
+        ],
+        [
+          "com.km3.console.router.CommandRouterServerStateTest",
+          "emergencyPendingPlaceholderThenAckedThenCompletedPreservesAckAndSendsExactlyOnce"
+        ],
+        [
+          "com.km3.console.router.CommandRouterServerStateTest",
+          "everyNonterminalStatusIgnoresBothUnknownAndConfirmedEmbeddedResults"
+        ],
+        [
+          "com.km3.console.router.CommandRouterServerStateTest",
+          "nonterminalPlaceholderDoesNotBypassFifteenSecondTimeoutOrResolveLateAck"
+        ],
+        [
+          "com.km3.console.router.CommandRouterServerStateTest",
+          "terminalFailedExecutionAndRejectedStatusesRemainTerminal"
+        ],
+        [
+          "com.km3.console.router.CommandRouterServerStateTest",
+          "terminalInvalidCompletionBasisRemainsUnknownUntilValidConfirmation"
+        ],
+        [
+          "com.km3.console.router.CommandRouterServerStateTest",
+          "trueTerminalUnknownRetainsRawResultAndCanLaterResolve"
+        ],
+        [
+          "com.km3.console.router.CommandRouterServerStateTest",
+          "unrecognizedServerStatusCannotPromoteEmbeddedResult"
+        ],
+        [
+          "com.km3.console.router.CommandRouterServerStateTest",
+          "wrongLinkCannotSupplyAckOrResultForRelayCommand"
+        ]
+      ],
+      "skipped_cases": [
+        [
+          "com.km3.console.link.AndroidLinksIntegrationTest",
+          "realM3HttpsWssLifecycle"
+        ]
+      ]
+    }
+  },
+  "current_source_applied": false,
+  "real_device_or_network_validation": false,
+  "isolated_apks_in_place_upgrade_eligible": false,
+  "field_websocket_frames_not_observed": true,
+  "field_later_result_loss_not_established": true,
+  "runtime_route_metadata": "requested laborer GPT-6.1 Sol high per parent; actual runtime model/effort and last_token_usage unavailable to worker; no live routing claim"
+}

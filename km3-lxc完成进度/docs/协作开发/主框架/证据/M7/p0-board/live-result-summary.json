@@ -1,0 +1,110 @@
+{
+  "version": "m7-p0-20261109",
+  "package_sha256": "54e0f08a94483aad9a56438b6f11409de37688ea9de0bbba553eae6e25fba4d3",
+  "exit_code": 0,
+  "phase": "\u5b8c\u6210",
+  "preserve_can_state": true,
+  "services": {
+    "km3-can.service": {
+      "MainPID": "0",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "UnitFileState": "enabled"
+    },
+    "km3-core.service": {
+      "MainPID": "15516",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    },
+    "km3-rt-controller.service": {
+      "MainPID": "15515",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    },
+    "km3-video.service": {
+      "MainPID": "15517",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    }
+  },
+  "can_before": {
+    "can0": {
+      "tx_packets": 0,
+      "flags": [],
+      "operstate": "down"
+    },
+    "can1": {
+      "tx_packets": 0,
+      "flags": [],
+      "operstate": "down"
+    }
+  },
+  "can_after": {
+    "can0": {
+      "tx_packets": 0,
+      "flags": [],
+      "operstate": "down"
+    },
+    "can1": {
+      "tx_packets": 0,
+      "flags": [],
+      "operstate": "down"
+    }
+  },
+  "unit_mutations": [
+    {
+      "argv": [
+        "systemctl",
+        "stop",
+        "km3-video.service",
+        "km3-core.service",
+        "km3-rt-controller.service"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "enable",
+        "km3-core.service",
+        "km3-rt-controller.service",
+        "km3-video.service"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "start",
+        "km3-rt-controller.service",
+        "km3-core.service",
+        "km3-video.service"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "all_command_rc_zero": true,
+  "command_count": 40,
+  "security_state_initialized": false,
+  "actual_postverify_mode": "estop",
+  "firstboot_latch_reason": "missing_or_invalid_state",
+  "root_immutable_release_paths_checked": 47,
+  "deployment_timer_cancelled_after_parent_go": true,
+  "onboard_rollback_backup_retained": "/data/km3-m7-p0-rollback-m7-p0-20261109",
+  "root_clear_performed": false,
+  "RT_test_restarts_performed": false,
+  "G30_or_server_actions": false
+}

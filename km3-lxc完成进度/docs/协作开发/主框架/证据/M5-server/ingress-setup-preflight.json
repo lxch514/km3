@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=8",
+    "root@47.102.210.95",
+    "python3 -c 'import runpy; m=runpy.run_path('\"'\"'/var/lib/km3-server-deploy/20261106T074953Z-deploy/server_deploy_remote.py'\"'\"'); m['\"'\"'snapshot'\"'\"']()'"
+  ],
+  "started": "2026-11-06T07:51:37.728477+00:00",
+  "rc": 0,
+  "finished": "2026-11-06T07:51:38.255886+00:00"
+}

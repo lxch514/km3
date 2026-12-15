@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.km3.console.data.EstopClearTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-10T03:49:34" hostname="klnserver" time="0.077">
+  <properties/>
+  <testcase name="disconnectDuringSigningFailsWithoutRelayFallbackOrRetry" classname="com.km3.console.data.EstopClearTest" time="0.01"/>
+  <testcase name="serverSessionLossDoesNotInvalidateCurrentAConfirmation" classname="com.km3.console.data.EstopClearTest" time="0.006"/>
+  <testcase name="clearWriteAckCannotClaimLatchWasReleased" classname="com.km3.console.data.EstopClearTest" time="0.005"/>
+  <testcase name="visibilityRequiresCurrentFreshDirectKnownLatchAndRuntimeSupportWithoutServerSession" classname="com.km3.console.data.EstopClearTest" time="0.001"/>
+  <testcase name="offlineSessionClearUsesSignedOrdinaryCommandAndConfirmedFeedbackOnly" classname="com.km3.console.data.EstopClearTest" time="0.026"/>
+  <testcase name="rejectionFailureUnknownAndLateEvidenceStayTruthfulWithoutAutomaticResend" classname="com.km3.console.data.EstopClearTest" time="0.01"/>
+  <testcase name="changedDeviceAndDeliberateLogoutInvalidateConfirmation" classname="com.km3.console.data.EstopClearTest" time="0.003"/>
+  <testcase name="periodicUnchangedReportsKeepConfirmationButObservedRelatchInvalidatesIt" classname="com.km3.console.data.EstopClearTest" time="0.005"/>
+  <testcase name="confirmationRejectsChangedDeviceBootReasonsStateAndStaleTime" classname="com.km3.console.data.EstopClearTest" time="0.003"/>
+  <testcase name="pathRoundTripDuringConfirmationCannotBeReusedEvenWithIdenticalLatch" classname="com.km3.console.data.EstopClearTest" time="0.003"/>
+  <testcase name="genericApiCannotBypassConfirmationAndUnknownSupportCannotPrepare" classname="com.km3.console.data.EstopClearTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "systemd-analyze",
+    "verify",
+    "server/deploy/systemd/km3-server-acme-renew.service",
+    "server/deploy/systemd/km3-server-acme-renew.timer"
+  ],
+  "rc": 0,
+  "stdout": "",
+  "stderr": "netplan-ovs-cleanup.service: Failed to open /run/systemd/system/netplan-ovs-cleanup.service: \u6743\u9650\u4e0d\u591f\n/lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.\n"
+}

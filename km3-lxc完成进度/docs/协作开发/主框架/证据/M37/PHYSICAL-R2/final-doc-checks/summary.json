@@ -1,0 +1,42 @@
+{
+  "rc": 0,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "tools/check-docs.sh"
+      ],
+      "rc": 0,
+      "stdout": "docs.stdout.raw",
+      "stderr": "docs.stderr.raw"
+    },
+    {
+      "argv": [
+        "bash",
+        "tools/check-deps.sh"
+      ],
+      "rc": 0,
+      "stdout": "deps.stdout.raw",
+      "stderr": "deps.stderr.raw"
+    },
+    {
+      "argv": [
+        "bash",
+        "tools/check-drivers.sh"
+      ],
+      "rc": 0,
+      "stdout": "drivers.stdout.raw",
+      "stderr": "drivers.stderr.raw"
+    },
+    {
+      "argv": [
+        "bash",
+        "tools/check-manual-citations.sh"
+      ],
+      "rc": 0,
+      "stdout": "manual-citations.stdout.raw",
+      "stderr": "manual-citations.stderr.raw"
+    }
+  ],
+  "scope": "PHYSICAL-R2 and RELEASE-SETTLE-R1 final documentation gates only; no rebuild/hardware"
+}

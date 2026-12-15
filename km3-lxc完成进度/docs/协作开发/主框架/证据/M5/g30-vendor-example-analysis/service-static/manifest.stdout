@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:sharedUserId="android.uid.system"
+    android:versionCode="46"
+    android:versionName="5.4.v2"
+    android:compileSdkVersion="32"
+    android:compileSdkVersionCodename="12"
+    package="com.skydroid.rcservice"
+    platformBuildVersionCode="32"
+    platformBuildVersionName="12">
+
+    <uses-sdk
+        android:minSdkVersion="32"
+        android:targetSdkVersion="32" />
+
+    <uses-permission
+        android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <uses-permission
+        android:name="android.permission.INTERNET" />
+
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+    <uses-permission
+        android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <uses-permission
+        android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <application
+        android:label="@ref/0x7f060000"
+        android:icon="@ref/0x7f050000"
+        android:name="com.skydroid.rcservice.APP"
+        android:allowBackup="true"
+        android:supportsRtl="true"
+        android:extractNativeLibs="false"
+        android:fullBackupContent="@ref/0x7f070000"
+        android:roundIcon="@ref/0x7f050001"
+        android:dataExtractionRules="@ref/0x7f070001">
+
+        <service
+            android:name="com.skydroid.rcservice.RCService"
+            android:enabled="true"
+            android:exported="true"
+            android:directBootAware="true" />
+
+        <receiver
+            android:name="com.skydroid.rcservice.BootBroadcastReceiver"
+            android:exported="true">
+
+            <intent-filter>
+
+                <action
+                    android:name="android.intent.action.BOOT_COMPLETED" />
+
+                <action
+                    android:name="android.intent.action.PRE_BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name="com.skydroid.rcservice.FiberStatusChangeReceiver"
+            android:exported="true" />
+    </application>
+</manifest>

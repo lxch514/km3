@@ -1,0 +1,95 @@
+{
+  "authoritative_attempt": "interop-005",
+  "gradle": {
+    "argv": [
+      "/home/zakiu/km3/android/gradlew",
+      "--no-daemon",
+      "--console=plain",
+      "--max-workers=2",
+      ":app:testDebugUnitTest",
+      ":app:assembleDebug",
+      ":app:assembleRelease",
+      ":app:assembleDebugAndroidTest",
+      ":app:lintDebug"
+    ],
+    "cwd": "/home/zakiu/km3/android",
+    "env": {
+      "KM3_ANDROID_LINK_FIXTURE": "[temporary private fixture config path]"
+    },
+    "rc": 0,
+    "elapsed_seconds": 61.339557299157605
+  },
+  "source_manifest_sha256": "4a58fd0f3cf225169a562e098b91a607ead83021a0f728bc8d8e1fc10dd35022",
+  "source_files_checked": 14,
+  "source_drift": [],
+  "total_tests": 74,
+  "total_failures": 0,
+  "total_skipped": 0,
+  "link_suites": [
+    {
+      "name": "com.km3.console.link.AndroidLinksIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.km3.console.link.DeviceLinkTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.km3.console.link.FrameCodecTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.km3.console.link.LinkProtocolTest",
+      "tests": "11",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.km3.console.link.ServerLinkTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "link_tests": 31,
+  "runner_checks": 11,
+  "runner_failures": 0,
+  "cleanup": [
+    {
+      "attempt": "interop-001",
+      "cleanup": "complete",
+      "temporary_root_exists": false
+    },
+    {
+      "attempt": "interop-002",
+      "cleanup": "complete",
+      "temporary_root_exists": false
+    },
+    {
+      "attempt": "interop-003",
+      "cleanup": "complete",
+      "temporary_root_exists": false
+    },
+    {
+      "attempt": "interop-004",
+      "cleanup": "complete",
+      "temporary_root_exists": false
+    },
+    {
+      "attempt": "interop-005",
+      "cleanup": "complete",
+      "temporary_root_exists": false
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "km3-root-clock-bound097-v1",
+  "source_sha256": "77351b31633b23b851a2b8fa4760fe4b7e23f405237c9356962dc108609d3148",
+  "command": [
+    "ssh",
+    "-F",
+    "/dev/null",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "UserKnownHostsFile=/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/B4-live-prep-015/root-known-hosts-001",
+    "-o",
+    "GlobalKnownHostsFile=/dev/null",
+    "-o",
+    "UpdateHostKeys=no",
+    "-o",
+    "ConnectTimeout=3",
+    "-o",
+    "ConnectionAttempts=1",
+    "-o",
+    "ControlMaster=no",
+    "-o",
+    "ControlPath=none",
+    "root@47.102.210.95",
+    "python3",
+    "-"
+  ],
+  "samples": [
+    {
+      "start_local_ns": 1794212016022827427,
+      "end_local_ns": 1794212016730560786,
+      "monotonic_elapsed_ns": 707731493,
+      "remote_ns": 1794212016747026686,
+      "remote_minus_local_lower_ns": 16465900,
+      "remote_minus_local_upper_ns": 724199259,
+      "rc": 0
+    },
+    {
+      "start_local_ns": 1794212016730631602,
+      "end_local_ns": 1794212017046740788,
+      "monotonic_elapsed_ns": 316111389,
+      "remote_ns": 1794212017066967334,
+      "remote_minus_local_lower_ns": 20226546,
+      "remote_minus_local_upper_ns": 336335732,
+      "rc": 0
+    },
+    {
+      "start_local_ns": 1794212017046816136,
+      "end_local_ns": 1794212017400992499,
+      "monotonic_elapsed_ns": 354177481,
+      "remote_ns": 1794212017417345749,
+      "remote_minus_local_lower_ns": 16353250,
+      "remote_minus_local_upper_ns": 370529613,
+      "rc": 0
+    }
+  ],
+  "root_readonly_probe": true,
+  "exact091_cause": "not retained; current bounds cannot retroactively prove prior offset"
+}

@@ -1,0 +1,17 @@
+{"command": ["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "root@47.102.210.95", "systemctl is-active km3-server.service"]}
+{"rc": 0, "stdout": "active\n", "stderr": ""}
+{"command": ["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "root@47.102.210.95", "curl --noproxy '*' --silent --show-error --max-time 8 --output /dev/null --write-out '%{http_code}' http://172.17.0.1:18080/readyz"]}
+{"rc": 0, "stdout": "200", "stderr": ""}
+{"command": ["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "root@47.102.210.95", "runuser -u km3 -- psql -X -At -d km3 -v ON_ERROR_STOP=1 -c 'BEGIN READ ONLY; SET LOCAL statement_timeout=5000; SELECT json_build_object('\"'\"'device_id'\"'\"',device_id,'\"'\"'status'\"'\"',status,'\"'\"'last_seen_epoch'\"'\"',EXTRACT(EPOCH FROM(last_seen_at)),'\"'\"'age_seconds'\"'\"',EXTRACT(EPOCH FROM(clock_timestamp()-last_seen_at))) FROM devices WHERE device_id='\"'\"'km3-test-17362708709642891524'\"'\"'; COMMIT;'"]}
+{"rc": 0, "stdout": "BEGIN\nSET\n{\"device_id\" : \"km3-test-17362708709642891524\", \"status\" : \"online\", \"last_seen_epoch\" : 1794275688.756000, \"age_seconds\" : 0.729480}\nCOMMIT\n", "stderr": ""}
+{"command": ["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "root@47.102.210.95", "systemctl show km3-server.service km3-m8-session-autostart-20261110T015210.timer km3-m8-session-autostart-20261110T015210.service -p Id -p ActiveState -p SubState -p MainPID -p ExecMainStartTimestamp -p Result -p ExecMainStatus"]}
+{"rc": 0, "stdout": "MainPID=1473806\nResult=success\nExecMainStartTimestamp=Mon 2026-11-09 23:18:40 CST\nExecMainStatus=0\nId=km3-server.service\nActiveState=active\nSubState=running\n\nResult=success\nId=km3-m8-session-autostart-20261110T015210.timer\nActiveState=active\nSubState=waiting\n\nMainPID=0\nResult=success\nExecMainStartTimestamp=n/a\nExecMainStatus=0\nId=km3-m8-session-autostart-20261110T015210.service\nActiveState=inactive\nSubState=dead\n", "stderr": ""}
+{"command": ["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "root@47.102.210.95", "systemctl stop km3-m8-session-autostart-20261110T015210.timer"]}
+{"rc": 0, "stdout": "", "stderr": ""}
+{"command": ["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "root@47.102.210.95", "systemctl is-active km3-m8-session-autostart-20261110T015210.timer"]}
+{"rc": 3, "stdout": "inactive\n", "stderr": ""}
+{"command": ["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "root@47.102.210.95", "systemctl list-timers --all --no-legend km3-m8-session-autostart-20261110T015210.timer"]}
+{"rc": 0, "stdout": "", "stderr": ""}
+{"command": ["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "root@47.102.210.95", "systemctl show km3-server.service -p MainPID -p ActiveState -p SubState"]}
+{"rc": 0, "stdout": "MainPID=1473806\nActiveState=active\nSubState=running\n", "stderr": ""}
+{"cleanup_rc": 0, "exact_timer": "km3-m8-session-autostart-20261110T015210.timer", "queued_timer_count": 0, "actual_server_stop_count": 0, "app_restart_count": 0, "first_marker_retained": true}

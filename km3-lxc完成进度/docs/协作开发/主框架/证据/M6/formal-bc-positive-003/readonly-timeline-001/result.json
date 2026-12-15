@@ -1,0 +1,73 @@
+{
+  "utc": "2026-11-08T12:24:40.211898+00:00",
+  "status": "RESULT_VISIBLE_READONLY",
+  "command_id": "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93",
+  "swipes": 1,
+  "ordered_steps": [
+    "1. 等待签名与派发",
+    "2. 已发出 · 等待 ACK",
+    "3. 已发出 · 等待 ACK",
+    "4. 已发出 · 等待 ACK",
+    "5. 已发出 · 等待 ACK",
+    "6. ACK · 已受理",
+    "7. RESULT · 反馈达到（按上报来源）"
+  ],
+  "observations": [
+    {
+      "utc": "2026-11-08T12:24:29.141325+00:00",
+      "viewport": 0,
+      "command_id": "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93",
+      "association": "Exact initial UUID, then same known right scroll area; no other UUID permitted",
+      "timeline_public_text": [
+        "命令记录",
+        "ACK 与 RESULT 按收到顺序保留。",
+        "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93",
+        "km3-test-17362708709642891524 · 路径 B · 中转",
+        "1. 等待签名与派发",
+        "2. 已发出 · 等待 ACK",
+        "3. 已发出 · 等待 ACK",
+        "sent",
+        "4. 已发出 · 等待 ACK",
+        "sent",
+        "5. 已发出 · 等待 ACK",
+        "sent",
+        "6. ACK · 已受理"
+      ]
+    },
+    {
+      "utc": "2026-11-08T12:24:40.208930+00:00",
+      "viewport": 1,
+      "command_id": "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93",
+      "association": "Exact initial UUID, then same known right scroll area; no other UUID permitted",
+      "timeline_public_text": [
+        "km3-test-17362708709642891524 · 路径 B · 中转",
+        "1. 等待签名与派发",
+        "2. 已发出 · 等待 ACK",
+        "3. 已发出 · 等待 ACK",
+        "sent",
+        "4. 已发出 · 等待 ACK",
+        "sent",
+        "5. 已发出 · 等待 ACK",
+        "sent",
+        "6. ACK · 已受理",
+        "7. RESULT · 反馈达到（按上报来源）",
+        "execution_state=confirmed · completion_basis=feedback_reached",
+        "[non-whitelisted public text omitted]"
+      ]
+    }
+  ],
+  "issued_sha256_unchanged": "3343c23bcd37d99c7d8e3873e797bbca80510bd6b1db6b0e878a974ec7b0d17e",
+  "original_execute_result_sha256_unchanged": "fd2819cf32b586b5a33b13539d967c683576aadf5747097990aad18bf9c9d172",
+  "remote_commands": 29,
+  "new_command_sends": 0,
+  "ssh": 0,
+  "password_absence_confirmed": true,
+  "raw_xml_system_dumps": "memory_only",
+  "screenshots": "known right timeline crop only, foreground+no-password checked before and after capture",
+  "usage": {
+    "last_token_usage.input_tokens": "unknown",
+    "parent_context_estimate": 215000,
+    "estimate_not_runtime_measurement": true
+  },
+  "cleanup": "phase.lock released; no remote files/processes; issued marker retained"
+}

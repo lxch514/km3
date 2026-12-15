@@ -1,0 +1,98 @@
+{
+  "version": "database-evidence/v1",
+  "object_ref": "database://km3-server-migrations/public/sensor_data_2026_11",
+  "engine": "postgresql",
+  "source_id": "km3-server-migrations",
+  "database": "km3_migration_schema",
+  "namespace": "public",
+  "name": "sensor_data_2026_11",
+  "kind": "base_table",
+  "columns": [
+    {
+      "ordinal": 1,
+      "name": "device_id",
+      "native_type": "character varying(50)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 2,
+      "name": "ts",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false
+    },
+    {
+      "ordinal": 3,
+      "name": "sensor_type",
+      "native_type": "character varying(40)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 4,
+      "name": "sensor_id",
+      "native_type": "character varying(40)",
+      "canonical_type": "character varying",
+      "nullable": true
+    },
+    {
+      "ordinal": 5,
+      "name": "value_num",
+      "native_type": "double precision",
+      "canonical_type": "double precision",
+      "nullable": true
+    },
+    {
+      "ordinal": 6,
+      "name": "value_json",
+      "native_type": "jsonb",
+      "canonical_type": "jsonb",
+      "nullable": true
+    },
+    {
+      "ordinal": 7,
+      "name": "quality",
+      "native_type": "smallint",
+      "canonical_type": "smallint",
+      "nullable": true
+    },
+    {
+      "ordinal": 8,
+      "name": "schema_version",
+      "native_type": "smallint",
+      "canonical_type": "smallint",
+      "nullable": false,
+      "default_expression": "1"
+    }
+  ],
+  "unique_constraints": [],
+  "foreign_keys": [],
+  "checks": [],
+  "indexes": [
+    {
+      "name": "sensor_data_2026_11_device_id_sensor_type_ts_idx",
+      "unique": false,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "device_id"
+        },
+        {
+          "position": 2,
+          "column": "sensor_type"
+        },
+        {
+          "position": 3,
+          "column": "ts"
+        }
+      ]
+    }
+  ],
+  "partition": {
+    "partitioned": false,
+    "parent_object": "database://km3-server-migrations/public/sensor_data",
+    "bound": "FOR VALUES FROM ('2026-11-01 00:00:00+08') TO ('2026-12-01 00:00:00+08')"
+  }
+}

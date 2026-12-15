@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "setarch",
+    "x86_64",
+    "-R",
+    "ctest",
+    "--test-dir",
+    "build-tsan",
+    "-R",
+    "^(lift_p3g_estop_after_admit|lift_runtime)$",
+    "--output-on-failure",
+    "-V"
+  ],
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "start": "2026-11-18T02:31:12.017266+00:00",
+  "end": "2026-11-18T02:31:28.439549+00:00",
+  "rc": 0,
+  "stdout": "10d-tsan-isolated-repro.stdout",
+  "stderr": "10d-tsan-isolated-repro.stderr",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

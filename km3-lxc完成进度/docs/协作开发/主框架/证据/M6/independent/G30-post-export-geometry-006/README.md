@@ -1,0 +1,7 @@
+# G30 post-export geometry006 — local only
+
+Exact bounded clone of frozen004. `retarget-ledger.json` lists every literal helper/test replacement and SHA. Module/schema aliases are geometry006; accepted preparation paths are008 with integer review version8. Prior path is B4-live-prep-015/operator-execute-once-001-ui/public-envelope.json. All original014 source8/UI predicates,006 sanitizer/source proofs,19 test assertions,15-minute receipt freshness and byte preservation,180-second root gate,180ADB/32scroll and all forbidden-action zero limits remain unchanged. Original004/005 and other files are untouched.
+
+The helper defaults CLOSED before future inputs are read. Only a separate fresh root gate can authorize actual execution; this local copy task supplies none. The original entry restoration/coarse/adaptive/full-zero/formal-false `ready(..., priorSHA)` flow is unchanged. No Settings rescan/restamp, edits, navigation, sign/send, SSH/SQL or lifecycle action exists.
+
+Verification: `python3 -B -m unittest discover -s docs/协作开发/主框架/证据/M6/independent/G30-post-export-geometry-006 -p 'test_reposition.py' -v` ran once:19 tests, exit0, in local-tests-final.txt. Tests use original014 predicates and real P256 with historical public synthetic fixtures; no real future input or device is read. No actual gate/consumed/ADB/SSH/network call was made. Test temporary files are removed and bytecode disabled. source-freeze.json binds final artifacts and unchanged source proofs. Stop at local readiness.

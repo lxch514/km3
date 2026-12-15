@@ -1,0 +1,41 @@
+{
+  "deployment_rc": 0,
+  "postdeploy_independent_ssh_rc": 0,
+  "version": "m7-p1-20261109",
+  "config_sha256": "44aaeaa2d7c7f3728cb2d93d18ce4f888dcaace73a0ebebfc89da4360f1f50c6",
+  "key_metadata_only_migrated": true,
+  "key_same_inode": true,
+  "replay_exact_hash_preserved": true,
+  "nonsecret_state_hash_after": {
+    "replay_state_file": "b6e2349e0fc0367818ca0e4ebb9dbf96fe8e8a631fc6a8b1e7e93abfe1fcc122",
+    "estop_latch_file": "292c5929336e7b0e28cf0d203cd3ec9d332586113759b8c4ea773f103a807de5"
+  },
+  "latch_expected_state": "running",
+  "latch_reasons": [],
+  "CAN_down_tx_zero": true,
+  "actual_fifo": 90,
+  "actual_cpus": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "A_peer": "192.168.144.11",
+  "C_fresh_online_age_seconds_at_read": 0.094378,
+  "root_clear_performed": true,
+  "timer_cancelled": true,
+  "rollback_timer": "km3-m7-p1-rollback-m7-p1-20261109.timer",
+  "rollback_safe_stop_command": "python3 /data/km3-m7-p1-rollback-m7-p1-20261109/rollback.py /data/km3-m7-p1-rollback-m7-p1-20261109",
+  "VPS_deployed": true,
+  "ADB_actions": false,
+  "clear_invocations": 1,
+  "actual_mode": "mock",
+  "audit_records_after": 2,
+  "timer_remaining_seconds_at_last_read": 448.3914216469857,
+  "postclear_readonly_verifier": "/home/zakiu/km3-artifacts/M7/p1-field/public_p1_state.py --mode mock",
+  "scheduled_M7_timers_final": 0,
+  "server_release": "m7-p1-20261109",
+  "server_process_sha256": "694fd69b688ceaf1a84535cbe3541f7dd9a640a3e78265fe3ed340c78a7dba45",
+  "server_C_fresh_online_age_seconds_at_read": 0.26869,
+  "final_board_mock_pub_rc": 0
+}

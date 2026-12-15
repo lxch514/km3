@@ -1,0 +1,159 @@
+{
+  "started_utc": "2026-11-08T18:49:48.790277+00:00",
+  "source_sha256": "0e63268144e9187de2b499fec206057e688b45940c2ca5c0665ec050e340674b",
+  "plan_sha256": "53de5f52a4fe77da83407502f6fbcba407d7c82ace3daefdf1d82d8d4988569e",
+  "header_source_sha256": "a674a39c9d858f9af49aff73d88880e2773600566d05fca8829e1377764845d0",
+  "phase_lock": "exclusive_nonblocking_acquired_existing_file",
+  "hold_absent_before": true,
+  "once_marker_created": true,
+  "raw_xml_or_dumpsys_saved": false,
+  "unknown_ui_text_saved_or_hashed": false,
+  "screenshots": 0,
+  "inputs": 0,
+  "status": "COMPLETE_READONLY",
+  "commands": [
+    {
+      "phase": "public_ui",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-08T18:49:48.791421+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:49:51.132951+00:00"
+    },
+    {
+      "phase": "foreground",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-08T18:49:51.139797+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:49:51.229394+00:00"
+    },
+    {
+      "phase": "readonly_ime_visibility",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "input_method"
+      ],
+      "started_utc": "2026-11-08T18:49:51.235423+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:49:51.315275+00:00"
+    }
+  ],
+  "adb_calls": 3,
+  "password_latched": false,
+  "ui_unverified_latched": false,
+  "header_device_B_fresh": true,
+  "input_method_stdout_bytes": 65717,
+  "ime_metadata": {
+    "mInputShown": {
+      "values": [
+        "true"
+      ],
+      "absent_unknown": false,
+      "invalid_value_count": 0,
+      "match_count": 1,
+      "truncated": false
+    },
+    "mIsInputViewShown": {
+      "values": [
+        "true"
+      ],
+      "absent_unknown": false,
+      "invalid_value_count": 0,
+      "match_count": 1,
+      "truncated": false
+    },
+    "mShowRequested": {
+      "values": [],
+      "absent_unknown": true,
+      "invalid_value_count": 0,
+      "match_count": 0,
+      "truncated": false
+    },
+    "mShowExplicitlyRequested": {
+      "values": [],
+      "absent_unknown": true,
+      "invalid_value_count": 0,
+      "match_count": 0,
+      "truncated": false
+    },
+    "mShowForced": {
+      "values": [
+        "false"
+      ],
+      "absent_unknown": false,
+      "invalid_value_count": 0,
+      "match_count": 1,
+      "truncated": false
+    },
+    "mImeWindowVis": {
+      "values": [],
+      "absent_unknown": true,
+      "invalid_value_count": 0,
+      "match_count": 0,
+      "truncated": false
+    },
+    "mCurTokenDisplayId": {
+      "values": [
+        "0"
+      ],
+      "absent_unknown": false,
+      "invalid_value_count": 0,
+      "match_count": 1,
+      "truncated": false
+    },
+    "mDisplayIdToShowIme": {
+      "values": [],
+      "absent_unknown": true,
+      "invalid_value_count": 0,
+      "match_count": 0,
+      "truncated": false
+    },
+    "mCurId": {
+      "values": [
+        "com.google.android.inputmethod.pinyin/.PinyinIME"
+      ],
+      "absent_unknown": false,
+      "invalid_value_count": 0,
+      "match_count": 1,
+      "truncated": false
+    }
+  },
+  "ended_utc": "2026-11-08T18:49:51.327653+00:00",
+  "hold_absent_after_local_check": true,
+  "phase_lock_released_by_finally": true
+}

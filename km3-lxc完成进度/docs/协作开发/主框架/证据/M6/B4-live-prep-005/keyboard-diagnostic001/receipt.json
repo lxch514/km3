@@ -1,0 +1,63 @@
+{
+  "started_utc": "2026-11-08T18:43:56.447956+00:00",
+  "source_sha256": "0e63268144e9187de2b499fec206057e688b45940c2ca5c0665ec050e340674b",
+  "plan_sha256": "53de5f52a4fe77da83407502f6fbcba407d7c82ace3daefdf1d82d8d4988569e",
+  "phase_lock": "exclusive_nonblocking_acquired_existing_file",
+  "hold_absent_before": true,
+  "once_marker_created": true,
+  "raw_xml_or_dumpsys_saved": false,
+  "unknown_ui_text_saved_or_hashed": false,
+  "screenshots": 0,
+  "inputs": 0,
+  "status": "STOPPED_NO_RETRY",
+  "commands": [
+    {
+      "phase": "public_ui",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-08T18:43:56.449054+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:43:58.707190+00:00"
+    },
+    {
+      "phase": "foreground",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-08T18:43:58.714420+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:43:58.778300+00:00"
+    }
+  ],
+  "adb_calls": 2,
+  "password_latched": false,
+  "ui_unverified_latched": false,
+  "reason": "UI_BOUNDS",
+  "ended_utc": "2026-11-08T18:43:58.780980+00:00",
+  "hold_absent_after_local_check": true,
+  "phase_lock_released_by_finally": true
+}

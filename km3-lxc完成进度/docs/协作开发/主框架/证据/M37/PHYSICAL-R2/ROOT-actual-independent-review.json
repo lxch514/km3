@@ -1,0 +1,187 @@
+{
+  "rc": 0,
+  "execution_rc": 1,
+  "hardware_outcome": "J1 and release settling passed; J2 commanded once but aborted on measured overspeed, physical acceptance incomplete",
+  "source_sha": "d0d58565ca40067a57abba1c1978c58e04cd0286",
+  "script_sha256": "5985997b882fc2796a801de27f76f0b44417db0308107c74a5d49f3d35d02f72",
+  "boot_id": "44c7e872-7254-494c-af3e-4f8b8bdc6eb1",
+  "api_calls": 17,
+  "unique_attempt_native_tx_records": 60,
+  "attempt_directional_physical_rx": 60,
+  "preceding_initial_readonly_tx_rx": 12,
+  "all_this_round_tx_rx": 72,
+  "tx_command_counts": {
+    "9A": 12,
+    "9C": 12,
+    "8C": 13,
+    "92": 11,
+    "90": 4,
+    "94": 4,
+    "A4": 1,
+    "81": 3
+  },
+  "release_settle": {
+    "node_id": 1,
+    "begin_mono_ns": 281582220892,
+    "deadline_mono_ns": 282582220892,
+    "origin_raw": -51871,
+    "speed_limit_dps": 50,
+    "drift_limit_raw": 100,
+    "minimum_interval_ns": 50000000,
+    "samples": [
+      {
+        "observed_mono_ns": 281591401914,
+        "elapsed_ns": 9181022,
+        "speed_received_mono_us": 281585228,
+        "speed_dps": 2,
+        "position_raw": -51867,
+        "origin_delta_raw": 4,
+        "motion_active": false
+      },
+      {
+        "observed_mono_ns": 281650601226,
+        "elapsed_ns": 68380334,
+        "speed_received_mono_us": 281644455,
+        "speed_dps": 0,
+        "position_raw": -51866,
+        "origin_delta_raw": 5,
+        "motion_active": false
+      },
+      {
+        "observed_mono_ns": 281709667827,
+        "elapsed_ns": 127446935,
+        "speed_received_mono_us": 281703556,
+        "speed_dps": 0,
+        "position_raw": -51866,
+        "origin_delta_raw": 5,
+        "motion_active": false
+      }
+    ],
+    "passed": true,
+    "timeout": false,
+    "end_mono_ns": 281709685036,
+    "elapsed_ns": 127464144,
+    "zero_pair_interval_ns": 59101000
+  },
+  "J1_passed": true,
+  "J2": {
+    "node_id": 1,
+    "requested_raw": 3600,
+    "start_raw": -51866,
+    "target_raw": -48266,
+    "commanded_limit_dps": 3600,
+    "wire_request": {
+      "dlc": 8,
+      "extended": false,
+      "fd": false,
+      "hal_accepted": true,
+      "hal_error": 0,
+      "hex": "A4 00 10 0E 76 43 FF FF",
+      "id": 321,
+      "id_hex": "0x141",
+      "mono_us": 281733297,
+      "received_mono_us": 0,
+      "remote": false,
+      "retained_raw_is_current": true,
+      "send_attempted": true,
+      "valid": true,
+      "session": "control",
+      "event_line": 10
+    },
+    "wire_A4_reply": {
+      "line": 55,
+      "realtime": "1794962499.266702",
+      "id": 321,
+      "hex": "A4 16 FE FF 00 00 C1 F5"
+    },
+    "first_monitor_9C": {
+      "line": 57,
+      "realtime": "1794962499.274789",
+      "id": 321,
+      "hex": "9C 16 0E FF 62 0F 24 F6"
+    },
+    "decoded_speed_dps": 3938,
+    "hard_abort_threshold_dps": 3780,
+    "percent_over_commanded_limit": 9.38888888888889,
+    "driver_error": 2003,
+    "motor_error_state": 0,
+    "abort_reason": 7,
+    "driver_automatic_STOP": {
+      "line": 58,
+      "realtime": "1794962499.275297",
+      "id": 321,
+      "hex": "81 00 00 00 00 00 00 00"
+    },
+    "no_fresh_92_after_motion": true
+  },
+  "stop": {
+    "RX": [
+      {
+        "line": 58,
+        "realtime": "1794962499.275297",
+        "id": 321,
+        "hex": "81 00 00 00 00 00 00 00"
+      },
+      {
+        "line": 59,
+        "realtime": "1794962499.281059",
+        "id": 321,
+        "hex": "81 00 00 00 00 00 00 00"
+      },
+      {
+        "line": 60,
+        "realtime": "1794962499.281983",
+        "id": 323,
+        "hex": "81 00 00 00 00 00 00 00"
+      }
+    ],
+    "driver_auto_then_outer_order": [
+      1,
+      1,
+      3
+    ],
+    "all_hal_accepted": true,
+    "all_three_physical_ACKs": true,
+    "physical_zero_speed_stop_distance_not_measured": true
+  },
+  "total_commanded_jog_reserved_raw": 3600,
+  "physical_final_position_speed": "unverified after A4/STOP; retained -51866 is pre-motion, not final",
+  "brake": {
+    "last_physical_node1": "Released before motion",
+    "driver_node1_after_abort": "Unknown, safety samples invalidated",
+    "last_physical_node3": "Applied at initial Full; never released",
+    "restoration": "not performed or verified"
+  },
+  "J3_J7_and_B1": "all skipped",
+  "forbidden_parameter_run_apply_frames": 0,
+  "hardware_retry_or_power_cycle_by_agent": false,
+  "post_exit_os": {
+    "rc": 0,
+    "identity_boot_can0_protected_services_installation_unchanged": true,
+    "can1_linkinfo_unchanged": true,
+    "can1_tx_rx": [
+      72,
+      72
+    ],
+    "state": "ERROR-ACTIVE",
+    "berr": {
+      "tx": 0,
+      "rx": 0
+    },
+    "xstats": {
+      "restarts": 0,
+      "bus_error": 0,
+      "arbitration_lost": 0,
+      "error_warning": 0,
+      "error_passive": 0,
+      "bus_off": 0
+    },
+    "six_tables_empty": true
+  },
+  "scope": "offline independent raw parse only; no CAN action after failure except required STOPs; post-exit OS only",
+  "preceding_initial_readonly_12_distinct_physical_rx_matches_independent": true,
+  "attempt_sessions_tx_counts": {
+    "readonly": 12,
+    "control": 48
+  }
+}

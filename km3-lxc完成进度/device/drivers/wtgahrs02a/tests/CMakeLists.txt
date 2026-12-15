@@ -1,0 +1,6 @@
+find_package(Threads REQUIRED)
+add_executable(test_wtgahrs02a test_wtgahrs02a.cpp)
+target_include_directories(test_wtgahrs02a PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../../../tests")
+target_link_libraries(test_wtgahrs02a PRIVATE km3_drv_wtgahrs02a Threads::Threads)
+add_test(NAME wtgahrs02a COMMAND test_wtgahrs02a)
+set_tests_properties(wtgahrs02a PROPERTIES TIMEOUT 10)

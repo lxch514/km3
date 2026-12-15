@@ -1,0 +1,7 @@
+{
+  "name": "12-tsan-ctest",
+  "command": "setarch x86_64 -R ctest --test-dir build-tsan -R '^(ts5009_36b_(semantics|golden|controller)|ts5009_bench_abi)$' --output-on-failure -V",
+  "environment": {},
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "rc": 0
+}

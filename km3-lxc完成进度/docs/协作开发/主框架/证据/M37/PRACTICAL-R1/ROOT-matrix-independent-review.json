@@ -1,0 +1,88 @@
+{
+  "time": "2026-11-18T09:14:43.698779+08:00",
+  "source_sha": "d58bd4cecd8095bbd56c9d5c830e7124d7809877",
+  "step_rcs": {
+    "00-commit": 0,
+    "01-diff": 0,
+    "02-untracked": 0,
+    "no untracked software": 0,
+    "03-host-config": 0,
+    "04-host-build": 0,
+    "05-host-ctest": 0,
+    "host 103 tests": 0,
+    "06-abi-config": 0,
+    "07-abi-build": 0,
+    "08-abi-ctest": 0,
+    "09-python": 0,
+    "45 Python tests, none skipped": 0,
+    "10-delivery": 0,
+    "28 delivery tests, none skipped": 0,
+    "11-pty": 0,
+    "33 PTY scenarios": 0,
+    "12-tsan-config": 0,
+    "13-tsan-build": 0,
+    "14-tsan-ctest": 0,
+    "tsan 103 tests": 0,
+    "15-arm-config": 0,
+    "16-arm-build": 0,
+    "17-arm-header": 0,
+    "18-arm-dynamic": 0,
+    "19-arm-symbols": 0,
+    "20-arm-sha": 0,
+    "ARM AArch64 and exactly eight exports": 0,
+    "21-gate-docs": 0,
+    "21-gate-deps": 0,
+    "21-gate-drivers": 0,
+    "21-gate-manual-citations": 0,
+    "22-diff": 0,
+    "23-untracked": 0,
+    "no untracked software before package": 0,
+    "24-package": 0,
+    "25-sums": 0,
+    "26-archive": 0,
+    "27-hashes": 0,
+    "28-independent-audit": 0
+  },
+  "05-host-ctest": {
+    "unique_passed": 103,
+    "controller_tests": 39,
+    "controller_checks": 3824,
+    "cabi_assertions": 676
+  },
+  "14-tsan-ctest": {
+    "unique_passed": 103,
+    "controller_tests": 39,
+    "controller_checks": 3824,
+    "cabi_assertions": 676
+  },
+  "09-python": {
+    "tests": 45,
+    "skips": 0
+  },
+  "10-delivery": {
+    "tests": 28,
+    "skips": 0
+  },
+  "pty": {
+    "scenarios": 33,
+    "restored": 33
+  },
+  "archive": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/practical-r1-matrix/package/ts5009-bench-d58bd4cecd80.tar.gz",
+  "archive_sha256": "d3c8a9a66aa401d2b90e5d82106696504e1316034f6e6e2afe28b7fd1237912e",
+  "manifest_sha256": "84d2cdfc2252ce8ccfd3ed6b219fd137c350f744f97f55d0b60a332c8ddc1681",
+  "library_sha256": "8c43979b42afc5a0a87f870c3845d2b4d626faeca1e9f8f742792dce81f2f9cd",
+  "config_sha256": "6f778b97f4aafbe6725adf597ab267cdf4a1126c4eebb7ae28ae05128ef1ee27",
+  "checksum_entries": 14,
+  "manifest_entries": 13,
+  "arm_exports": [
+    "km3_ts5009_bench_abi_version",
+    "km3_ts5009_bench_action",
+    "km3_ts5009_bench_close",
+    "km3_ts5009_bench_create",
+    "km3_ts5009_bench_destroy",
+    "km3_ts5009_bench_last_error",
+    "km3_ts5009_bench_refresh",
+    "km3_ts5009_bench_snapshot_json"
+  ],
+  "production_source_diff_rc": 0
+}

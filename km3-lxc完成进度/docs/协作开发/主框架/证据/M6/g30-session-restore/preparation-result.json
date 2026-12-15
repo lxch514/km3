@@ -1,0 +1,127 @@
+{
+  "phase": "LOCAL_SESSION_RESTORE_FIX_ONLY_NOT_DEPLOYED",
+  "frozen_utc": "2026-11-08T03:52:38.395246+00:00",
+  "freeze_directory": "/tmp/km3-mainframework-release-artifacts/m5-g30-session-restore-001",
+  "artifacts": {
+    "app-debug.apk": {
+      "sha256": "810a00d7015554474562665ad1773e0d6224f3197dcc8c53e7568ab9059bc967",
+      "bytes": 22673508
+    },
+    "app-debug-androidTest.apk": {
+      "sha256": "493bf2748203f40bbce6831e4154a2d8b6932dfa9fb8e74361432d3dabe343c5",
+      "bytes": 1071634
+    },
+    "signing-policy.g30.json": {
+      "sha256": "3e4b699e50b4feb9bab72aebdc9119340d131d8756f2efa8dc222c8725af26a6",
+      "bytes": 244
+    }
+  },
+  "package": "com.km3.console",
+  "version_code": 1,
+  "version_name": "0.1.0",
+  "signer_certificate_sha256": "9e76304b1179aefc9f81ad46dc8e4be1e7d05bab93c01b4312f5597f8605612b",
+  "formal_command_alias_unchanged": "km3-command-v1",
+  "session_cipher_alias_unchanged": "km3-session-v1",
+  "source_input_count": 72,
+  "source_manifest_sha256": "81451dc2649c3eaf6282a9330b074ed41ad5572520a934d59adc48d2d5fe6b77",
+  "c6_module_included_unchanged_sha256": "d6a97a3df65e19d504a8334b14af5b817ca234b57ab5f245228bf8aa4aba2608",
+  "prior_public_snapshot": {
+    "files": 174,
+    "unchanged": 170,
+    "deliberately_changed_session_fix": [
+      {
+        "path": "android/app/src/main/java/com/km3/console/data/ConsoleContracts.kt",
+        "baseline_sha256": "ec9a9fbb7df2beaec72b109c26710a7924c03a716920e5e40100045be7dc7fb7",
+        "current_sha256": "2e9c4b390c6e2e4ce275341358550eccab859604288b026661e19bf0c363c276"
+      },
+      {
+        "path": "android/app/src/main/java/com/km3/console/data/DefaultConsoleRepository.kt",
+        "baseline_sha256": "a68e5b424fd38b0c2d8a4a0e4db43a76e4e723a2a5782b33cc3a83b401d71cfc",
+        "current_sha256": "d235ab2b341df32639abdd9c51dfe5ca9aaff913d28d0e08841c7c908ef207bd"
+      },
+      {
+        "path": "android/app/src/main/java/com/km3/console/data/LocalStore.kt",
+        "baseline_sha256": "c61237f1c534f3af268d5c468637269efe4a71a14990e720b1053c1fbed43e52",
+        "current_sha256": "354f2bd64a8f08808ac5c6b95224a9555b87a545e1d8aef23152ac4367f13bb8"
+      },
+      {
+        "path": "android/app/src/main/java/com/km3/console/link/ServerLink.kt",
+        "baseline_sha256": "8fa142000b6cc69a59c6ca433b31460a02a850a68d0346c292dada74eddea18c",
+        "current_sha256": "57ad07fc575abbe13fe31f048ba8f7ff47258040572dbf0d345c9608e9bf41f5"
+      }
+    ],
+    "new_restart_test": "android/app/src/test/java/com/km3/console/data/SessionRestoreTest.kt",
+    "c6_live_acceptance": "Must freeze a new baseline after this M4 startup fix and before all three live C6 phases."
+  },
+  "validation": {
+    "command": [
+      "./gradlew",
+      "--no-daemon",
+      "--max-workers=2",
+      ":app:testDebugUnitTest",
+      ":app:assembleDebug",
+      ":app:assembleDebugAndroidTest",
+      ":app:lintDebug"
+    ],
+    "rc": 0,
+    "JAVA_HOME": "/usr/lib/jvm/java-17-openjdk-amd64",
+    "jvm": {
+      "tests": 110,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "new_restart_suite_tests": 16,
+    "skipped": "AndroidLinksIntegrationTest needs opt-in live fixture; not claimed as executed.",
+    "debug_apk": "assembled",
+    "androidTest_apk": "assembled, not executed on device",
+    "lint": {
+      "errors": 0,
+      "warnings": 6
+    }
+  },
+  "preserved_artifacts": {
+    "m5-g30-device-bound-001": {
+      "files": 74,
+      "all_hashes_unchanged": true,
+      "sha256sum_c_rc": 0
+    },
+    "m6-c6-003": {
+      "files": 28,
+      "all_hashes_unchanged": true,
+      "sha256sum_c_rc": 0
+    }
+  },
+  "reported_installed_pair_not_remeasured": {
+    "main": "2be970c783f4421f7866a35d67a0230f80e4568e3239cc63031f7ec7348ad7c8",
+    "test": "6610eea2bbcdadaa9d918dac18c1ed6d5fb53ecabd7bc5a7596225911a851eb1",
+    "note": "Main matches old m5-device-bound-001; test matches m6-c6-003. No ADB performed."
+  },
+  "remaining": [
+    "Parent independent source/artifact review",
+    "Authorized upgrade on G30 retaining app data/UID/Keystore",
+    "Real credential login and process force-stop/restart rehydration",
+    "Live expired/revoked/transient server handling",
+    "C6 live baseline freeze and all three phases"
+  ],
+  "route": {
+    "requested_role": "laborer",
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "high",
+    "resolved_model": "unknown",
+    "resolved_effort": "unknown",
+    "last_token_usage.input_tokens": "unknown",
+    "initial_input_estimate": "21K from parent task packet, not measured runtime usage"
+  },
+  "cleanup": {
+    "no_remote_or_adb": true,
+    "no_hardware_or_deployment": true,
+    "no_commit_or_push": true,
+    "test_temp_stores_removed_in_finally": true,
+    "retained": [
+      "Android existing build directory",
+      "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-session-restore",
+      "/tmp/km3-mainframework-release-artifacts/m5-g30-session-restore-001"
+    ]
+  }
+}

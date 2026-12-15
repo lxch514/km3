@@ -1,0 +1,961 @@
+{
+  "version": "m7-p0-20261109",
+  "package_sha256": "54e0f08a94483aad9a56438b6f11409de37688ea9de0bbba553eae6e25fba4d3",
+  "source": {
+    "git_head": "0ee1967df6ea3219554bd6bea321878f209b0201",
+    "dirty": true,
+    "dirty_scope": [
+      "device",
+      "common",
+      "tools/hwtui",
+      "tools/pmp4010_cpp_test",
+      "tools/deploy_board*"
+    ],
+    "source_sha256": "c2d64768004c09683a9c5394bb37acb8fda79201293d1d1ef09e2c446651e343",
+    "files": {
+      "device/CMakeLists.txt": "79c2ca95fe3a4ce2f10836b200ef759f9a4cfc782e479fd4f8d7fc3adca0dad4",
+      "device/cmake/Km3DriverRegistry.cmake": "510da798e08a576c3fa35838dc403d0fb5195627bca73eb1db3c30242cd2f198",
+      "device/cmake/aarch64-linux-gnu.cmake": "14214184d3518b85b432ad6684bfc6a122a1f9355fd8b5a5fb74c2b2e267af46",
+      "device/config/canopen_nodes.json": "125beb28cc46d74bbbbc53584a6060f1d33370337482145c12ea959bc7442373",
+      "device/config/device.json": "ab5e50b7467556a93655d0041c5b4c3a2310dfe71049a984e736a418d9f8c1c5",
+      "device/deploy/70-km3-serial.rules": "f564f65ae16d1e0920607347324eec38ba5b8520cc866d008b87897ce82660a5",
+      "device/deploy/launch_process.py": "c945eeb616c9c5373729d6625752593d681ea5807f45f1e55f886143bc90e9f9",
+      "device/deploy/platform/cmdline-isolcpus.txt": "1f7661d15e1dfdf6948f2a0aba46e9cea5fd747840a32cd9e5ce951e921da5c4",
+      "device/deploy/setup_can.py": "cbe8a7a23ad4001669f3adab2286a6f94ba039c00d1a209974346589a9c5e615",
+      "device/deploy/systemd/km3-can.service": "344ad0f9fc8abd434293827200a296a06d9223b3407975d69e7a290f762048a6",
+      "device/deploy/systemd/km3-core.service": "7536125a9d16a4fe42d150b4c75b01f95f6bac41c155b81b36eb408772354d57",
+      "device/deploy/systemd/km3-rt-controller.service": "8bc7e7c1dc878ca04a72046aca5ac4f976d7f7b2bb9078754f5096ef76b2bf11",
+      "device/deploy/systemd/km3-video.service": "84f2bdb2adc1656b206a38b6279ab8dbbd0b043a817c138ed586ba2803439ffa",
+      "device/drivers/_template/CMakeLists.txt": "226c839eb441bd78e06d24caa20e48013392fe65f24a187870a40bc135f0b4ef",
+      "device/drivers/_template/driver/<代号>_driver.cpp": "ea3ff165eea7fac34a5be09c687a0fe2800a3a0982cedd48b6b5dfced61ffe1f",
+      "device/drivers/_template/driver/<代号>_driver.hpp": "50e26dba46a814ee30c7cb8a7e54fa98d0078998f8d6c69eafa3441ed773e93d",
+      "device/drivers/_template/driver/od.json": "8148efceca2f569a78414095e491bb696fa4559f2d0b43987c66ef26ec4590fd",
+      "device/drivers/_template/driver/od_generated.hpp": "5368526687192aac442f639abe425510bf6085036821e394c076f5daa002df88",
+      "device/drivers/_template/mock/CMakeLists.txt": "ef2e655ba742cf198fdef78f73dbf79fd47777f4f4d428af6b933b9142a22ad3",
+      "device/drivers/_template/mock/driver/<代号>_driver.cpp": "9a534e4de54613dcce64a47bcf9bd0216db98e0eb520aad49b222b2db48de09c",
+      "device/drivers/_template/mock/driver/<代号>_registration.hpp": "418a50ba459db45ead38baa7a6c3fdfdc422b36e4efb3e8bf5e3be7fa9d5610b",
+      "device/drivers/_template/mock/driver/od.json": "61336231fb10ddc702be062957da889af8cb58cdc87eaee37df0f57b803b708b",
+      "device/drivers/_template/mock/registration.json": "c31b019a6299787501148ad73846ba87687dcfbea2c646a610e5a19496b15562",
+      "device/drivers/_template/tests/CMakeLists.txt": "17a49a8ef6c782250c038f69d3a7eecdf3d79b78a6704e496a131ba5e5ec9fcf",
+      "device/drivers/_template/tests/test_<代号>.cpp": "606ead800cc895ee0ae45d51180acbc4b0d21a3de9e8e48c9ba18808e2ce46b1",
+      "device/drivers/_template/tools/<代号>.py": "f706a5b926e54a97a42eb4e542c30cc2cfa08b19e82e868d78b0846b8b410174",
+      "device/drivers/mock_c6_probe/CMakeLists.txt": "5daf285c8d3a601925d5337b28d104770fb8e2ec2fc421874b8acbefac47c1f0",
+      "device/drivers/mock_c6_probe/driver/mock_c6_probe_driver.cpp": "ccfc74f0da684f4ae3a131234bc5a0e87333618d8b2f2cf89c2fbbc8d9f9e13f",
+      "device/drivers/mock_c6_probe/driver/mock_c6_probe_registration.hpp": "c1dbd5e15356bcd307b47f5293edcc3e6b45e581856ccfde2d84b4a37c05bb1d",
+      "device/drivers/mock_c6_probe/driver/od.json": "a456d792c654720ba9476a93694398ff708d31917837b484fbe6fc0bf0bfa735",
+      "device/drivers/mock_c6_probe/registration.json": "2c3f30d3d2f8c1ff5b98bea138059123069f21946b9b91264dfdf7a8c1aed254",
+      "device/drivers/mock_c6_probe/tests/test_mock_c6_probe.cpp": "94f42d0ba3c0ad787c8e4218eb477ec962c1cb2294ad93bc71c76152e8e631c1",
+      "device/drivers/mock_climber/CMakeLists.txt": "1972c507cc1b1700aad98cd195f468731f9ab699676b2bd38f532175a8068ca9",
+      "device/drivers/mock_climber/driver/mock_climber_driver.cpp": "65165ada268a77e2dfeef76912ed2510e919b0d9eb686dac953543aa52a0c426",
+      "device/drivers/mock_climber/driver/mock_climber_registration.hpp": "dfedd3593ff23fbdfbd17a90e35d4d7f4e812f5cff3319e63a1634ae89d807a7",
+      "device/drivers/mock_climber/driver/od.json": "7a566e1988a12a29bc3a77c798b149adac8c407af7ad53a8799289284177ebbf",
+      "device/drivers/mock_climber/registration.json": "3409329b611fe269b53fdea5a3a8e8388376696149f13aa6c84122982a5fbed2",
+      "device/drivers/mock_thruster/CMakeLists.txt": "1972c507cc1b1700aad98cd195f468731f9ab699676b2bd38f532175a8068ca9",
+      "device/drivers/mock_thruster/driver/mock_thruster_driver.cpp": "423d14e1b66571bef13acc4f35d1a7a4016c11d272d3ca03500e1a6eb7839d70",
+      "device/drivers/mock_thruster/driver/mock_thruster_registration.hpp": "d6c8c07190d1d4fb47f28d6db358f2192bb0c22ae73fe0344429d7afc7776a11",
+      "device/drivers/mock_thruster/driver/od.json": "5501036f2946ced7d894c940032f6e9427f1cf700a8b1067ba2ee24269c21fdb",
+      "device/drivers/mock_thruster/registration.json": "93ae6b2ae700e997358e295e04fd9a52050629cbf84b065d0f7a5c9a74540948",
+      "device/drivers/pmp4010/CMakeLists.txt": "cd7e3bccb8d7e5d8969e5766afef92e0209dce9b282687d5181c0dfe1133999b",
+      "device/drivers/pmp4010/driver/od.json": "6fb20e791057179897ec9e6df0fca15a15e0d0960157817fb92270d52c4f7bbc",
+      "device/drivers/pmp4010/driver/od_access_generated.hpp": "032db9363e25d1cbe6404b3ab69a70a43f27439d23a5cd5de572ccf044a96790",
+      "device/drivers/pmp4010/driver/od_generated.hpp": "e5c65d10ee4033d44892bf4fbe06791b56280e2b4ffa1abaac47aefed45a3a9e",
+      "device/drivers/pmp4010/driver/pdo_config.hpp": "ce29b7442e9487d2b5b5e8b4c947f2db1bc8d7c71c1022bac4affb7bc198a229",
+      "device/drivers/pmp4010/driver/pmp4010_driver.cpp": "7ef4f5adb42c77e5b6ae18afb56ab1482c0108dae270e0e60dcb05bc81ee5182",
+      "device/drivers/pmp4010/driver/pmp4010_driver.hpp": "3b2131c2076f5a241285abf5852c22f689fdd81bd6f24d36980fc7208bdc5c6c",
+      "device/drivers/pmp4010/driver/pmp4010_velocity.cpp": "dd922c91bfd04c55a2a3ef5dfd72424f0ef9faee30c4f9225a38640f82b2546c",
+      "device/drivers/pmp4010/driver/pmp4010_velocity.hpp": "6e4f08e0f3c381fbedc016f456c860dfdb631971cb1a2462c493187ce0b769bc",
+      "device/drivers/pmp4010/driver/pmp4010_velocity_c.cpp": "e70b72b671e17e578ad27199913fbbb89d6e97e4dbbbcd07be4fba3321629de7",
+      "device/drivers/pmp4010/driver/pmp4010_velocity_c.h": "a051aa656583cdb97030bbdc86f9da0c9e725352fa3e54bab0e9999dbdae1856",
+      "device/drivers/pmp4010/native/CMakeLists.txt": "7d5cc42f78fc76b7c8ddb999e98d77cbc3b4bc260a55db7e79c74f44c3c0dffc",
+      "device/drivers/pmp4010/tests/CMakeLists.txt": "276ee6f23bbadc2f89bce22ed21271f284ecf00619a8070cbfaced8f91286543",
+      "device/drivers/pmp4010/tests/canopen_vectors_generated.hpp": "24b4157dc692f419db728eff6bbeff4935db599de261d756e20dea04de0df0e0",
+      "device/drivers/pmp4010/tests/gen_velocity_vectors.py": "e3e8cf509f236b0ee672ea520337c425f8b4bfca816176287308e406bec95442",
+      "device/drivers/pmp4010/tests/test_od_guard.cmake": "e5392653ff3949469f2e2d8cab35efee36e11588b82ad760345b375881597eb2",
+      "device/drivers/pmp4010/tests/test_pmp4010.cpp": "07ee9585ccd6da51edcfea38869b96c3dad2cf78128496975096c63d163e445d",
+      "device/drivers/pmp4010/tests/test_pmp4010_velocity.cpp": "fb59d5c0db056790d9cb9e352c99133a9b5d5726bdcb3818da446264f9191ec7",
+      "device/drivers/pmp4010/tests/test_pmp4010_verified.cpp": "6dceedae4ca6aa369570c50018ec2c84f4ec41e39c8ce9846f1f8c80aee4ef3b",
+      "device/drivers/pmp4010/tests/velocity_vectors.json": "b16e9958855c1d79034c78f22ffe5bb30c7d782eed17076d1c956a7729ca4644",
+      "device/drivers/pmp4010/tools/_test_bench.py": "0b32604de7be196a189be402f41885d06bc993aa3015ce95dfee3ee43934b58c",
+      "device/drivers/pmp4010/tools/_test_bench_support.py": "61185ab79743fa328380d8230c81ce3c643bf4a89348c954b90104ba125343e4",
+      "device/drivers/pmp4010/tools/_test_brake.py": "938a14dbec4586d5741daad19c6e6deb23c8eabc3cd55778bf0ff5d94401511d",
+      "device/drivers/pmp4010/tools/_test_disabled_move.py": "35259dbb1c6c59bb43f61b1cec177cee1a876f3ccbd4560a39cac5bb358c4501",
+      "device/drivers/pmp4010/tools/_test_disabled_start.py": "62535ecabb73964badca5ce164f302044e849523f4a97d0fe426598c47b77247",
+      "device/drivers/pmp4010/tools/_test_faults.py": "17e58288b16ab8643a39476082ec7adb58e57dae533d751b0790769beca25aba",
+      "device/drivers/pmp4010/tools/_test_manual.py": "edd3d33ea28c9be71f76de5585ae63b487c0727c83d37c41b2b14526fe25c8ae",
+      "device/drivers/pmp4010/tools/_test_manual_pty.py": "f39bd906acdcd5af306499603e43e546518e3a4816cfd20dde5337f7e9de26fc",
+      "device/drivers/pmp4010/tools/_test_params.py": "3e6634829f6ce6a833bc1eb6714112042ff1b3f2f47c17b96cdfe00e8a2d9b06",
+      "device/drivers/pmp4010/tools/_test_pmp4010.py": "04e9c610c4c6256895581d7a5c12d721a496fbeb1d3a213d886294872d4f1c80",
+      "device/drivers/pmp4010/tools/_test_position.py": "59d3446890afee4f45e6c9c1690a8e428dde9d233507a13f7f1b14d13ca4bcff",
+      "device/drivers/pmp4010/tools/_test_prepare.py": "ae8b15c2abf564275b48b81be22016ce0356e896d27405fe07f50464881edbee",
+      "device/drivers/pmp4010/tools/_test_simple.py": "a18bf90d1227a1e9d2d25f08693e493ada5622af3ba6d4b1a663ef4d5f8575b1",
+      "device/drivers/pmp4010/tools/_test_simple_pty.py": "0cb882c7aec04135a70bfa840fe63e90cada5ea694e425f947f4c13275991a28",
+      "device/drivers/pmp4010/tools/_test_tui.py": "384153bb1aa3aace68aa8d442eeebba62f2df115a1076684dbaef3591cc52ce3",
+      "device/drivers/pmp4010/tools/_test_tui_chinese_help.py": "c9414f33269ed856fad6d6834668b56ed13351bbf9c96220f9d2ba7c3b01e671",
+      "device/drivers/pmp4010/tools/_test_velocity.py": "a38970a55ecdf7387abecaa0d217bdc474839c3ef941c999e9fa84fecbed5b51",
+      "device/drivers/pmp4010/tools/_test_velocity_enable.py": "47f349de3e5420f26f4bedc4f2a7de650afbba29bc55883d02f1f5e9b0ee6db8",
+      "device/drivers/pmp4010/tools/pmp4010.py": "85c5c5b4a3c68c7ef8b86be2c182d68be60c3b3bad8fee11cd379cd04f8d7ced",
+      "device/drivers/pmp4010/tools/pmp4010_bench.py": "c48c798694d1dc4122ea2b3844deeae4900af6d0a42e3329495574d855eea7e5",
+      "device/drivers/pmp4010/tools/pmp4010_brake.py": "a7fdc1349ce01fee3ce7d4978679ab01248669508f5c705691662c2a734097b0",
+      "device/drivers/pmp4010/tools/pmp4010_faults.py": "11841fa92269d95af48f0e24817b469915731e9f09e72fd4b719fe4d1792b148",
+      "device/drivers/pmp4010/tools/pmp4010_manual.py": "ca37ecb04116d8a08b279f1ea9964c9374dda411504c4e91479bc5bf09c110b9",
+      "device/drivers/pmp4010/tools/pmp4010_params.py": "033c655e45b9c6910c585bd976eecdfe223f53f6d4006785d825c0da028f22ec",
+      "device/drivers/pmp4010/tools/pmp4010_position.py": "fe8299deb3fe52dc3f8d2cfd91383129274579e93b4a0a1ac9ffd09eab2b7668",
+      "device/drivers/pmp4010/tools/pmp4010_simple.py": "386d6c8e743d7e338152541cc820a54d6dadb4460d320cbafa84c39c2bb8fd0d",
+      "device/drivers/pmp4010/tools/pmp4010_simple_view.py": "5855d8be7f779ff34f9f083d15ec29f905d10bb5858b47b6e48f2d2b6d77135b",
+      "device/drivers/pmp4010/tools/pmp4010_tui.py": "115885f16bad2580428ceb52ac1f1311d4f62cc3a257ec7c703da77c402fb0e7",
+      "device/drivers/pmp4010/tools/pmp4010_velocity.py": "54798a4a46e30d0eb355e3bbf46ba035f164e93fe04830b0d27969991bd72e96",
+      "device/include/km3/canopen.hpp": "08a3ba9405e9d2363badae6a94085c7fdf33bf13f1e5b5024614aee4fa1285d6",
+      "device/include/km3/canopen_pdo.hpp": "5103a22322f3f6121b9ce9623e57e622a7365c382bf5c51f3f5795ae67e0286f",
+      "device/include/km3/canopen_sync.hpp": "c69f3667e20ed1309600393aa73fbedc73d88ad5ea14e997e4a4f79da5b56cbe",
+      "device/include/km3/canopen_wire_generated.hpp": "30d9d9a2b1bce76cbf00841b59fc66459bfabcd671c794e7aae6b748069bf132",
+      "device/include/km3/clock.hpp": "37fa26dafb2014b88ff0779f3f1a2154a4f5eeadc237a8b091701f61523c96f5",
+      "device/include/km3/config.hpp": "b60f9e1fccad7b3e19afa591e3bdf49cf81b9575df0dc2f483ccc2d8017b6dd6",
+      "device/include/km3/config_snapshot.hpp": "ce9db5369c6a3f46312210d18c92417e23df8f7eb5b7628c0f279110524d3136",
+      "device/include/km3/core/command_processor.hpp": "0af8c900aea39495bca56e80a522ac22b3087095fdb3400ee49d45b389cb4dda",
+      "device/include/km3/core/log_retention.hpp": "2700bb34e1459c3ca5fdb5e2a79e3d2d6639dc973825ef632a904093219021b0",
+      "device/include/km3/core/persistence_worker.hpp": "c2942aaa967205ac700cb8c896f6e986aa07734a5164df60bb1984254b5f9c22",
+      "device/include/km3/core/protocol_adapter.hpp": "34272da2bcfe26dfff80b58995c3bf9f033f59995e1828cb7f4ed6d2015fdbce",
+      "device/include/km3/core/runtime.hpp": "d9cfaf925bfa580f48da04b4f66f87d1960bc52e006bd478ac9337a7e245af0a",
+      "device/include/km3/core/safety_journal.hpp": "6baac558ca0ff59fe9cc4bea24538a84eb3a8fa0fe1065ddf6d490b163e79e25",
+      "device/include/km3/core/stop_correlations.hpp": "eb03dc40b51460305dba5285a34c948e209ef4f9926ec5d1d03d6aa0ae8de529",
+      "device/include/km3/deadline.hpp": "0e0a47b78c572aa1c43624b37d26bdaab4db9229ba0ba954048918ea379555dc",
+      "device/include/km3/driver_api.hpp": "b3b2aacc8e11bec08619afed6ee4a97d529f088a15e6e63bf9ef8ffd6caadbc5",
+      "device/include/km3/driver_host.hpp": "b183ae4f1db4ea4908c1ad966c313da406a28c72b762317094477e8da6a134f5",
+      "device/include/km3/frame.hpp": "d964912eeb26c188fe093e7578ab712bc3c4388edca479101819734a0d0eaded",
+      "device/include/km3/hal/can_device.hpp": "20653119f506092a6298a5d42d927dd9868dd3448d8ce201be8714c48ee23501",
+      "device/include/km3/hal/device.hpp": "6e6acce746bd0ea8192e646ac8afad6d3c97ca9cd8513bfc8e396f37cd0b8b5f",
+      "device/include/km3/hal/mock_devices.hpp": "e7d7f1b71d4bb21de3f7a49b7b22f209412841923b26315a27db3a278346871e",
+      "device/include/km3/hal/modbus_codec.hpp": "d47bc5acec032c2315a043027df013acc5d1a14d87952810d10fdaa53067c18d",
+      "device/include/km3/hal/rs485_device.hpp": "fbd0b58d0a5f5d05833d05ef65899a96ca067d83d5824a05729d329e96a458be",
+      "device/include/km3/hal/serial_rs485_device.hpp": "b0b882f9d49efc2d0811cf4802075b1e7983d281864da58315b906afb75c1c16",
+      "device/include/km3/hal/socketcan_device.hpp": "9bae451d898ec71f590337f8b7e7ca0ffa61d9083106cefc06a69df3e825e26c",
+      "device/include/km3/middleware/estop_latch.hpp": "373fd83117dc7433e1d89194f69a8bd386de3ff83acce52406f2eccce53f6230",
+      "device/include/km3/middleware/ipc.hpp": "4b3b9aff2a7226a8729f66f21e78f9fea7ef1ada618d2d4c7f700179ac68c78a",
+      "device/include/km3/middleware/rt_bridge.hpp": "e981dbc30ada0e468389a605e31d9062f5ea3065c14b379373fd1eb9436ff5b7",
+      "device/include/km3/middleware/runtime_pipeline.hpp": "816b07ffbee7361763d31346e3bb307caabb39498f04c2d7050860fb78e34b00",
+      "device/include/km3/rt_control/motion_controller.hpp": "8d3e2c75c614881251f0dea2d1b185bba6c86f33bb9ed088440ad49be3438d57",
+      "device/include/km3/rt_control/safety_monitor.hpp": "44e2e15391b1740599a8595b200ff4f98be1a65eab92a1335e9d19330dea11b3",
+      "device/include/km3/rt_types.hpp": "6459556ab997f5a883a48fcc842c60bb060abc78d5067b27a6836d03d5a8fa8a",
+      "device/include/km3/rt_util.hpp": "18cc8e9d36805bfd5a0cb00e0636e801ef4ba9a4a79c3a01d47023d371c1ccb7",
+      "device/include/km3/spsc_ring.hpp": "35af3325625f4d43e54c415e439a98d01e52dfbf2a759fbbe20c9c0f2a7f2c7f",
+      "device/include/km3/video/catalog.hpp": "bbaafb74731aa652215f0c8d13c73768851cced9d10541b94cd093ad277182db",
+      "device/proto/km3.proto": "b3b7b001ebbaf760bab18b441ffddee05d7b957599b5f0e12df9023b76043672",
+      "device/proto/km3_ipc.proto": "4871c80eca54f977a22782ff40c9976627f4d0d8985d9fbaf061a11daf526bc0",
+      "device/src/apps/core/main.cpp": "e37f992898eda0ffd34c3971151722c6357048f4d149932252db2cb752456516",
+      "device/src/apps/rt-controller/clear_estop_latch.cpp": "11c2f5442fdcbe94af6d2625b8b225ea5ddf76ddc1905ffe07cc30551ac40c0b",
+      "device/src/apps/rt-controller/main.cpp": "8d4e09ffc30bba84aa539d99e93ce262f22f6bb951f1bd1aa92e1fbb255a7f5c",
+      "device/src/apps/video/main.cpp": "047b943ca67e3714aacf2344959ab7f3520605ee99e8798ef3d327b98824236c",
+      "device/src/canopen/pdo.cpp": "d140588c967ade14573e114aa601124b70eda6b034ace865d3eca0369222a518",
+      "device/src/canopen/sync.cpp": "56393f31f836955c0c553260eed778a1ff2de5a76c494803fbfd2d4b4af566ca",
+      "device/src/common/clock.cpp": "6844e765403380501343d4bd383ffb43b40405a34db1252277000e1f93116767",
+      "device/src/common/config.cpp": "918b19fa047ad8929462aaf20c22a9c23b5e5f4c66a6a9c07f9cbb1ceea40ba9",
+      "device/src/common/deadline.cpp": "31bd002a454230fa1dec80b0119b2892d50d08a0fa4b214bda6b6371593312ce",
+      "device/src/common/device_kind.cpp": "5809ee048a71278494508860146310a5c77f5efe322f52ceff8210997bd951ad",
+      "device/src/common/rt_types.cpp": "185175a140b35cedb76a2c1e086def3d22e5e7fc9b2429fef6e62571addae595",
+      "device/src/common/rt_util.cpp": "85c10a227238ca1e92b1983c4756c7014ae852fc9b95f00726e611a96e804a4f",
+      "device/src/core/command_processor.cpp": "78043644b3e43b342165f0ada6a1f790a4ff052f97b32eac2e8e14024e4ba61e",
+      "device/src/core/log_retention.cpp": "cba135202420149568f9f9e24dffcfe296bca94a8b454499030ffe4910cf2d01",
+      "device/src/core/protocol_adapter.cpp": "a6b381425430bcade8d0918caff200c31428b45942d6933bd0c2f7f779c11f44",
+      "device/src/core/runtime.cpp": "cef665185f742a801cb305d96682cab16297cbf1e2b3aed578759a12309dfc12",
+      "device/src/core/safety_journal.cpp": "c37b36bd4497f328226d48290b5e415cd627bdfbc00f08505d9108b77e289845",
+      "device/src/core/security_state.cpp": "83c8f5ecbffa564b2d1001371991f7c13031e5d1add89e1c6f6140ee54866c10",
+      "device/src/drivers/driver_host.cpp": "5211555dfce643c33631af26fe28ee02a766769f9ca540539ee63461898427cb",
+      "device/src/hal/mock_devices.cpp": "38e597a3517ac8c681d81ed65b406e61a89b0d61b364a147990109ffc884c040",
+      "device/src/hal/modbus_codec.cpp": "6d36a97256307bc4eb3642bae5ff8119b8aa145b2f9ad18facc43b9457095e09",
+      "device/src/hal/serial_rs485_device.cpp": "66a4e80e4c69d133716815e47d43d3ca5f008402ca7edb1dd631b4e15d16549f",
+      "device/src/hal/socketcan_device.cpp": "e7a60969c7551e9614902227da038b32385d0a37a33c069e22775da6eddeeda6",
+      "device/src/middleware/estop_latch.cpp": "cccb29185242e694a01835ee442f2329bad6a9cf44f2b207b2c1559414b859f8",
+      "device/src/middleware/frame.cpp": "682f7493c6ad1cf966d31962be1be9991f0166344837c4c9b0ae689a7bf8faa1",
+      "device/src/middleware/ipc.cpp": "c707f2cb5fc413a124d52311f987bc8e250cb77fd0e1a1153505664b985a33f6",
+      "device/src/middleware/placeholder.cpp": "64b41eb8ff891116e4201454f94ef9ad6d3672774be0c129ef138ed0d32b0540",
+      "device/src/middleware/runtime_pipeline.cpp": "6aa80f1dce0cb0b6773821f5e4631aabb9d92ed5b5ddec47303a4ba31112a2d7",
+      "device/src/rt-control/motion_controller.cpp": "4333a7b59fc33c43fddba3398a25a8b39bf0fd60673599fb9b76063df1c6a632",
+      "device/src/rt-control/safety_monitor.cpp": "8549bacdc2dd2f1b12ac8d4e09c77143fae29c86f356366e622c45fe2636f6e6",
+      "device/src/video/catalog.cpp": "4a3c851535613ccbfddabe65983b656cea4ec8844c9482e853697e2effc3df17",
+      "device/tests/core_fixture_main.cpp": "fc694dce5828574e527fa875a5fb512226c2dbc2284ce05b95fbf946426daa35",
+      "device/tests/test_clock.cpp": "3bfd26398d256bc95c77cfc4451d1e4586b5ebf760c184d5e5d8950b3bf1fe83",
+      "device/tests/test_config.cpp": "a34ffc7379d31139bd4a69d103924b9fbb0a49a7239b6e313ecc9a71fd46ab4b",
+      "device/tests/test_core_admission.cpp": "4fa7f8e2f2d512ea35348af50d2ed6910ada6b785dab29149f833ee9f54cd9e9",
+      "device/tests/test_core_safety_journal.cpp": "dec878cb743a921ecc2891f4cf105cc474457e928c4da5578270b5f1e7166b55",
+      "device/tests/test_core_security.cpp": "45070b37d17a4bdda3800ed1c63b4b3d88265f6d7996aa3520de85d3a030110f",
+      "device/tests/test_driver_api.cpp": "46008d521076b59753ba1ff77b8dbf06ca0f117146cd3366d71eea8e3e40e574",
+      "device/tests/test_driver_host.cpp": "75f55deeb9d041e577f13172c20c8b8c29c7ab63db048c8d074953b4c8923768",
+      "device/tests/test_error_code.cpp": "5289c5da819d28cb769118f4ef658ac58d329474dc961dffa9d96185dc3d9e36",
+      "device/tests/test_estop_latch.cpp": "c08f3bd1e0630b472ab6e88b5c130fc5238f586f6977efc442d0c3b2faaba272",
+      "device/tests/test_frame.cpp": "66ca139c20e2dab8d0b84c76f10dd0d6f3b86c3637e621ede389a6fd92fe48c5",
+      "device/tests/test_hal.cpp": "623a0514e5c4086017843d09d2b102471345d6660f17a58624fa1d2632edb33d",
+      "device/tests/test_harness.hpp": "38dab6ea416d5d18c118ab597f61eff38b206c73aa2e99e05fa3dcc4e7496dcd",
+      "device/tests/test_ipc_core_shutdown.cpp": "a6814cdf4b535c6cc10c1cf58b168825e7c42f2200c678491a3a7c66d1e3d69d",
+      "device/tests/test_pdo.cpp": "f7007e6f13a477cc36029c27c33fb9c5b6d2f73ece6882b41119e4adf61c4fc3",
+      "device/tests/test_process_log.cpp": "ac6a7601dcfb016fb8d32c1905e6f9ca92da502db6abaa42de7154355d5a406c",
+      "device/tests/test_proto_contract.cpp": "7c5417f1b25a6d11553784a062963d9b4fca846c7863561edf520d9776fc47e8",
+      "device/tests/test_rs485.cpp": "6e0fd601b11a89171c574717ad206665834fc88c69207ce96e55c8cf58cd918f",
+      "device/tests/test_rt_control.cpp": "eda77df74e1c1a1e1e0b59df56a53395244e4187cf6566a75e0bb32efa10aff7",
+      "device/tests/test_rt_pipeline.cpp": "df60b484efa1695e413fb7beb14fdd1f339938dd479d8f50903d261a2b4c0fe9",
+      "device/tests/test_rt_pipeline_bridge.cpp": "0771bc0deb0b3eaa2479c15e191115fb8b63ef435d63cbca41c1a89975adb989",
+      "device/tests/test_rt_pipeline_discipline.cpp": "d57dc51a0c9d6d0a4b721baae287357af0bb0dbb0f646a9ea28a9719d86fde72",
+      "device/tests/test_socketcan.cpp": "ff4086a24537c845418f5f6cdf8859db08b859b7624844f9a17edd50747ac597",
+      "device/tests/test_spsc_ring.cpp": "d91246a3302986afd6a112e33f7313ae8102609336f77cd6c35714163db62d29",
+      "device/tests/test_stop_correlations.cpp": "201579721085eef9667a2e179d36c08e51e43e99f8d72c4104cf2ab9c2b04896",
+      "device/tests/test_sync.cpp": "aa880e205658d74eee713d2108b08f3a1a5bd5a0a0beb94e696d622f718d1bdc",
+      "device/tests/test_sync_cli.py": "fd8cd5c1d45a75eea8fe6b35c71b5ddb04be36b84f32f2f844c87521f1127984",
+      "device/third_party/cppzmq/zmq.hpp": "1f8b641161dcf12641ae4951c2c49552de425be88d66c988ec5e85046f1320f6",
+      "common/CMakeLists.txt": "0ca2cca7f4219d65b7670dc248ea365a1879a7e03af0d1198933eabae2ed99da",
+      "common/cmake/Km3Dependencies.cmake": "45e430cde83b2a20a43984a49a1094f998645c0b55d249e2478a62eb7af3b3f5",
+      "common/include/km3/error_code.hpp": "28d90ea2f6ea9fc1ae5b2f4c576f6965618b162eb6d912efa42a075b6bc12a4a",
+      "common/include/km3/json_protocol.hpp": "0145b886877d1a20a84b5584ebc5adb4307e2208cbf76a44d6d26eed1b39901d",
+      "common/include/km3/result.hpp": "3d90579f7f7f12753f5798f556709a083538ab013c30d5762c55f21804a5a76c",
+      "common/include/km3/security.hpp": "8e2fb5cd1d934018ba8fa3dcd09041c5fce6ba81f3e71ae09179d3437f4757ba",
+      "common/src/error_code.cpp": "0211f18483695264b8ceeb8c03d5bd03b02145f1d00ae187a10542ad82175afc",
+      "common/src/json_protocol.cpp": "bf458b35c058e674ff805a5c5695274d3f43295d16ea43596e32dda296d4242e",
+      "common/src/security.cpp": "a2b3f7dacaa5e3d4da1167f0fe5bfdc4a1fea876f925854d0cfe54c15f2176cd",
+      "common/test_vectors/security-v1.json": "db134b078353c999eaab5057c15db753915297c3d5f2dcbe1c3b0f9c248fb15f",
+      "common/tests/test_security.cpp": "c2ee3a59804aa6692d2c83c5b64df80b4bb403f6987b64d77ed57e5aab5c64af",
+      "tools/hwtui/canbus.py": "655c180b7da706093545ad9b562e2c1cd3fc621f29407f6b1463c8d3a037c300",
+      "tools/hwtui/canopen.py": "92ffe5a9bd5f3a87612ca55175fc1f6f7df2ea266133e5d63ea6b91aff347faf",
+      "tools/hwtui/canopen_consts.py": "7253db68a072522ba73157969ed8ce5ecddf1fad3069733bfff483329b9e3fca",
+      "tools/hwtui/canopen_wire.json": "67b4af9361bcf2f98d74f9f761a4d9ac0093e8158e594eaba839b30e0e5f8e98",
+      "tools/hwtui/canopen_wire.py": "9d2610cf4ab50ce78656971d1cb810e7cf872bce98e979bccff7d3f8ffbd1885",
+      "tools/hwtui/discover.py": "1a2efb5efd8a6b7c96eec36dd926605cf2097e6bdcabb3865fc2c99415708ad3",
+      "tools/hwtui/mockbus.py": "8fe9da8ea4e4d6f37e65820d54256432bc2ddc01649997e217c51428d284e044",
+      "tools/hwtui/test_canopen.py": "1c0e7a54b2c62ebefcf2d3ead8a74502f19b87113e5fb5c193086523a2bf231e",
+      "tools/hwtui/test_form.py": "3493c97cea9f67ad84626412555c6b7bc364dd3eeeca0eed880daeac9a3e99b4",
+      "tools/hwtui/test_tui.py": "68f910e98d5b543b57d7d838f6dfe87e501fcd27325ec3b0e2f5778de97de257",
+      "tools/hwtui/test_tui_unicode.py": "adf6d58647699b3283428405f7eda2af548d697fb4c512f27e47e02940e8d81f",
+      "tools/hwtui/tui.py": "8b9c5a06df76f420c6d4f7d0119f84867341166d55d1e9bb9220d2f16d6172f0",
+      "tools/hwtui/vectors/canopen_golden.json": "a5901bdf1faeff6df52ded2e0452bbc95af3031fdd8e0ec2389e417385259fad",
+      "tools/hwtui/verify_pmp4010_bench_pty.py": "7a954f02077e0295aeae8c7ff2a36510d4fc39e4575657a8f204a12a90952428",
+      "tools/hwtui/verify_pmp4010_pty.py": "99c9c0a376bd98656823a8e2ec492fe3eef2dc025b44de2ceb272e4ae568b442",
+      "tools/pmp4010_cpp_test/CMakeLists.txt": "02f574af0e12f18ad751f16409d30caa803410dca2786419cd548f8d155bca20",
+      "tools/pmp4010_cpp_test/controller.cpp": "551ccbbefa3275c94fb811402a7aad252e178e3dc3a4aab16bbb1e569ae64a2a",
+      "tools/pmp4010_cpp_test/controller.hpp": "da01c1c4a3aa67f11132652b57d20906ab502aa0fc739991f15b0b44e9f7f260",
+      "tools/pmp4010_cpp_test/main.cpp": "a3ccf9a6eec839bb9793071cd288cdb879e26c3f080ddcdb0ff9a48c58641f81",
+      "tools/pmp4010_cpp_test/socketcan_checked.cpp": "d926d8fd1e9f9ddeaa1c8878b2809639508fcd7eeaa9d0bbef2c9248b5400541",
+      "tools/pmp4010_cpp_test/socketcan_checked.hpp": "35fb4ca1e488e10b3f9923f624607536ae2347a01f1cc805f1a721f2d4c9c36d",
+      "tools/pmp4010_cpp_test/tests/backend_tests.cpp": "9c0a076979cd61eacb86a34b2dc68d7a830bccdfc8cfb5ddcf2777700ec2558d",
+      "tools/pmp4010_cpp_test/tests/bus_preflight_tests.cpp": "dd3b8abf8afb86f4539d06aafd45af3988c5af3e48d4623aa9fb4cf96407ede8",
+      "tools/pmp4010_cpp_test/tests/mock_bus.hpp": "b943d088dc2181c4e812f95f2315160daa529e5d6eb593036ba0d31bfdbae4de",
+      "tools/pmp4010_cpp_test/tests/verify_pty.py": "9d00ef0351b7c536e6c3512e56ce49b2f9857fc80b59e4e5b91bbf98f1e28e78",
+      "tools/pmp4010_cpp_test/ui.cpp": "0f4b03cf5dc2e719df01121641970b1f688ced059c4949355eeb9236333dfd00",
+      "tools/pmp4010_cpp_test/ui.hpp": "ac9648ac7208354b21fe6312073b61956f45fcfad4cd4f75520617a91bdcec1b",
+      "tools/deploy_board.sh": "6df9d621ddbd6fc466f96c7a4d6758ebcc716e4fdcfa5bd06ab8da3b3ecf7cea",
+      "tools/deploy_board.py": "98973c3d07b3ee2854c6b94ac784befc25fc34f2542c879aad7101746d092052",
+      "tools/deploy_board_remote.py": "be55bacaa1ebc2af7f4861bf11b54768faaac4b777947d6f044e3f3f4e608744",
+      "tools/provision_board.py": "0bfb18b6f78be40e730d6040931d263eb7cd3b436158bcbe938d364bd4bfe4b0",
+      "tools/provision_board_remote.py": "7e2054481ad54c414e0aceff61e0fe7bf084096a53ed8b0e1845d8abf6488898",
+      "tools/provision_user_key.py": "1a7edebfe68b431c6fbebd74b497bb29fb7e74774ec8ae42ae91d2681699cedf"
+    }
+  },
+  "serial": "f0f4bb9470d87104",
+  "boot_id": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3",
+  "previous": "rt-report-time-baseline-008-20261108",
+  "events": [
+    {
+      "phase": "包已核验",
+      "time": 1794226851.3219752
+    },
+    {
+      "phase": "基础用户已就绪",
+      "time": 1794226851.3392053
+    },
+    {
+      "phase": "动态依赖及配置已校验",
+      "time": 1794226851.6539028
+    },
+    {
+      "phase": "数据挂载已就绪",
+      "time": 1794226851.73295
+    },
+    {
+      "phase": "单元已备份",
+      "time": 1794226851.7694712
+    },
+    {
+      "phase": "旧服务已停止",
+      "time": 1794226852.1474605
+    },
+    {
+      "phase": "配置及单元已安装",
+      "time": 1794226852.1519997
+    },
+    {
+      "phase": "新版本已落盘",
+      "time": 1794226852.5134811
+    },
+    {
+      "phase": "准备切换",
+      "time": 1794226852.599127
+    },
+    {
+      "phase": "current 已原子切换",
+      "time": 1794226852.603277
+    },
+    {
+      "phase": "新服务已启动",
+      "time": 1794226855.0259461
+    },
+    {
+      "phase": "完成",
+      "time": 1794226855.0302722
+    }
+  ],
+  "rollback": "无需回退",
+  "exit_code": 0,
+  "preserve_can_state": true,
+  "log_metadata_before": [
+    {
+      "path": "/data/km3/logs",
+      "uid": 0,
+      "gid": 999,
+      "mode": 488
+    },
+    {
+      "path": "/data/km3/logs/km3-can.log",
+      "uid": 999,
+      "gid": 999,
+      "mode": 416
+    },
+    {
+      "path": "/data/km3/logs/km3-core.log",
+      "uid": 999,
+      "gid": 999,
+      "mode": 416
+    },
+    {
+      "path": "/data/km3/logs/km3-rt-controller.log",
+      "uid": 999,
+      "gid": 999,
+      "mode": 416
+    },
+    {
+      "path": "/data/km3/logs/km3-video.log",
+      "uid": 999,
+      "gid": 999,
+      "mode": 416
+    }
+  ],
+  "phase": "完成",
+  "security_state_preserved_sha256": "55f0d6b6901b36d9ef7a6a643c04fd3ee8f1515bbbfc6b5017c1d89cee9e6911",
+  "backup": "/data/km3-maintenance/deployment-m7-p0-20261109",
+  "backup_sha256": {
+    "km3-core.service": "c36bb024c823b1e56bea132b000b0c9a267373909468635f34e0a5cb2ef765e9",
+    "km3-rt-controller.service": "9985399c72568fc56598d25be4e385699035fc9763cb5cc1659d2f9e8f0b53d1",
+    "km3-video.service": "b2cf3dc2f0b30d6a37d25d41dffd502e7c9a9df6ef6eaf8f51ec68fe3f7a68cf"
+  },
+  "backup_metadata": {
+    "km3-core.service": {
+      "uid": 0,
+      "gid": 0,
+      "mode": 420
+    },
+    "km3-rt-controller.service": {
+      "uid": 0,
+      "gid": 0,
+      "mode": 420
+    },
+    "km3-video.service": {
+      "uid": 0,
+      "gid": 0,
+      "mode": 420
+    }
+  },
+  "target_sha256": {
+    "70-km3-serial.rules": "f564f65ae16d1e0920607347324eec38ba5b8520cc866d008b87897ce82660a5",
+    "device.json": "ab5e50b7467556a93655d0041c5b4c3a2310dfe71049a984e736a418d9f8c1c5",
+    "hwtools/drivers/mock_c6_probe/od.json": "a456d792c654720ba9476a93694398ff708d31917837b484fbe6fc0bf0bfa735",
+    "hwtools/drivers/mock_climber/od.json": "7a566e1988a12a29bc3a77c798b149adac8c407af7ad53a8799289284177ebbf",
+    "hwtools/drivers/mock_thruster/od.json": "5501036f2946ced7d894c940032f6e9427f1cf700a8b1067ba2ee24269c21fdb",
+    "hwtools/drivers/pmp4010/libpmp4010_velocity.so": "59ab5e0554b12cc21d47ea8b8113387bd4c02c0766ada28def0051986b726404",
+    "hwtools/drivers/pmp4010/libpmp4010_velocity.so.1": "59ab5e0554b12cc21d47ea8b8113387bd4c02c0766ada28def0051986b726404",
+    "hwtools/drivers/pmp4010/libpmp4010_velocity.so.1.0.0": "59ab5e0554b12cc21d47ea8b8113387bd4c02c0766ada28def0051986b726404",
+    "hwtools/drivers/pmp4010/od.json": "6fb20e791057179897ec9e6df0fca15a15e0d0960157817fb92270d52c4f7bbc",
+    "hwtools/drivers/pmp4010/pmp4010.py": "85c5c5b4a3c68c7ef8b86be2c182d68be60c3b3bad8fee11cd379cd04f8d7ced",
+    "hwtools/drivers/pmp4010/pmp4010_bench.py": "c48c798694d1dc4122ea2b3844deeae4900af6d0a42e3329495574d855eea7e5",
+    "hwtools/drivers/pmp4010/pmp4010_brake.py": "a7fdc1349ce01fee3ce7d4978679ab01248669508f5c705691662c2a734097b0",
+    "hwtools/drivers/pmp4010/pmp4010_faults.py": "11841fa92269d95af48f0e24817b469915731e9f09e72fd4b719fe4d1792b148",
+    "hwtools/drivers/pmp4010/pmp4010_manual.py": "ca37ecb04116d8a08b279f1ea9964c9374dda411504c4e91479bc5bf09c110b9",
+    "hwtools/drivers/pmp4010/pmp4010_params.py": "033c655e45b9c6910c585bd976eecdfe223f53f6d4006785d825c0da028f22ec",
+    "hwtools/drivers/pmp4010/pmp4010_position.py": "fe8299deb3fe52dc3f8d2cfd91383129274579e93b4a0a1ac9ffd09eab2b7668",
+    "hwtools/drivers/pmp4010/pmp4010_simple.py": "386d6c8e743d7e338152541cc820a54d6dadb4460d320cbafa84c39c2bb8fd0d",
+    "hwtools/drivers/pmp4010/pmp4010_simple_view.py": "5855d8be7f779ff34f9f083d15ec29f905d10bb5858b47b6e48f2d2b6d77135b",
+    "hwtools/drivers/pmp4010/pmp4010_tui.py": "115885f16bad2580428ceb52ac1f1311d4f62cc3a257ec7c703da77c402fb0e7",
+    "hwtools/drivers/pmp4010/pmp4010_velocity.py": "54798a4a46e30d0eb355e3bbf46ba035f164e93fe04830b0d27969991bd72e96",
+    "hwtools/hwtui/canbus.py": "655c180b7da706093545ad9b562e2c1cd3fc621f29407f6b1463c8d3a037c300",
+    "hwtools/hwtui/canopen.py": "92ffe5a9bd5f3a87612ca55175fc1f6f7df2ea266133e5d63ea6b91aff347faf",
+    "hwtools/hwtui/canopen_consts.py": "7253db68a072522ba73157969ed8ce5ecddf1fad3069733bfff483329b9e3fca",
+    "hwtools/hwtui/canopen_wire.py": "9d2610cf4ab50ce78656971d1cb810e7cf872bce98e979bccff7d3f8ffbd1885",
+    "hwtools/hwtui/discover.py": "1a2efb5efd8a6b7c96eec36dd926605cf2097e6bdcabb3865fc2c99415708ad3",
+    "hwtools/hwtui/mockbus.py": "8fe9da8ea4e4d6f37e65820d54256432bc2ddc01649997e217c51428d284e044",
+    "hwtools/hwtui/tui.py": "8b9c5a06df76f420c6d4f7d0119f84867341166d55d1e9bb9220d2f16d6172f0",
+    "km3-clear-estop-latch": "ac8abf77ee3c9aa0ca448198ef69a43513533df3e9feff8fef22dc8e1dc0a8c7",
+    "km3-core": "5e04ab2531886fefd0ad3b3080af958e166927c7eb8272ccea3f257fa7fb4a51",
+    "km3-rt-controller": "6c404ba46fe6821dd343d16d0adb2cd5b4d562ddff0a71a70b23d92491c9ab01",
+    "km3-video": "701aae44014b7bf8a32bee9bbbe39b919e289d7a16f4b67c3d5044b5f5735222",
+    "launch_process.py": "c945eeb616c9c5373729d6625752593d681ea5807f45f1e55f886143bc90e9f9",
+    "setup_can.py": "cbe8a7a23ad4001669f3adab2286a6f94ba039c00d1a209974346589a9c5e615",
+    "units/km3-can.service": "344ad0f9fc8abd434293827200a296a06d9223b3407975d69e7a290f762048a6",
+    "units/km3-core.service": "7536125a9d16a4fe42d150b4c75b01f95f6bac41c155b81b36eb408772354d57",
+    "units/km3-rt-controller.service": "8bc7e7c1dc878ca04a72046aca5ac4f976d7f7b2bb9078754f5096ef76b2bf11",
+    "units/km3-video.service": "84f2bdb2adc1656b206a38b6279ab8dbbd0b043a817c138ed586ba2803439ffa"
+  },
+  "can_before": {
+    "can0": {
+      "tx_packets": 0,
+      "flags": [],
+      "operstate": "down"
+    },
+    "can1": {
+      "tx_packets": 0,
+      "flags": [],
+      "operstate": "down"
+    }
+  },
+  "can_after": {
+    "can0": {
+      "tx_packets": 0,
+      "flags": [],
+      "operstate": "down"
+    },
+    "can1": {
+      "tx_packets": 0,
+      "flags": [],
+      "operstate": "down"
+    }
+  },
+  "services": {
+    "km3-can.service": {
+      "MainPID": "0",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "UnitFileState": "enabled"
+    },
+    "km3-core.service": {
+      "MainPID": "15516",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    },
+    "km3-rt-controller.service": {
+      "MainPID": "15515",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    },
+    "km3-video.service": {
+      "MainPID": "15517",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "UnitFileState": "enabled"
+    }
+  },
+  "command_results": [
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-can.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=0\nLoadState=loaded\nActiveState=active\nSubState=exited\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-core.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=12283\nLoadState=loaded\nActiveState=active\nSubState=running\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-rt-controller.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=9878\nLoadState=loaded\nActiveState=active\nSubState=running\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-video.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=2221\nLoadState=loaded\nActiveState=active\nSubState=running\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "blkid",
+        "-c",
+        "/dev/null",
+        "-s",
+        "UUID",
+        "-o",
+        "value",
+        "--",
+        "/dev/nvme0n1p1"
+      ],
+      "exit_code": 0,
+      "stdout": "457bdaee-2d53-4558-80d1-58f1a52f00f5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-can.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=0\nLoadState=loaded\nActiveState=active\nSubState=exited\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-core.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=12283\nLoadState=loaded\nActiveState=active\nSubState=running\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-rt-controller.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=9878\nLoadState=loaded\nActiveState=active\nSubState=running\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-video.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=2221\nLoadState=loaded\nActiveState=active\nSubState=running\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "blkid",
+        "-c",
+        "/dev/null",
+        "-s",
+        "UUID",
+        "-o",
+        "value",
+        "--",
+        "/dev/nvme0n1p1"
+      ],
+      "exit_code": 0,
+      "stdout": "457bdaee-2d53-4558-80d1-58f1a52f00f5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "runuser",
+        "-u",
+        "km3",
+        "--",
+        "ldd",
+        "/opt/km3/.km3-stage-a850j_l0/km3-clear-estop-latch"
+      ],
+      "exit_code": 0,
+      "stdout": "\tlinux-vdso.so.1 (0x0000007facf45000)\n\tlibcrypto.so.3 => /lib/aarch64-linux-gnu/libcrypto.so.3 (0x0000007faca60000)\n\tlibsodium.so.23 => /lib/aarch64-linux-gnu/libsodium.so.23 (0x0000007faca10000)\n\tlibstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000007fac7e0000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000007fac7b0000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000007fac600000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000007facf00000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000007fac560000)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "runuser",
+        "-u",
+        "km3",
+        "--",
+        "ldd",
+        "/opt/km3/.km3-stage-a850j_l0/km3-video"
+      ],
+      "exit_code": 0,
+      "stdout": "\tlinux-vdso.so.1 (0x0000007f91849000)\n\tlibcrypto.so.3 => /lib/aarch64-linux-gnu/libcrypto.so.3 (0x0000007f91310000)\n\tlibsodium.so.23 => /lib/aarch64-linux-gnu/libsodium.so.23 (0x0000007f912c0000)\n\tlibprotobuf.so.23 => /lib/aarch64-linux-gnu/libprotobuf.so.23 (0x0000007f91010000)\n\tlibzmq.so.5 => /lib/aarch64-linux-gnu/libzmq.so.5 (0x0000007f90f70000)\n\tlibstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000007f90d40000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000007f90d10000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000007f90b60000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000007f91810000)\n\tlibz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000007f90b30000)\n\tlibbsd.so.0 => /lib/aarch64-linux-gnu/libbsd.so.0 (0x0000007f90b00000)\n\tlibpgm-5.3.so.0 => /lib/aarch64-linux-gnu/libpgm-5.3.so.0 (0x0000007f90aa0000)\n\tlibnorm.so.1 => /lib/aarch64-linux-gnu/libnorm.so.1 (0x0000007f90960000)\n\tlibgssapi_krb5.so.2 => /lib/aarch64-linux-gnu/libgssapi_krb5.so.2 (0x0000007f908f0000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000007f90850000)\n\tlibmd.so.0 => /lib/aarch64-linux-gnu/libmd.so.0 (0x0000007f90830000)\n\tlibpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000007f90810000)\n\tlibkrb5.so.3 => /lib/aarch64-linux-gnu/libkrb5.so.3 (0x0000007f90730000)\n\tlibk5crypto.so.3 => /lib/aarch64-linux-gnu/libk5crypto.so.3 (0x0000007f906f0000)\n\tlibcom_err.so.2 => /lib/aarch64-linux-gnu/libcom_err.so.2 (0x0000007f906d0000)\n\tlibkrb5support.so.0 => /lib/aarch64-linux-gnu/libkrb5support.so.0 (0x0000007f906b0000)\n\tlibkeyutils.so.1 => /lib/aarch64-linux-gnu/libkeyutils.so.1 (0x0000007f90690000)\n\tlibresolv.so.2 => /lib/aarch64-linux-gnu/libresolv.so.2 (0x0000007f90660000)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "runuser",
+        "-u",
+        "km3",
+        "--",
+        "ldd",
+        "/opt/km3/.km3-stage-a850j_l0/km3-core"
+      ],
+      "exit_code": 0,
+      "stdout": "\tlinux-vdso.so.1 (0x0000007f9c0a8000)\n\tlibzmq.so.5 => /lib/aarch64-linux-gnu/libzmq.so.5 (0x0000007f9bd70000)\n\tlibssl.so.3 => /lib/aarch64-linux-gnu/libssl.so.3 (0x0000007f9bcc0000)\n\tlibcrypto.so.3 => /lib/aarch64-linux-gnu/libcrypto.so.3 (0x0000007f9b8b0000)\n\tlibsodium.so.23 => /lib/aarch64-linux-gnu/libsodium.so.23 (0x0000007f9b860000)\n\tlibprotobuf.so.23 => /lib/aarch64-linux-gnu/libprotobuf.so.23 (0x0000007f9b5b0000)\n\tlibstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000007f9b380000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000007f9b350000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000007f9b1a0000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000007f9c060000)\n\tlibbsd.so.0 => /lib/aarch64-linux-gnu/libbsd.so.0 (0x0000007f9b170000)\n\tlibpgm-5.3.so.0 => /lib/aarch64-linux-gnu/libpgm-5.3.so.0 (0x0000007f9b110000)\n\tlibnorm.so.1 => /lib/aarch64-linux-gnu/libnorm.so.1 (0x0000007f9afd0000)\n\tlibgssapi_krb5.so.2 => /lib/aarch64-linux-gnu/libgssapi_krb5.so.2 (0x0000007f9af60000)\n\tlibz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000007f9af30000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000007f9ae90000)\n\tlibmd.so.0 => /lib/aarch64-linux-gnu/libmd.so.0 (0x0000007f9ae70000)\n\tlibpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000007f9ae50000)\n\tlibkrb5.so.3 => /lib/aarch64-linux-gnu/libkrb5.so.3 (0x0000007f9ad70000)\n\tlibk5crypto.so.3 => /lib/aarch64-linux-gnu/libk5crypto.so.3 (0x0000007f9ad30000)\n\tlibcom_err.so.2 => /lib/aarch64-linux-gnu/libcom_err.so.2 (0x0000007f9ad10000)\n\tlibkrb5support.so.0 => /lib/aarch64-linux-gnu/libkrb5support.so.0 (0x0000007f9acf0000)\n\tlibkeyutils.so.1 => /lib/aarch64-linux-gnu/libkeyutils.so.1 (0x0000007f9acd0000)\n\tlibresolv.so.2 => /lib/aarch64-linux-gnu/libresolv.so.2 (0x0000007f9aca0000)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "runuser",
+        "-u",
+        "km3",
+        "--",
+        "ldd",
+        "/opt/km3/.km3-stage-a850j_l0/km3-rt-controller"
+      ],
+      "exit_code": 0,
+      "stdout": "\tlinux-vdso.so.1 (0x0000007faf468000)\n\tlibprotobuf.so.23 => /lib/aarch64-linux-gnu/libprotobuf.so.23 (0x0000007faf030000)\n\tlibzmq.so.5 => /lib/aarch64-linux-gnu/libzmq.so.5 (0x0000007faef90000)\n\tlibcrypto.so.3 => /lib/aarch64-linux-gnu/libcrypto.so.3 (0x0000007faeb80000)\n\tlibsodium.so.23 => /lib/aarch64-linux-gnu/libsodium.so.23 (0x0000007faeb30000)\n\tlibstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000007fae900000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000007fae8d0000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000007fae720000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000007faf420000)\n\tlibz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000007fae6f0000)\n\tlibbsd.so.0 => /lib/aarch64-linux-gnu/libbsd.so.0 (0x0000007fae6c0000)\n\tlibpgm-5.3.so.0 => /lib/aarch64-linux-gnu/libpgm-5.3.so.0 (0x0000007fae660000)\n\tlibnorm.so.1 => /lib/aarch64-linux-gnu/libnorm.so.1 (0x0000007fae520000)\n\tlibgssapi_krb5.so.2 => /lib/aarch64-linux-gnu/libgssapi_krb5.so.2 (0x0000007fae4b0000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000007fae410000)\n\tlibmd.so.0 => /lib/aarch64-linux-gnu/libmd.so.0 (0x0000007fae3f0000)\n\tlibpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000007fae3d0000)\n\tlibkrb5.so.3 => /lib/aarch64-linux-gnu/libkrb5.so.3 (0x0000007fae2f0000)\n\tlibk5crypto.so.3 => /lib/aarch64-linux-gnu/libk5crypto.so.3 (0x0000007fae2b0000)\n\tlibcom_err.so.2 => /lib/aarch64-linux-gnu/libcom_err.so.2 (0x0000007fae290000)\n\tlibkrb5support.so.0 => /lib/aarch64-linux-gnu/libkrb5support.so.0 (0x0000007fae270000)\n\tlibkeyutils.so.1 => /lib/aarch64-linux-gnu/libkeyutils.so.1 (0x0000007fae250000)\n\tlibresolv.so.2 => /lib/aarch64-linux-gnu/libresolv.so.2 (0x0000007fae220000)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "runuser",
+        "-u",
+        "km3",
+        "--",
+        "ldd",
+        "/opt/km3/.km3-stage-a850j_l0/hwtools/drivers/pmp4010/libpmp4010_velocity.so"
+      ],
+      "exit_code": 0,
+      "stdout": "\tlinux-vdso.so.1 (0x0000007fb9775000)\n\tlibstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000007fb94d0000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000007fb94a0000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000007fb92f0000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000007fb9730000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000007fb9250000)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "runuser",
+        "-u",
+        "km3",
+        "--",
+        "ldd",
+        "/opt/km3/.km3-stage-a850j_l0/hwtools/drivers/pmp4010/libpmp4010_velocity.so.1"
+      ],
+      "exit_code": 0,
+      "stdout": "\tlinux-vdso.so.1 (0x0000007f9da09000)\n\tlibstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000007f9d770000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000007f9d740000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000007f9d590000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000007f9d9d0000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000007f9d4f0000)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "runuser",
+        "-u",
+        "km3",
+        "--",
+        "ldd",
+        "/opt/km3/.km3-stage-a850j_l0/hwtools/drivers/pmp4010/libpmp4010_velocity.so.1.0.0"
+      ],
+      "exit_code": 0,
+      "stdout": "\tlinux-vdso.so.1 (0x0000007faa405000)\n\tlibstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000007faa160000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000007faa130000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000007fa9f80000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000007faa3c0000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000007fa9ee0000)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "runuser",
+        "-u",
+        "km3",
+        "--",
+        "/opt/km3/.km3-stage-a850j_l0/km3-rt-controller",
+        "--config",
+        "/opt/km3/.km3-stage-a850j_l0/.candidate-config.json",
+        "--require-config",
+        "--validate-config-only"
+      ],
+      "exit_code": 0,
+      "stdout": "km3-rt-controller starting\n  config      : ok  (/opt/km3/.km3-stage-a850j_l0/.candidate-config.json)\n  device id   : km3-test-17362708709642891524\n  data root   : /data/km3\nconfiguration valid (no threads or hardware opened)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-can.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=0\nLoadState=loaded\nActiveState=active\nSubState=exited\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-core.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=12283\nLoadState=loaded\nActiveState=active\nSubState=running\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-rt-controller.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=9878\nLoadState=loaded\nActiveState=active\nSubState=running\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-video.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=2221\nLoadState=loaded\nActiveState=active\nSubState=running\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "blkid",
+        "-c",
+        "/dev/null",
+        "-s",
+        "UUID",
+        "-o",
+        "value",
+        "--",
+        "/dev/nvme0n1p1"
+      ],
+      "exit_code": 0,
+      "stdout": "457bdaee-2d53-4558-80d1-58f1a52f00f5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "stop",
+        "km3-video.service",
+        "km3-core.service",
+        "km3-rt-controller.service"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-can.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=0\nLoadState=loaded\nActiveState=active\nSubState=exited\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-core.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=0\nLoadState=loaded\nActiveState=inactive\nSubState=dead\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-rt-controller.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=0\nLoadState=loaded\nActiveState=failed\nSubState=failed\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-video.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=0\nLoadState=loaded\nActiveState=inactive\nSubState=dead\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "daemon-reload"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-can.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=0\nLoadState=loaded\nActiveState=active\nSubState=exited\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-core.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=0\nLoadState=loaded\nActiveState=inactive\nSubState=dead\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-rt-controller.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=0\nLoadState=loaded\nActiveState=failed\nSubState=failed\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-video.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=0\nLoadState=loaded\nActiveState=inactive\nSubState=dead\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "blkid",
+        "-c",
+        "/dev/null",
+        "-s",
+        "UUID",
+        "-o",
+        "value",
+        "--",
+        "/dev/nvme0n1p1"
+      ],
+      "exit_code": 0,
+      "stdout": "457bdaee-2d53-4558-80d1-58f1a52f00f5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "enable",
+        "km3-core.service",
+        "km3-rt-controller.service",
+        "km3-video.service"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "start",
+        "km3-rt-controller.service",
+        "km3-core.service",
+        "km3-video.service"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-can.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=0\nLoadState=loaded\nActiveState=active\nSubState=exited\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-core.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=15516\nLoadState=loaded\nActiveState=active\nSubState=running\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-rt-controller.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=15515\nLoadState=loaded\nActiveState=active\nSubState=running\nUnitFileState=enabled\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "km3-video.service",
+        "--property=LoadState,ActiveState,SubState,UnitFileState,MainPID",
+        "--no-pager"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=15517\nLoadState=loaded\nActiveState=active\nSubState=running\nUnitFileState=enabled\n",
+      "stderr": ""
+    }
+  ]
+}

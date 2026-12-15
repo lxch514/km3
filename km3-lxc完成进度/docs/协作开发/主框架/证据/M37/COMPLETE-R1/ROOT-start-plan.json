@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-17T15:53:56+08:00",
+  "input_head": "5410222cec75834ea66faeba8d7b267f660ca4d6",
+  "requested_routes": [
+    {
+      "task": "complete_controller_r1",
+      "semantic_role": "laborer",
+      "tool_role": "worker",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "fork": "none",
+      "estimated_input": "<65K; expected <180K"
+    },
+    {
+      "task": "complete_tui_r1",
+      "semantic_role": "laborer",
+      "tool_role": "worker",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "fork": "none",
+      "estimated_input": "<45K; expected <160K"
+    },
+    {
+      "task": "complete_delivery_r1",
+      "tool_role": "light_worker",
+      "model": "gpt-6.1-terra",
+      "effort": "high",
+      "fork": "none",
+      "estimated_input": "<25K; expected <90K"
+    }
+  ],
+  "actual_last_input_tokens": "unknown",
+  "actual_runtime_models_and_efforts": "unknown",
+  "estimate_source": "finite packets and scoped source files; not measured",
+  "capability_note": "tool laborer is fixed to gpt-6.2-sol, so explicit supported worker/gpt-6.1-sol used to obey requested mapping; no successful runtime routing claim",
+  "hardware_actions_this_package": "none"
+}

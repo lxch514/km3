@@ -1,0 +1,135 @@
+--- first-frozen
+
++++ followon-frozen
+
+@@ -35,7 +35,7 @@
+
+ NODES = (1, 3)
+ SAFETY = ('0x9A', '0x9C', '0x8C', '0x92')
+ FULL = SAFETY + ('0x90', '0x94')
+-DEFAULT_TABLES = {'J2': (3600, 3600), 'J4': (18000, 18000), 'J6': (18000, 3600)}
++DEFAULT_TABLES = {'J2': (3600, 3600), 'J4': (18000, 3600), 'J6': (18000, 3600)}
+ CONTRACT = ('原厂协议PDF p8/p9每请求一帧回复；独占、串行、单owner；'
+             '冻结SocketCanDevice HAL关闭本地TX回灌/自身接收。此key仅标契约适用，'
+             '首次物理8C写/ACK/独立读取行为由本轮逐项验证，非已实物验证或额定制动力验证。')
+@@ -522,7 +522,7 @@
+
+         require(self.budgets[ident]+abs(delta) <= 100000 and
+                 self.total_raw+abs(delta) <= 200000, 'cumulative motion budget')
+         origin = self.initial[ident]['multi_angle_raw']
+-        require(origin-20000 <= row['multi_angle_raw']+delta <= origin+20000, 'temporary target envelope')
++        require(origin-36000 <= row['multi_angle_raw']+delta <= origin+36000, 'temporary target envelope')
+         require(row['cumulative_raw']+abs(delta) <= 100000 and
+                 row['session_cumulative_raw']+abs(delta) <= 4608000, 'C++ cumulative budget')
+ 
+@@ -545,7 +545,7 @@
+
+         target = result['target_raw']
+         start = target-actual_delta
+         origin = self.initial[ident]['multi_angle_raw']
+-        require(abs(start-preflight_start) <= 100 and origin-20000 <= target <= origin+20000,
++        require(abs(start-preflight_start) <= 100 and origin-36000 <= target <= origin+36000,
+                 'C++ submission start/target outside observed envelope')
+         require(returning or actual_delta == delta, 'C++ submitted delta mismatch')
+         self.budgets[ident] += abs(actual_delta)
+@@ -564,7 +564,7 @@
+
+             require(self.clock.monotonic_ns() <= deadline, label+' external 5s deadline')
+             position = row['multi_angle_raw']
+             require(row['motion_target_raw'] == target, 'motion target changed')
+-            require(origin-20000 <= position <= origin+20000, 'fresh position outside temporary soft envelope')
++            require(origin-36000 <= position <= origin+36000, 'fresh position outside temporary soft envelope')
+             if interrupt and not stopped:
+                 # A fresh 92 is required; the A4 ACK is never progress evidence.
+                 intermediate_captured = position < target
+@@ -599,23 +599,40 @@
+
+             last_candidate = position if candidate else None
+ 
+     def return_origin(self, ident, label):
+-        row = self.refresh(ident, label=label+' plan', brake=RELEASED, stationary=True)
+-        delta = row['return_delta_raw']
+-        require(type(delta) is int, 'C++ origin delta unavailable')
+-        if abs(delta) <= 100:
+-            self.check(True, label+' within tolerance; no extra movement', node_id=ident, delta_raw=delta)
+-            return row
+-        require(abs(delta) <= 21500, 'planned return exceeds two bounded segments with100raw margin')
+-        if abs(delta) >= 17900:
+-            segment = 17900 if delta > 0 else -17900
+-            self.move(ident, segment, 3600, label+' segment1')
+-            row = self.refresh(ident, label=label+' segment2 plan', brake=RELEASED, stationary=True)
+-            remaining = row['return_delta_raw']
+-            require(type(remaining) is int and abs(remaining) <= 3600, 'return second segment exceeds3600')
+-            if abs(remaining) <= 100:
++        # At most three individually settled segments cover the temporary
++        # +/-36000raw observation envelope. This never expands the 18000raw
++        # single-command or unchanged cumulative budgets. Read the native
++        # remaining distance again after each settled segment; never extrapolate
++        # its outcome or rewrite the C++ captured origin.
++        for index in range(1, 4):
++            self.stable(ident, RELEASED, label=label+' segment%d preplan stable' % index)
++            row = self.refresh(ident, label=label+' segment%d plan' % index,
++                               brake=RELEASED, stationary=True)
++            require(not row['motion_active'], 'return requires tolerance-stable inactive motion')
++            origin = self.initial[ident]['multi_angle_raw']
++            require(origin-36000 <= row['multi_angle_raw'] <= origin+36000,
++                    'return fresh position outside temporary soft envelope')
++            delta = row['return_delta_raw']
++            require(type(delta) is int, 'C++ origin delta unavailable')
++            if abs(delta) <= 100:
++                self.check(True, label+' within tolerance; no extra movement', node_id=ident, delta_raw=delta)
+                 return row
+-            return self.move(ident, remaining, 3600, label+' segment2', returning=True)
+-        return self.move(ident, delta, 3600, label, returning=True)
++            require(self.budgets[ident]+abs(delta) <= 100000 and
++                    self.total_raw+abs(delta) <= 200000, 'planned return cumulative motion budget')
++            require(row['cumulative_raw']+abs(delta) <= 100000 and
++                    row['session_cumulative_raw']+abs(delta) <= 4608000, 'C++ planned return cumulative budget')
++            if abs(delta) >= 17900:
++                segment = 17900 if delta > 0 else -17900
++                row = self.move(ident, segment, 3600, label+' segment%d' % index)
++            else:
++                # RETURN_ORIGIN re-reads and targets the native origin. It is
++                # permitted only within this unchanged single-motion budget.
++                row = self.move(ident, delta, 3600, label+' segment%d' % index, returning=True)
++                return row
++        row = self.refresh(ident, label=label+' final plan', brake=RELEASED, stationary=True)
++        require(not row['motion_active'] and type(row['return_delta_raw']) is int and
++                abs(row['return_delta_raw']) <= 100, 'return exceeds three bounded segments')
++        return row
+ 
+     def config_control(self):
+         cfg = copy.deepcopy(self.config)
+@@ -624,7 +641,7 @@
+
+             ident = row['node_id']
+             origin = self.initial[ident]['multi_angle_raw']
+             row.update(jog_max_raw=18000, jog_speed_dps=18000, cumulative_max_raw=100000,
+-                       soft_min_raw=origin-20000, soft_max_raw=origin+20000,
++                       soft_min_raw=origin-36000, soft_max_raw=origin+36000,
+                        arrival_tolerance_raw=100,
+                        stationary_speed_dps=row.get('stationary_speed_dps', 20),
+                        overspeed_instant_percent=row.get('overspeed_instant_percent', 200),
+@@ -636,7 +653,7 @@
+
+         self.ev.save('control-config.json', cfg)
+         self.ev.save('control-config-notice.json', dict(brake_contract=CONTRACT,
+                      field_verified_key_means='contract applicability only; first physical write unverified before this run',
+-                     soft_bounds='temporary target envelope, not measured physical limit',
++                     soft_bounds='本轮临时目标及实际观察包络：readonly origin±36000raw；两倍最大指令行程，是保守测试观察幅度，不是已测物理限位',
+                      global_cpp_limit_retained_raw=4608000))
+         return cfg
+ 
+@@ -718,8 +735,9 @@
+
+         self.ev.save('recipe.json', dict(source_sha=SOURCE_SHA, nodes=NODES, tables=self.tables,
+                      authorization='允许打开抱闸，实现实物点动、停止和制动行为验收',
+                      sequence='readonly Full both/zero-write Close; per-node conditional initial release,settle,J1,J2,J3,J4,J5,J6,return,J7,B1 apply and optional restore Released; Close',
+-                     max_step_seconds=5, arrival_tolerance_raw=100, per_node_raw=100000,
+-                     total_raw=200000, return_plan='abs(delta)>=17900: first JOG17900 with100raw margin, second <=3600; at most2, never after failure', restoration_reference='C++ control-session origin; readonly-to-control difference <=100raw recorded separately',
++                     max_step_seconds=5, arrival_tolerance_raw=100, observation_envelope_raw=36000,
++                     envelope_meaning='本轮保守测试观察幅度，不是物理限位', per_node_raw=100000,
++                     total_raw=200000, return_plan='at most3 settled segments: abs(native delta)>=17900 uses JOG17900, otherwise RETURN_ORIGIN to native origin; re-read fresh remaining distance after each; every command<=18000; unchanged cumulative budgets; never after failure', restoration_reference='C++ control-session origin; readonly-to-control difference <=100raw recorded separately',
+                      stationary_speed_dps={str(n): self.stationary_limit(n) for n in NODES},
+                      stability='容差内稳定，不声称机械绝对静止',
+                      j6_insufficient_observation='未捕获途中，停止性能未验证；独立动作继续，整轮success保持false',

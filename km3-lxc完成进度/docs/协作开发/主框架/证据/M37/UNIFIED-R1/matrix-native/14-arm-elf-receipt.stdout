@@ -1,0 +1,109 @@
+[
+  {
+    "entry_path": "build-arm64/tools/lift_bench/libkm3_lift_bench.so",
+    "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/lift_bench/libkm3_lift_bench.so.2.0.0",
+    "relative_to_build": "tools/lift_bench/libkm3_lift_bench.so.2.0.0",
+    "sha256": "f7788ca2c35226490cb40c9f448f4612ffdcfa23ac5d965ac6c1ba78e13b91ba",
+    "machine": "AArch64",
+    "needed": [
+      "liblyscan.so",
+      "libusb-1.0.so.0",
+      "libpmp4010_velocity.so.1",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux-aarch64.so.1"
+    ],
+    "rpath": [
+      "/home/zakiu/km3-worktrees/ts5009-lift/device/vendor/lys-sdk/lib:/tmp/km3-lift-debug-deploy-20261116/vendor:/home/zakiu/km3-worktrees/ts5009-lift/build-arm64:"
+    ],
+    "soname": [
+      "libkm3_lift_bench.so.2"
+    ],
+    "symlinks": [
+      {
+        "path": "tools/lift_bench/libkm3_lift_bench.so",
+        "target": "libkm3_lift_bench.so.2"
+      },
+      {
+        "path": "tools/lift_bench/libkm3_lift_bench.so.2",
+        "target": "libkm3_lift_bench.so.2.0.0"
+      }
+    ]
+  },
+  {
+    "entry_path": "build-arm64/tools/lift_bench/libkm3_ts5009_bench.so",
+    "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+    "relative_to_build": "tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+    "sha256": "a61a9fc82faf091ae5837fee52ec5c95bfca554c8d2dc605b2197bdbf40bb3f9",
+    "machine": "AArch64",
+    "needed": [
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux-aarch64.so.1"
+    ],
+    "rpath": [],
+    "soname": [
+      "libkm3_ts5009_bench.so.1"
+    ],
+    "symlinks": [
+      {
+        "path": "tools/lift_bench/libkm3_ts5009_bench.so",
+        "target": "libkm3_ts5009_bench.so.1"
+      },
+      {
+        "path": "tools/lift_bench/libkm3_ts5009_bench.so.1",
+        "target": "libkm3_ts5009_bench.so.1.0.0"
+      }
+    ]
+  },
+  {
+    "entry_path": "build-arm64/tools/lift_bench/km3-lift-can-helper",
+    "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/lift_bench/km3-lift-can-helper",
+    "relative_to_build": "tools/lift_bench/km3-lift-can-helper",
+    "sha256": "b809a620c93362b8ee5732fe611bc58162f498df088ce7a86389880042d79b62",
+    "machine": "AArch64",
+    "needed": [
+      "libkm3_lift_bench.so.2",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux-aarch64.so.1"
+    ],
+    "rpath": [
+      "$ORIGIN:/home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/lift_bench:"
+    ],
+    "soname": [],
+    "symlinks": []
+  },
+  {
+    "entry_path": "build-arm64/libpmp4010_velocity.so.1.0.0",
+    "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-arm64/libpmp4010_velocity.so.1.0.0",
+    "relative_to_build": "libpmp4010_velocity.so.1.0.0",
+    "sha256": "59ab5e0554b12cc21d47ea8b8113387bd4c02c0766ada28def0051986b726404",
+    "machine": "AArch64",
+    "needed": [
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux-aarch64.so.1"
+    ],
+    "rpath": [],
+    "soname": [
+      "libpmp4010_velocity.so.1"
+    ],
+    "symlinks": [
+      {
+        "path": "libpmp4010_velocity.so",
+        "target": "libpmp4010_velocity.so.1"
+      },
+      {
+        "path": "libpmp4010_velocity.so.1",
+        "target": "libpmp4010_velocity.so.1.0.0"
+      }
+    ]
+  }
+]

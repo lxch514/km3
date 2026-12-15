@@ -1,0 +1,231 @@
+{
+  "model": "l7p",
+  "protocol": "modbus_rtu",
+  "entries": [
+    {
+      "key": "kMode",
+      "index": "0x0003",
+      "value": 3,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:183"
+    },
+    {
+      "key": "kVirtualIo",
+      "index": "0x0035",
+      "value": 53,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:191"
+    },
+    {
+      "key": "kSpeedSource",
+      "index": "0x0301",
+      "value": 769,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:208"
+    },
+    {
+      "key": "kDirectionSource",
+      "index": "0x0303",
+      "value": 771,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:209"
+    },
+    {
+      "key": "kTargetRpm",
+      "index": "0x0309",
+      "value": 777,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:211"
+    },
+    {
+      "key": "kAccel",
+      "index": "0x0319",
+      "value": 793,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:212"
+    },
+    {
+      "key": "kDecel",
+      "index": "0x031B",
+      "value": 795,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:212"
+    },
+    {
+      "key": "kDi1Function",
+      "index": "0x0401",
+      "value": 1025,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:219"
+    },
+    {
+      "key": "kDo3Function",
+      "index": "0x0419",
+      "value": 1049,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:221"
+    },
+    {
+      "key": "kBrakeWait",
+      "index": "0x044D",
+      "value": 1101,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:226"
+    },
+    {
+      "key": "kStopMode",
+      "index": "0x050D",
+      "value": 1293,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:380"
+    },
+    {
+      "key": "kStopModeDynamicBrakeMax",
+      "index": null,
+      "value": 2,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:380"
+    },
+    {
+      "key": "kAlarm",
+      "index": "0x0B03",
+      "value": 2819,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:247"
+    },
+    {
+      "key": "kState",
+      "index": "0x0B05",
+      "value": 2821,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:247"
+    },
+    {
+      "key": "kPhysicalInputs",
+      "index": "0x0B11",
+      "value": 2833,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:248"
+    },
+    {
+      "key": "kPhysicalOutputs",
+      "index": "0x0B12",
+      "value": 2834,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:249"
+    },
+    {
+      "key": "kFilteredSpeed",
+      "index": "0x0B2C",
+      "value": 2860,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:250"
+    },
+    {
+      "key": "kReady",
+      "index": null,
+      "value": 1,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:247"
+    },
+    {
+      "key": "kRun",
+      "index": null,
+      "value": 2,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:247"
+    },
+    {
+      "key": "kFault",
+      "index": null,
+      "value": 4,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:247"
+    },
+    {
+      "key": "kBrakeReleased",
+      "index": null,
+      "value": 4,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:249"
+    },
+    {
+      "key": "kServoOn",
+      "index": null,
+      "value": 3,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:219"
+    },
+    {
+      "key": "kBrakeOff",
+      "index": null,
+      "value": 3,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:221"
+    },
+    {
+      "key": "kDriveRpmLimit",
+      "index": null,
+      "value": 10000,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:211"
+    },
+    {
+      "key": "kSpeedUnitsPerRpm",
+      "index": null,
+      "value": 10,
+      "type": "uint16",
+      "status": "verified",
+      "cite": "docs/硬件手册/L7P/协议/寄存器与状态.md:250"
+    },
+    {
+      "key": "machine_ratio",
+      "index": null,
+      "type": "scaling",
+      "status": "unverified",
+      "cite": null,
+      "reason": "KM3机械传动比/滑轮周长无实体手册或测量；typed offline配置不能当现场值"
+    },
+    {
+      "key": "up_direction",
+      "index": null,
+      "type": "enum",
+      "status": "unverified",
+      "cite": null,
+      "reason": "正转与Up物理对应尚未核实"
+    },
+    {
+      "key": "brake_mechanical_feedback",
+      "index": null,
+      "type": "bool",
+      "status": "unverified",
+      "cite": null,
+      "reason": "DO3只是输出状态，未提供机械抱闸独立反馈"
+    }
+  ],
+  "_comment": "RS485事实台账；不是CANopen OD，不使用CANopen常量生成器。每项verified只证明所引手册事实，不证明实体/接线或可生产使用。"
+}

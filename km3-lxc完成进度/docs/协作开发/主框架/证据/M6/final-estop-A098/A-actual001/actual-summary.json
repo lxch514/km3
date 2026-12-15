@@ -1,0 +1,296 @@
+{
+  "schema": "km3-final-estop-A098-actual-summary-v1",
+  "status": "FORMAL_APP_SOFTWARE_ESTOP_A_ACK_RESULT_CONFIRMED",
+  "process_exit": 0,
+  "command_id": "01a1bf66-a865-7675-8b08-1bfe8d493d58",
+  "gate_sha256": "04d9709238d97a230c0d68d066fe7405073960b83afe47acaa6b67f3490544a3",
+  "issued": {
+    "utc": "2026-11-09T08:22:18.488274+00:00",
+    "path": "A",
+    "state": "MAY_BE_SENT_NEVER_RETRY",
+    "gate_sha256": "04d9709238d97a230c0d68d066fe7405073960b83afe47acaa6b67f3490544a3",
+    "send_plan_sha256": "feb3d136d651e54e49dd198b4e27a34ba1ece95c37d38441d501c451efb55434"
+  },
+  "started_utc": "2026-11-09T08:22:04.136684+00:00",
+  "ended_utc": "2026-11-09T08:22:30.674939+00:00",
+  "all_transport_exit0": true,
+  "transport_events": 49,
+  "counts": {
+    "adb": 45,
+    "board": 2,
+    "vps": 2,
+    "navigation": 0,
+    "estop": 1,
+    "history": 0
+  },
+  "timeline": [
+    {
+      "command_id": "01a1bf66-a865-7675-8b08-1bfe8d493d58",
+      "steps": [
+        "1. 等待签名与派发",
+        "2. 已发出 · 等待 ACK",
+        "3. ACK · 已受理",
+        "4. RESULT · 反馈达到（按上报来源）",
+        "execution_state=confirmed · completion_basis=feedback_reached"
+      ],
+      "terminal_visible": true,
+      "same_card_eok_visible": true,
+      "utc": "2026-11-09T08:22:21.301355+00:00"
+    }
+  ],
+  "counter_comparison": {
+    "before_last": {
+      "boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "2",
+      "driver_submit_count": "2",
+      "message_ts_us": "1794212534645802",
+      "observed_mono_us": "112627567449",
+      "observed_wall_us": "1794212534646000",
+      "received_mono_us": "112627567301",
+      "sample_mono_us": "112627567301",
+      "sample_seq": "74345",
+      "sequence": "74345",
+      "stop_request_count": "6"
+    },
+    "after_first": {
+      "boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "2",
+      "driver_submit_count": "2",
+      "message_ts_us": "1794212542650392",
+      "observed_mono_us": "112635572178",
+      "observed_wall_us": "1794212542650731",
+      "received_mono_us": "112635571899",
+      "sample_mono_us": "112635571899",
+      "sample_seq": "74362",
+      "sequence": "74362",
+      "stop_request_count": "8"
+    },
+    "delta": {
+      "driver_submit_count": 0,
+      "driver_dispatch_count": 0,
+      "stop_request_count": 2
+    },
+    "nominal_expected": {
+      "driver_submit_count": 0,
+      "driver_dispatch_count": 0,
+      "stop_request_count": 2
+    },
+    "nominal_match": true,
+    "units": "RT epoch cumulative requests/dispatches; before-last to after-first passive sample",
+    "extra_stops": "Any delta other than nominal fails this isolated acceptance; watchdog is a source possibility, not an attribution."
+  },
+  "A_VPS_correlation_selected": {
+    "commands": [],
+    "pending": 0,
+    "utc": "2026-11-09T16:22:25.261071+08:00"
+  },
+  "board_public_guard_results": {
+    "before": {
+      "boot_id": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3",
+      "ipc_boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+      "config_sha256": "5f616957c0230bcfbf4b3ada3838bea1e0beed417c68b1c46ab52ecbdafd7b7a",
+      "trust_sha256": "c04b2266d5160f46c63151dfa713ea36d36efa6bc0bd5ea1f9d1f4885254c00b",
+      "instances": [
+        {
+          "bus": "m5-software",
+          "completion_basis": "feedback_reached",
+          "instance_id": 1,
+          "model": "mock_thruster",
+          "runtime_id": "thruster.left",
+          "stop_policy_approved": true
+        },
+        {
+          "bus": "m5-software",
+          "completion_basis": "feedback_reached",
+          "instance_id": 2,
+          "model": "mock_climber",
+          "runtime_id": "climb.main",
+          "stop_policy_approved": true
+        }
+      ],
+      "sync_enabled": false,
+      "can_before": {
+        "can0": {
+          "tx_bytes": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_packets": 0
+        },
+        "can1": {
+          "tx_bytes": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_packets": 0
+        }
+      },
+      "can_after": {
+        "can0": {
+          "tx_bytes": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_packets": 0
+        },
+        "can1": {
+          "tx_bytes": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_packets": 0
+        }
+      },
+      "can_protocols_before": {
+        "CAN_BCM": {
+          "present": true,
+          "sockets": 0
+        },
+        "CAN_RAW": {
+          "present": true,
+          "sockets": 0
+        }
+      },
+      "can_protocols_after": {
+        "CAN_BCM": {
+          "present": true,
+          "sockets": 0
+        },
+        "CAN_RAW": {
+          "present": true,
+          "sockets": 0
+        }
+      }
+    },
+    "after": {
+      "boot_id": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3",
+      "ipc_boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+      "config_sha256": "5f616957c0230bcfbf4b3ada3838bea1e0beed417c68b1c46ab52ecbdafd7b7a",
+      "trust_sha256": "c04b2266d5160f46c63151dfa713ea36d36efa6bc0bd5ea1f9d1f4885254c00b",
+      "instances": [
+        {
+          "bus": "m5-software",
+          "completion_basis": "feedback_reached",
+          "instance_id": 1,
+          "model": "mock_thruster",
+          "runtime_id": "thruster.left",
+          "stop_policy_approved": true
+        },
+        {
+          "bus": "m5-software",
+          "completion_basis": "feedback_reached",
+          "instance_id": 2,
+          "model": "mock_climber",
+          "runtime_id": "climb.main",
+          "stop_policy_approved": true
+        }
+      ],
+      "sync_enabled": false,
+      "can_before": {
+        "can0": {
+          "tx_bytes": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_packets": 0
+        },
+        "can1": {
+          "tx_bytes": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_packets": 0
+        }
+      },
+      "can_after": {
+        "can0": {
+          "tx_bytes": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_packets": 0
+        },
+        "can1": {
+          "tx_bytes": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_packets": 0
+        }
+      },
+      "can_protocols_before": {
+        "CAN_BCM": {
+          "present": true,
+          "sockets": 0
+        },
+        "CAN_RAW": {
+          "present": true,
+          "sockets": 0
+        }
+      },
+      "can_protocols_after": {
+        "CAN_BCM": {
+          "present": true,
+          "sockets": 0
+        },
+        "CAN_RAW": {
+          "present": true,
+          "sockets": 0
+        }
+      }
+    }
+  },
+  "local_age_observations": {
+    "board-1-local-age.json": {
+      "receipt_epoch": 1794212534.714253,
+      "age_before_seconds": -0.0056989192962646484,
+      "age_after_seconds": 0.01619553565979004,
+      "local_wait_seconds": 0.04316279385238886,
+      "local_wait_limit_seconds": 1.0,
+      "state": "LOCAL_WAIT",
+      "original_20second_guard_still_required": true,
+      "receipt_utc": "2026-11-09T08:22:14.714253Z"
+    },
+    "vps-1-local-age.json": {
+      "receipt_epoch": 1794212535.782496,
+      "age_before_seconds": -0.0068933963775634766,
+      "age_after_seconds": 0.016320228576660156,
+      "local_wait_seconds": 0.04453508695587516,
+      "local_wait_limit_seconds": 1.0,
+      "state": "LOCAL_WAIT",
+      "original_20second_guard_still_required": true,
+      "receipt_utc": "2026-11-09T08:22:15.782496Z"
+    },
+    "board-2-local-age.json": {
+      "receipt_epoch": 1794212544.70895,
+      "age_before_seconds": -0.007416248321533203,
+      "age_after_seconds": 0.015631675720214844,
+      "local_wait_seconds": 0.04442637017928064,
+      "local_wait_limit_seconds": 1.0,
+      "state": "LOCAL_WAIT",
+      "original_20second_guard_still_required": true,
+      "receipt_utc": "2026-11-09T08:22:24.708950Z"
+    },
+    "correlation-2-local-age.json": {
+      "receipt_epoch": 1794212545.294807,
+      "age_before_seconds": -0.009746789932250977,
+      "age_after_seconds": 0.008253812789916992,
+      "local_wait_seconds": 0.035231885965913534,
+      "local_wait_limit_seconds": 1.0,
+      "state": "LOCAL_WAIT",
+      "original_20second_guard_still_required": true,
+      "receipt_utc": "2026-11-09T08:22:25.294807Z"
+    }
+  },
+  "no_negative_age_acceptance": true,
+  "no_additional_transports_from_age_wait": true,
+  "raw_UI_or_dumpsys_saved_or_hashed": false,
+  "ESTOP_latch_clear_actions": 0,
+  "cleanup": "NO_DEVICE_CLEANUP_LOCK_RELEASED",
+  "no_further_device_operations": true,
+  "old071_and091_evidence_preserved": true,
+  "root_independent_acceptance_pending": true,
+  "files_sha256": {
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop-A098/A-actual001/result.json": "fb2d4d041c0d7b1f47a3d7fd8d91b3b0d8377c6851516955d7229bc490776c6d",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop-A098/A-consumed.json": "46209cbce66d773841574a5bc1b7e0b6f70e11a7cc0c5ac62bb665f1fc5012bf",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop-A098/A-issued.json": "a04c715c15b795198027cee84af35fcee348904389abe4eea3337f4cad5b7b4c",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop-A098/A-actual001/board-1.json": "f9826f0d6310fb8051915140a464e2eee2dec249ce16c553e501c194b8f131d8",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop-A098/A-actual001/vps-1.json": "3598e2a8cdd856fcb51948859b72570262fd915c168346bbfd6aa5cba4d8efe8",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop-A098/A-actual001/board-2.json": "bd17f791bf2ab36005f56f37120d74c493173fc62a67bb49e0d1743da7394254",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop-A098/A-actual001/correlation-2.json": "3ad4425d74469d4c4ac8c91d8f122d9d7740178783ab3261a2aabc06369c6486"
+  }
+}

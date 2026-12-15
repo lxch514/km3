@@ -1,0 +1,19 @@
+# Local post-sign export proof correction: 013 / 015
+
+Root accepted diagnostic003 (`d9c7d7f498821c6232e3ba83c5b93a1bff27e67ededd112a32c50e36e124270f`) measured a normal authenticated source frame with post-sign body `[0,488,1920,1092]`, formal key unchecked, thruster title, zero field and `output_percent` child; the sign label was below fold. Original 012 export bounds required a visible sign label and stopped before an export swipe. Root failure review (`fc2d6bdc19b709a4648fdc65a267e113438459acf769502c2126e9b45f56479b`) retains that consumed attempt. No public envelope or successful signing completion was established. Diagnostic003 did not persist the new feedback text.
+
+New 013 adds one narrow alternate body proof for the source signing-success state. It requires an exact currently observed `公开签名 envelope 已生成，尚未发送` banner, original source pins/witness/frame/header, five unchecked source navigation chips, formal false, fully visible command and exact zero field with `output_percent` child ancestry and ordering. This validates a newly recognized source UI state while retaining the original sign-button path and all original pre-sign checks. The current tree is never modified. The source message check is conditional future behavior; its positive fixture is synthetic, not an assertion that diagnostic003 measured it. Actual compatibility remains pending.
+
+Only `public_ui.py` has a nonalias operational difference: new constants/helper and one conditional in `export_scroll_bounds`. All other copied operational source, tests and fixtures equal their explicit alias baselines. 015 retargets 013 and has no additional algorithm change. No old actual files, approval gates, consumed markers, root known-hosts or provenance were copied. Unused inherited completion paths remain untouched. Existing postgeometry002 is unchanged and still targets the failed 012 prior path.
+
+`verify_lineage.py` asserts all 429 inherited test methods and 1044 assertion/subtest nodes remain exact alias bytes, every prior UI function/class except the export-bounds dispatcher has identical AST, all other copied files are exact alias bytes, and native orchestrator/runtime/public-input files extend accepted 014's original003 lineage by aliases only. `copy-ledger.json` records each alias and copied file. `lineage.json` records this comparison. Source77 checks exact 76 regular inputs plus one specified proto link, without traversal or build. Source30 is captured from the unchanged original operator `sources()` logic with 013 dependency bindings.
+
+Final local validation ran once after the operational delta was complete:
+
+```sh
+python3 -B docs/协作开发/主框架/证据/M6/independent/B4-postsign-export-fix-013015/validate_local.py
+```
+
+Exit 0: **429 inherited + 17 focused = 446 tests**, all 20 test commands and eight closed/static commands exit 0. Raw argv/stdout/stderr/rc for every command are in `validation-local.json`. Focused cases include 406→488/sign-offscreen proof, exact/missing/wrong/duplicate feedback, zero, formal flag, parameter association, field/body/frame ancestry, source order, target adjacency, navigation, witness/subset, stale header, password, foreign UI, IME, source drift and original visible-sign branch. Source8/source30 freezes are in the new operational directories. No native build or actual hardware/service acceptance is claimed; source and local fakes are the evidence.
+
+No actual gate, consumed marker, attempt output, ADB/SSH/network/SQL/lifecycle/deployment action, harness traversal, sudo, commit or push was created. Test temporary directories were removed; all subprocesses use `-B`. Requested role/model/effort: inherited laborer / Sol / medium; resolved runtime metadata and last input usage unavailable. Parent estimated 105K before this task; this is not measured usage. All new writes are confined to 013, 015 and this evidence directory.

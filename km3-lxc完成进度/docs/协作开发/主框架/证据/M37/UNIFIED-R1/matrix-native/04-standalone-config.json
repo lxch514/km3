@@ -1,0 +1,22 @@
+{
+  "command": [
+    "cmake",
+    "-S",
+    "device/tools/lift_bench",
+    "-B",
+    "build-lift-bench-unified",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DKM3_BENCH_SANITIZER=none",
+    "-DKM3_SANITIZER=none",
+    "-DKM3_BUILD_TESTS=ON"
+  ],
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "start": "2026-11-18T02:14:34.969443+00:00",
+  "end": "2026-11-18T02:14:35.537678+00:00",
+  "rc": 0,
+  "stdout": "04-standalone-config.stdout",
+  "stderr": "04-standalone-config.stderr",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

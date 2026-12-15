@@ -1,0 +1,192 @@
+SUITE com.km3.console.data.CommandHistoryTest tests=3 failures=0 errors=0 skipped=0
+  PASS com.km3.console.data.CommandHistoryTest#repositoryLoadsHistoryWithoutResendingAndRetainsLateResultResolution
+  PASS com.km3.console.data.CommandHistoryTest#restartKeepsFullResultAndAckEvidenceAndMarksUnfinishedUnknown
+  PASS com.km3.console.data.CommandHistoryTest#historyWriteFailureIsVisibleAndStopRemainsAvailable
+SUITE com.km3.console.data.LocalStoreTest tests=3 failures=0 errors=0 skipped=0
+  PASS com.km3.console.data.LocalStoreTest#persistedCounterSettingsSelectionAndEncryptedBearerSurviveRestart
+  PASS com.km3.console.data.LocalStoreTest#unreadableDataStoreIsNotReset
+  PASS com.km3.console.data.LocalStoreTest#uint64MaxMissingAndCorruptCountersFailClosed
+SUITE com.km3.console.data.OfflineEmergencyTest tests=5 failures=0 errors=0 skipped=0
+  PASS com.km3.console.data.OfflineEmergencyTest#activeLogoutStaysDisconnectedOnRestartWithoutErasingRememberedSelection
+  PASS com.km3.console.data.OfflineEmergencyTest#unreachableServerAndFailedLoginSettingsNeverTearDownDirectOrSelection
+  PASS com.km3.console.data.OfflineEmergencyTest#running401And4001KeepDirectAndStopWhileRevokingOrdinarySession
+  PASS com.km3.console.data.OfflineEmergencyTest#sessionRevocationWhileSigningStillSendsSameDeviceStopButOrdinaryStaysDenied
+  PASS com.km3.console.data.OfflineEmergencyTest#noSessionStartupConnectsBeforeSuspendedServerBootstrapAndAllowsOnlyStop
+SUITE com.km3.console.data.OfflineGrantTest tests=4 failures=0 errors=0 skipped=0
+  PASS com.km3.console.data.OfflineGrantTest#coldBootMissingDeviceInLiveServerListKeepsLocalDirectStatusAndStop
+  PASS com.km3.console.data.OfflineGrantTest#grantRemovedDuringSigningIsRecheckedBeforeOrdinaryDispatch
+  PASS com.km3.console.data.OfflineGrantTest#automaticRecoveryEmptyGrantListKeepsExistingDirectSnapshotAndStop
+  PASS com.km3.console.data.OfflineGrantTest#refreshRemovedServerGrantKeepsDirectAndStatusButDeniesPreviouslyValidOrdinaryControl
+SUITE com.km3.console.data.RepositoryTest tests=6 failures=0 errors=0 skipped=0
+  PASS com.km3.console.data.RepositoryTest#revocationClearsBearerCapabilitiesAndInflightWhileExportNeverDispatches
+  PASS com.km3.console.data.RepositoryTest#unknownSequenceMaxAgeAndAlreadyOldSourceCannotBecomeFresh
+  PASS com.km3.console.data.RepositoryTest#missingMetadataIsUnknownAndRelayNeverOverridesDirectStatus
+  PASS com.km3.console.data.RepositoryTest#statusAgingDuringSigningPreventsOrdinaryDispatch
+  PASS com.km3.console.data.RepositoryTest#freshnessSequenceBootSwitchAndDeviceSelectionPreserveFacts
+  PASS com.km3.console.data.RepositoryTest#publicControlChecksRolesFreshnessAndCapabilitiesWithStopException
+SUITE com.km3.console.data.SessionRecoveryTest tests=4 failures=0 errors=0 skipped=0
+  PASS com.km3.console.data.SessionRecoveryTest#networkFailureAfterLiveSessionWithdrawsOrdinaryRoleUntilRevalidated
+  PASS com.km3.console.data.SessionRecoveryTest#revokedCandidateStopsRecoveryAndBackoffIsSingleAndCapped
+  PASS com.km3.console.data.SessionRecoveryTest#logoutDuringUncooperativeRecoveryCannotPublishLateRoleOrReopenDirect
+  PASS com.km3.console.data.SessionRecoveryTest#unreachableCandidateRestoresSessionAndRelayWithoutRestartOrLogin
+SUITE com.km3.console.data.SessionRestoreTest tests=16 failures=0 errors=0 skipped=0
+  PASS com.km3.console.data.SessionRestoreTest#corruptEncryptedSessionRequiresLoginWithoutResettingSettingsOrCounters
+  PASS com.km3.console.data.SessionRestoreTest#server503DuringBootstrapPreservesBundleAndCanRecoverOnNextRestart
+  PASS com.km3.console.data.SessionRestoreTest#unknownServerRoleOrChangedIdentityCannotRestoreCachedPrivileges
+  PASS com.km3.console.data.SessionRestoreTest#serverDemotionReplacesCachedAdminAndViewerCannotControlOrExport
+  PASS com.km3.console.data.SessionRestoreTest#transientDeviceListFailureDoesNotPublishPartiallyBootstrappedIdentity
+  PASS com.km3.console.data.SessionRestoreTest#removedDeviceSelectionIsClearedUsingCurrentAuthorizedList
+  PASS com.km3.console.data.SessionRestoreTest#alteredServerOriginClearsBundleWithoutSendingOldTicket
+  PASS com.km3.console.data.SessionRestoreTest#revoked401DuringIdentityBootstrapClearsAllRestartMaterial
+  PASS com.km3.console.data.SessionRestoreTest#legacyTokenWithoutMetadataMigratesByRequiringFreshLogin
+  PASS com.km3.console.data.SessionRestoreTest#expiredBundleClearsBeforeAnyAuthenticatedRequest
+  PASS com.km3.console.data.SessionRestoreTest#revoked401DuringDeviceBootstrapNeverPublishesSession
+  PASS com.km3.console.data.SessionRestoreTest#transientIdentityNetworkFailurePreservesBundleWithoutAuthenticatedUiOrControl
+  PASS com.km3.console.data.SessionRestoreTest#malformedMissingOrOverflowExpiryRejectsLoginAndClearsAllRestartMaterial
+  PASS com.km3.console.data.SessionRestoreTest#freshRepositoryAndFreshDataStoreRestoreLiveIdentityDevicesSettingsAndSelection
+  PASS com.km3.console.data.SessionRestoreTest#logoutErasesBearerAndMetadataDurablyEvenWhenServerUnavailable
+  PASS com.km3.console.data.SessionRestoreTest#savingUnauthenticatedSettingsNeverConnectsDirectAndChangingOriginRevokesOldLogin
+SUITE com.km3.console.diagnostics.EmergencyStopTraceTest tests=3 failures=0 errors=0 skipped=0
+  PASS com.km3.console.diagnostics.EmergencyStopTraceTest#measuredDurationStartsAtClickAndFailedWriteHasNoZeroSuccess
+  PASS com.km3.console.diagnostics.EmergencyStopTraceTest#boundedMemoryEvictsOldCorrelationAndMissingMeasurementRemainsExplicit
+  PASS com.km3.console.diagnostics.EmergencyStopTraceTest#fixedPublicSinkIsOneLinePerAttemptAndFailuresNeverEscapeOrExposeRawFields
+SUITE com.km3.console.diagnostics.StatusTraceTest tests=17 failures=0 errors=0 skipped=0
+  PASS com.km3.console.diagnostics.StatusTraceTest#jitterStatisticsUseNearestRankP95WithoutHidingSlowIntervals
+  PASS com.km3.console.diagnostics.StatusTraceTest#duplicateOutOfOrderAndSourceDeltaAreDistinct
+  PASS com.km3.console.diagnostics.StatusTraceTest#reconnectionBootAndProcessIdentityRemainExplicit
+  PASS com.km3.console.diagnostics.StatusTraceTest#composeMayRaceRepositoryObservationWithoutLoss
+  PASS com.km3.console.diagnostics.StatusTraceTest#oneHzWindowAndThreeDistinctStages
+  PASS com.km3.console.diagnostics.StatusTraceTest#oldAcceptedAndNewPendingSameKeyAcrossReconnectPreservePastTruth
+  PASS com.km3.console.diagnostics.StatusTraceTest#exportPolicyRequiresEveryGuard
+  PASS com.km3.console.diagnostics.StatusTraceTest#emptyAndSingleSampleHaveNoInventedRate
+  PASS com.km3.console.diagnostics.StatusTraceTest#boundedReportsEventsAndSegmentsExposeLoss
+  PASS com.km3.console.diagnostics.StatusTraceTest#closedWindowFailureCountIsNotContaminatedByLaterCollectionFailure
+  PASS com.km3.console.diagnostics.StatusTraceTest#concurrentCollectionAndExportStayBounded
+  PASS com.km3.console.diagnostics.StatusTraceTest#rtSequenceStepTwoDoesNotMeanMissingReport
+  PASS com.km3.console.diagnostics.StatusTraceTest#hugeSourceAdvanceExposesCounterSaturation
+  PASS com.km3.console.diagnostics.StatusTraceTest#failuresAreContainedAndDoNotStoreExceptionText
+  PASS com.km3.console.diagnostics.StatusTraceTest#sameMillisecondDuplicatesNeverGuessRepositoryOrComposeAttribution
+  PASS com.km3.console.diagnostics.StatusTraceTest#invalidAndUnknownStringsNeverEscape
+  PASS com.km3.console.diagnostics.StatusTraceTest#stageCorrelationAndUiConflationStayVisible
+SUITE com.km3.console.link.AndroidLinksIntegrationTest tests=1 failures=0 errors=0 skipped=1
+  SKIPPED com.km3.console.link.AndroidLinksIntegrationTest#realM3HttpsWssLifecycle
+SUITE com.km3.console.link.DeviceLinkTest tests=5 failures=0 errors=0 skipped=0
+  PASS com.km3.console.link.DeviceLinkTest#blockedWriteHasFiniteBudgetClosesStreamAndNeverReplaysQueuedFrames
+  PASS com.km3.console.link.DeviceLinkTest#heartbeatTimeoutClosesBlockedReadWithinConfiguredBudget
+  PASS com.km3.console.link.DeviceLinkTest#emergencyLatencyEndsOnlyAfterActualStreamFlushAndRecordsFailuresSeparately
+  PASS com.km3.console.link.DeviceLinkTest#malformedFrameClosesSessionAndNoCommandIsResent
+  PASS com.km3.console.link.DeviceLinkTest#identityStatusRequiredBeforeReadyAndDisconnectClosesIo
+SUITE com.km3.console.link.DirectFrameSequenceTest tests=6 failures=0 errors=0 skipped=0
+  PASS com.km3.console.link.DirectFrameSequenceTest#automaticReconnectKeepsSequenceWithoutResettingOrResendingOldFrames
+  PASS com.km3.console.link.DirectFrameSequenceTest#explicitReconnectFirstHeartbeatUsesContinuingTransportSequence
+  PASS com.km3.console.link.DirectFrameSequenceTest#commandAndEstopPreserveCanonicalSignatureKeyIdAndCommandSequence
+  PASS com.km3.console.link.DirectFrameSequenceTest#secondHeartbeatMatchesHeaderAndKeepsIndependentInnerHeartbeatCounter
+  PASS com.km3.console.link.DirectFrameSequenceTest#sixteenBitWraparoundUpdatesBothHeaderAndOuterMessage
+  PASS com.km3.console.link.DirectFrameSequenceTest#simultaneousOrdinaryAndUrgentWritesHaveOneAtomicWireSequenceOrder
+SUITE com.km3.console.link.FrameCodecTest tests=8 failures=0 errors=0 skipped=0
+  PASS com.km3.console.link.FrameCodecTest#round trip preserves every field
+  PASS com.km3.console.link.FrameCodecTest#crc16 matches the standard check value
+  PASS com.km3.console.link.FrameCodecTest#length prefix is big endian for a 300 byte payload
+  PASS com.km3.console.link.FrameCodecTest#out of range length is rejected
+  PASS com.km3.console.link.FrameCodecTest#golden command frame is byte identical to the device
+  PASS com.km3.console.link.FrameCodecTest#golden heartbeat frame is byte identical to the device
+  PASS com.km3.console.link.FrameCodecTest#golden estop frame is byte identical to the device
+  PASS com.km3.console.link.FrameCodecTest#corrupted payload is rejected by crc
+SUITE com.km3.console.link.LinkProtocolTest tests=11 failures=0 errors=0 skipped=0
+  PASS com.km3.console.link.LinkProtocolTest#truncatedFramesAndInvalidEncoderBoundsAreRejected
+  PASS com.km3.console.link.LinkProtocolTest#ackFalseAndFullResultRemainDistinct
+  PASS com.km3.console.link.LinkProtocolTest#identityAndUnknownSchemaCannotBecomeUsable
+  PASS com.km3.console.link.LinkProtocolTest#signedFieldsSurviveMaximumUnsignedSequenceAndOriginalTimestamp
+  PASS com.km3.console.link.LinkProtocolTest#modifiedEnvelopeDoesNotReachTransport
+  PASS com.km3.console.link.LinkProtocolTest#strictJsonRejectsDuplicateKeysAndKeepsExactUnsignedStrings
+  PASS com.km3.console.link.LinkProtocolTest#serverSentAckedCompletedSequenceRetainsActualStatusAndResult
+  PASS com.km3.console.link.LinkProtocolTest#estopCarriesFullSignedCommandAndPriorityOne
+  PASS com.km3.console.link.LinkProtocolTest#mismatchedTypeAndOneofAreRejected
+  PASS com.km3.console.link.LinkProtocolTest#aAndM2JsonStatusShareFullCapabilitiesWithoutDefaultMeasurements
+  PASS com.km3.console.link.LinkProtocolTest#serverQueueNeverFabricatesAckAndUnknownResultPreservesError
+SUITE com.km3.console.link.ServerLinkTest tests=8 failures=0 errors=0 skipped=0
+  PASS com.km3.console.link.ServerLinkTest#reconnectRestoresSubscriptionWithoutResendingCommand
+  PASS com.km3.console.link.ServerLinkTest#validCommandStateProducesServerStateWithoutFabricatedDeviceAck
+  PASS com.km3.console.link.ServerLinkTest#signedEnvelopeUnchangedAndEstopUsesIndependentPrioritySocket
+  PASS com.km3.console.link.ServerLinkTest#http401DeletesTicketAndEmitsSessionExpiration
+  PASS com.km3.console.link.ServerLinkTest#productionSettingsRejectCleartextAndEmbeddedCredentials
+  PASS com.km3.console.link.ServerLinkTest#nativeRestContractUsesBearerAndCorrectUnifiedEnvelope
+  PASS com.km3.console.link.ServerLinkTest#ws4001ClearsTicketAndNeverReconnectsOrResends
+  PASS com.km3.console.link.ServerLinkTest#httpTransportAnd503FailuresWithdrawLiveAuthorizationWithoutErasingCandidateTicket
+SUITE com.km3.console.modules.ConsoleModuleTest tests=5 failures=0 errors=0 skipped=0
+  PASS com.km3.console.modules.ConsoleModuleTest#unknownOrEmptyCapabilitiesOnlyShowUnconditionalModules
+  PASS com.km3.console.modules.ConsoleModuleTest#duplicateRouteIsRejectedEvenForUnavailableModules
+  PASS com.km3.console.modules.ConsoleModuleTest#partialCapabilitiesDoNotSatisfyRequirements
+  PASS com.km3.console.modules.ConsoleModuleTest#selectsModulesWhenAllRequirementsArePresent
+  PASS com.km3.console.modules.ConsoleModuleTest#duplicateIdIsRejectedEvenForUnavailableModules
+SUITE com.km3.console.router.CommandRouterServerStateTest tests=10 failures=0 errors=0 skipped=0
+  PASS com.km3.console.router.CommandRouterServerStateTest#disconnectKeepsUnknownThroughLatePlaceholderAndAckThenLateConfirmedResolvesWithoutRetry
+  PASS com.km3.console.router.CommandRouterServerStateTest#nonterminalPlaceholderDoesNotBypassFifteenSecondTimeoutOrResolveLateAck
+  PASS com.km3.console.router.CommandRouterServerStateTest#terminalInvalidCompletionBasisRemainsUnknownUntilValidConfirmation
+  PASS com.km3.console.router.CommandRouterServerStateTest#terminalFailedExecutionAndRejectedStatusesRemainTerminal
+  PASS com.km3.console.router.CommandRouterServerStateTest#unrecognizedServerStatusCannotPromoteEmbeddedResult
+  PASS com.km3.console.router.CommandRouterServerStateTest#trueTerminalUnknownRetainsRawResultAndCanLaterResolve
+  PASS com.km3.console.router.CommandRouterServerStateTest#everyNonterminalStatusIgnoresBothUnknownAndConfirmedEmbeddedResults
+  PASS com.km3.console.router.CommandRouterServerStateTest#wrongLinkCannotSupplyAckOrResultForRelayCommand
+  PASS com.km3.console.router.CommandRouterServerStateTest#emergencyPendingPlaceholderThenAckedThenCompletedPreservesAckAndSendsExactlyOnce
+  PASS com.km3.console.router.CommandRouterServerStateTest#completedBeforeLatePendingAckedAndDuplicateResultsCannotRegressAcrossEitherLink
+SUITE com.km3.console.router.CommandRouterTest tests=12 failures=0 errors=0 skipped=0
+  PASS com.km3.console.router.CommandRouterTest#preparationPermitCannotCrossSwitchDuringSigning
+  PASS com.km3.console.router.CommandRouterTest#switchMarksUnknownNeverResendsAndLateResultResolves
+  PASS com.km3.console.router.CommandRouterTest#serverQueuedIsNotAckAndAckRejectionIsTerminal
+  PASS com.km3.console.router.CommandRouterTest#ackAndResultSameTickPreserveOrderedTimelineAndRawUnknown
+  PASS com.km3.console.router.CommandRouterTest#contradictoryResultNeverPromotesToKnownOutcomeAndProperResultCanResolve
+  PASS com.km3.console.router.CommandRouterTest#queueRevalidatesImmediatelyBeforeDispatchAndHistoryPrecedesWrite
+  PASS com.km3.console.router.CommandRouterTest#resultDeadlineIsFifteenSecondsAndOfflineStopFailsTruthfully
+  PASS com.km3.console.router.CommandRouterTest#realRelaySentAckedAndCompletedSameFramePreserveAck
+  PASS com.km3.console.router.CommandRouterTest#lateAcceptedAndRejectedAckRemainEvidenceWithoutClearingUnknown
+  PASS com.km3.console.router.CommandRouterTest#queuedWriteIsCancelledOnDeviceOrAuthorityChange
+  PASS com.km3.console.router.CommandRouterTest#stopBypassesNormalWriteQueueAndRetainsSignedObject
+  PASS com.km3.console.router.CommandRouterTest#emergencyStopDoesNotWaitForOptionalHistoryJournal
+SUITE com.km3.console.router.EmergencyRerouteTest tests=5 failures=0 errors=0 skipped=0
+  PASS com.km3.console.router.EmergencyRerouteTest#uncertainWriteRetryIsBoundedAndOrdinaryCommandNeverRetries
+  PASS com.km3.console.router.EmergencyRerouteTest#signingEpochChangeAndImmediatelyBeforeDispatchUseCurrentChannelSameEnvelope
+  PASS com.km3.console.router.EmergencyRerouteTest#inflightSwitchRetriesIdenticalSignedObjectAndAcceptsOnlyAttemptedChannels
+  PASS com.km3.console.router.EmergencyRerouteTest#allUnavailableFailsVisiblyAndDeadlineStopsFurtherRetry
+  PASS com.km3.console.router.EmergencyRerouteTest#repeatedAcceptedAcksAcrossBothAttemptedChannelsPreserveOneReceiptAndNoRedundantUnknown
+SUITE com.km3.console.security.CommandFactoryTest tests=3 failures=0 errors=0 skipped=0
+  PASS com.km3.console.security.CommandFactoryTest#uuidV7Preserves48BitTimestampAndIsMonotonicOnRollback
+  PASS com.km3.console.security.CommandFactoryTest#failedSigningConsumesSequenceAndHasNoFallback
+  PASS com.km3.console.security.CommandFactoryTest#factoryDurablyAllocatesBeforeSigningAndPreservesSignedFields
+SUITE com.km3.console.security.CommandSecurityTest tests=4 failures=0 errors=0 skipped=0
+  PASS com.km3.console.security.CommandSecurityTest#strictPublicKeyAndUnicodeBoundaries
+  PASS com.km3.console.security.CommandSecurityTest#sharedInvalidSchemaVectors
+  PASS com.km3.console.security.CommandSecurityTest#sharedAuthenticationKnownAnswer
+  PASS com.km3.console.security.CommandSecurityTest#sharedCanonicalAndP256Vectors
+SUITE com.km3.console.security.PolicyEnforcedSignerTest tests=13 failures=0 errors=0 skipped=0
+  PASS com.km3.console.security.PolicyEnforcedSignerTest#malformedOrMismatchedPolicyPreventsEvenGeneration
+  PASS com.km3.console.security.PolicyEnforcedSignerTest#existingAliasNeverRegistersRepairsOrDeletesCounter
+  PASS com.km3.console.security.PolicyEnforcedSignerTest#strictWithChainPreservesChallengeAndOriginalPolicy
+  PASS com.km3.console.security.PolicyEnforcedSignerTest#existingLeafRejectedByStrictIdentityAndSignWithoutDeletion
+  PASS com.km3.console.security.PolicyEnforcedSignerTest#registrationFailureRemovesOnlyNewKeyAndDoesNotResetStore
+  PASS com.km3.console.security.PolicyEnforcedSignerTest#exactWaiverOmitsChallengeAndHonestlyLabelsCertificateOnly
+  PASS com.km3.console.security.PolicyEnforcedSignerTest#softwareStrongboxUnknownExportableWrongSizeAlgorithmCurveAndMissingCertificateRejectBeforeSigning
+  PASS com.km3.console.security.PolicyEnforcedSignerTest#generationFailureHasNoImplicitRetryOrChallengeDrop
+  PASS com.km3.console.security.PolicyEnforcedSignerTest#policyChangedDuringSignNeverReturnsSignature
+  PASS com.km3.console.security.PolicyEnforcedSignerTest#policyChangedDuringGenerationDeletesOnlyNewKeyAndNeverRegistersCounter
+  PASS com.km3.console.security.PolicyEnforcedSignerTest#policyRemovedOrReplacedBeforeSignStopsAndLatches
+  PASS com.km3.console.security.PolicyEnforcedSignerTest#strictRequestsChallengeAndRejectsLeafOnlyWithoutRetry
+  PASS com.km3.console.security.PolicyEnforcedSignerTest#existingAliasWithRealMissingOrCorruptDataStoreCounterStillFailsClosed
+SUITE com.km3.console.security.SigningPolicyTest tests=7 failures=0 errors=0 skipped=0
+  PASS com.km3.console.security.SigningPolicyTest#wrongUnitBuildOrMissingAppIdentifierReject
+  PASS com.km3.console.security.SigningPolicyTest#onlyExactOwnerOnlyRegularSingleLinkBoundedFilesAccepted
+  PASS com.km3.console.security.SigningPolicyTest#malformedPartialGlobalAndAmbiguousConfigurationsReject
+  PASS com.km3.console.security.SigningPolicyTest#missingPolicyKeepsStrictWithoutRequiringAnIdentifier
+  PASS com.km3.console.security.SigningPolicyTest#observedMutationIsLatchedEvenIfPolicyRestored
+  PASS com.km3.console.security.SigningPolicyTest#observedReadErrorIsLatchedAndNeverBecomesStrictFallback
+  PASS com.km3.console.security.SigningPolicyTest#exactUnitAndBuildEnableOnlyExplicitWaiver
+SUITE com.km3.console.ui.UiPolicyTest tests=8 failures=0 errors=0 skipped=0
+  PASS com.km3.console.ui.UiPolicyTest#receiptAgeUsesRenderTimeAndPreservesUnknownBoundaries
+  PASS com.km3.console.ui.UiPolicyTest#serverMustBeHttpsAndCannotEmbedCredentials
+  PASS com.km3.console.ui.UiPolicyTest#staleOfflineUnknownAndReadOnlyCannotControl
+  PASS com.km3.console.ui.UiPolicyTest#emergencyStopIsIndependentOfFreshnessKeyAndOrdinaryAdmission
+  PASS com.km3.console.ui.UiPolicyTest#receiptAndResultRemainTwoSeparateTimelineLabels
+  PASS com.km3.console.ui.UiPolicyTest#unknownAlwaysUsesExactOperatorMessage
+  PASS com.km3.console.ui.UiPolicyTest#decimalRangeFailsClosedAndPreservesBounds
+  PASS com.km3.console.ui.UiPolicyTest#writeAckCannotClaimPhysicalConfirmation
+TOTAL suites=24 tests=167 failures=0 errors=0 skipped=1

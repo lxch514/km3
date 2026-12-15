@@ -1,0 +1,67 @@
+{
+  "schema": "km3-root-upgrade005-prerequisites-v1",
+  "accepted": true,
+  "reviewed_utc": "2026-11-09T02:26:37.247812+00:00",
+  "fresh_measured_utc": "2026-11-09T02:24:45.362463Z",
+  "runtime": {
+    "os_boot_id": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3",
+    "ipc_boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+    "core": {
+      "elf_sha256": "b0d446ba0be5564877ef1e3bffa1f712cdc0745b6b84ba452af733569120d3c5",
+      "exe_link": "/opt/km3/releases/rt-report-time-baseline-008-20261108/km3-core",
+      "pid": 11116,
+      "starttime_ticks": 8735846,
+      "unit_start_monotonic": 87358471337,
+      "nrestarts": 0
+    },
+    "rt": {
+      "elf_sha256": "cd8d63581e65a4f5f2c30ea4e050b75d81b76ec3b86837387e95311d46edaf32",
+      "exe_link": "/opt/km3/releases/rt-report-time-baseline-008-20261108/km3-rt-controller",
+      "pid": 9878,
+      "starttime_ticks": 7535049,
+      "unit_start_monotonic": 75350504178,
+      "nrestarts": 0
+    },
+    "video": {
+      "elf_sha256": "b16c14d0f97c9c498ef3ee989a867137792c890bfeabdc5dfbb4f4a310a9833f",
+      "exe_link": "/opt/km3/releases/m5-framework-20261106/km3-video",
+      "pid": 2221,
+      "starttime_ticks": 1087,
+      "unit_start_monotonic": 10873399,
+      "nrestarts": 0
+    }
+  },
+  "pending_commands": 0,
+  "memory_available_kib": 1442312,
+  "exact2mocks_can0_ntp_yes_observer112": true,
+  "source78_integrated": {
+    "inputs": 78,
+    "regular_checks_both_roots": 154,
+    "semantic_sha256": "be0f21e8b8ae56022cb2e1a040017fc40c9ae0f050c2a7baf48b9cee272b12c3",
+    "integrated": true
+  },
+  "B4_scope": "previousfivecase plus actualnative019 independentsecurityacceptance; physicalA remains deferred; approvedG30onlyattestationexception",
+  "evidence": {
+    "fresh_preflight": {
+      "path": "/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/independent/G30-final-executor026/actual-prereq001/result.json",
+      "sha256": "f97a008d1f5073b46a67d74038574956bc4d66572500ef060d494e9635896d2b"
+    },
+    "B4_fivecase": {
+      "path": "/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/independent/B4-alias017/root-fivecase-composite001.json",
+      "sha256": "ebaff3f28d9bc8920baf44eb6e4e51cdb46349dd72fdec349fd277001306f4fe"
+    },
+    "B4_native": {
+      "path": "/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/independent/B4-current019-executor014/readonly-continuation019001/root-review001.json",
+      "sha256": "480cc8695f8dee9d32bfe2d77d084dc85751dfd51fa78120ea83313da1ea6cdf"
+    },
+    "saved_original8": {
+      "path": "/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/independent/G30-settings-restore-022/root-actual-acceptance001.json",
+      "sha256": "03b1c8da33653975b04a8acac6289ee49695a1dcf99054f76b6099cfb94ea8c6"
+    },
+    "patch78": {
+      "path": "/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/independent/estop-patch020/root-acceptance001.json",
+      "sha256": "880c8b352be6e9b1fe9b93dcb774efdbeef21e194c1e1905427bf040ea4382a6"
+    }
+  },
+  "settings_proof_semantics": "022 saved/reopened actual15 at originalUTC; upgrade005 freshly validates all8 and key before install. No historical timestamp restamped."
+}

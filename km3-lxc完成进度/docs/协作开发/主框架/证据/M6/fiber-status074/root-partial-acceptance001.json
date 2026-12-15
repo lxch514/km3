@@ -1,0 +1,105 @@
+{
+  "schema": "km3-root-status074-partial-acceptance-v1",
+  "root_accepted": true,
+  "scope": "A_RECEIVE_REPOSITORY_CADENCE_AND_STABLE_A_ONLY",
+  "full_trace_accepted": false,
+  "whole_window_validation": {
+    "status": "TRACE_REJECTED",
+    "failures": [
+      "COMPOSE_CADENCE"
+    ],
+    "counts": {
+      "received": 47,
+      "accepted": 47,
+      "compose_committed": 41,
+      "unconsumed": 6,
+      "repository_null": 0,
+      "repository_rejected": {
+        "DEVICE_OR_CHANNEL": 0,
+        "RETIRED_BOOT": 0,
+        "NON_INCREASING": 0,
+        "UPDATE_RACE": 0
+      }
+    },
+    "cadence_ms": {
+      "retained_frame_read": {
+        "interval_count": 46,
+        "min_ms": 1000,
+        "max_ms": 1007,
+        "mean_ms": 1005.2608695652174,
+        "p95_ms": 1006
+      },
+      "retained_app_decoded": {
+        "interval_count": 46,
+        "min_ms": 988,
+        "max_ms": 1024,
+        "mean_ms": 1005.3913043478261,
+        "p95_ms": 1012
+      },
+      "retained_repository_accepted": {
+        "interval_count": 46,
+        "min_ms": 986,
+        "max_ms": 1024,
+        "mean_ms": 1005.4130434782609,
+        "p95_ms": 1015
+      },
+      "retained_status_compose_committed": {
+        "interval_count": 40,
+        "min_ms": 443,
+        "max_ms": 1042,
+        "mean_ms": 992.275,
+        "p95_ms": 1036
+      }
+    },
+    "window_duration_ms": 46826,
+    "decoded_interval_hz": 0.9946376059505276,
+    "compose_ordinal_range": [
+      1615,
+      1655
+    ],
+    "compose_internal_holes": [],
+    "compose_prefix_unconsumed": 3,
+    "compose_suffix_unconsumed": 3,
+    "source_nonunit_steps": 46,
+    "source_nonunit_steps_is_loss_evidence": false,
+    "physical_display_frames_measured": false,
+    "path_b_measured": false
+  },
+  "source_refs": {
+    "actual-receipt.json": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-status074/actual-receipt.json",
+      "sha256": "b6c2c32737e610c3644e3e532b897642013165f0847fb285f7f4e6b777fd55e2"
+    },
+    "trace-public.json": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-status074/trace-public.json",
+      "sha256": "9d4083a7abaf9239bad0e8faf86b936c86cc2f01d31256cd30ac41d821ad7876"
+    },
+    "execution-summary001.json": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-status074/execution-summary001.json",
+      "sha256": "1c3daefd96672d8467f8a2e3d74a4eeb4d96e9644e6056c392fc44ef57ae8d5d"
+    }
+  },
+  "measured_epoch": 1794205377.900673,
+  "anchor": "host UTC END call start; not exact final report UTC; retained historical measurement, not refreshed",
+  "samples": [
+    {
+      "boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+      "sequence": 60066
+    },
+    {
+      "boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+      "sequence": 60068
+    },
+    {
+      "boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+      "sequence": 60070
+    }
+  ],
+  "final_public_status_fresh_A": true,
+  "sequence_source": "closed trace reports, not UI age labels",
+  "limitations": [
+    "COMPOSE_CADENCE failed first443ms interval; all samples retained",
+    "physical display frame rate not measured",
+    "proof freshness expires after360s, must not restamp"
+  ]
+}

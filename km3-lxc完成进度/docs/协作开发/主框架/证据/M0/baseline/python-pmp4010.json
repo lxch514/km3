@@ -1,0 +1,22 @@
+{
+  "label": "python-pmp4010",
+  "command": [
+    "env",
+    "PMP4010_VELOCITY_LIBRARY=/tmp/km3-mainframework-m0-device-none/libpmp4010_velocity.so",
+    "python3",
+    "-I",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "device/drivers/pmp4010/tools",
+    "-p",
+    "_test_*.py",
+    "-v"
+  ],
+  "display": "env PMP4010_VELOCITY_LIBRARY=/tmp/km3-mainframework-m0-device-none/libpmp4010_velocity.so python3 -I -m unittest discover -s device/drivers/pmp4010/tools -p '_test_*.py' -v",
+  "cwd": "/home/zakiu/km3",
+  "start_utc": "2026-11-06T02:49:54.993188+00:00",
+  "duration_seconds": 49.343,
+  "exit_code": 0
+}

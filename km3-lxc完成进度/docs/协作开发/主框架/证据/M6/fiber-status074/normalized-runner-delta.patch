@@ -1,0 +1,131 @@
+--- 073-normalized-to074
++++ 074-final
+@@ -10,7 +10,7 @@
+ SHARED=ROOT/'docs/协作开发/主框架/证据/M6/g30-remote-login'
+ HELPER=ROOT/'docs/协作开发/主框架/证据/M6/G30-estop-upgrade-005/upgrade.py'
+ BACK=('shell','input','keyevent','4')
+-STOP_CODES=set('GUARD_REJECTED UNTRUSTED_UI_STOP PASSWORD_LATCH FOREIGN_UI TRANSPORT_FAILURE TRANSPORT_TIMEOUT TRANSPORT_RC OUTPUT_CAP WINDOW_BUDGET TOTAL_BUDGET CALL_BUDGET ACTION_BUDGET ALLOWLIST SOURCE_BINDING_REJECTED TASK_METADATA_REJECTED TASK_CHANGED TASK_BINDING APP_PID IDENTITY_REJECTED OLD_WINDOW_UNAVAILABLE OLD_WINDOW_NOT_CLOSED OLD_NOT_RETAINED WINDOW_ID_RELATION RESTORE_ORDER OWNED_BACK_GUARD OWNED_BACK_ROUTE OWNED_STATUS_PUSH STALE_UI DEBUG_PERMISSION_REQUIRED DEBUG_ROUTE STATUS_ROUTE TRACE_SCHEMA_REJECTED TRACE_EXPORT_UNIQUE TRACE_EXPORT_VISIBLE TRACE_MARKERS TARGET_TAG TARGET_UNIQUE TARGET_ASSOCIATION TARGET_ENABLED TARGET_CONTAINMENT TRACE_TAG_REQUIRED PUBLIC_HEADER PATH_A_REQUIRED PUBLIC_FRESH HEADER_REGION IME_NOT_HIDDEN SETTINGS_ROUTE SCROLL_NO_PROGRESS SCROLL_BUDGET PLAN_CLOSED GATE_DRIFT GATE_SCHEMA ROOT_GATE GATE_AGE GATE_BINDINGS PIN_SET PIN_DRIFT BINDING_SCHEMA PID_UID ARTIFACT_PIN FINAL_MANIFEST_PIN GLOBAL_HOLD LOCK_DRIFT ALL_DEVICEOPS_LATCHED'.split())
++STOP_CODES=set('GUARD_REJECTED UNTRUSTED_UI_STOP PASSWORD_LATCH FOREIGN_UI TRANSPORT_FAILURE TRANSPORT_TIMEOUT TRANSPORT_RC OUTPUT_CAP WINDOW_BUDGET TOTAL_BUDGET CALL_BUDGET ACTION_BUDGET ALLOWLIST SOURCE_BINDING_REJECTED TASK_METADATA_REJECTED TASK_CHANGED TASK_BINDING APP_PID IDENTITY_REJECTED OLD_WINDOW_UNAVAILABLE OLD_WINDOW_NOT_CLOSED OLD_NOT_RETAINED WINDOW_ID_RELATION RESTORE_ORDER OWNED_BACK_GUARD OWNED_BACK_ROUTE OWNED_STATUS_PUSH STALE_UI DEBUG_PERMISSION_REQUIRED DEBUG_ROUTE STATUS_ROUTE TRACE_SCHEMA_REJECTED TRACE_EXPORT_UNIQUE TRACE_EXPORT_VISIBLE TRACE_MARKERS TARGET_TAG TARGET_UNIQUE TARGET_ASSOCIATION TARGET_ENABLED TARGET_CONTAINMENT TRACE_TAG_REQUIRED PUBLIC_HEADER PATH_A_REQUIRED PUBLIC_FRESH HEADER_REGION IME_NOT_HIDDEN SETTINGS_ROUTE SCROLL_NO_PROGRESS SCROLL_BUDGET DEBUG_ENTRY_ABSENT_AT_BOTTOM DEBUG_ENTRY_NOT_ACTIONABLE DEBUG_BUTTON_ASSOCIATION PLAN_CLOSED GATE_DRIFT GATE_SCHEMA ROOT_GATE GATE_AGE GATE_BINDINGS PIN_SET PIN_DRIFT BINDING_SCHEMA PID_UID ARTIFACT_PIN FINAL_MANIFEST_PIN GLOBAL_HOLD LOCK_DRIFT ALL_DEVICEOPS_LATCHED'.split())
+ APP='com.km3.console';XML=('shell','-tt','uiautomator','dump','/dev/tty');FOREGROUND=('shell','dumpsys','activity','activities');IME=('shell','dumpsys','input_method')
+ class Stop(Exception):
+     def __init__(self,code):
+@@ -74,6 +74,29 @@
+     need(t.startswith(prefix) and t.endswith(suffix) and t.count('KM3_STATUS_TRACE056_BEGIN')==t.count('KM3_STATUS_TRACE056_END')==1,'TRACE_MARKERS')
+     v=loads(t[len(prefix):-len(suffix)]);schema(v);return v
+ 
++def source_button(root,body,label,tag):
++    """Prove source association before interpreting clipping; never tap partial buttons."""
++    members=set(body.iter('node'));matches=[n for n in members if n.get('text')==label]
++    if not matches:return None
++    need(len(matches)==1,'DEBUG_BUTTON_ASSOCIATION');parents={c:p for p in root.iter()for c in p};n=matches[0]
++    while n in members:
++        need(n.get('package')==APP and [x.get('text') for x in n.iter('node') if x.get('text')]==[label],'DEBUG_BUTTON_ASSOCIATION')
++        tid=n.get('resource-id','').split('/')[-1]
++        need(not tid or (tag is not None and tid==tag),'DEBUG_BUTTON_ASSOCIATION')
++        if n.get('clickable')=='true':break
++        n=parents.get(n)
++    need(n in members and n.get('clickable')=='true','DEBUG_BUTTON_ASSOCIATION')
++    m=re.fullmatch(r'\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]',n.get('bounds',''));need(m is not None,'DEBUG_BUTTON_ASSOCIATION')
++    a=tuple(map(int,m.groups()));b=U.box(body);need(0<=a[0]<=a[2]<=1920 and a[1]<=a[3],'DEBUG_BUTTON_ASSOCIATION')
++    visible=max(a[0],b[0])<min(a[2],b[2]) and max(a[1],b[1])<min(a[3],b[3])
++    contained=b[0]<=a[0]<a[2]<=b[2] and b[1]<=a[1]<a[3]<=b[3]
++    return {'bounds':a,'visible':visible,'contained':contained,'enabled':n.get('enabled')=='true'}
++
++def small_body_swipe(bounds,direction):
++    b=U.body_box(tuple(bounds));need(direction in ('up','down'),'GUARD_REJECTED');mid=(b[1]+b[3])//2;start,end=(mid+40,mid-40) if direction=='up' else (mid-40,mid+40)
++    need(b[1]<min(start,end)<max(start,end)<b[3] and abs(start-end)==80,'GUARD_REJECTED')
++    return ['shell','input','swipe','600',str(start),'600',str(end),'350']
++
+ class Gate:
+     def __init__(self,path):
+         self.path=checked(path);self.raw=read_current(self.path);self.g=json.loads(self.raw);self.check()
+@@ -82,15 +105,16 @@
+         need(read_current(self.path)==self.raw,'GATE_DRIFT')
+         need(p['status']=='READY_ROOT_REVIEWED' and p['bindings'] is not None,'PLAN_CLOSED')
+         need(set(g)=={'schema','scope','issued_epoch','root_accepted','exclusive_adb_window','pins','bindings','allow_about_unlock'},'GATE_SCHEMA')
+-        need(g['schema']=='km3-fiber-status074-root-v1' and g['scope']=='RECOVER_064_THEN_ONE_A_TRACE_OWNED_BACK_NO_CONTROL_NO_SAVE' and g['root_accepted'] is True and g['exclusive_adb_window'] is True,'ROOT_GATE')
++        need(g['schema']=='km3-fiber-status074-root-v1' and g['scope']=='RECOVER_064_THEN_ONE_A_TRACE_OWNED_BACK_SOURCE_DEBUG_SEEK_NO_CONTROL_NO_SAVE' and g['root_accepted'] is True and g['exclusive_adb_window'] is True,'ROOT_GATE')
+         need(type(g['issued_epoch']) in (int,float) and 0<=time.time()-g['issued_epoch']<=360,'GATE_AGE')
+         need(g['allow_about_unlock'] is False and g['bindings']==p['bindings'],'GATE_BINDINGS')
+         freeze=json.loads((HERE/'freeze.json').read_text());expected={str(HERE/k):h for k,h in freeze['files'].items()};expected[str(HERE/'freeze.json')]=sha(HERE/'freeze.json');expected.update(p['dependencies'])
+         need(g['pins']==expected,'PIN_SET')
+         for path,h in expected.items():need(re.fullmatch('[a-f0-9]{64}',h) is not None and sha(path)==h,'PIN_DRIFT')
+-        b=p['bindings'];need(set(b)=={'source_manifest','main_apk','test_apk','pid','uid','task_id','upgrade_receipt','failure064_receipt'},'BINDING_SCHEMA');need(type(b['pid']) is int and b['pid']>0 and b['pid']==28215 and b['uid']==10140 and b['task_id']==74,'PID_UID')
+-        for k in ('main_apk','test_apk','upgrade_receipt','source_manifest','failure064_receipt'):
++        b=p['bindings'];need(set(b)=={'source_manifest','main_apk','test_apk','pid','uid','task_id','upgrade_receipt','failure064_receipt','failure073_receipt'},'BINDING_SCHEMA');need(type(b['pid']) is int and b['pid']>0 and b['pid']==28215 and b['uid']==10140 and b['task_id']==74,'PID_UID')
++        for k in ('main_apk','test_apk','upgrade_receipt','source_manifest','failure064_receipt','failure073_receipt'):
+             row=b[k];need(set(row)=={'path','sha256'} and sha(row['path'])==row['sha256'],'ARTIFACT_PIN')
++        need(b['failure073_receipt']['sha256']=='7a1b438bd67e7b5d8d736702291d9e7e8ee4e9d294d9c3597906ff63ccd8f1a2','ARTIFACT_PIN')
+         need(b['failure064_receipt']['sha256']=='ccdd4dd968fce861f8d80dbc25afc0590c366c27942a06fe736526d2babba5d2','ARTIFACT_PIN')
+         need(b['source_manifest']['sha256']=='80a67e1245aa5ef1fa62c0379bb6d0fb2f25252ad18f770c08f3dd6149d675e5','FINAL_MANIFEST_PIN')
+         verify_manifest(read_current(b['source_manifest']['path']),ROOT,'ec3ae1afa2b8bf5941c8349ad4850c265f039efee1d5a5c8c78dd1808f95bc12')
+@@ -102,7 +126,7 @@
+ class Runner:
+     def __init__(self,gate,process=subprocess.run,mono=time.monotonic,sleep=time.sleep,retain_trace=lambda v:None,retain_old=lambda v:None):
+         self.g=gate;self.process=process;self.mono=mono;self.sleep=sleep;self.started=mono();self.stopped=False;self.events=[];self.phase='INITIAL';self.allowed_action=None;self.counts={'calls':0,'navigation':0,'scroll':0,'about':0,'begin':0,'end':0,'export':0,'old_end':0,'old_export':0,'back':0};self.failure='GUARD_REJECTED';self.trace=None
+-        self.retain_old=retain_old;self.old_trace=None;self.old_retained=False;self.owned_status_push=False;self.stop_event=None;self.last_verified_mono=None;self.retain_trace=retain_trace;self.trace_retained=False;self.post_identity_complete=False;self.foreground_task=None;self.foreground_observations=[];self.status_observations=[]
++        self.retain_old=retain_old;self.old_trace=None;self.old_retained=False;self.seek_predicates=[];self.owned_status_push=False;self.stop_event=None;self.last_verified_mono=None;self.retain_trace=retain_trace;self.trace_retained=False;self.post_identity_complete=False;self.foreground_task=None;self.foreground_observations=[];self.status_observations=[]
+         self.prefix=[gate.p['adb'],'-H','127.0.0.1','-P','5037','-s',gate.p['serial']];self.installed={}
+     def elapsed(self):
+         return None if not hasattr(self,'window_started') else round((self.mono()-self.window_started)*1000,3)
+@@ -186,26 +210,36 @@
+         if xy is not False:self.action(xy,'navigation')
+         return self.tree()
+     def seek_settings(self):
+-        r,n,page,body=self.tree();need(page=='settings','SETTINGS_ROUTE');seen=set()
+-        for _ in range(9):
+-            texts=U.labels(list(body.iter('node')))
+-            if '诊断工具' in texts or self.g.p['about_text'] in texts:return r,n,page,body
+-            # Source-identified settings body only; swipe up towards the fixed bottom identity/about block.
+-            signature=tuple((x.get('resource-id'),x.get('text'),x.get('bounds')) for x in body.iter('node') if x.get('text') in set(v[0] for v in U.SETTINGS.values())|{'签名身份','退出登录'})
+-            need(signature not in seen,'SCROLL_NO_PROGRESS');seen.add(signature)
+-            a=tuple(U.body_swipe(U.box(body),'up'));self.allowed_action=('scroll',a);self.call(a,'scroll');r,n,page,body=self.tree();need(page=='settings','SETTINGS_ROUTE')
++        # About precedes open-debug in frozen source: About alone is never absence proof.
++        r,n,page,body=self.tree();need(page=='settings','SETTINGS_ROUTE');seen=set();seen_about=False
++        for attempt in range(17):
++            about=source_button(r,body,self.g.p['about_text'],'about')
++            debug=source_button(r,body,'诊断工具','open-debug')
++            logout=source_button(r,body,'退出登录',None)
++            seen_about=seen_about or bool(about and about['visible'])
++            self.seek_predicates.append({'attempt':attempt,'about_visible':bool(about and about['visible']),'debug_present':debug is not None,'debug_contained':bool(debug and debug['contained']),'logout_contained':bool(logout and logout['contained'])})
++            if debug and debug['contained']:
++                need(debug['enabled'],'DEBUG_ENTRY_NOT_ACTIONABLE');return r,n,page,body
++            if seen_about and debug is None and logout and logout['contained']:
++                raise Stop('DEBUG_ENTRY_ABSENT_AT_BOTTOM')
++            fixed=tuple((tag,x['bounds'] if x else None) for tag,x in (('about',about),('open-debug',debug),('logout',logout)))
++            fields=tuple((x.get('text'),x.get('bounds')) for x in body.iter('node') if x.get('text') in set(v[0] for v in U.SETTINGS.values()))
++            signature=(fields,fixed);need(signature not in seen,'SCROLL_NO_PROGRESS');seen.add(signature)
++            need(attempt<16,'SCROLL_BUDGET')
++            if seen_about or debug:
++                direction='down' if debug and debug['bounds'][1]<U.box(body)[1] else 'up'
++                a=tuple(small_body_swipe(U.box(body),direction))
++            else:a=tuple(U.body_swipe(U.box(body),'up'))
++            self.allowed_action=('scroll',a);self.call(a,'scroll');r,n,page,body=self.tree();need(page=='settings','SETTINGS_ROUTE')
+         raise Stop('SCROLL_BUDGET')
+     def open_debug(self,unlock=False):
++        # No about activation in this scope; explicit source target search only.
++        need(unlock is False,'DEBUG_PERMISSION_REQUIRED')
+         r,n,page,body=self.tree()
+         if page=='debug':return r,n,page,body
+         if page!='settings':r,n,page,body=self.nav('设置')
+-        r,n,page,body=self.seek_settings();texts=U.labels(list(body.iter('node')))
+-        if '诊断工具' not in texts:
+-            need(unlock and self.g.g['allow_about_unlock'] and self.counts['about']==0,'DEBUG_PERMISSION_REQUIRED')
+-            for _ in range(7):
+-                r,n,page,body=self.tree();need(page=='settings','SETTINGS_ROUTE');need('诊断工具' not in U.labels(list(body.iter('node'))),'DEBUG_ALREADY_UNLOCKED');self.action(target(r,body,self.g.p['about_text'],'about'),'about')
+-            r,n,page,body=self.tree();need('诊断工具' in U.labels(list(body.iter('node'))),'DEBUG_PERMISSION_REQUIRED')
+-        self.action(target(r,body,'诊断工具','open-debug'),'navigation');r,n,page,body=self.tree();need(page=='debug','DEBUG_ROUTE');return r,n,page,body
++        r,n,page,body=self.seek_settings();self.action(target(r,body,'诊断工具','open-debug'),'navigation')
++        r,n,page,body=self.tree();need(page=='debug','DEBUG_ROUTE');return r,n,page,body
+     def trace_button(self,kind,label):
+         r,n,page,body=self.tree();need(page=='debug','DEBUG_ROUTE')
+         tagkind={'old_end':'end','old_export':'export'}.get(kind,kind)
+@@ -278,7 +312,7 @@
+     except BaseException:
+         if runner:result['failure_code']=runner.failure
+     if runner:
+-        result.update(events=runner.events,counts=runner.counts,raw_saved_or_hashed=False,cleanup='NO_DEVICE_CLEANUP',foreground_task=runner.foreground_task,foreground_observations=runner.foreground_observations,status_observations=runner.status_observations,trace_retained=runner.trace_retained,old_forensic_retained=runner.old_retained,stop_event=runner.stop_event)
++        result.update(events=runner.events,counts=runner.counts,raw_saved_or_hashed=False,cleanup='NO_DEVICE_CLEANUP',foreground_task=runner.foreground_task,foreground_observations=runner.foreground_observations,status_observations=runner.status_observations,trace_retained=runner.trace_retained,seek_predicates=runner.seek_predicates,old_forensic_retained=runner.old_retained,stop_event=runner.stop_event)
+         # Only strict-schema public JSON may be retained, including a valid failed measurement.
+         if runner.trace is not None:(OUT/'trace-public.json').write_text(json.dumps(runner.trace,ensure_ascii=False,indent=2)+'\n')
+         (OUT/'actual-receipt.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')

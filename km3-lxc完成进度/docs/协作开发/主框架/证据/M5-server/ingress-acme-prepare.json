@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=8",
+    "root@47.102.210.95",
+    "python3 -c 'import runpy, pathlib,hashlib,json,shutil,os\nstage=pathlib.Path('\"'\"'/var/lib/km3-server-deploy/20261106T075137Z-ingress'\"'\"')\nfor name,digest in {'\"'\"'server_ingress.py'\"'\"': '\"'\"'f7fbb2646a14797087bc3883fac4704141f223228f751c17fae7abb79b5ad7d4'\"'\"', '\"'\"'server_deploy_remote.py'\"'\"': '\"'\"'0973f2f1d8e5db3c340087e681b72c3483f066e89a5b1cb4e1f32f29ad1b1cd7'\"'\"', '\"'\"'km3-acme.py'\"'\"': '\"'\"'cb83b417561b431f113f42713dc0c9496db9b33521cd2d4aab2accf9b2a22ac5'\"'\"'}.items():\n assert hashlib.sha256((stage/name).read_bytes()).hexdigest()==digest,name\nprint(json.dumps({'\"'\"'verified_helper_sha256'\"'\"':{'\"'\"'server_ingress.py'\"'\"': '\"'\"'f7fbb2646a14797087bc3883fac4704141f223228f751c17fae7abb79b5ad7d4'\"'\"', '\"'\"'server_deploy_remote.py'\"'\"': '\"'\"'0973f2f1d8e5db3c340087e681b72c3483f066e89a5b1cb4e1f32f29ad1b1cd7'\"'\"', '\"'\"'km3-acme.py'\"'\"': '\"'\"'cb83b417561b431f113f42713dc0c9496db9b33521cd2d4aab2accf9b2a22ac5'\"'\"'}}))\nconfig=pathlib.Path('\"'\"'/etc/km3-server/acme.conf'\"'\"')\nassert not config.exists() and not config.is_symlink()\nshutil.copyfile(stage/'\"'\"'km3-m5-acme.conf'\"'\"',config);config.chmod(0o600)\nm=runpy.run_path(str(stage/'\"'\"'server_ingress.py'\"'\"'))\nacme=m['\"'\"'acme_module'\"'\"'](stage/'\"'\"'km3-acme.py'\"'\"')\nacme.private_configuration(config)\nacme.prepare()\nprint(json.dumps({'\"'\"'api_acme_directories'\"'\"':'\"'\"'prepared'\"'\"','\"'\"'config_mode'\"'\"':oct(config.stat().st_mode&0o777)}))\n'"
+  ],
+  "started": "2026-11-06T07:51:39.097981+00:00",
+  "rc": 0,
+  "finished": "2026-11-06T07:51:39.483255+00:00"
+}

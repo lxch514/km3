@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-17T10:06:19+08:00",
+  "review": "root independently parsed original baseline logs; ARM still pending",
+  "original_profiles": [
+    {
+      "log": "06-host-ctest.log",
+      "sha256": "841bf934d26f2c04ecb4b367c98f5c67f55c66f8feee1de29cf0885996c5de74",
+      "test_results": 100,
+      "unique_test_ids": 100,
+      "rc": 0,
+      "raw_summary": [
+        "100% tests passed, 0 tests failed out of 100",
+        "Total Test time (real) = 203.49 sec"
+      ]
+    },
+    {
+      "log": "09-tsan-ctest.log",
+      "sha256": "469f9f2d27abaaa08672af402ab31b61c82ab9d19c08317d8f476f721ff7e737",
+      "test_results": 100,
+      "unique_test_ids": 100,
+      "rc": 8,
+      "raw_summary": [
+        "63% tests passed, 37 tests failed out of 100",
+        "Total Test time (real) = 420.54 sec"
+      ]
+    }
+  ],
+  "baseline_code_equivalence": {
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code",
+      "adb099a",
+      "--",
+      "device",
+      "common",
+      "tools"
+    ],
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "no_ARM_execution": true
+}

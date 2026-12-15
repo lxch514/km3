@@ -1,0 +1,25 @@
+{
+  "scope": "Delivery implementation complete; no package build, native DSO load, hardware, SSH or deploy performed by delivery worker",
+  "checks": {
+    "unified-fixtures": 10,
+    "legacy-pure-contracts": 23,
+    "ts-delivery-fixtures": 28
+  },
+  "total_tests": 61,
+  "all_exit_codes_zero": true,
+  "evidence": "pure-checks-receipt.json and associated stdout/stderr.raw",
+  "source_review": "Restored deployed 7f3f5a4f3953 README debug/host-step docs; inspected scoped CMake/package/load diff (no deployed differences there). Complete AB debug/motion markers mandatory in package/load.",
+  "expected_active_config_sha256": "18dcf4b4c6a10f9293be2e07f87639b9a1ec59d656346fa4ef2fa4880d4b7bf1",
+  "root_next_steps": [
+    "After final target source SHA, generate migration.py plan from exact old config, reviewed TS config/evidence and external state SHA in migration-inputs-receipt.json.",
+    "Review plan/config/archive; nativeworker/root owns all C++ matrices and exact ARM package build.",
+    "Use --vendor-libusb /tmp/km3-lift-debug-deploy-20261116/vendor/libusb-1.0.so.0 --vendor-libusb-sha256 392266971a4bc816ca3f7fe0b0b763306aefb242f14244b83aa8fe6b568ee57c --fixed-fd2-port auto.",
+    "Run actual guarded same-process two-DSO ELF/load acceptance and board TS-only readonly acceptance independently; fixtures prove no hardware behavior."
+  ],
+  "previous_failures": [
+    "Initial standalone fixture import selected historical TS remote_install due sys.path order; fixed explicit module loading.",
+    "Unprivileged fixture failed root-owned LYS lease assertion; test now mocks only temporary ownership metadata; production guard retained.",
+    "Attempt1 runner used wrong ancestor root; raw/receipt retained.",
+    "Attempt2 existing vendor tests referenced absent worktree vendor path; raw/receipt retained; explicit root-reviewed vendor environment override now verified."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "actual-preflight",
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "UserKnownHostsFile=/home/zakiu/km3/docs/协作开发/主框架/证据/M6/B4-live-prep-015/root-known-hosts-001",
+    "-o",
+    "ConnectTimeout=5",
+    "root@192.168.0.246",
+    "python3 -"
+  ],
+  "started_epoch": 1794228567.6050196,
+  "started_monotonic": 1852931.668059637,
+  "ended_monotonic": 1852932.137905685,
+  "elapsed": 0.4698463939130306,
+  "rc": 0,
+  "stdout": "{\"argv\": [\"nmcli\", \"-g\", \"connection.id,connection.uuid,ipv4.method,ipv4.addresses,ipv4.gateway,ipv4.dns\", \"connection\", \"show\", \"c9dc9dbe-39e4-5e50-b8bf-b083708c7b32\"], \"rc\": 0, \"stdout\": \"km3-direct\\nc9dc9dbe-39e4-5e50-b8bf-b083708c7b32\\nmanual\\n192.168.10.1/24, 192.168.144.10/24\\n\\n\\n\", \"stderr\": \"\"}\n{\"argv\": [\"ip\", \"-4\", \"route\", \"get\", \"192.168.1.131\"], \"rc\": 0, \"stdout\": \"192.168.1.131 dev eth0 src 192.168.0.246 uid 0 \\n    cache \\n\", \"stderr\": \"\"}\n{\"CAN\": \"can0\", \"DOWN\": true, \"TX\": 0}\n{\"CAN\": \"can1\", \"DOWN\": true, \"TX\": 0}\n{\"SYNC\": false, \"only_software_mocks\": true, \"config_sha256\": \"5f616957c0230bcfbf4b3ada3838bea1e0beed417c68b1c46ab52ecbdafd7b7a\"}\n{\"argv\": [\"systemctl\", \"show\", \"km3-m7-eth1-rollback.timer\", \"-p\", \"LoadState\", \"-p\", \"ActiveState\", \"-p\", \"SubState\"], \"rc\": 0, \"stdout\": \"LoadState=not-found\\nActiveState=inactive\\nSubState=dead\\n\", \"stderr\": \"\"}\nPREWRITE_PUBLIC_GUARDS_OK\n",
+  "stderr": ""
+}

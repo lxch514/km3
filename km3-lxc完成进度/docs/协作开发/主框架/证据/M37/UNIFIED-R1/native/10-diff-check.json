@@ -1,0 +1,24 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--check",
+    "--",
+    "device/drivers/ts5009_36b/driver/ts5009_36b_controller.hpp",
+    "device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp",
+    "device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp",
+    "device/tools/ts5009_bench/ts5009_bench_c.h",
+    "device/tools/ts5009_bench/ts5009_bench.cpp",
+    "device/tools/ts5009_bench/tests/test_bench.cpp",
+    "tools/ts5009_bench/abi.py",
+    "tools/ts5009_bench/tests/test_abi.py"
+  ],
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "start": "2026-11-18T02:03:15.756787+00:00",
+  "end": "2026-11-18T02:03:15.763773+00:00",
+  "rc": 0,
+  "environment": {
+    "PYTHONPATH": "/home/zakiu/km3-worktrees/ts5009-lift/tools",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

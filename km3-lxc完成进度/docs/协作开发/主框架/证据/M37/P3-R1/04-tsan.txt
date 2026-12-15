@@ -1,0 +1,664 @@
+PKG_CONFIG_PATH=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib/pkgconfig
+
+DATE: 2026-11-17T11:41:34+08:00
+COMMAND: cmake -S device -B build-tsan -U \*ZMQ\* -U \*ZeroMQ\* -U \*zmq\* -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=thread -DCMAKE_EXE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12 -DCMAKE_SHARED_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12 -DCMAKE_MODULE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12 -DCMAKE_BUILD_RPATH=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib
+-- km3 host protoc: /usr/bin/protoc (3.12.4); target protobuf: 3.12.4
+-- Checking for module 'libzmq'
+--   Found libzmq, version 4.3.4
+-- Looking for C++ include zmq.h
+-- Looking for C++ include zmq.h - found
+-- km3 device configuration:
+--   build type    : Debug
+--   protobuf      : TRUE
+--   zeromq        : TRUE
+--   spdlog        : 1
+--   sqlite3       : TRUE
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/zakiu/km3-worktrees/ts5009-lift/build-tsan
+RC: 0
+
+DATE: 2026-11-17T11:41:35+08:00
+COMMAND: cmake --build build-tsan -j8
+Consolidate compiler generated dependencies of target km3_common
+Consolidate compiler generated dependencies of target pmp4010_velocity
+Consolidate compiler generated dependencies of target km3_drv_mock_thruster
+Consolidate compiler generated dependencies of target km3_drv_zs_di0_r_10a_10_r_485
+Consolidate compiler generated dependencies of target km3_proto
+Consolidate compiler generated dependencies of target km3_drv_mock_climber
+Consolidate compiler generated dependencies of target km3_drv_mock_c6_probe
+Consolidate compiler generated dependencies of target km3_drv_ts5009_36b
+[  0%] Built target km3_common
+[  1%] Built target km3_drv_mock_climber
+[  1%] Built target km3_drv_mock_thruster
+[  2%] Built target km3_drv_mock_c6_probe
+[  3%] Built target pmp4010_velocity
+[  3%] Built target km3_drv_zs_di0_r_10a_10_r_485
+[  4%] Built target km3_proto
+Consolidate compiler generated dependencies of target km3_lift_protocol
+[  5%] Building CXX object drivers/ts5009_36b/CMakeFiles/km3_drv_ts5009_36b.dir/driver/ts5009_36b_controller.cpp.o
+Consolidate compiler generated dependencies of target test_driver_api
+Consolidate compiler generated dependencies of target test_error_code
+Consolidate compiler generated dependencies of target km3_security
+[  6%] Built target km3_lift_protocol
+[  7%] Built target test_driver_api
+Consolidate compiler generated dependencies of target km3_ts5009_bench
+Consolidate compiler generated dependencies of target km3_pmp4010_mock
+[  8%] Built target test_error_code
+Consolidate compiler generated dependencies of target test_pmp4010_velocity
+[  9%] Built target km3_security
+[  9%] Building CXX object tools/ts5009_bench/CMakeFiles/km3_ts5009_bench.dir/ts5009_bench.cpp.o
+Consolidate compiler generated dependencies of target test_pmp4010_verified
+Consolidate compiler generated dependencies of target test_ts5009_bench
+[ 11%] Built target km3_pmp4010_mock
+[ 12%] Built target test_pmp4010_velocity
+Consolidate compiler generated dependencies of target lys_identity_fake_usb
+[ 13%] Built target test_pmp4010_verified
+Consolidate compiler generated dependencies of target km3_l7p_offline_test_support
+[ 13%] Building CXX object tools/ts5009_bench/CMakeFiles/km3_ts5009_bench.dir/__/__/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp.o
+[ 13%] Building CXX object tools/ts5009_bench/CMakeFiles/test_ts5009_bench.dir/tests/test_bench.cpp.o
+[ 13%] Built target lys_identity_fake_usb
+Consolidate compiler generated dependencies of target test_lys_usb_preflight_loader
+Consolidate compiler generated dependencies of target lys_identity_missing_usb
+[ 15%] Built target km3_l7p_offline_test_support
+[ 15%] Building CXX object tools/ts5009_bench/CMakeFiles/test_ts5009_bench.dir/ts5009_bench.cpp.o
+[ 15%] Built target test_lys_usb_preflight_loader
+[ 16%] Built target lys_identity_missing_usb
+Consolidate compiler generated dependencies of target km3_core
+Consolidate compiler generated dependencies of target km3_ipc_proto
+Consolidate compiler generated dependencies of target test_security
+[ 18%] Built target km3_ipc_proto
+[ 19%] Built target km3_core
+[ 21%] Built target test_security
+[ 21%] Building CXX object tools/ts5009_bench/CMakeFiles/test_ts5009_bench.dir/__/__/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp.o
+Consolidate compiler generated dependencies of target test_pmp4010
+Consolidate compiler generated dependencies of target test_pmp4010_linear
+[ 22%] Built target test_pmp4010
+[ 22%] Built target test_pmp4010_linear
+Consolidate compiler generated dependencies of target test_l7p
+Consolidate compiler generated dependencies of target test_port_modbus
+[ 23%] Built target test_l7p
+[ 24%] Built target test_port_modbus
+Consolidate compiler generated dependencies of target lys_identity_fake_foreign
+[ 25%] Built target lys_identity_fake_foreign
+Consolidate compiler generated dependencies of target km3_lys
+[ 26%] Built target km3_lys
+Consolidate compiler generated dependencies of target km3_hal
+Consolidate compiler generated dependencies of target km3_ipc
+[ 28%] Built target km3_hal
+[ 29%] Built target km3_ipc
+Consolidate compiler generated dependencies of target km3_log_retention
+[ 29%] Built target km3_log_retention
+Consolidate compiler generated dependencies of target km3_lift_ipc
+Consolidate compiler generated dependencies of target km3_rt_control
+[ 30%] Built target km3_lift_ipc
+[ 31%] Built target km3_rt_control
+Consolidate compiler generated dependencies of target km3_middleware
+Consolidate compiler generated dependencies of target km3_link
+[ 32%] Built target km3_middleware
+[ 33%] Built target km3_link
+Consolidate compiler generated dependencies of target test_rs485
+Consolidate compiler generated dependencies of target km3_safety_journal
+[ 34%] Built target test_rs485
+[ 35%] Built target km3_safety_journal
+Consolidate compiler generated dependencies of target test_stop_correlations
+[ 35%] Built target test_stop_correlations
+Consolidate compiler generated dependencies of target test_process_log
+Consolidate compiler generated dependencies of target test_rt_pipeline_bridge
+[ 36%] Built target test_process_log
+[ 36%] Built target test_rt_pipeline_bridge
+Consolidate compiler generated dependencies of target km3_lift_helper_backend
+Consolidate compiler generated dependencies of target test_lys_can_device
+[ 36%] Built target km3_lift_helper_backend
+[ 37%] Built target test_lys_can_device
+Consolidate compiler generated dependencies of target test_lys_shared_device
+Consolidate compiler generated dependencies of target test_proto_contract
+[ 38%] Built target test_lys_shared_device
+[ 38%] Built target test_proto_contract
+Consolidate compiler generated dependencies of target test_spsc_ring
+[ 39%] Built target test_spsc_ring
+Consolidate compiler generated dependencies of target test_frame
+[ 39%] Built target test_frame
+Consolidate compiler generated dependencies of target test_hal
+[ 40%] Built target test_hal
+Consolidate compiler generated dependencies of target test_socketcan
+Consolidate compiler generated dependencies of target test_clock
+[ 40%] Built target test_socketcan
+[ 41%] Built target test_clock
+Consolidate compiler generated dependencies of target test_rt_control
+[ 41%] Built target test_rt_control
+Consolidate compiler generated dependencies of target test_zs_di0_r_10a_10_r_485
+[ 42%] Built target test_zs_di0_r_10a_10_r_485
+Consolidate compiler generated dependencies of target km3-lift-runtime-helper
+[ 43%] Built target km3-lift-runtime-helper
+Consolidate compiler generated dependencies of target km3-lift-test-helper
+Consolidate compiler generated dependencies of target lys_identity_fake_sdk
+[ 44%] Built target km3-lift-test-helper
+[ 45%] Built target lys_identity_fake_sdk
+Consolidate compiler generated dependencies of target km3_drv_p65max_s
+Consolidate compiler generated dependencies of target km3_canopen
+[ 46%] Built target km3_drv_p65max_s
+[ 47%] Built target km3_canopen
+Consolidate compiler generated dependencies of target km3_drv_hydraulic_reference
+[ 48%] Built target km3_drv_hydraulic_reference
+Consolidate compiler generated dependencies of target km3_drv_jc102_rs485
+[ 48%] Built target km3_drv_jc102_rs485
+Consolidate compiler generated dependencies of target km3_drv_ks114_v100
+[ 49%] Built target km3_drv_ks114_v100
+Consolidate compiler generated dependencies of target km3_drv_l7p
+[ 49%] Built target km3_drv_l7p
+Consolidate compiler generated dependencies of target km3_drv_nvvv_rs485
+[ 49%] Linking CXX static library libkm3_drv_ts5009_36b.a
+[ 50%] Built target km3_drv_nvvv_rs485
+Consolidate compiler generated dependencies of target km3_drv_sht30_rs485
+[ 51%] Built target km3_drv_sht30_rs485
+Consolidate compiler generated dependencies of target km3_drv_wtgahrs02a_reference
+Consolidate compiler generated dependencies of target test_core_safety_journal
+[ 52%] Built target km3_drv_wtgahrs02a_reference
+Consolidate compiler generated dependencies of target km3_lift_bus
+[ 53%] Built target test_core_safety_journal
+[ 53%] Built target km3_drv_ts5009_36b
+Consolidate compiler generated dependencies of target test_pdo
+[ 55%] Built target km3_lift_bus
+Consolidate compiler generated dependencies of target test_sync
+Consolidate compiler generated dependencies of target test_p65max_s
+[ 55%] Built target test_pdo
+[ 56%] Built target test_sync
+Consolidate compiler generated dependencies of target test_hydraulic_reference
+[ 57%] Built target test_p65max_s
+Consolidate compiler generated dependencies of target test_jc102_rs485
+Consolidate compiler generated dependencies of target test_nvvv_rs485
+[ 57%] Built target test_hydraulic_reference
+[ 58%] Built target test_jc102_rs485
+Consolidate compiler generated dependencies of target test_ks114_v100
+[ 59%] Built target test_nvvv_rs485
+Consolidate compiler generated dependencies of target test_ts5009_36b
+Consolidate compiler generated dependencies of target test_sht30_rs485
+[ 59%] Built target test_ks114_v100
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In function ‘{anonymous}::Parsed {anonymous}::Parse(const char*, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:113:29: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  113 |     parsed.bitrate = Integer(top, "bitrate", 1000000, 100000, 1000000);
+      |                      ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 61%] Built target test_sht30_rs485
+[ 61%] Linking CXX executable test_ts5009_36b
+Consolidate compiler generated dependencies of target test_ts5009_36b_golden
+[ 61%] Linking CXX executable test_ts5009_36b_golden
+Consolidate compiler generated dependencies of target test_wtgahrs02a_reference
+Consolidate compiler generated dependencies of target test_ts5009_36b_controller
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:196:35: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  196 |         node.jog_max_raw = Integer(row, "jog_max_raw", 18000, 1, KM3_TS5009_JOG_MAX_RAW);
+      |                            ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:198:20: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  198 |             Integer(row, "cumulative_max_raw", 4608000, 1, KM3_TS5009_TOTAL_MAX_RAW);
+      |             ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:199:37: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  199 |         node.jog_speed_dps = Integer(row, "jog_speed_dps", 3600, 1, KM3_TS5009_A4_MAX_DPS);
+      |                              ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 62%] Built target test_wtgahrs02a_reference
+[ 62%] Building CXX object drivers/ts5009_36b/tests/CMakeFiles/test_ts5009_36b_controller.dir/test_ts5009_36b_controller.cpp.o
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘virtual km3::Status {anonymous}::MockPeer::Send(const km3::CanFrame&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:290:79: warning: conversion from ‘long unsigned int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  290 |                 for (unsigned i = 0; i < 7; ++i) response.data[1 + i] = value >> (i * 8);
+      |                                                                         ~~~~~~^~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:294:79: warning: conversion from ‘unsigned int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  294 |                 for (unsigned i = 0; i < 4; ++i) response.data[4 + i] = value >> (i * 8);
+      |                                                                         ~~~~~~^~~~~~~~~~
+Consolidate compiler generated dependencies of target km3_lift_bench_runtime
+[ 62%] Built target km3_lift_bench_runtime
+Consolidate compiler generated dependencies of target lys_identity_backend
+[ 62%] Built target test_ts5009_36b
+[ 63%] Built target test_ts5009_36b_golden
+[ 66%] Built target lys_identity_backend
+Consolidate compiler generated dependencies of target km3_config
+Consolidate compiler generated dependencies of target km3_drv_pmp4010
+[ 67%] Built target km3_config
+Consolidate compiler generated dependencies of target test_lys_usb_identity
+[ 68%] Built target km3_drv_pmp4010
+[ 69%] Built target test_lys_usb_identity
+Consolidate compiler generated dependencies of target lys_identity_native_helper
+Consolidate compiler generated dependencies of target test_lys_shared_usb_identity
+Consolidate compiler generated dependencies of target km3_driver_host
+[ 69%] Built target lys_identity_native_helper
+[ 69%] Built target test_lys_shared_usb_identity
+[ 70%] Building CXX object CMakeFiles/km3_driver_host.dir/generated/driver_registry.cpp.o
+Consolidate compiler generated dependencies of target km3_lift_runtime_config
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘int {anonymous}::Session::Refresh(unsigned int, bool, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:525:44: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  525 |         auto result = controller_->Refresh(node, full ? RefreshKind::Full : RefreshKind::Safety);
+      |                                            ^~~~
+[ 70%] Built target km3_lift_runtime_config
+Consolidate compiler generated dependencies of target km3_command_security
+Consolidate compiler generated dependencies of target km3_lift_test_plant
+[ 71%] Built target km3_command_security
+[ 72%] Built target km3_lift_test_plant
+Consolidate compiler generated dependencies of target test_config
+Consolidate compiler generated dependencies of target test_lift_runtime_config
+[ 72%] Built target test_config
+[ 72%] Built target test_lift_runtime_config
+Consolidate compiler generated dependencies of target km3_lift_bench
+Consolidate compiler generated dependencies of target km3_lift_runtime
+[ 73%] Built target km3_lift_bench
+[ 74%] Built target km3_lift_runtime
+Consolidate compiler generated dependencies of target km3_video_catalog
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘int {anonymous}::Session::Action(unsigned int, unsigned int, int64_t, unsigned int, unsigned int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:689:47: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  689 |             result = controller_->RequestStop(node);
+      |                                               ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:693:39: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  693 |             result = controller_->Run(node);
+      |                                       ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:697:44: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  697 |             result = controller_->SetBrake(node, action == KM3_TS5009_BRAKE_APPLY
+      |                                            ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:706:58: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  706 |                 const auto state = controller_->Snapshot(node);
+      |                                                          ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:719:57: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  719 |             const auto snapshot = controller_->Snapshot(node);
+      |                                                         ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:726:45: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  726 |             result = controller_->SubmitJog(node, delta, speed);
+      |                                             ^~~~
+Consolidate compiler generated dependencies of target km3_device_core_runtime
+[ 75%] Built target km3_video_catalog
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘void {anonymous}::Session::Capture(unsigned int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:874:45: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  874 |         auto result = controller_->Snapshot(id);
+      |                                             ^~
+[ 75%] Built target km3_device_core_runtime
+Consolidate compiler generated dependencies of target km3-lift-pipeline-test-helper
+Consolidate compiler generated dependencies of target km3-lift-p3g-test-helper
+[ 76%] Built target km3-lift-pipeline-test-helper
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp: In member function ‘virtual km3::Status {anonymous}::MockCan::Send(const km3::CanFrame&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:75:31: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+   75 |             reply.data[1] = m.temperature;
+      |                             ~~^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:88:31: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+   88 |             reply.data[1] = m.temperature;
+      |                             ~~^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:110:65: warning: conversion from ‘std::size_t’ {aka ‘long unsigned int’} to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  110 |             for (std::size_t i = 2; i < 8; ++i) reply.data[i] = i;
+      |                                                                 ^
+[ 77%] Built target km3-lift-p3g-test-helper
+Consolidate compiler generated dependencies of target test_lift_factory
+Consolidate compiler generated dependencies of target test_lift_ipc
+[ 77%] Built target test_lift_factory
+[ 77%] Built target test_lift_ipc
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp: In function ‘void controller_profiles_are_per_node_and_never_union_known_states_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:767:62: warning: conversion from ‘int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  767 |         for (std::uint8_t raw : {0x00, 0x10, 0x20, 0x30, 0x40}) {
+      |                                                              ^
+Consolidate compiler generated dependencies of target km3-lift-can-helper
+Consolidate compiler generated dependencies of target test_lift_bench
+[ 78%] Built target km3-lift-can-helper
+[ 79%] Built target test_lift_bench
+Consolidate compiler generated dependencies of target test_lift_discovery
+Consolidate compiler generated dependencies of target test_lift_helper_ipc
+[ 80%] Built target test_lift_discovery
+[ 81%] Built target test_lift_helper_ipc
+Consolidate compiler generated dependencies of target test_lift_multi_transport
+Consolidate compiler generated dependencies of target test_lift_multi_p65
+[ 81%] Built target test_lift_multi_transport
+Consolidate compiler generated dependencies of target test_lift_multi_runtime
+[ 82%] Built target test_lift_multi_p65
+[ 83%] Built target test_lift_multi_runtime
+Consolidate compiler generated dependencies of target km3-core
+Consolidate compiler generated dependencies of target km3-video
+[ 84%] Built target km3-core
+Consolidate compiler generated dependencies of target km3-core-fixture
+[ 85%] Built target km3-video
+[ 85%] Built target km3-core-fixture
+Consolidate compiler generated dependencies of target test_core_security
+Consolidate compiler generated dependencies of target test_ipc_core_shutdown
+[ 85%] Built target test_core_security
+[ 86%] Built target test_ipc_core_shutdown
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In function ‘{anonymous}::Parsed {anonymous}::Parse(const char*, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:113:29: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  113 |     parsed.bitrate = Integer(top, "bitrate", 1000000, 100000, 1000000);
+      |                      ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:196:35: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  196 |         node.jog_max_raw = Integer(row, "jog_max_raw", 18000, 1, KM3_TS5009_JOG_MAX_RAW);
+      |                            ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:198:20: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  198 |             Integer(row, "cumulative_max_raw", 4608000, 1, KM3_TS5009_TOTAL_MAX_RAW);
+      |             ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:199:37: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  199 |         node.jog_speed_dps = Integer(row, "jog_speed_dps", 3600, 1, KM3_TS5009_A4_MAX_DPS);
+      |                              ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘virtual km3::Status {anonymous}::MockPeer::Send(const km3::CanFrame&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:290:79: warning: conversion from ‘long unsigned int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  290 |                 for (unsigned i = 0; i < 7; ++i) response.data[1 + i] = value >> (i * 8);
+      |                                                                         ~~~~~~^~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:294:79: warning: conversion from ‘unsigned int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  294 |                 for (unsigned i = 0; i < 4; ++i) response.data[4 + i] = value >> (i * 8);
+      |                                                                         ~~~~~~^~~~~~~~~~
+[ 86%] Linking CXX static library libkm3_driver_host.a
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘int {anonymous}::Session::Refresh(unsigned int, bool, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:525:44: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  525 |         auto result = controller_->Refresh(node, full ? RefreshKind::Full : RefreshKind::Safety);
+      |                                            ^~~~
+[ 86%] Built target km3_driver_host
+Consolidate compiler generated dependencies of target test_m13_offline_registration
+Consolidate compiler generated dependencies of target test_driver_host
+Consolidate compiler generated dependencies of target test_core_admission
+Consolidate compiler generated dependencies of target km3_rt_pipeline
+[ 86%] Linking CXX executable test_driver_host
+[ 86%] Linking CXX executable test_m13_offline_registration
+[ 86%] Linking CXX executable test_core_admission
+[ 87%] Built target km3_rt_pipeline
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘int {anonymous}::Session::Action(unsigned int, unsigned int, int64_t, unsigned int, unsigned int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:689:47: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  689 |             result = controller_->RequestStop(node);
+      |                                               ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:693:39: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  693 |             result = controller_->Run(node);
+      |                                       ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:697:44: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  697 |             result = controller_->SetBrake(node, action == KM3_TS5009_BRAKE_APPLY
+      |                                            ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:706:58: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  706 |                 const auto state = controller_->Snapshot(node);
+      |                                                          ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:719:57: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  719 |             const auto snapshot = controller_->Snapshot(node);
+      |                                                         ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:726:45: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  726 |             result = controller_->SubmitJog(node, delta, speed);
+      |                                             ^~~~
+Consolidate compiler generated dependencies of target test_lift_runtime
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘void {anonymous}::Session::Capture(unsigned int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:874:45: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  874 |         auto result = controller_->Snapshot(id);
+      |                                             ^~
+[ 87%] Linking CXX executable test_lift_runtime
+[ 87%] Built target test_driver_host
+Consolidate compiler generated dependencies of target test_lift_adapter
+[ 88%] Built target test_lift_runtime
+[ 88%] Linking CXX executable test_lift_adapter
+Consolidate compiler generated dependencies of target km3-rt-controller
+[ 89%] Built target test_m13_offline_registration
+[ 89%] Linking CXX executable km3-rt-controller
+Consolidate compiler generated dependencies of target km3-clear-estop-latch
+[ 89%] Linking CXX executable km3-clear-estop-latch
+[ 89%] Built target test_lift_adapter
+Consolidate compiler generated dependencies of target test_rt_pipeline
+[ 90%] Linking CXX executable test_rt_pipeline
+[ 90%] Built target km3-clear-estop-latch
+Consolidate compiler generated dependencies of target test_estop_latch
+[ 91%] Linking CXX executable test_estop_latch
+[ 91%] Built target km3-rt-controller
+Consolidate compiler generated dependencies of target test_rt_pipeline_lift
+[ 91%] Linking CXX executable test_rt_pipeline_lift
+[ 91%] Built target test_estop_latch
+Consolidate compiler generated dependencies of target km3_lift_p3g_fixture
+[ 92%] Built target km3_lift_p3g_fixture
+Consolidate compiler generated dependencies of target test_rt_pipeline_discipline
+[ 92%] Linking CXX executable test_rt_pipeline_discipline
+[ 92%] Built target test_rt_pipeline
+[ 92%] Linking CXX executable test_ts5009_36b_controller
+Consolidate compiler generated dependencies of target test_rt_controller_startup
+[ 92%] Linking CXX executable test_rt_controller_startup
+[ 92%] Built target test_ts5009_36b_controller
+Consolidate compiler generated dependencies of target test_lift_p3g_host
+[ 92%] Linking CXX executable test_lift_p3g_host
+Consolidate compiler generated dependencies of target test_lift_p3g_core
+[ 92%] Built target test_rt_pipeline_lift
+[ 92%] Linking CXX executable test_lift_p3g_core
+Consolidate compiler generated dependencies of target test_lift_p3g_sdk
+[ 93%] Built target test_rt_pipeline_discipline
+[ 94%] Linking CXX executable test_lift_p3g_sdk
+Consolidate compiler generated dependencies of target test_lift_p3g_sdo
+[ 94%] Linking CXX executable test_lift_p3g_sdo
+[ 95%] Built target test_rt_controller_startup
+Consolidate compiler generated dependencies of target test_lift_p3g_p65
+[ 95%] Linking CXX executable test_lift_p3g_p65
+[ 96%] Built target test_core_admission
+[ 97%] Built target test_lift_p3g_core
+[ 97%] Built target test_lift_p3g_host
+[ 97%] Built target test_lift_p3g_sdk
+[ 97%] Built target test_lift_p3g_sdo
+[ 98%] Built target test_lift_p3g_p65
+[ 98%] Linking CXX shared library libkm3_ts5009_bench.so
+[ 99%] Built target km3_ts5009_bench
+[ 99%] Linking CXX executable test_ts5009_bench
+[100%] Built target test_ts5009_bench
+RC: 0
+
+DATE: 2026-11-17T11:41:42+08:00
+COMMAND: setarch x86_64 -R ctest --test-dir build-tsan --output-on-failure
+Internal ctest changing into directory: /home/zakiu/km3-worktrees/ts5009-lift/build-tsan
+Test project /home/zakiu/km3-worktrees/ts5009-lift/build-tsan
+        Start   1: driver_host
+  1/103 Test   #1: driver_host ...................................   Passed    0.07 sec
+        Start   2: rs485
+  2/103 Test   #2: rs485 .........................................   Passed    0.14 sec
+        Start   3: core_security
+  3/103 Test   #3: core_security .................................   Passed    3.77 sec
+        Start   4: core_safety_journal
+  4/103 Test   #4: core_safety_journal ...........................   Passed    0.26 sec
+        Start   5: ipc_core_shutdown
+  5/103 Test   #5: ipc_core_shutdown .............................   Passed    0.19 sec
+        Start   6: core_admission
+  6/103 Test   #6: core_admission ................................   Passed   22.11 sec
+        Start   7: rt_pipeline
+  7/103 Test   #7: rt_pipeline ...................................   Passed   42.02 sec
+        Start   8: estop_latch
+  8/103 Test   #8: estop_latch ...................................   Passed    0.28 sec
+        Start   9: stop_correlations
+  9/103 Test   #9: stop_correlations .............................   Passed    2.49 sec
+        Start  10: process_log
+ 10/103 Test  #10: process_log ...................................   Passed    1.42 sec
+        Start  11: rt_pipeline_bridge
+ 11/103 Test  #11: rt_pipeline_bridge ............................   Passed    0.02 sec
+        Start  12: rt_pipeline_lift
+ 12/103 Test  #12: rt_pipeline_lift ..............................   Passed    6.65 sec
+        Start  13: lift_p3g_p65_reply30_oldmid
+ 13/103 Test  #13: lift_p3g_p65_reply30_oldmid ...................   Passed    7.39 sec
+        Start  14: lift_p3g_p65_stale100
+ 14/103 Test  #14: lift_p3g_p65_stale100 .........................   Passed    5.71 sec
+        Start  15: lift_p3g_estop_before_admit
+ 15/103 Test  #15: lift_p3g_estop_before_admit ...................   Passed    4.94 sec
+        Start  16: lift_p3g_estop_after_admit
+ 16/103 Test  #16: lift_p3g_estop_after_admit ....................   Passed    5.37 sec
+        Start  17: lift_p3g_b_enabled_restart
+ 17/103 Test  #17: lift_p3g_b_enabled_restart ....................   Passed    2.79 sec
+        Start  18: lift_p3g_aggregate_send_all_unknown
+ 18/103 Test  #18: lift_p3g_aggregate_send_all_unknown ...........   Passed    3.71 sec
+        Start  19: lift_p3g_sdo_cal_608f_1
+ 19/103 Test  #19: lift_p3g_sdo_cal_608f_1 .......................   Passed    5.33 sec
+        Start  20: lift_p3g_sdo_cal_608f_2
+ 20/103 Test  #20: lift_p3g_sdo_cal_608f_2 .......................   Passed    5.79 sec
+        Start  21: lift_p3g_sdo_cal_6091_1
+ 21/103 Test  #21: lift_p3g_sdo_cal_6091_1 .......................   Passed    5.78 sec
+        Start  22: lift_p3g_sdo_cal_6091_2
+ 22/103 Test  #22: lift_p3g_sdo_cal_6091_2 .......................   Passed    5.46 sec
+        Start  23: lift_p3g_pmmp_warning_history
+ 23/103 Test  #23: lift_p3g_pmmp_warning_history .................   Passed    3.83 sec
+        Start  24: lift_p3g_pmmp_startup_policy
+ 24/103 Test  #24: lift_p3g_pmmp_startup_policy ..................   Passed    7.07 sec
+        Start  25: lift_p3g_sdo_status_read
+ 25/103 Test  #25: lift_p3g_sdo_status_read ......................   Passed    9.34 sec
+        Start  26: lift_p3g_sdo_position_read
+ 26/103 Test  #26: lift_p3g_sdo_position_read ....................***Failed    2.86 sec
+evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/Testing/p3g/S06/S06-2959343-2511418290714
+running 1 test case=S06 skips=0 pid=2959343
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+  FAIL /home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_lift_p3g_sdo.cpp:948  f.Wait([&] { return AllReady(f) && !Events(f, ScriptEventKind::Complete, node).empty(); })
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=5
+  FAIL /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1524  !replies.empty()
+rt_reply_wrap_hits=27 rt_reply_overflow=0
+guarded=3884 forbidden=0 module_overflow=0
+admit_wrap_hits=0 admit_observer_overflow=0
+1 case, 8013 checks, 2 failures, 0 skips
+
+        Start  27: lift_p3g_sdo_history_read
+ 27/103 Test  #27: lift_p3g_sdo_history_read .....................   Passed    4.76 sec
+        Start  28: lift_p3g_sdo_anchor_write
+ 28/103 Test  #28: lift_p3g_sdo_anchor_write .....................   Passed    4.13 sec
+        Start  29: lift_p3g_sdo_goal_write
+ 29/103 Test  #29: lift_p3g_sdo_goal_write .......................   Passed    5.07 sec
+        Start  30: lift_p3g_sdo_setpoint_control
+ 30/103 Test  #30: lift_p3g_sdo_setpoint_control .................   Passed    5.56 sec
+        Start  31: lift_p3g_sdo_stop_write
+ 31/103 Test  #31: lift_p3g_sdo_stop_write .......................   Passed    4.98 sec
+        Start  32: lift_p3g_one_confirmed_three_fail
+ 32/103 Test  #32: lift_p3g_one_confirmed_three_fail .............   Passed    7.42 sec
+        Start  33: lift_p3g_core_mm_direct
+ 33/103 Test  #33: lift_p3g_core_mm_direct .......................   Passed    2.01 sec
+        Start  34: lift_p3g_core_deg_direct
+ 34/103 Test  #34: lift_p3g_core_deg_direct ......................   Passed    2.47 sec
+        Start  35: lift_p3g_host_pmmp_parameters
+ 35/103 Test  #35: lift_p3g_host_pmmp_parameters .................   Passed    1.82 sec
+        Start  36: lift_p3g_host_p65_parameters
+ 36/103 Test  #36: lift_p3g_host_p65_parameters ..................   Passed    2.89 sec
+        Start  37: lift_p3g_core_security_rejects_dedup
+ 37/103 Test  #37: lift_p3g_core_security_rejects_dedup ..........   Passed    2.53 sec
+        Start  38: lift_p3g_core_persist_revalidation_terminal
+ 38/103 Test  #38: lift_p3g_core_persist_revalidation_terminal ...   Passed    6.23 sec
+        Start  39: lift_p3g_core_direct_expiry
+ 39/103 Test  #39: lift_p3g_core_direct_expiry ...................   Passed    4.49 sec
+        Start  40: lift_p3g_core_cold_stops_clear
+ 40/103 Test  #40: lift_p3g_core_cold_stops_clear ................   Passed    2.31 sec
+        Start  41: lift_p3g_sdk_open_hang
+ 41/103 Test  #41: lift_p3g_sdk_open_hang ........................   Passed    4.40 sec
+        Start  42: lift_p3g_sdk_send_hang
+ 42/103 Test  #42: lift_p3g_sdk_send_hang ........................   Passed    1.25 sec
+        Start  43: lift_p3g_sdk_recv_hang
+ 43/103 Test  #43: lift_p3g_sdk_recv_hang ........................   Passed    1.26 sec
+        Start  44: lift_p3g_usb_disconnect_generation
+ 44/103 Test  #44: lift_p3g_usb_disconnect_generation ............   Passed    2.43 sec
+        Start  45: rt_controller_startup
+ 45/103 Test  #45: rt_controller_startup .........................   Passed    0.08 sec
+        Start  46: rt_pipeline_discipline
+ 46/103 Test  #46: rt_pipeline_discipline ........................   Passed    1.26 sec
+        Start  47: m13_offline_registration
+ 47/103 Test  #47: m13_offline_registration ......................   Passed    0.01 sec
+        Start  48: lys_can_device
+ 48/103 Test  #48: lys_can_device ................................   Passed    0.13 sec
+        Start  49: lys_shared_device
+ 49/103 Test  #49: lys_shared_device .............................   Passed    0.05 sec
+        Start  50: driver_api
+ 50/103 Test  #50: driver_api ....................................   Passed    0.01 sec
+        Start  51: proto_contract
+ 51/103 Test  #51: proto_contract ................................   Passed    0.03 sec
+        Start  52: spsc_ring
+ 52/103 Test  #52: spsc_ring .....................................   Passed    0.08 sec
+        Start  53: error_code
+ 53/103 Test  #53: error_code ....................................   Passed    0.01 sec
+        Start  54: frame
+ 54/103 Test  #54: frame .........................................   Passed    0.01 sec
+        Start  55: config
+ 55/103 Test  #55: config ........................................   Passed    0.42 sec
+        Start  56: lift_runtime_config
+ 56/103 Test  #56: lift_runtime_config ...........................   Passed    0.04 sec
+        Start  57: hal
+ 57/103 Test  #57: hal ...........................................   Passed    0.01 sec
+        Start  58: socketcan
+ 58/103 Test  #58: socketcan .....................................   Passed    0.01 sec
+        Start  59: canopen_pdo
+ 59/103 Test  #59: canopen_pdo ...................................   Passed    0.06 sec
+        Start  60: canopen_sync
+ 60/103 Test  #60: canopen_sync ..................................   Passed    0.35 sec
+        Start  61: sync_config_cli
+ 61/103 Test  #61: sync_config_cli ...............................   Passed   10.73 sec
+        Start  62: clock
+ 62/103 Test  #62: clock .........................................   Passed    0.07 sec
+        Start  63: rt_control
+ 63/103 Test  #63: rt_control ....................................   Passed    0.01 sec
+        Start  64: security
+ 64/103 Test  #64: security ......................................   Passed    0.09 sec
+        Start  65: p65max_s
+ 65/103 Test  #65: p65max_s ......................................   Passed    0.45 sec
+        Start  66: hydraulic_reference
+ 66/103 Test  #66: hydraulic_reference ...........................   Passed    0.01 sec
+        Start  67: jc102_rs485
+ 67/103 Test  #67: jc102_rs485 ...................................   Passed    0.10 sec
+        Start  68: ks114_v100
+ 68/103 Test  #68: ks114_v100 ....................................   Passed    0.02 sec
+        Start  69: nvvv_rs485
+ 69/103 Test  #69: nvvv_rs485 ....................................   Passed    0.12 sec
+        Start  70: sht30_rs485
+ 70/103 Test  #70: sht30_rs485 ...................................   Passed    0.12 sec
+        Start  71: ts5009_36b_semantics
+ 71/103 Test  #71: ts5009_36b_semantics ..........................   Passed    0.03 sec
+        Start  72: ts5009_36b_golden
+ 72/103 Test  #72: ts5009_36b_golden .............................   Passed    0.01 sec
+        Start  73: ts5009_36b_controller
+ 73/103 Test  #73: ts5009_36b_controller .........................   Passed    0.04 sec
+        Start  74: wtgahrs02a_reference
+ 74/103 Test  #74: wtgahrs02a_reference ..........................   Passed    0.00 sec
+        Start  75: zs_di0_r_10a_10_r_485
+ 75/103 Test  #75: zs_di0_r_10a_10_r_485 .........................   Passed    0.19 sec
+        Start  76: lift_runtime
+ 76/103 Test  #76: lift_runtime ..................................   Passed   11.07 sec
+        Start  77: lift_adapter
+ 77/103 Test  #77: lift_adapter ..................................   Passed    0.01 sec
+        Start  78: lift_factory
+ 78/103 Test  #78: lift_factory ..................................   Passed    4.18 sec
+        Start  79: lift_ipc
+ 79/103 Test  #79: lift_ipc ......................................   Passed    1.44 sec
+        Start  80: lift_bench_concurrency
+ 80/103 Test  #80: lift_bench_concurrency ........................   Passed    7.39 sec
+        Start  81: lift_bench_helper_signals
+ 81/103 Test  #81: lift_bench_helper_signals .....................   Passed    0.28 sec
+        Start  82: lift_bench_helper_ipc
+ 82/103 Test  #82: lift_bench_helper_ipc .........................   Passed    0.36 sec
+        Start  83: lift_bench_discovery
+ 83/103 Test  #83: lift_bench_discovery ..........................   Passed   14.84 sec
+        Start  84: lift_bench_multi_transport
+ 84/103 Test  #84: lift_bench_multi_transport ....................   Passed    0.76 sec
+        Start  85: lift_bench_multi_p65
+ 85/103 Test  #85: lift_bench_multi_p65 ..........................   Passed    0.11 sec
+        Start  86: lift_bench_multi_runtime
+ 86/103 Test  #86: lift_bench_multi_runtime ......................   Passed   23.17 sec
+        Start  87: ts5009_bench_abi
+ 87/103 Test  #87: ts5009_bench_abi ..............................   Passed    0.11 sec
+        Start  88: pmp4010_mock_contract
+ 88/103 Test  #88: pmp4010_mock_contract .........................   Passed    0.01 sec
+        Start  89: pmp4010_production_od_guard
+ 89/103 Test  #89: pmp4010_production_od_guard ...................   Passed    0.15 sec
+        Start  90: pmp4010_verified_fixture
+ 90/103 Test  #90: pmp4010_verified_fixture ......................   Passed    0.27 sec
+        Start  91: pmp4010_velocity_shared_vectors
+ 91/103 Test  #91: pmp4010_velocity_shared_vectors ...............   Passed    0.01 sec
+        Start  92: pmp4010_protocol_generated_check
+ 92/103 Test  #92: pmp4010_protocol_generated_check ..............   Passed    0.02 sec
+        Start  93: pmp4010_access_generated_check
+ 93/103 Test  #93: pmp4010_access_generated_check ................   Passed    0.03 sec
+        Start  94: pmp4010_linear_session
+ 94/103 Test  #94: pmp4010_linear_session ........................   Passed    3.03 sec
+        Start  95: l7p_offline_pty_contract
+ 95/103 Test  #95: l7p_offline_pty_contract ......................   Passed    0.35 sec
+        Start  96: port_modbus_pty_contract
+ 96/103 Test  #96: port_modbus_pty_contract ......................   Passed    0.12 sec
+        Start  97: lys_usb_identity
+ 97/103 Test  #97: lys_usb_identity ..............................   Passed    0.19 sec
+        Start  98: lys_usb_identity_early_foreign
+ 98/103 Test  #98: lys_usb_identity_early_foreign ................   Passed    0.02 sec
+        Start  99: lys_usb_identity_first_prepare_race
+ 99/103 Test  #99: lys_usb_identity_first_prepare_race ...........   Passed    0.03 sec
+        Start 100: lys_usb_identity_sdk_prebound
+100/103 Test #100: lys_usb_identity_sdk_prebound .................   Passed    0.01 sec
+        Start 101: lys_usb_identity_preexisting_global_usb
+101/103 Test #101: lys_usb_identity_preexisting_global_usb .......   Passed    0.01 sec
+        Start 102: lys_usb_identity_missing_symbol
+102/103 Test #102: lys_usb_identity_missing_symbol ...............   Passed    0.02 sec
+        Start 103: lys_shared_usb_identity
+103/103 Test #103: lys_shared_usb_identity .......................   Passed    0.07 sec
+
+99% tests passed, 1 tests failed out of 103
+
+Label Time Summary:
+l7p        =   0.35 sec*proc (1 test)
+mock       =   3.51 sec*proc (6 tests)
+modbus     =   0.12 sec*proc (1 test)
+offline    =   0.48 sec*proc (2 tests)
+pmp4010    =   3.51 sec*proc (6 tests)
+pty        =   0.48 sec*proc (2 tests)
+
+Total Test time (real) = 303.42 sec
+
+The following tests FAILED:
+	 26 - lift_p3g_sdo_position_read (Failed)
+Errors while running CTest
+RC: 8

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "root@192.168.0.246",
+    "cd /data/km3/hwtools/lift-bench && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=\"$PWD/tools\" python3 -m lift_bench.usb_preflight --resolve"
+  ],
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "exit_code": 1,
+  "start_unix": 1794972897.7390122,
+  "end_unix": 1794972898.1532128
+}

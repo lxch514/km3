@@ -1,0 +1,705 @@
+{
+  "started_utc": "2026-11-08T19:58:40.970046+00:00",
+  "source_sha256": "6e7e724a428ca3afe6424b7b9b667ccb15b740291506512b03f84a9b64cbff8f",
+  "runner_sha256": "0e63268144e9187de2b499fec206057e688b45940c2ca5c0665ec050e340674b",
+  "plan_sha256": "53de5f52a4fe77da83407502f6fbcba407d7c82ace3daefdf1d82d8d4988569e",
+  "public_ui_sha256": "4c9f14fd3a1fb5cb71a925162c601d424c5e6f6819180c22f5d36495049f2744",
+  "phase_lock": "exclusive_nonblocking_acquired_existing_file",
+  "hold_absent_before": true,
+  "existing_listener_before": true,
+  "once_marker_created": true,
+  "raw_output_saved": false,
+  "unknown_text_saved_or_hashed": false,
+  "inputs": 0,
+  "status": "SANITIZED_PREDICATE_FAILURE",
+  "gate_issued_epoch": 1794167920.9700785,
+  "commands": [
+    {
+      "phase": "fixed_expected_pid",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "pidof",
+        "com.km3.console"
+      ],
+      "started_utc": "2026-11-08T19:58:40.970933+00:00",
+      "retention": "MEMORY_ONLY",
+      "stdout_bytes": 6,
+      "stderr_bytes": 0,
+      "rc": 0,
+      "finished_utc": "2026-11-08T19:58:41.134131+00:00"
+    },
+    {
+      "phase": "public_ui",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-08T19:58:41.138533+00:00",
+      "retention": "MEMORY_ONLY",
+      "stdout_bytes": 14900,
+      "stderr_bytes": 0,
+      "rc": 0,
+      "finished_utc": "2026-11-08T19:58:43.437517+00:00"
+    },
+    {
+      "phase": "foreground",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-08T19:58:43.445782+00:00",
+      "retention": "MEMORY_ONLY",
+      "stdout_bytes": 27271,
+      "stderr_bytes": 0,
+      "rc": 0,
+      "finished_utc": "2026-11-08T19:58:43.521309+00:00"
+    }
+  ],
+  "adb_calls": 3,
+  "password_latched": false,
+  "ui_unverified_latched": false,
+  "node_counts": {
+    "app": 45,
+    "other": 0
+  },
+  "sanitized_geometry": {
+    "horizontal_scrollview_count": 1,
+    "horizontal_scrollable_true_count": 0,
+    "scrollview_count": 1,
+    "scrollview_scrollable_true_count": 1,
+    "containers": [
+      {
+        "node_index": 14,
+        "parent_index": 5,
+        "class_enum": "android.widget.HorizontalScrollView",
+        "bounds": [
+          0,
+          216,
+          1920,
+          324
+        ],
+        "flags": {
+          "scrollable": "false",
+          "clickable": "false",
+          "enabled": "true",
+          "focused": "false"
+        },
+        "known_route_chip_labels": [
+          "状态",
+          "设备",
+          "控制",
+          "设置"
+        ],
+        "self_and_ancestors": [
+          {
+            "node_index": 14,
+            "parent_index": 5,
+            "class_enum": "android.widget.HorizontalScrollView",
+            "bounds": [
+              0,
+              216,
+              1920,
+              324
+            ],
+            "flags": {
+              "scrollable": "false",
+              "clickable": "false",
+              "enabled": "true",
+              "focused": "false"
+            },
+            "known_route_chip_labels": [
+              "状态",
+              "设备",
+              "控制",
+              "设置"
+            ]
+          },
+          {
+            "node_index": 5,
+            "parent_index": 4,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "flags": {
+              "scrollable": "false",
+              "clickable": "false",
+              "enabled": "true",
+              "focused": "false"
+            },
+            "known_route_chip_labels": [
+              "状态",
+              "设备",
+              "控制",
+              "设置"
+            ]
+          },
+          {
+            "node_index": 4,
+            "parent_index": 3,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "flags": {
+              "scrollable": "false",
+              "clickable": "false",
+              "enabled": "true",
+              "focused": "false"
+            },
+            "known_route_chip_labels": [
+              "状态",
+              "设备",
+              "控制",
+              "设置"
+            ]
+          },
+          {
+            "node_index": 3,
+            "parent_index": 2,
+            "class_enum": "OTHER",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "flags": {
+              "scrollable": "false",
+              "clickable": "false",
+              "enabled": "true",
+              "focused": "false"
+            },
+            "known_route_chip_labels": [
+              "状态",
+              "设备",
+              "控制",
+              "设置"
+            ]
+          },
+          {
+            "node_index": 2,
+            "parent_index": 1,
+            "class_enum": "android.widget.FrameLayout",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "flags": {
+              "scrollable": "false",
+              "clickable": "false",
+              "enabled": "true",
+              "focused": "false"
+            },
+            "known_route_chip_labels": [
+              "状态",
+              "设备",
+              "控制",
+              "设置"
+            ]
+          },
+          {
+            "node_index": 1,
+            "parent_index": 0,
+            "class_enum": "android.widget.LinearLayout",
+            "bounds": [
+              0,
+              0,
+              1920,
+              1092
+            ],
+            "flags": {
+              "scrollable": "false",
+              "clickable": "false",
+              "enabled": "true",
+              "focused": "false"
+            },
+            "known_route_chip_labels": [
+              "状态",
+              "设备",
+              "控制",
+              "设置"
+            ]
+          },
+          {
+            "node_index": 0,
+            "parent_index": null,
+            "class_enum": "android.widget.FrameLayout",
+            "bounds": [
+              0,
+              0,
+              1920,
+              1200
+            ],
+            "flags": {
+              "scrollable": "false",
+              "clickable": "false",
+              "enabled": "true",
+              "focused": "false"
+            },
+            "known_route_chip_labels": [
+              "状态",
+              "设备",
+              "控制",
+              "设置"
+            ]
+          }
+        ]
+      },
+      {
+        "node_index": 30,
+        "parent_index": 5,
+        "class_enum": "android.widget.ScrollView",
+        "bounds": [
+          0,
+          324,
+          1920,
+          1092
+        ],
+        "flags": {
+          "scrollable": "true",
+          "clickable": "false",
+          "enabled": "true",
+          "focused": "false"
+        },
+        "known_route_chip_labels": [],
+        "self_and_ancestors": [
+          {
+            "node_index": 30,
+            "parent_index": 5,
+            "class_enum": "android.widget.ScrollView",
+            "bounds": [
+              0,
+              324,
+              1920,
+              1092
+            ],
+            "flags": {
+              "scrollable": "true",
+              "clickable": "false",
+              "enabled": "true",
+              "focused": "false"
+            },
+            "known_route_chip_labels": []
+          },
+          {
+            "node_index": 5,
+            "parent_index": 4,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "flags": {
+              "scrollable": "false",
+              "clickable": "false",
+              "enabled": "true",
+              "focused": "false"
+            },
+            "known_route_chip_labels": [
+              "状态",
+              "设备",
+              "控制",
+              "设置"
+            ]
+          },
+          {
+            "node_index": 4,
+            "parent_index": 3,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "flags": {
+              "scrollable": "false",
+              "clickable": "false",
+              "enabled": "true",
+              "focused": "false"
+            },
+            "known_route_chip_labels": [
+              "状态",
+              "设备",
+              "控制",
+              "设置"
+            ]
+          },
+          {
+            "node_index": 3,
+            "parent_index": 2,
+            "class_enum": "OTHER",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "flags": {
+              "scrollable": "false",
+              "clickable": "false",
+              "enabled": "true",
+              "focused": "false"
+            },
+            "known_route_chip_labels": [
+              "状态",
+              "设备",
+              "控制",
+              "设置"
+            ]
+          },
+          {
+            "node_index": 2,
+            "parent_index": 1,
+            "class_enum": "android.widget.FrameLayout",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "flags": {
+              "scrollable": "false",
+              "clickable": "false",
+              "enabled": "true",
+              "focused": "false"
+            },
+            "known_route_chip_labels": [
+              "状态",
+              "设备",
+              "控制",
+              "设置"
+            ]
+          },
+          {
+            "node_index": 1,
+            "parent_index": 0,
+            "class_enum": "android.widget.LinearLayout",
+            "bounds": [
+              0,
+              0,
+              1920,
+              1092
+            ],
+            "flags": {
+              "scrollable": "false",
+              "clickable": "false",
+              "enabled": "true",
+              "focused": "false"
+            },
+            "known_route_chip_labels": [
+              "状态",
+              "设备",
+              "控制",
+              "设置"
+            ]
+          },
+          {
+            "node_index": 0,
+            "parent_index": null,
+            "class_enum": "android.widget.FrameLayout",
+            "bounds": [
+              0,
+              0,
+              1920,
+              1200
+            ],
+            "flags": {
+              "scrollable": "false",
+              "clickable": "false",
+              "enabled": "true",
+              "focused": "false"
+            },
+            "known_route_chip_labels": [
+              "状态",
+              "设备",
+              "控制",
+              "设置"
+            ]
+          }
+        ]
+      }
+    ],
+    "common_ancestors": [
+      {
+        "node_index": 0,
+        "parent_index": null,
+        "class_enum": "android.widget.FrameLayout",
+        "bounds": [
+          0,
+          0,
+          1920,
+          1200
+        ],
+        "flags": {
+          "scrollable": "false",
+          "clickable": "false",
+          "enabled": "true",
+          "focused": "false"
+        },
+        "known_route_chip_labels": [
+          "状态",
+          "设备",
+          "控制",
+          "设置"
+        ]
+      },
+      {
+        "node_index": 1,
+        "parent_index": 0,
+        "class_enum": "android.widget.LinearLayout",
+        "bounds": [
+          0,
+          0,
+          1920,
+          1092
+        ],
+        "flags": {
+          "scrollable": "false",
+          "clickable": "false",
+          "enabled": "true",
+          "focused": "false"
+        },
+        "known_route_chip_labels": [
+          "状态",
+          "设备",
+          "控制",
+          "设置"
+        ]
+      },
+      {
+        "node_index": 2,
+        "parent_index": 1,
+        "class_enum": "android.widget.FrameLayout",
+        "bounds": [
+          0,
+          54,
+          1920,
+          1092
+        ],
+        "flags": {
+          "scrollable": "false",
+          "clickable": "false",
+          "enabled": "true",
+          "focused": "false"
+        },
+        "known_route_chip_labels": [
+          "状态",
+          "设备",
+          "控制",
+          "设置"
+        ]
+      },
+      {
+        "node_index": 3,
+        "parent_index": 2,
+        "class_enum": "OTHER",
+        "bounds": [
+          0,
+          54,
+          1920,
+          1092
+        ],
+        "flags": {
+          "scrollable": "false",
+          "clickable": "false",
+          "enabled": "true",
+          "focused": "false"
+        },
+        "known_route_chip_labels": [
+          "状态",
+          "设备",
+          "控制",
+          "设置"
+        ]
+      },
+      {
+        "node_index": 4,
+        "parent_index": 3,
+        "class_enum": "android.view.View",
+        "bounds": [
+          0,
+          54,
+          1920,
+          1092
+        ],
+        "flags": {
+          "scrollable": "false",
+          "clickable": "false",
+          "enabled": "true",
+          "focused": "false"
+        },
+        "known_route_chip_labels": [
+          "状态",
+          "设备",
+          "控制",
+          "设置"
+        ]
+      },
+      {
+        "node_index": 5,
+        "parent_index": 4,
+        "class_enum": "android.view.View",
+        "bounds": [
+          0,
+          54,
+          1920,
+          1092
+        ],
+        "flags": {
+          "scrollable": "false",
+          "clickable": "false",
+          "enabled": "true",
+          "focused": "false"
+        },
+        "known_route_chip_labels": [
+          "状态",
+          "设备",
+          "控制",
+          "设置"
+        ]
+      }
+    ],
+    "edittexts": [
+      {
+        "node_index": 31,
+        "class_enum": "android.widget.EditText",
+        "bounds": [
+          36,
+          270,
+          1476,
+          331
+        ],
+        "flags": {
+          "scrollable": "false",
+          "clickable": "true",
+          "enabled": "true",
+          "focused": "false"
+        }
+      },
+      {
+        "node_index": 32,
+        "class_enum": "android.widget.EditText",
+        "bounds": [
+          36,
+          358,
+          1476,
+          502
+        ],
+        "flags": {
+          "scrollable": "false",
+          "clickable": "true",
+          "enabled": "true",
+          "focused": "false"
+        }
+      },
+      {
+        "node_index": 34,
+        "class_enum": "android.widget.EditText",
+        "bounds": [
+          36,
+          529,
+          1476,
+          673
+        ],
+        "flags": {
+          "scrollable": "false",
+          "clickable": "true",
+          "enabled": "true",
+          "focused": "true"
+        }
+      },
+      {
+        "node_index": 37,
+        "class_enum": "android.widget.EditText",
+        "bounds": [
+          36,
+          700,
+          1476,
+          844
+        ],
+        "flags": {
+          "scrollable": "false",
+          "clickable": "true",
+          "enabled": "true",
+          "focused": "false"
+        }
+      },
+      {
+        "node_index": 39,
+        "class_enum": "android.widget.EditText",
+        "bounds": [
+          36,
+          871,
+          1476,
+          1015
+        ],
+        "flags": {
+          "scrollable": "false",
+          "clickable": "true",
+          "enabled": "true",
+          "focused": "false"
+        }
+      },
+      {
+        "node_index": 41,
+        "class_enum": "android.widget.EditText",
+        "bounds": [
+          36,
+          1042,
+          1476,
+          1092
+        ],
+        "flags": {
+          "scrollable": "false",
+          "clickable": "true",
+          "enabled": "true",
+          "focused": "false"
+        }
+      }
+    ],
+    "field_values_and_ids_omitted": true
+  },
+  "header_valid": true,
+  "normal_app_frame_valid": false,
+  "ended_utc": "2026-11-08T19:58:43.528053+00:00",
+  "hold_absent_after_local_check": true,
+  "phase_lock_released_by_finally": true
+}

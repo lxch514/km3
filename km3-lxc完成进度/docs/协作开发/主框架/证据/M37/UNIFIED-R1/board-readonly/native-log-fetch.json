@@ -1,0 +1,22 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "root@192.168.0.246",
+    "python3 - 4931"
+  ],
+  "exit_code": 0,
+  "remote_directory": "/data/km3/ts5009-lift/20261118T032029.869119Z-4931",
+  "files": [
+    {
+      "path": "bench.jsonl",
+      "sha256": "6f3c57734493bf825ebe03d43537601d52726b181ab35f922c3462690f96fada",
+      "bytes": 30157
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "frozen_utc": "2026-11-18T01:31:56.136917+00:00",
+  "source_sha": "1aa68eb7b2ff4d994a900a1520e705a067215fd9",
+  "directory": "docs/协作开发/主框架/证据/M37/PRACTICAL-R1/acceptance-final",
+  "state": "frozen; worker stops writes after this receipt",
+  "validation": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "docs/协作开发/主框架/证据/M37/PRACTICAL-R1/acceptance-final",
+      "-p",
+      "test_physical_acceptance.py",
+      "-v"
+    ],
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "begin_utc": "2026-11-18T01:31:07.834637+00:00",
+    "end_utc": "2026-11-18T01:31:11.381556+00:00",
+    "rc": 0,
+    "tests": 87,
+    "offline_only": true,
+    "hardware_executed": false,
+    "stdout": "final.stdout.raw",
+    "stderr": "final.stderr.raw"
+  },
+  "files": {
+    "README.md": {
+      "sha256": "cd0318a95a02b7854a2870660d30f9794f075682aa7e6dce5b87cbbef792e626",
+      "size": 1645
+    },
+    "frozen-pins.json": {
+      "sha256": "f98575909a2f627667d78b390c1ff8740376ddc39888e660886052b5a8350891",
+      "size": 532
+    },
+    "offline/final-receipt.json": {
+      "sha256": "0c9568a03d8e2677cab16464185c7333b2a03b0a9a980050767d93bb29d94841",
+      "size": 550
+    },
+    "offline/final.stderr.raw": {
+      "sha256": "1d81f1228e7d096cac2b346771ec9e5cf3f7a4e577730cedc3053736558fd82e",
+      "size": 8962
+    },
+    "offline/final.stdout.raw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "offline/first-receipt.json": {
+      "sha256": "dfca7a06f9fad2c0b1262762b9ed9a1372e1dbbb49574025bf8117763c364561",
+      "size": 400
+    },
+    "offline/first.stderr.raw": {
+      "sha256": "ff5b3f73f809df0f0444783cf80f5e4c629c73fc73fde374a98c1e92585ac3f1",
+      "size": 10137
+    },
+    "offline/first.stdout.raw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "offline/source-inspection.json": {
+      "sha256": "252df0ac280f3c8ceaad9311071adf9aaaecd38bcaf4e3ede5db7f70803f9fca",
+      "size": 532
+    },
+    "offline-fixtures/base-config.json": {
+      "sha256": "81c80e8f0a33b71a0761f254b06c7c934e8ec04135d48f297c1c18d124f926de",
+      "size": 3255
+    },
+    "physical_acceptance.py": {
+      "sha256": "1549f5ee63998d2ad4af7d401494636b9e41f4f0eb414079b26700b6be5dfdb2",
+      "size": 65629
+    },
+    "reference-shas.json": {
+      "sha256": "73a39e1bb6a3cff6ca70184c7273bca0c685f480a1ded997cc5a2f6b05066ae0",
+      "size": 510
+    },
+    "test_physical_acceptance.py": {
+      "sha256": "fadcc2a0eca4393bfaeb7cf3515ede3c6efb24c43cad141771f75f7583958e77",
+      "size": 65973
+    }
+  },
+  "hardware_acceptance": "not executed by this worker; Root owns execution and independent OS/capture/physical review"
+}

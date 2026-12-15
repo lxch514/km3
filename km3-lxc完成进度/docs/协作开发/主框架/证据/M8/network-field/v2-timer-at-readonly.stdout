@@ -1,0 +1,8 @@
+{"at": "/sys/class/tty/ttyUSB1/device", "path_equal": true, "driver": "/sys/bus/usb-serial/drivers/option1"}
+{"at": "/sys/class/tty/ttyUSB2/device", "path_equal": true, "driver": "/sys/bus/usb-serial/drivers/option1"}
+{"at": "/sys/class/tty/ttyUSB0/device", "path_equal": true, "driver": "/sys/bus/usb-serial/drivers/option1"}
+{"path": "/etc/NetworkManager/system-connections/km3-backup-uplink.nmconnection", "absent": true}
+{"path": "/etc/NetworkManager/system-connections/km3-backup-uplink.nmconnection.km3-m8-tmp", "absent": true}
+{"path": "/etc/udev/rules.d/99-km3-backup-uplink.rules", "absent": true}
+{"path": "/etc/udev/rules.d/99-km3-backup-uplink.rules.km3-m8-tmp", "absent": true}
+{"argv": ["busctl", "get-property", "org.freedesktop.systemd1", "/org/freedesktop/systemd1/unit/km3_2dm8_2dnetwork_2drollback_2d20261110_2d02_2etimer", "org.freedesktop.systemd1.Timer", "NextElapseUSecMonotonic"], "rc": 0, "stdout": "t 178164799366\n", "stderr": "", "monotonic_seconds": 177654.927186437, "remaining_seconds": 509.8721731459955}

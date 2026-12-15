@@ -1,0 +1,18 @@
+{
+  "passed": 18,
+  "failed": 8,
+  "pending": 3,
+  "assertions": 83,
+  "fixture_directory": "/tmp/km3-m2-fixture-thjxme0b",
+  "cleanup": {
+    "all_child_processes_exited": true,
+    "cloud_thread_exited": true,
+    "g30_heartbeat_threads_exited": true,
+    "temporary_private_keys_removed": [
+      "/tmp/km3-m2-fixture-thjxme0b/device.ed25519",
+      "/tmp/km3-m2-fixture-thjxme0b/cloud/localhost-server-key.pem"
+    ]
+  },
+  "core_identity": "test-only offline TrustedKeys fixture; production root-owned positive trust chain not exercised",
+  "evidence_level": "host mock processes + production self-owned-trust-file refusal; no board, actuator, Android or M3 server acceptance"
+}

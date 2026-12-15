@@ -1,0 +1,48 @@
+{
+  "version": "v2",
+  "status": "LOCAL_REVIEW_ONLY_NO_BOARD_ACCESS",
+  "reason": "Accept Linux ip -j -4 addr output [] in already-validated target preflight, without accepting malformed or configured states",
+  "parent_field_report": "v1 actual attempt001 failed in read-only preflight IndexError on empty IPv4 device list; no rollback.json, timer, network file publication, reload or unbind. This report was forwarded by root; repair worker made no board calls. Actual field receipts are unchanged and remain with field owner.",
+  "remote_stage": "/data/km3-maintenance/m8-network-20261110-02",
+  "original_v1_external_readonly_copy": "/home/zakiu/km3-artifacts/M8/network/v1",
+  "v1_frozen_manifest_sha256": "c9e1f3012413874f657b2ae738f59378f396def8fdc50b137c55ed9ab1ecf0dd",
+  "v1_source_apply_sha256": "70b2f603dac5a6a60cb39a1287ab18999afe305a0a8590660ca2b80e49982e28",
+  "only_source_file_changed": "nm_restore_apply.py",
+  "unchanged_implementation_files": [
+    "nm_restore_design.py",
+    "nm_restore_rollback.py"
+  ],
+  "site_external_only_not_for_commit": "/home/zakiu/km3-artifacts/M8/network/v2/site.json",
+  "site_changes_only": {
+    "run_id": {
+      "before": "20261110-01",
+      "after": "20261110-02"
+    }
+  },
+  "rendered_profile_and_rule_byte_identical_v1": true,
+  "all_old_test_methods_AST_unchanged": 21,
+  "new_regression_test_methods": 9,
+  "normal_mock": {
+    "command": "python3 -m unittest -v test_nm_restore_design.py",
+    "rc": 0,
+    "tests": 30,
+    "log": "mock-v2-normal001.log"
+  },
+  "optimized_mock": {
+    "command": "python3 -O -m unittest -v test_nm_restore_design.py",
+    "rc": 0,
+    "tests": 30,
+    "log": "mock-v2-optimized001.log"
+  },
+  "files_sha256": {
+    "nm_restore_design.py": "a895c88ba4dc60b0ff303e759b54e43b96fe88d812abe64bfa5865f64f836c04",
+    "nm_restore_apply.py": "3c60fd372088bbe9aa5f1c3ba59b2029c6700856bf3947863d4ef2f773270afd",
+    "nm_restore_rollback.py": "bd425a3cc7b5db98ca7bbffc7fe2d2eadc71638cc1d302c813dab3493461be5e",
+    "test_nm_restore_design.py": "e471fe15031cb04c424bdd70ade09bb1a049be41add044ad05f13841198283ea",
+    "site.json": "48daf8403520c0a5e648b9fa633a93ef0851186fa94819b8ef7f207211c96edf",
+    "rendered-plan.json": "8bec8aa414a01e9437d87a352ae736c135a3eee2e144b99e8bcc4d83380abdb7",
+    "v1-to-v2.patch": "3aabb3dd7580eb779cd024f0f1392007d3086626d88c1dd5ef748c3970dc5f6e",
+    "mock-v2-normal001.log": "d3a970753d9851d1318131a9698a9a5faa2f60fda7b41fe9abe0c6accfbdd05e",
+    "mock-v2-optimized001.log": "d3a970753d9851d1318131a9698a9a5faa2f60fda7b41fe9abe0c6accfbdd05e"
+  }
+}

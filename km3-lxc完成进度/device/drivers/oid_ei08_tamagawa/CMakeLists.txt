@@ -1,0 +1,8 @@
+add_library(km3_drv_oid_ei08_tamagawa driver/oid_ei08_tamagawa.cpp driver/oid_ei08_tamagawa_registration.cpp)
+target_compile_features(km3_drv_oid_ei08_tamagawa PUBLIC cxx_std_17)
+target_include_directories(km3_drv_oid_ei08_tamagawa PUBLIC include driver)
+target_link_libraries(km3_drv_oid_ei08_tamagawa PUBLIC km3_hal km3_driver_api)
+
+if(KM3_BUILD_TESTS)
+  add_subdirectory(tests)
+endif()

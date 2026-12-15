@@ -1,0 +1,20 @@
+{
+  "command": [
+    "setarch",
+    "x86_64",
+    "-R",
+    "ctest",
+    "--test-dir",
+    "build-tsan",
+    "--output-on-failure"
+  ],
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "start": "2026-11-18T02:24:30.362352+00:00",
+  "end": "2026-11-18T02:29:34.068482+00:00",
+  "rc": 8,
+  "stdout": "10-tsan-ctest.stdout",
+  "stderr": "10-tsan-ctest.stderr",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

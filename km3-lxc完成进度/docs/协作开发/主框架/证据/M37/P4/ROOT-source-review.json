@@ -1,0 +1,28 @@
+{
+  "code_sha": "20029581b913a6b78bae8a29724ff43d308a057d",
+  "scripts": {
+    "tools/testing/ts5009-bench-delivery/field_probe.py": "7a5c7fa2e1356530714c838e08570ac4429c5295392ab8c0521a5601536a502e",
+    "tools/testing/ts5009-bench-delivery/remote_probe.py": "92a6d13ddbbd0795e881453430bb2aa10f5efd6176675f529f7b3eb6191b7589"
+  },
+  "stage": "local review only; execute prohibited until P3 full matrices accepted",
+  "ssh_target": "root@192.168.0.246",
+  "strict_host_key_checking": true,
+  "read_whitelist_nodes": [
+    "141",
+    "143"
+  ],
+  "probe_commands": [
+    "9A00000000000000"
+  ],
+  "controls_prohibited": true,
+  "rate_order": [
+    1000000,
+    500000,
+    250000,
+    125000,
+    100000
+  ],
+  "switch_condition": "no nonrequest response and CAN error counters grew",
+  "restore": "initial bitrate/sample_point/UP plus known ctrlmode/restart_ms/termination compared, only own candump PID terminated",
+  "review_notes": "Root read full remote source including signal restoration. Unknown can1/any listeners block active probing; no service/config/can0 writes."
+}

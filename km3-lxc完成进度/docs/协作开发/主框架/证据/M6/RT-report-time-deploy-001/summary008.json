@@ -1,0 +1,97 @@
+{
+  "status": "LOCAL_BASELINE008_COMBINED_APPLY_READY_NOT_EXECUTED",
+  "utc": "2026-11-08T15:15:23.129688+00:00",
+  "verification": {
+    "local-final002-1": {
+      "rc": 0,
+      "tests": 27
+    },
+    "local-final002-2": {
+      "rc": 0,
+      "baseline_sources": 103,
+      "global_sources": 195,
+      "public_sources": 182,
+      "checksum_files": 473,
+      "baseline_global_overlap": 80,
+      "baseline_only_sources_independently_checked": 23
+    },
+    "local-final002-3_to_7": {
+      "rc": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "DRYRUN_NO_EXECUTION"
+    }
+  },
+  "remote_activity": {
+    "strict_ssh_readonly_connections": 1,
+    "receipt": "board-preflight008-001.command.json",
+    "rc": 0,
+    "remote_writes": 0,
+    "uploads": 0,
+    "elf_ldd_observer_runs": 0,
+    "service_lifecycle_actions": 0,
+    "adb_calls": 0
+  },
+  "cleanup": {
+    "temporary_fixtures": "cleaned",
+    "old006_007_source_evidence_remote_stages": "preserved",
+    "new_process_evidence": "retained",
+    "commit_push": false
+  },
+  "limits": [
+    "Actual root-authorized baseline APPLY not run",
+    "Hardware/online software2/epoch/sample-time acceptance not run",
+    "C6 leaf candidate and future phase1/2/3 outside this baseline tool",
+    "Actual runtime model/effort/input usage unknown"
+  ],
+  "pins": {
+    "baseline_update.py": {
+      "sha256": "f3a3d2d356b02bc1d89530d66451c359897b38c89cf1e18d82605af4db6fe90f",
+      "bytes": 17916
+    },
+    "release_fs.py": {
+      "sha256": "39fd5021a7df4919649ec2e19e1ad8ce46d5c076f335634f97d42d0d6f40149f",
+      "bytes": 11495
+    },
+    "runtime_ops.py": {
+      "sha256": "39287c3b4ffb513c8e490696ccd9738b9bd82ebf60cc0d569863c3fc256faa18",
+      "bytes": 13681
+    },
+    "board-plan.baseline008.json": {
+      "sha256": "e1f42711a756ef38de4d77f08d9399157ddbb0d58b4ba840217d7417bf5ae64b",
+      "bytes": 51061
+    },
+    "apply_remote.py": {
+      "sha256": "ed8c0444e026b9a5dbbeb80b6f823a9c74ef14d64d48f4f80a058389cc080ee9",
+      "bytes": 15403
+    },
+    "apply_local.py": {
+      "sha256": "94ab674270b06337d232ccd259ee405a60d827075dba6a18d897c8132f1544f5",
+      "bytes": 5431
+    },
+    "baseline008-apply.packet.json": {
+      "sha256": "37ff36190c4b49dfa757192adc1f4b009fc184747ad0182a2ff7770bf9d59e02",
+      "bytes": 1410363
+    },
+    "artifact-binding008.json": {
+      "sha256": "ea91c5167dfd6ae7344bb4e388817d3c33d8e2cf5cee442ee38b51741b79cac7",
+      "bytes": 1834
+    },
+    "audit_artifact.py": {
+      "sha256": "76eded935af7598d76d818fcb56c0e9fd3554296079a2d7cc521bb33ca4976c7",
+      "bytes": 4731
+    },
+    "build_plan.py": {
+      "sha256": "c0d94fe54590c9d1cb28bc66fa0b0cfca9121f5e03dce1adb357bd0f68aea884",
+      "bytes": 6491
+    },
+    "board_readonly.py": {
+      "sha256": "cfbd907d607c64a527306b44bc0840892ca922bb8aba47f682ccbdee733fd1cc",
+      "bytes": 17520
+    }
+  }
+}

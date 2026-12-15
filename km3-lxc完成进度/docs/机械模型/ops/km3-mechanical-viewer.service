@@ -1,0 +1,16 @@
+[Unit]
+Description=KM3 mechanical viewer (private IPv4 static site)
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+ExecStart=:/usr/bin/python3 -I -B -u @SERVER@ --deployment @ROOT@
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=8s
+UMask=0077
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET
+
+[Install]
+WantedBy=default.target

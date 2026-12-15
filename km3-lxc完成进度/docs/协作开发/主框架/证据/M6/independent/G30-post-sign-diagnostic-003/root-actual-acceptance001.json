@@ -1,0 +1,41 @@
+{
+  "schema": "root-postsign-diagnostic-acceptance-v1",
+  "utc": "2026-11-08T22:45:02.365837Z",
+  "status": "READONLY_GEOMETRY_ACCEPTED_NOT_EXPORTED",
+  "actual_calls": 4,
+  "all_rc": 0,
+  "normal_frame": "PASS",
+  "same_pid_main_fresh_header": true,
+  "password_seen": false,
+  "foreign_sensitive_ui_seen": false,
+  "ime_manager_shown": false,
+  "body_bounds": [
+    [
+      0,
+      488,
+      1920,
+      1092
+    ]
+  ],
+  "body_top_shift_from_003": 82,
+  "formal_false_command_zero_visible": true,
+  "sign_label_currently_absent": true,
+  "conclusion": "original export_scroll_bounds requires visible thruster title AND sign button; measured post-click viewport has title and zero but no sign label, which explains its failure",
+  "source_inference": "ConsoleViewModel signOnly sets feedback message; ConsoleApp banners reduce body viewport. Exact new message was not persisted or measured by this diagnostic.",
+  "formal_signature_completed": "UNVERIFIED_NO_PUBLIC_ENVELOPE",
+  "inputs_sign_send_export_ssh_lifecycle": 0,
+  "files": {
+    "commands.json": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-post-sign-diagnostic-003/actual-once-001/commands.json",
+      "sha256": "7d99a3b8e6bfef9ca30e0b75ec4463a7de68752cbad9c47246d5eaafeccc0bce"
+    },
+    "diagnostic.json": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-post-sign-diagnostic-003/actual-once-001/diagnostic.json",
+      "sha256": "92b25d32f7c88b0648a0d49eeb7fc1f606040f07b02848b1f8e6df225dced5ae"
+    },
+    "executor": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-post-sign-diagnostic-003/executor-command001.json",
+      "sha256": "1f1a669d62ed0186c130839e45917df3395ced0f4b4d72f84b2338585300c3ec"
+    }
+  }
+}

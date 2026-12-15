@@ -1,0 +1,54 @@
+
+$ ctest --test-dir build-host -R ts5009_ -V   # rc=0
+71: 1052 check(s), 0 failure(s)
+1/4 Test #71: ts5009_36b_semantics .............   Passed    0.00 sec
+72: 76 check(s), 0 failure(s)
+2/4 Test #72: ts5009_36b_golden ................   Passed    0.00 sec
+73:   managed_motion_releases_and_only_finishes_after_two_safety_cycles_and_verified_apply ok
+73:   managed_motion_rejects_bad_targets_before_release ok
+73:   managed_stop_first_sends_81_and_brakes_only_after_two_new_settled_cycles ok
+73:   managed_release_ambiguity_stops_once_without_blind_brake_write ok
+73:   managed_release_drift_rechecks_target_then_stops_and_waits_to_rebrake ok
+73:   managed_arrival_timeout_stops_and_rebrakes_but_never_reports_move_success ok
+73: 4125 check(s), 0 failure(s)
+3/4 Test #73: ts5009_36b_controller ............   Passed    0.16 sec
+88: TS5009 C ABI assertions=1375
+4/4 Test #88: ts5009_bench_abi .................   Passed    0.54 sec
+100% tests passed, 0 tests failed out of 4
+
+$ setarch "$(uname -m)" -R ctest --test-dir build-tsan -V --output-on-failure -R "^ts5009_(36b_controller|bench_abi)$"   # rc=0
+73: 4125 check(s), 0 failure(s)
+1/2 Test #73: ts5009_36b_controller ............   Passed    0.21 sec
+88: TS5009 C ABI assertions=1375
+2/2 Test #88: ts5009_bench_abi .................   Passed    1.46 sec
+100% tests passed, 0 tests failed out of 2
+
+$ cmake --build build-arm64 -j8 --target km3_ts5009_bench   # rc=0
+[ 50%] Linking CXX shared library ../libkm3_ts5009_bench.so
+[100%] Built target km3_ts5009_bench
+
+lift-python-final # unittest exit 0
+Ran 464 tests in 33.039s
+OK
+
+ts-python-final # unittest exit 0
+Ran 59 tests in 0.430s
+OK
+
+lift-delivery-final # unittest exit 0
+Ran 42 tests in 0.659s
+OK
+
+ts-delivery-final # unittest exit 0
+Ran 29 tests in 0.024s
+OK
+
+First package attempt # rc=1; never deployed
+}
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+KeyError: 'ts5009_linear_motion_api_version'
+
+Final exact archive and migration checks # rc=0
+570f8a1ca8fb9f6ae70f2b1f72ef9f8afdd4d04c91463feed23591bc108f2c8d  build-ts5009-bench/unified-linear-auto-brake/migration-plan.json
+6086e477cd5e18a05651f2202707ee38c693fe3465884b7de32ef5a72f549e3d  build-ts5009-bench/unified-linear-auto-brake/lift-bench-ac6c388b7be9.tar.gz

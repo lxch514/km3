@@ -1,0 +1,113 @@
+[
+  {
+    "entry_path": "build-tsan/tools/lift_bench/libkm3_lift_bench.so",
+    "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/tools/lift_bench/libkm3_lift_bench.so.2.0.0",
+    "relative_to_build": "tools/lift_bench/libkm3_lift_bench.so.2.0.0",
+    "sha256": "c953a129e8d6962a1542676fac8dfb0b2d03dbba97d0ac3fde0dc0581ad9a9e9",
+    "machine": "Advanced Micro Devices X86-64",
+    "needed": [
+      "libtsan.so.2",
+      "libpmp4010_velocity.so.1",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "rpath": [
+      "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib:/home/zakiu/km3-worktrees/ts5009-lift/build-tsan:"
+    ],
+    "soname": [
+      "libkm3_lift_bench.so.2"
+    ],
+    "symlinks": [
+      {
+        "path": "tools/lift_bench/libkm3_lift_bench.so",
+        "target": "libkm3_lift_bench.so.2"
+      },
+      {
+        "path": "tools/lift_bench/libkm3_lift_bench.so.2",
+        "target": "libkm3_lift_bench.so.2.0.0"
+      }
+    ]
+  },
+  {
+    "entry_path": "build-tsan/tools/lift_bench/libkm3_ts5009_bench.so",
+    "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+    "relative_to_build": "tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+    "sha256": "e8e230dcb54ca8c0afe9e9c05ed6d6fe49249df1df3af5ceddde23732690672d",
+    "machine": "Advanced Micro Devices X86-64",
+    "needed": [
+      "libtsan.so.2",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "rpath": [
+      "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib:"
+    ],
+    "soname": [
+      "libkm3_ts5009_bench.so.1"
+    ],
+    "symlinks": [
+      {
+        "path": "tools/lift_bench/libkm3_ts5009_bench.so",
+        "target": "libkm3_ts5009_bench.so.1"
+      },
+      {
+        "path": "tools/lift_bench/libkm3_ts5009_bench.so.1",
+        "target": "libkm3_ts5009_bench.so.1.0.0"
+      }
+    ]
+  },
+  {
+    "entry_path": "build-tsan/tools/lift_bench/km3-lift-can-helper",
+    "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/tools/lift_bench/km3-lift-can-helper",
+    "relative_to_build": "tools/lift_bench/km3-lift-can-helper",
+    "sha256": "286213ebfba7aa7b195d8384baa0a88bce9b1694b1563859e5ec98600582529f",
+    "machine": "Advanced Micro Devices X86-64",
+    "needed": [
+      "libtsan.so.2",
+      "libkm3_lift_bench.so.2",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "rpath": [
+      "$ORIGIN:/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/tools/lift_bench:"
+    ],
+    "soname": [],
+    "symlinks": []
+  },
+  {
+    "entry_path": "build-tsan/libpmp4010_velocity.so.1.0.0",
+    "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/libpmp4010_velocity.so.1.0.0",
+    "relative_to_build": "libpmp4010_velocity.so.1.0.0",
+    "sha256": "4f823357652170556aed921974ec0e697bb2407fd9153a12c69ac97874cc878e",
+    "machine": "Advanced Micro Devices X86-64",
+    "needed": [
+      "libtsan.so.2",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "rpath": [
+      "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib:"
+    ],
+    "soname": [
+      "libpmp4010_velocity.so.1"
+    ],
+    "symlinks": [
+      {
+        "path": "libpmp4010_velocity.so",
+        "target": "libpmp4010_velocity.so.1"
+      },
+      {
+        "path": "libpmp4010_velocity.so.1",
+        "target": "libpmp4010_velocity.so.1.0.0"
+      }
+    ]
+  }
+]

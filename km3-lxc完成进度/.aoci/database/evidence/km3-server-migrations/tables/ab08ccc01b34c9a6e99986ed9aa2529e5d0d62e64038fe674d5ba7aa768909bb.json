@@ -1,0 +1,62 @@
+{
+  "version": "database-evidence/v1",
+  "object_ref": "database://km3-server-migrations/public/command_dedup",
+  "engine": "postgresql",
+  "source_id": "km3-server-migrations",
+  "database": "km3_migration_schema",
+  "namespace": "public",
+  "name": "command_dedup",
+  "kind": "base_table",
+  "columns": [
+    {
+      "ordinal": 1,
+      "name": "device_id",
+      "native_type": "character varying(50)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 2,
+      "name": "command_id",
+      "native_type": "uuid",
+      "canonical_type": "uuid",
+      "nullable": false
+    },
+    {
+      "ordinal": 3,
+      "name": "applied_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false,
+      "default_expression": "now()"
+    }
+  ],
+  "primary_key": {
+    "name": "command_dedup_pkey",
+    "columns": [
+      "device_id",
+      "command_id"
+    ]
+  },
+  "unique_constraints": [],
+  "foreign_keys": [],
+  "checks": [],
+  "indexes": [
+    {
+      "name": "command_dedup_pkey",
+      "unique": true,
+      "primary": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "device_id"
+        },
+        {
+          "position": 2,
+          "column": "command_id"
+        }
+      ]
+    }
+  ]
+}

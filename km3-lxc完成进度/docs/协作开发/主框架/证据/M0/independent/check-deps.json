@@ -1,0 +1,8 @@
+{
+  "cmd": "bash tools/check-deps.sh",
+  "chunk_id": "07d7fe",
+  "wall_time_seconds": 0.000008635,
+  "exit_code": 0,
+  "original_token_count": 158,
+  "output": "  install-deps.sh 提供 26 个包\n  CMake 共需要 12 个依赖\n\n    Boost            OK  (libboost-all-dev)\n    OpenSSL          OK  (libssl-dev)\n    PostgreSQL       OK  (libpq-dev)\n    Protobuf         OK  (libprotobuf-dev)\n    Python3          ??  未在映射表中\n    SQLite3          OK  (libsqlite3-dev)\n    Threads          OK  (build-essential)\n    ZeroMQ           OK  (libzmq3-dev)\n    fmt              OK  (libfmt-dev)\n    libpqxx          OK  (libpqxx-dev)\n    nlohmann_json    OK  (nlohmann-json3-dev)\n    spdlog           OK  (libspdlog-dev)\n\n结果：全部已知依赖已覆盖；1 个需人工确认：Python3\n"
+}

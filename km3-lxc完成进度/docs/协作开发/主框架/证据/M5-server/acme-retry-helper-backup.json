@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=8",
+    "root@47.102.210.95",
+    "python3 -c 'from pathlib import Path; import shutil,hashlib,json; p=Path('\"'\"'/var/lib/km3-server-deploy/20261106T075137Z-ingress/server_ingress.py'\"'\"'); b=p.with_name('\"'\"'server_ingress.before-absence-fix.py'\"'\"'); assert not b.exists(); shutil.copy2(p,b); print(json.dumps({'\"'\"'backup'\"'\"':str(b),'\"'\"'sha256'\"'\"':hashlib.sha256(b.read_bytes()).hexdigest()}))'"
+  ],
+  "started": "2026-11-06T07:56:42.703264+00:00",
+  "rc": 0,
+  "finished": "2026-11-06T07:56:43.490153+00:00"
+}

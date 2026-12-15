@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "tools/testing/fiber-status074/test_seek074.py"
+  ],
+  "rc": 0,
+  "tests": 10,
+  "inherited50_rerun": false,
+  "first_run": {
+    "tests": 15,
+    "rc": 1,
+    "failure": "partial target expected own Stop only but helper correctly raises its UI_BOUNDS Stop; fixed test expectation and avoided imported TestCase discovery"
+  }
+}

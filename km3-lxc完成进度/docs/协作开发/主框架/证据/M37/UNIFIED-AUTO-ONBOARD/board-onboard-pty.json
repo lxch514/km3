@@ -1,0 +1,97 @@
+{
+  "sessions": [
+    {
+      "mock_only": true,
+      "phase": 1,
+      "native_initial_nodes": [
+        1,
+        3
+      ],
+      "discovered": [
+        1,
+        3,
+        4
+      ],
+      "active_candidate": 4,
+      "steps": [
+        "discovered and native ready",
+        "cursor ID3",
+        "cursor ID4",
+        "I opens ID4 setup",
+        "ID4 setup durably saved",
+        "pending node could not send any control"
+      ],
+      "exit_code": 0,
+      "terminal_restored": true
+    },
+    {
+      "mock_only": true,
+      "phase": 2,
+      "native_initial_nodes": [
+        1,
+        3,
+        4
+      ],
+      "discovered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "active_candidate": 2,
+      "steps": [
+        "discovered and native ready",
+        "cursor ID2",
+        "I opens ID2 setup",
+        "ID2 setup durably saved",
+        "pending node could not send any control"
+      ],
+      "exit_code": 0,
+      "terminal_restored": true
+    },
+    {
+      "mock_only": true,
+      "phase": 3,
+      "native_initial_nodes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "discovered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "active_candidate": null,
+      "steps": [
+        "discovered and native ready",
+        "all four can join the group after reboot"
+      ],
+      "exit_code": 0,
+      "terminal_restored": true
+    }
+  ],
+  "isolated_state": {
+    "members": {
+      "TS5009": {
+        "2": {
+          "direction": -1,
+          "maximum": 20.0,
+          "minimum": -20.0,
+          "reduction_ratio": 36.0,
+          "travel_mm_per_output_rev": 113.04
+        },
+        "4": {
+          "direction": 1,
+          "maximum": 12.0,
+          "minimum": -12.0,
+          "reduction_ratio": 36.0,
+          "travel_mm_per_output_rev": 113.04
+        }
+      }
+    },
+    "schema": 1
+  }
+}

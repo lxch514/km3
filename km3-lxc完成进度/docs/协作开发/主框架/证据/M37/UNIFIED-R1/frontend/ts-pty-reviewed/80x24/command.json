@@ -1,0 +1,12 @@
+[
+  "/usr/bin/python3",
+  "-c",
+  "\nimport json, os\nfrom pathlib import Path\nfrom lift_bench import unified_app\nfrom lift_bench.__main__ import main\nOriginal = unified_app.UnifiedBenchApp\nclass Observed(Original):\n    def poll(self):\n        super().poll()\n        state = dict(selected=self.selected_key, keys=self.total_keys(), view=self.view,\n            editor=self.editor, ts_edit=self.ts_edit, group=self.group_mode,\n            message=self.message, native_error=self.native_error, ts_error=self.ts_error,\n            ab=[dict(model=k[0],id=k[1],fresh=bool(v.state.fresh),enabled=bool(v.state.enabled),busy=bool(v.state.busy),stationary=bool(v.motion.stationary_observed)) for k,v in self.members.items()],\n            modes={str(k[1]):dict(mode=v.mode,pending=v.pending,speed=v.speed_deg_s) for k,v in self.b_motion_modes.items()},\n            gains={str(k[1]):[v.kp,v.kd] for k,v in self.p65_tunings.items()},\n            ts=self.ts_snapshot, ts_active=self.ts_owner.active if self.ts_owner else None,\n            ts_reserved=self.ts_owner.motion_reserved if self.ts_owner else False,\n            ts_log=self.ts_owner.config['log_dir'] if self.ts_owner else None,\n            rows=self.rows, cols=self.cols, exiting=self.exiting, exit_ready=self.exit_ready)\n        target=Path(os.environ['UNIFIED_PTY_STATE'])\n        temporary=target.with_suffix('.tmp')\n        temporary.write_text(json.dumps(state,ensure_ascii=False))\n        temporary.replace(target)\nunified_app.UnifiedBenchApp = Observed\nraise SystemExit(main())\n",
+  "--mock",
+  "--models",
+  "ts5009",
+  "--ts5009-library",
+  "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+  "--log-root",
+  "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/UNIFIED-R1/frontend/ts-pty-reviewed/80x24/logs"
+]

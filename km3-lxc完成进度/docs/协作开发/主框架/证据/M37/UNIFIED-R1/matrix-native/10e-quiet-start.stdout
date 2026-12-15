@@ -1,0 +1,743 @@
+{
+  "utc": "2026-11-18T02:34:24.354167+00:00",
+  "monotonic_us": 2593628417222,
+  "loadavg": [
+    0.1796875,
+    0.60498046875,
+    0.7763671875
+  ],
+  "cpu_count": 20,
+  "binary_sha256": {
+    "build-tsan/src/lift/test_lift_runtime": "26d2c1ef713b6a0799d4551ae028bb9a16da4d9b406e4aa724a8226a1007d811",
+    "build-tsan/test_lift_p3g_p65": "c52b7e539efa63b7d4600802c254bc79b8798b3ef3e9bd1ec988a1febcbec9d1",
+    "build-tsan/km3-lift-p3g-test-helper": "3e7515c63ff68c411ed457fa5cb0e9f68f7ea650b50c334e905cccb7690f27f7",
+    "build-tsan/tools/lift_bench/libkm3_lift_bench.so": "c953a129e8d6962a1542676fac8dfb0b2d03dbba97d0ac3fde0dc0581ad9a9e9",
+    "build-tsan/tools/lift_bench/libkm3_ts5009_bench.so": "e8e230dcb54ca8c0afe9e9c05ed6d6fe49249df1df3af5ceddde23732690672d"
+  }
+}
+COMMAND ['ps', '-eo', 'pid,ppid,etime,pcpu,pmem,stat,comm', '--sort=-pcpu']
+    PID    PPID     ELAPSED %CPU %MEM STAT COMMAND
+3178135       1       00:10 14.5  0.8 Rsl  omp
+2979625 2979442    21:12:23  0.6  0.9 Sl   codex
+2979442 1866191    21:12:25  0.4  2.4 Sl   MainThread
+3178227       2       00:10  0.4  0.0 S<   z_wr_iss_h
+3178228       2       00:10  0.4  0.0 S<   z_wr_iss_h
+   2003    1915 30-00:26:21  0.2  1.3 Ssl  openclaw-gatewa
+3177009       2       00:43  0.2  0.0 S<   z_wr_iss_h
+      1       0 30-00:27:08  0.1  0.0 Ss   systemd
+   1875       1 30-00:26:21  0.1  0.0 Ssl  containerd
+ 909176       1  4-04:13:12  0.1  0.0 Ss   systemd-oomd
+1867102 1866191  2-01:48:36  0.1  0.1 Sl   MainThread
+      2       0 30-00:27:08  0.0  0.0 S    kthreadd
+      3       2 30-00:27:08  0.0  0.0 S    pool_workqueue_release
+      4       2 30-00:27:08  0.0  0.0 I<   kworker/R-rcu_g
+      5       2 30-00:27:08  0.0  0.0 I<   kworker/R-rcu_p
+      6       2 30-00:27:08  0.0  0.0 I<   kworker/R-slub_
+      7       2 30-00:27:08  0.0  0.0 I<   kworker/R-netns
+      9       2 30-00:27:08  0.0  0.0 I<   kworker/0:0H-events_highpri
+     12       2 30-00:27:08  0.0  0.0 I<   kworker/R-mm_pe
+     13       2 30-00:27:08  0.0  0.0 I    rcu_tasks_kthread
+     14       2 30-00:27:08  0.0  0.0 I    rcu_tasks_rude_kthread
+     15       2 30-00:27:08  0.0  0.0 I    rcu_tasks_trace_kthread
+     16       2 30-00:27:08  0.0  0.0 S    ksoftirqd/0
+     17       2 30-00:27:08  0.0  0.0 I    rcu_preempt
+     18       2 30-00:27:08  0.0  0.0 S    migration/0
+     19       2 30-00:27:08  0.0  0.0 S    idle_inject/0
+     20       2 30-00:27:08  0.0  0.0 S    cpuhp/0
+     21       2 30-00:27:08  0.0  0.0 S    cpuhp/2
+     22       2 30-00:27:08  0.0  0.0 S    idle_inject/2
+     23       2 30-00:27:08  0.0  0.0 S    migration/2
+     24       2 30-00:27:08  0.0  0.0 S    ksoftirqd/2
+     26       2 30-00:27:08  0.0  0.0 I<   kworker/2:0H-events_highpri
+     27       2 30-00:27:08  0.0  0.0 S    cpuhp/4
+     28       2 30-00:27:08  0.0  0.0 S    idle_inject/4
+     29       2 30-00:27:08  0.0  0.0 S    migration/4
+     30       2 30-00:27:08  0.0  0.0 S    ksoftirqd/4
+     32       2 30-00:27:08  0.0  0.0 I<   kworker/4:0H-events_highpri
+     33       2 30-00:27:08  0.0  0.0 S    cpuhp/6
+     34       2 30-00:27:08  0.0  0.0 S    idle_inject/6
+     35       2 30-00:27:08  0.0  0.0 S    migration/6
+     36       2 30-00:27:08  0.0  0.0 S    ksoftirqd/6
+     38       2 30-00:27:08  0.0  0.0 I<   kworker/6:0H-events_highpri
+     39       2 30-00:27:08  0.0  0.0 S    cpuhp/8
+     40       2 30-00:27:08  0.0  0.0 S    idle_inject/8
+     41       2 30-00:27:08  0.0  0.0 S    migration/8
+     42       2 30-00:27:08  0.0  0.0 S    ksoftirqd/8
+     44       2 30-00:27:08  0.0  0.0 I<   kworker/8:0H-events_highpri
+     45       2 30-00:27:08  0.0  0.0 S    cpuhp/10
+     46       2 30-00:27:08  0.0  0.0 S    idle_inject/10
+     47       2 30-00:27:08  0.0  0.0 S    migration/10
+     48       2 30-00:27:08  0.0  0.0 S    ksoftirqd/10
+     50       2 30-00:27:08  0.0  0.0 I<   kworker/10:0H-events_highpri
+     51       2 30-00:27:08  0.0  0.0 S    cpuhp/12
+     52       2 30-00:27:08  0.0  0.0 S    idle_inject/12
+     53       2 30-00:27:08  0.0  0.0 S    migration/12
+     54       2 30-00:27:08  0.0  0.0 S    ksoftirqd/12
+     56       2 30-00:27:08  0.0  0.0 I<   kworker/12:0H-events_highpri
+     57       2 30-00:27:08  0.0  0.0 S    cpuhp/13
+     58       2 30-00:27:08  0.0  0.0 S    idle_inject/13
+     59       2 30-00:27:08  0.0  0.0 S    migration/13
+     60       2 30-00:27:08  0.0  0.0 S    ksoftirqd/13
+     62       2 30-00:27:08  0.0  0.0 I<   kworker/13:0H-events_highpri
+     63       2 30-00:27:08  0.0  0.0 S    cpuhp/14
+     64       2 30-00:27:08  0.0  0.0 S    idle_inject/14
+     65       2 30-00:27:08  0.0  0.0 S    migration/14
+     66       2 30-00:27:08  0.0  0.0 S    ksoftirqd/14
+     68       2 30-00:27:08  0.0  0.0 I<   kworker/14:0H-events_highpri
+     69       2 30-00:27:08  0.0  0.0 S    cpuhp/15
+     70       2 30-00:27:08  0.0  0.0 S    idle_inject/15
+     71       2 30-00:27:08  0.0  0.0 S    migration/15
+     72       2 30-00:27:08  0.0  0.0 S    ksoftirqd/15
+     74       2 30-00:27:08  0.0  0.0 I<   kworker/15:0H-events_highpri
+     75       2 30-00:27:08  0.0  0.0 S    cpuhp/16
+     76       2 30-00:27:08  0.0  0.0 S    idle_inject/16
+     77       2 30-00:27:08  0.0  0.0 S    migration/16
+     78       2 30-00:27:08  0.0  0.0 S    ksoftirqd/16
+     80       2 30-00:27:08  0.0  0.0 I<   kworker/16:0H-events_highpri
+     81       2 30-00:27:08  0.0  0.0 S    cpuhp/17
+     82       2 30-00:27:08  0.0  0.0 S    idle_inject/17
+     83       2 30-00:27:08  0.0  0.0 S    migration/17
+     84       2 30-00:27:08  0.0  0.0 S    ksoftirqd/17
+     86       2 30-00:27:08  0.0  0.0 I<   kworker/17:0H-events_highpri
+     87       2 30-00:27:08  0.0  0.0 S    cpuhp/18
+     88       2 30-00:27:08  0.0  0.0 S    idle_inject/18
+     89       2 30-00:27:08  0.0  0.0 S    migration/18
+     90       2 30-00:27:08  0.0  0.0 S    ksoftirqd/18
+     92       2 30-00:27:08  0.0  0.0 I<   kworker/18:0H-events_highpri
+     93       2 30-00:27:08  0.0  0.0 S    cpuhp/19
+     94       2 30-00:27:08  0.0  0.0 S    idle_inject/19
+     95       2 30-00:27:08  0.0  0.0 S    migration/19
+     96       2 30-00:27:08  0.0  0.0 S    ksoftirqd/19
+     98       2 30-00:27:08  0.0  0.0 I<   kworker/19:0H-events_highpri
+     99       2 30-00:27:08  0.0  0.0 S    cpuhp/1
+    100       2 30-00:27:08  0.0  0.0 S    idle_inject/1
+    101       2 30-00:27:08  0.0  0.0 S    migration/1
+    102       2 30-00:27:08  0.0  0.0 S    ksoftirqd/1
+    104       2 30-00:27:08  0.0  0.0 I<   kworker/1:0H-events_highpri
+    105       2 30-00:27:08  0.0  0.0 S    cpuhp/3
+    106       2 30-00:27:08  0.0  0.0 S    idle_inject/3
+    107       2 30-00:27:08  0.0  0.0 S    migration/3
+    108       2 30-00:27:08  0.0  0.0 S    ksoftirqd/3
+    110       2 30-00:27:08  0.0  0.0 I<   kworker/3:0H-events_highpri
+    111       2 30-00:27:08  0.0  0.0 S    cpuhp/5
+    112       2 30-00:27:08  0.0  0.0 S    idle_inject/5
+    113       2 30-00:27:08  0.0  0.0 S    migration/5
+    114       2 30-00:27:08  0.0  0.0 S    ksoftirqd/5
+    116       2 30-00:27:08  0.0  0.0 I<   kworker/5:0H-events_highpri
+    117       2 30-00:27:08  0.0  0.0 S    cpuhp/7
+    118       2 30-00:27:08  0.0  0.0 S    idle_inject/7
+    119       2 30-00:27:08  0.0  0.0 S    migration/7
+    120       2 30-00:27:08  0.0  0.0 S    ksoftirqd/7
+    122       2 30-00:27:08  0.0  0.0 I<   kworker/7:0H-events_highpri
+    123       2 30-00:27:08  0.0  0.0 S    cpuhp/9
+    124       2 30-00:27:08  0.0  0.0 S    idle_inject/9
+    125       2 30-00:27:08  0.0  0.0 S    migration/9
+    126       2 30-00:27:08  0.0  0.0 S    ksoftirqd/9
+    128       2 30-00:27:08  0.0  0.0 I<   kworker/9:0H-events_highpri
+    129       2 30-00:27:08  0.0  0.0 S    cpuhp/11
+    130       2 30-00:27:08  0.0  0.0 S    idle_inject/11
+    131       2 30-00:27:08  0.0  0.0 S    migration/11
+    132       2 30-00:27:08  0.0  0.0 S    ksoftirqd/11
+    134       2 30-00:27:08  0.0  0.0 I<   kworker/11:0H-events_highpri
+    135       2 30-00:27:08  0.0  0.0 S    kdevtmpfs
+    136       2 30-00:27:08  0.0  0.0 I<   kworker/R-inet_
+    137       2 30-00:27:08  0.0  0.0 S    kauditd
+    141       2 30-00:27:08  0.0  0.0 S    khungtaskd
+    143       2 30-00:27:08  0.0  0.0 S    oom_reaper
+    144       2 30-00:27:08  0.0  0.0 I<   kworker/R-write
+    145       2 30-00:27:08  0.0  0.0 S    kcompactd0
+    146       2 30-00:27:08  0.0  0.0 SN   ksmd
+    147       2 30-00:27:08  0.0  0.0 SN   khugepaged
+    148       2 30-00:27:08  0.0  0.0 I<   kworker/R-kinte
+    149       2 30-00:27:08  0.0  0.0 I<   kworker/R-kbloc
+    150       2 30-00:27:08  0.0  0.0 I<   kworker/R-blkcg
+    152       2 30-00:27:08  0.0  0.0 S    irq/9-acpi
+    155       2 30-00:27:07  0.0  0.0 I<   kworker/R-tpm_d
+    156       2 30-00:27:07  0.0  0.0 I<   kworker/R-ata_s
+    157       2 30-00:27:07  0.0  0.0 I<   kworker/R-md
+    158       2 30-00:27:07  0.0  0.0 I<   kworker/R-md_bi
+    159       2 30-00:27:07  0.0  0.0 I<   kworker/R-edac-
+    160       2 30-00:27:07  0.0  0.0 I<   kworker/R-devfr
+    161       2 30-00:27:07  0.0  0.0 S    watchdogd
+    162       2 30-00:27:07  0.0  0.0 I<   kworker/R-quota
+    163       2 30-00:27:07  0.0  0.0 I<   kworker/17:1H-kblockd
+    164       2 30-00:27:07  0.0  0.0 S    kswapd0
+    165       2 30-00:27:07  0.0  0.0 S    ecryptfs-kthread
+    166       2 30-00:27:07  0.0  0.0 I<   kworker/R-kthro
+    167       2 30-00:27:07  0.0  0.0 S    irq/120-aerdrv
+    168       2 30-00:27:07  0.0  0.0 S    irq/121-pciehp
+    169       2 30-00:27:07  0.0  0.0 S    irq/122-aerdrv
+    170       2 30-00:27:07  0.0  0.0 I<   kworker/R-acpi_
+    187       2 30-00:27:05  0.0  0.0 S    hwrng
+    188       2 30-00:27:05  0.0  0.0 I<   kworker/R-hfi-u
+    190       2 30-00:27:05  0.0  0.0 I<   kworker/R-mld
+    191       2 30-00:27:05  0.0  0.0 I<   kworker/13:1H-kblockd
+    192       2 30-00:27:05  0.0  0.0 I<   kworker/R-ipv6_
+    199       2 30-00:27:05  0.0  0.0 I<   kworker/R-kstrp
+    201       2 30-00:27:05  0.0  0.0 I<   kworker/u41:0-i915_flip
+    206       2 30-00:27:05  0.0  0.0 I<   kworker/R-crypt
+    216       2 30-00:27:05  0.0  0.0 I<   kworker/R-charg
+    237       2 30-00:27:05  0.0  0.0 I<   kworker/14:1H-kblockd
+    241       2 30-00:27:05  0.0  0.0 I<   kworker/18:1H-kblockd
+    242       2 30-00:27:05  0.0  0.0 I<   kworker/2:1H-kblockd
+    258       2 30-00:27:05  0.0  0.0 I<   kworker/0:1H-kblockd
+    259       2 30-00:27:05  0.0  0.0 I<   kworker/12:1H-kblockd
+    260       2 30-00:27:05  0.0  0.0 I<   kworker/6:1H-kblockd
+    261       2 30-00:27:05  0.0  0.0 I<   kworker/4:1H-kblockd
+    262       2 30-00:27:05  0.0  0.0 I<   kworker/10:1H-kblockd
+    263       2 30-00:27:05  0.0  0.0 I<   kworker/7:1H-kblockd
+    264       2 30-00:27:05  0.0  0.0 I<   kworker/9:1H-kblockd
+    265       2 30-00:27:05  0.0  0.0 I<   kworker/8:1H-kblockd
+    266       2 30-00:27:05  0.0  0.0 I<   kworker/16:1H-kblockd
+    267       2 30-00:27:05  0.0  0.0 I<   kworker/1:1H-kblockd
+    268       2 30-00:27:05  0.0  0.0 I<   kworker/15:1H-kblockd
+    277       2 30-00:27:05  0.0  0.0 I<   kworker/3:1H-kblockd
+    278       2 30-00:27:05  0.0  0.0 I<   kworker/19:1H-kblockd
+    279       2 30-00:27:05  0.0  0.0 I<   kworker/5:1H-kblockd
+    292       2 30-00:27:05  0.0  0.0 I<   kworker/R-nvme-
+    293       2 30-00:27:05  0.0  0.0 I<   kworker/R-nvme-
+    294       2 30-00:27:05  0.0  0.0 I<   kworker/R-nvme-
+    295       2 30-00:27:05  0.0  0.0 I<   kworker/R-nvme-
+    318       2 30-00:27:05  0.0  0.0 S    scsi_eh_0
+    319       2 30-00:27:05  0.0  0.0 I<   kworker/R-scsi_
+    320       2 30-00:27:05  0.0  0.0 S    scsi_eh_1
+    321       2 30-00:27:05  0.0  0.0 I<   kworker/R-scsi_
+    322       2 30-00:27:05  0.0  0.0 S    scsi_eh_2
+    323       2 30-00:27:05  0.0  0.0 I<   kworker/R-scsi_
+    324       2 30-00:27:05  0.0  0.0 S    scsi_eh_3
+    325       2 30-00:27:05  0.0  0.0 I<   kworker/R-scsi_
+    326       2 30-00:27:05  0.0  0.0 S    scsi_eh_4
+    327       2 30-00:27:05  0.0  0.0 I<   kworker/R-scsi_
+    328       2 30-00:27:05  0.0  0.0 S    scsi_eh_5
+    329       2 30-00:27:05  0.0  0.0 I<   kworker/R-scsi_
+    330       2 30-00:27:05  0.0  0.0 S    scsi_eh_6
+    331       2 30-00:27:05  0.0  0.0 I<   kworker/R-scsi_
+    332       2 30-00:27:05  0.0  0.0 S    scsi_eh_7
+    333       2 30-00:27:05  0.0  0.0 I<   kworker/R-scsi_
+    360       2 30-00:27:05  0.0  0.0 I<   kworker/11:1H-kblockd
+    371       2 30-00:27:04  0.0  0.0 I<   kworker/R-ttm
+    372       2 30-00:27:04  0.0  0.0 S    card1-crtc0
+    373       2 30-00:27:04  0.0  0.0 S    card1-crtc1
+    374       2 30-00:27:04  0.0  0.0 S    card1-crtc2
+    375       2 30-00:27:04  0.0  0.0 S    card1-crtc3
+    549       2 30-00:26:32  0.0  0.0 S<   spl_system_task
+    550       2 30-00:26:32  0.0  0.0 S<   spl_delay_taskq
+    551       2 30-00:26:32  0.0  0.0 S<   spl_dynamic_tas
+    552       2 30-00:26:32  0.0  0.0 S<   spl_kmem_cache
+    554       2 30-00:26:31  0.0  0.0 S<   zvol
+    555       2 30-00:26:31  0.0  0.0 S    arc_prune
+    556       2 30-00:26:31  0.0  0.0 S    arc_evict
+    557       2 30-00:26:31  0.0  0.0 SN   arc_reap
+    558       2 30-00:26:31  0.0  0.0 S    dbu_evict
+    559       2 30-00:26:31  0.0  0.0 SN   dbuf_evict
+    560       2 30-00:26:31  0.0  0.0 SN   z_vdev_file
+    561       2 30-00:26:31  0.0  0.0 S    l2arc_feed
+    645       2 30-00:26:30  0.0  0.0 S<   z_null_iss
+    646       2 30-00:26:30  0.0  0.0 S<   z_null_int
+    647       2 30-00:26:30  0.0  0.0 S<   z_rd_iss
+    648       2 30-00:26:30  0.0  0.0 S<   z_rd_int_0
+    649       2 30-00:26:30  0.0  0.0 S<   z_rd_int_1
+    650       2 30-00:26:30  0.0  0.0 S<   z_rd_int_2
+    651       2 30-00:26:30  0.0  0.0 S<   z_wr_iss
+    652       2 30-00:26:30  0.0  0.0 S<   z_wr_iss_h
+    653       2 30-00:26:30  0.0  0.0 S<   z_wr_int_0
+    654       2 30-00:26:30  0.0  0.0 S<   z_wr_int_1
+    655       2 30-00:26:30  0.0  0.0 S<   z_wr_int_2
+    656       2 30-00:26:30  0.0  0.0 S<   z_wr_int_h
+    657       2 30-00:26:30  0.0  0.0 S<   z_fr_iss_0
+    658       2 30-00:26:30  0.0  0.0 S<   z_fr_iss_1
+    659       2 30-00:26:30  0.0  0.0 S<   z_fr_iss_2
+    660       2 30-00:26:30  0.0  0.0 S<   z_fr_int
+    661       2 30-00:26:30  0.0  0.0 S<   z_cl_iss
+    662       2 30-00:26:30  0.0  0.0 S<   z_cl_int
+    663       2 30-00:26:30  0.0  0.0 S<   z_ioctl_iss
+    664       2 30-00:26:30  0.0  0.0 S<   z_ioctl_int
+    665       2 30-00:26:30  0.0  0.0 S<   z_trim_iss
+    666       2 30-00:26:30  0.0  0.0 S<   z_trim_int
+    667       2 30-00:26:30  0.0  0.0 S    z_zvol
+    668       2 30-00:26:30  0.0  0.0 S<   z_metaslab
+    669       2 30-00:26:30  0.0  0.0 S    z_prefetch
+    670       2 30-00:26:30  0.0  0.0 S    z_upgrade
+    678       2 30-00:26:30  0.0  0.0 SN   dp_sync_taskq
+    679       2 30-00:26:30  0.0  0.0 SN   dp_sync_taskq
+    680       2 30-00:26:30  0.0  0.0 SN   dp_sync_taskq
+    681       2 30-00:26:30  0.0  0.0 SN   dp_sync_taskq
+    682       2 30-00:26:30  0.0  0.0 SN   dp_sync_taskq
+    683       2 30-00:26:30  0.0  0.0 SN   dp_sync_taskq
+    684       2 30-00:26:30  0.0  0.0 SN   dp_sync_taskq
+    685       2 30-00:26:30  0.0  0.0 SN   dp_sync_taskq
+    686       2 30-00:26:30  0.0  0.0 SN   dp_sync_taskq
+    687       2 30-00:26:30  0.0  0.0 SN   dp_sync_taskq
+    688       2 30-00:26:30  0.0  0.0 SN   dp_sync_taskq
+    689       2 30-00:26:30  0.0  0.0 SN   dp_sync_taskq
+    690       2 30-00:26:30  0.0  0.0 SN   dp_sync_taskq
+    691       2 30-00:26:30  0.0  0.0 SN   dp_sync_taskq
+    692       2 30-00:26:30  0.0  0.0 SN   dp_sync_taskq
+    693       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    694       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    695       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    696       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    697       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    698       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    699       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    700       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    701       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    702       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    703       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    704       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    705       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    706       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    707       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    708       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    709       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    710       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    711       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    712       2 30-00:26:30  0.0  0.0 SN   dp_zil_clean_ta
+    713       2 30-00:26:30  0.0  0.0 S    z_zrele
+    714       2 30-00:26:30  0.0  0.0 S    z_unlinked_drai
+    733       2 30-00:26:30  0.0  0.0 S    txg_quiesce
+    734       2 30-00:26:30  0.0  0.0 S    txg_sync
+    735       2 30-00:26:30  0.0  0.0 S    mmp
+    736       2 30-00:26:30  0.0  0.0 S<   z_wr_iss
+    737       2 30-00:26:30  0.0  0.0 S<   z_wr_iss
+    738       2 30-00:26:30  0.0  0.0 S<   z_wr_iss
+    739       2 30-00:26:30  0.0  0.0 S<   z_wr_iss
+    740       2 30-00:26:30  0.0  0.0 S<   z_wr_iss
+    741       2 30-00:26:30  0.0  0.0 S<   z_wr_iss
+    742       2 30-00:26:30  0.0  0.0 S<   z_wr_iss
+    743       2 30-00:26:30  0.0  0.0 S<   z_wr_iss
+    744       2 30-00:26:30  0.0  0.0 S<   z_wr_iss
+    745       2 30-00:26:30  0.0  0.0 S<   z_wr_iss
+    746       2 30-00:26:30  0.0  0.0 S<   z_wr_iss
+    749       2 30-00:26:30  0.0  0.0 S<   z_wr_int_0
+    750       2 30-00:26:30  0.0  0.0 S<   z_wr_int_1
+    751       2 30-00:26:30  0.0  0.0 S<   z_wr_int_1
+    752       2 30-00:26:30  0.0  0.0 S<   z_wr_int_1
+    753       2 30-00:26:30  0.0  0.0 S<   z_wr_int_1
+    754       2 30-00:26:30  0.0  0.0 S<   z_wr_int_2
+    755       2 30-00:26:30  0.0  0.0 S<   z_wr_int_2
+    756       2 30-00:26:30  0.0  0.0 S<   z_wr_int_0
+    757       2 30-00:26:30  0.0  0.0 S<   z_wr_int_2
+    759       2 30-00:26:30  0.0  0.0 S<   z_wr_iss
+    760       2 30-00:26:30  0.0  0.0 S<   z_wr_int_0
+    761       2 30-00:26:30  0.0  0.0 SN   z_indirect_cond
+    762       2 30-00:26:30  0.0  0.0 SN   z_livelist_dest
+    763       2 30-00:26:30  0.0  0.0 SN   z_livelist_cond
+    764       2 30-00:26:30  0.0  0.0 SN   z_checkpoint_di
+    765       2 30-00:26:30  0.0  0.0 S<   vdev_autotrim
+    766       2 30-00:26:30  0.0  0.0 S<   z_wr_iss
+    778       2 30-00:26:30  0.0  0.0 S<   spl_system_task
+    779       2 30-00:26:30  0.0  0.0 S<   spl_system_task
+   1013       1 30-00:26:29  0.0  0.4 S<s  systemd-journal
+   1036       1 30-00:26:29  0.0  0.0 Ss   systemd-udevd
+   1060       2 30-00:26:29  0.0  0.0 S    z_unlinked_drai
+   1073       2 30-00:26:29  0.0  0.0 S<   z_wr_iss
+   1074       2 30-00:26:29  0.0  0.0 S<   z_wr_iss
+   1075       2 30-00:26:29  0.0  0.0 S<   z_wr_int_0
+   1076       2 30-00:26:29  0.0  0.0 S<   z_wr_int_2
+   1203       2 30-00:26:29  0.0  0.0 S    irq/143-mei_me
+   1332       2 30-00:26:29  0.0  0.0 S<   z_null_iss
+   1333       2 30-00:26:29  0.0  0.0 S<   z_null_int
+   1334       2 30-00:26:29  0.0  0.0 S<   z_rd_iss
+   1335       2 30-00:26:29  0.0  0.0 S<   z_rd_int_0
+   1336       2 30-00:26:29  0.0  0.0 S<   z_rd_int_1
+   1337       2 30-00:26:29  0.0  0.0 S<   z_rd_int_2
+   1338       2 30-00:26:29  0.0  0.0 S<   z_wr_iss
+   1339       2 30-00:26:29  0.0  0.0 S<   z_wr_iss_h
+   1340       2 30-00:26:29  0.0  0.0 S<   z_wr_int_0
+   1341       2 30-00:26:29  0.0  0.0 S<   z_wr_int_1
+   1342       2 30-00:26:29  0.0  0.0 S<   z_wr_int_2
+   1343       2 30-00:26:29  0.0  0.0 S<   z_wr_int_h
+   1344       2 30-00:26:29  0.0  0.0 S<   z_fr_iss_0
+   1345       2 30-00:26:29  0.0  0.0 S<   z_fr_iss_1
+   1346       2 30-00:26:29  0.0  0.0 S<   z_fr_iss_2
+   1347       2 30-00:26:29  0.0  0.0 S<   z_fr_int
+   1348       2 30-00:26:29  0.0  0.0 S<   z_cl_iss
+   1349       2 30-00:26:29  0.0  0.0 S<   z_cl_int
+   1350       2 30-00:26:29  0.0  0.0 S<   z_ioctl_iss
+   1351       2 30-00:26:29  0.0  0.0 S<   z_ioctl_int
+   1352       2 30-00:26:29  0.0  0.0 S<   z_trim_iss
+   1353       2 30-00:26:29  0.0  0.0 S<   z_trim_int
+   1354       2 30-00:26:29  0.0  0.0 S    z_zvol
+   1355       2 30-00:26:29  0.0  0.0 S<   z_metaslab
+   1356       2 30-00:26:29  0.0  0.0 S    z_prefetch
+   1357       2 30-00:26:29  0.0  0.0 S    z_upgrade
+   1361       2 30-00:26:29  0.0  0.0 SN   dp_sync_taskq
+   1362       2 30-00:26:29  0.0  0.0 SN   dp_sync_taskq
+   1363       2 30-00:26:29  0.0  0.0 SN   dp_sync_taskq
+   1364       2 30-00:26:29  0.0  0.0 SN   dp_sync_taskq
+   1365       2 30-00:26:29  0.0  0.0 SN   dp_sync_taskq
+   1366       2 30-00:26:29  0.0  0.0 SN   dp_sync_taskq
+   1367       2 30-00:26:29  0.0  0.0 SN   dp_sync_taskq
+   1368       2 30-00:26:29  0.0  0.0 SN   dp_sync_taskq
+   1369       2 30-00:26:29  0.0  0.0 SN   dp_sync_taskq
+   1370       2 30-00:26:29  0.0  0.0 SN   dp_sync_taskq
+   1371       2 30-00:26:29  0.0  0.0 SN   dp_sync_taskq
+   1372       2 30-00:26:29  0.0  0.0 SN   dp_sync_taskq
+   1373       2 30-00:26:29  0.0  0.0 SN   dp_sync_taskq
+   1374       2 30-00:26:29  0.0  0.0 SN   dp_sync_taskq
+   1375       2 30-00:26:29  0.0  0.0 SN   dp_sync_taskq
+   1376       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1377       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1378       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1379       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1380       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1381       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1382       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1383       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1384       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1385       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1386       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1387       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1388       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1389       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1390       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1391       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1392       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1393       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1394       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1395       2 30-00:26:29  0.0  0.0 SN   dp_zil_clean_ta
+   1396       2 30-00:26:29  0.0  0.0 S    z_zrele
+   1397       2 30-00:26:29  0.0  0.0 S    z_unlinked_drai
+   1423       2 30-00:26:29  0.0  0.0 S    txg_quiesce
+   1424       2 30-00:26:29  0.0  0.0 S    txg_sync
+   1425       2 30-00:26:29  0.0  0.0 S    mmp
+   1429       2 30-00:26:29  0.0  0.0 S<   z_wr_iss
+   1430       2 30-00:26:29  0.0  0.0 S<   z_wr_iss
+   1434       2 30-00:26:29  0.0  0.0 S<   z_wr_iss
+   1441       2 30-00:26:29  0.0  0.0 S<   z_wr_iss
+   1443       2 30-00:26:29  0.0  0.0 S<   z_wr_iss
+   1444       2 30-00:26:29  0.0  0.0 S<   z_wr_iss
+   1454       2 30-00:26:29  0.0  0.0 SN   z_indirect_cond
+   1455       2 30-00:26:29  0.0  0.0 SN   z_livelist_dest
+   1456       2 30-00:26:29  0.0  0.0 SN   z_livelist_cond
+   1457       2 30-00:26:29  0.0  0.0 SN   z_checkpoint_di
+   1458       2 30-00:26:29  0.0  0.0 S<   vdev_autotrim
+   1461       2 30-00:26:29  0.0  0.0 S<   z_metaslab
+   1462       2 30-00:26:29  0.0  0.0 S<   z_metaslab
+   1463       2 30-00:26:29  0.0  0.0 S<   z_metaslab
+   1464       2 30-00:26:29  0.0  0.0 S<   z_metaslab
+   1465       2 30-00:26:29  0.0  0.0 S<   z_metaslab
+   1466       2 30-00:26:29  0.0  0.0 S<   z_metaslab
+   1467       2 30-00:26:29  0.0  0.0 S<   z_metaslab
+   1468       2 30-00:26:29  0.0  0.0 S<   z_metaslab
+   1469       2 30-00:26:29  0.0  0.0 S<   z_metaslab
+   1649       1 30-00:26:21  0.0  0.0 Ss   systemd-resolve
+   1650       1 30-00:26:21  0.0  0.0 Ssl  systemd-timesyn
+   1656       1 30-00:26:21  0.0  0.0 Ssl  accounts-daemon
+   1657       1 30-00:26:21  0.0  0.0 Ss   acpid
+   1661       1 30-00:26:21  0.0  0.0 Ss   avahi-daemon
+   1662       1 30-00:26:21  0.0  0.0 Ss   cron
+   1663       1 30-00:26:21  0.0  0.0 Ss   dbus-daemon
+   1665       1 30-00:26:21  0.0  0.0 Ssl  NetworkManager
+   1671       1 30-00:26:21  0.0  0.0 Ssl  irqbalance
+   1673       1 30-00:26:21  0.0  0.0 Ss   networkd-dispat
+   1674       1 30-00:26:21  0.0  0.0 Ssl  polkitd
+   1677       1 30-00:26:21  0.0  0.0 Ssl  power-profiles-
+   1678       1 30-00:26:21  0.0  0.0 Ssl  rsyslogd
+   1683       1 30-00:26:21  0.0  0.0 Ssl  switcheroo-cont
+   1688       1 30-00:26:21  0.0  0.0 Ss   systemd-logind
+   1692       1 30-00:26:21  0.0  0.0 Ssl  thermald
+   1694       1 30-00:26:21  0.0  0.0 Ssl  udisksd
+   1697       1 30-00:26:21  0.0  0.0 Ss   wpa_supplicant
+   1699       1 30-00:26:21  0.0  0.0 Ssl  zed
+   1703    1661 30-00:26:21  0.0  0.0 S    avahi-daemon
+   1822       1 30-00:26:21  0.0  0.0 Ssl  ModemManager
+   1855       1 30-00:26:21  0.0  0.0 Ssl  filebrowser
+   1857       1 30-00:26:21  0.0  0.0 Ssl  go-farm-bot
+   1902       1 30-00:26:21  0.0  0.0 Ssl  unattended-upgr
+   1911       1 30-00:26:21  0.0  0.0 Ss   sshd
+   1915       1 30-00:26:21  0.0  0.0 Ss   systemd
+   1926       1 30-00:26:21  0.0  0.0 Ssl  gdm3
+   1933    1915 30-00:26:21  0.0  0.0 S    (sd-pam)
+   1938       1 30-00:26:21  0.0  0.0 Ssl  colord
+   1955    1926 30-00:26:21  0.0  0.0 Sl   gdm-session-wor
+   1973       1 30-00:26:21  0.0  0.0 Ss   systemd
+   1974    1973 30-00:26:21  0.0  0.0 S    (sd-pam)
+   1999    1915 30-00:26:21  0.0  0.0 Ssl  copilot-hub
+   2007    1915 30-00:26:21  0.0  0.0 Ssl  pipewire
+   2008    1915 30-00:26:21  0.0  0.0 Ssl  pipewire-media-
+   2010    1915 30-00:26:21  0.0  0.0 Ssl  user-session-he
+   2030       1 30-00:26:21  0.0  0.0 SNsl rtkit-daemon
+   2034    1973 30-00:26:21  0.0  0.0 S<sl pipewire
+   2035    1973 30-00:26:21  0.0  0.0 Ssl  pipewire-media-
+   2036    1973 30-00:26:21  0.0  0.0 S<sl pulseaudio
+   2043    1955 30-00:26:21  0.0  0.0 Ssl+ gdm-wayland-ses
+   2046    1973 30-00:26:21  0.0  0.0 Ss   dbus-daemon
+   2050    2043 30-00:26:21  0.0  0.0 S+   dbus-run-sessio
+   2051    2050 30-00:26:21  0.0  0.0 S+   dbus-daemon
+   2052    2050 30-00:26:21  0.0  0.0 Sl+  gnome-session-b
+   2058    1915 30-00:26:21  0.0  0.0 Ss   dbus-daemon
+   2090    2052 30-00:26:20  0.0  0.1 Sl+  gnome-shell
+   2098    1915 30-00:26:20  0.0  0.0 Ssl  gvfsd
+   2104    1915 30-00:26:20  0.0  0.0 Sl   gvfsd-fuse
+   2120    1973 30-00:26:20  0.0  0.0 Ssl  gvfsd
+   2125    1973 30-00:26:20  0.0  0.0 Sl   gvfsd-fuse
+   2259    1973 30-00:26:20  0.0  0.0 Ssl  xdg-document-po
+   2260    1915 30-00:26:20  0.0  0.0 Ssl  xdg-document-po
+   2262       1 30-00:26:20  0.0  0.0 Sl+  at-spi-bus-laun
+   2271    2262 30-00:26:20  0.0  0.0 S+   dbus-daemon
+   2274    1973 30-00:26:20  0.0  0.0 Ssl  xdg-permission-
+   2275    1915 30-00:26:20  0.0  0.0 Ssl  xdg-permission-
+   2286    2259 30-00:26:20  0.0  0.0 Ss   fusermount3
+   2287    2260 30-00:26:20  0.0  0.0 Ss   fusermount3
+   2313    2090 30-00:26:20  0.0  0.0 Sl+  Xwayland
+   2351       1 30-00:26:19  0.0  0.0 Sl+  xdg-permission-
+   2356       1 30-00:26:19  0.0  0.0 Ssl  upowerd
+   2374       1 30-00:26:19  0.0  0.0 Ssl  packagekitd
+   2377       1 30-00:26:19  0.0  0.0 Sl+  gjs
+   2379       1 30-00:26:19  0.0  0.0 Sl+  at-spi2-registr
+   2385    2052 30-00:26:19  0.0  0.0 Sl+  gsd-sharing
+   2389    2052 30-00:26:19  0.0  0.0 Sl+  gsd-wacom
+   2393    2052 30-00:26:19  0.0  0.0 Sl+  gsd-color
+   2399    2052 30-00:26:19  0.0  0.0 Sl+  gsd-keyboard
+   2401    2052 30-00:26:19  0.0  0.0 Sl+  gsd-print-notif
+   2404    2052 30-00:26:19  0.0  0.0 Sl+  gsd-rfkill
+   2405    2052 30-00:26:19  0.0  0.0 Sl+  gsd-smartcard
+   2407    2052 30-00:26:19  0.0  0.0 Sl+  gsd-datetime
+   2410    2052 30-00:26:19  0.0  0.0 Sl+  gsd-media-keys
+   2414    2052 30-00:26:19  0.0  0.0 Sl+  gsd-screensaver
+   2419    2052 30-00:26:19  0.0  0.0 Sl+  gsd-sound
+   2420    2052 30-00:26:19  0.0  0.0 Sl+  gsd-a11y-settin
+   2423    2052 30-00:26:19  0.0  0.0 Sl+  gsd-housekeepin
+   2425    2052 30-00:26:19  0.0  0.0 Sl+  gsd-power
+   2483       1 30-00:26:19  0.0  0.0 Sl+  gvfsd
+   2555       1 30-00:26:19  0.0  0.0 Sl+  gjs
+   2561       2 30-00:26:19  0.0  0.0 I<   kworker/u41:1
+   2583       1 30-00:26:19  0.0  0.0 Sl+  gsd-printer
+   2584    2090 30-00:26:19  0.0  0.0 Sl   ibus-daemon
+   2594    2584 30-00:26:19  0.0  0.0 Sl   ibus-memconf
+   2596       1 30-00:26:19  0.0  0.0 Sl   ibus-x11
+   2599       1 30-00:26:19  0.0  0.0 Sl+  ibus-portal
+   2605    2584 30-00:26:19  0.0  0.0 Sl   ibus-engine-sim
+   2778       1 30-00:26:07  0.0  0.1 Ssl  dockerd
+   2781       1 30-00:26:07  0.0  0.0 Ssl  frpc
+   2787       1 30-00:26:07  0.0  0.0 Ss   nmbd
+   2789       1 30-00:26:07  0.0  0.1 Ssl  ollama
+   2791       1 30-00:26:07  0.0  0.0 Ss   kerneloops
+   2794       1 30-00:26:07  0.0  0.0 Ss   kerneloops
+   2831       1 30-00:26:07  0.0  0.0 Ss   smbd
+   2852    2831 30-00:26:06  0.0  0.0 S    smbd-notifyd
+   2853    2831 30-00:26:06  0.0  0.0 S    cleanupd
+   2854    2831 30-00:26:06  0.0  0.0 S    samba-bgqd
+   3626       1 30-00:24:52  0.0  0.0 Ssl  code-6d62b1d5da
+ 146344       2 29-01:20:54  0.0  0.0 I<   kworker/R-tls-s
+ 542592    1915  5-19:00:51  0.0  0.0 Ssl  gvfs-udisks2-vo
+ 542597    1915  5-19:00:51  0.0  0.0 Ssl  gvfs-afc-volume
+ 542602    1915  5-19:00:51  0.0  0.0 Ssl  gvfs-gphoto2-vo
+ 542606    1915  5-19:00:51  0.0  0.0 Ssl  gvfs-mtp-volume
+ 542610    1915  5-19:00:51  0.0  0.0 Ssl  gvfs-goa-volume
+ 542614    1915  5-19:00:51  0.0  0.0 Sl   goa-daemon
+ 542621    1915  5-19:00:51  0.0  0.0 Sl   goa-identity-se
+ 878639       2  4-04:15:56  0.0  0.0 S<   z_wr_iss_h
+ 878640       2  4-04:15:56  0.0  0.0 S<   z_wr_iss_h
+ 878641       2  4-04:15:56  0.0  0.0 S<   z_wr_iss_h
+ 878642       2  4-04:15:56  0.0  0.0 S<   z_wr_iss_h
+ 907052       2  4-04:13:33  0.0  0.0 S<   z_wr_iss
+ 907053       2  4-04:13:33  0.0  0.0 S<   z_wr_iss
+ 913064       2  4-04:12:23  0.0  0.0 S<   z_wr_int_0
+ 913065       2  4-04:12:23  0.0  0.0 S<   z_wr_int_0
+ 913069       2  4-04:12:23  0.0  0.0 S<   z_wr_int_0
+ 917992       2  4-04:12:12  0.0  0.0 S<   z_wr_int_0
+ 924893       2  4-04:12:00  0.0  0.0 S<   z_wr_iss
+ 924894       2  4-04:12:00  0.0  0.0 S<   z_wr_iss
+ 924895       2  4-04:12:00  0.0  0.0 S<   z_wr_iss
+ 924896       2  4-04:12:00  0.0  0.0 S<   z_wr_iss
+ 924897       2  4-04:12:00  0.0  0.0 S<   z_wr_iss
+ 924900       2  4-04:12:00  0.0  0.0 S<   z_wr_int_1
+ 924901       2  4-04:12:00  0.0  0.0 S<   z_wr_int_1
+ 924903       2  4-04:12:00  0.0  0.0 S<   z_wr_int_2
+ 924904       2  4-04:12:00  0.0  0.0 S<   z_wr_int_2
+ 924905       2  4-04:12:00  0.0  0.0 S<   z_wr_int_2
+ 924906       2  4-04:12:00  0.0  0.0 S<   z_wr_int_2
+ 924907       2  4-04:12:00  0.0  0.0 S<   z_wr_int_1
+ 924908       2  4-04:12:00  0.0  0.0 S<   z_wr_int_1
+ 924915       2  4-04:12:00  0.0  0.0 S<   z_wr_int_h
+1311429       2 20-18:12:53  0.0  0.0 I<   kworker/R-cifsi
+1311430       2 20-18:12:53  0.0  0.0 I<   kworker/R-smb3d
+1311431       2 20-18:12:53  0.0  0.0 I<   kworker/R-cifsf
+1311432       2 20-18:12:53  0.0  0.0 I<   kworker/R-cifso
+1311433       2 20-18:12:53  0.0  0.0 I<   kworker/R-defer
+1311434       2 20-18:12:53  0.0  0.0 I<   kworker/R-serve
+1311435       2 20-18:12:53  0.0  0.0 I<   kworker/R-cfid_
+1311436       2 20-18:12:53  0.0  0.0 I<   kworker/R-cifs-
+1311438       2 20-18:12:53  0.0  0.0 S    cifsd
+1311481       2 20-18:12:48  0.0  0.0 S<   z_wr_iss
+1311487       2 20-18:12:48  0.0  0.0 S<   z_rd_iss
+1311489       2 20-18:12:48  0.0  0.0 S<   z_rd_iss
+1504301    1915 18-22:47:03  0.0  0.0 SLl  gnome-keyring-d
+1761134       2 17-10:10:23  0.0  0.0 S<   z_wr_iss
+1866187       1  2-01:48:40  0.0  0.0 S    sh
+1866191 1866187  2-01:48:40  0.0  0.4 Sl   MainThread
+1874025 1867102  2-01:23:37  0.0  0.0 Ss+  bash
+1874258 1867102  2-01:23:37  0.0  0.0 Ss+  bash
+2209605       1 14-23:18:39  0.0  0.0 Sl   containerd-shim
+2209627 2209605 14-23:18:39  0.0  0.1 Ssl  python
+2209695    2778 14-23:18:39  0.0  0.0 Sl   docker-proxy
+2209701    2778 14-23:18:39  0.0  0.0 Sl   docker-proxy
+2222315       2  1-08:39:25  0.0  0.0 I    kworker/11:0-events
+2723865       1 12-18:15:23  0.0  0.0 Sl   containerd-shim
+2723902 2723865 12-18:15:23  0.0  0.0 Ss   xvfb-run
+2723962       1 12-18:15:23  0.0  0.0 Sl   containerd-shim
+2723998 2723902 12-18:15:23  0.0  0.0 S    Xvfb
+2724000 2723962 12-18:15:23  0.0  0.0 Ss   xvfb-run
+2724028 2724000 12-18:15:23  0.0  0.0 S    Xvfb
+2725096       1 12-18:14:21  0.0  0.0 Sl   containerd-shim
+2725120 2725096 12-18:14:21  0.0  0.0 Ss   xvfb-run
+2725185 2725120 12-18:14:21  0.0  0.0 S    Xvfb
+2726956       1 12-18:13:41  0.0  0.0 Sl   containerd-shim
+2726980 2726956 12-18:13:41  0.0  0.0 Ss   xvfb-run
+2727016 2726980 12-18:13:41  0.0  0.0 S    Xvfb
+2727245       1 12-18:13:25  0.0  0.0 Sl   containerd-shim
+2727269 2727245 12-18:13:25  0.0  0.0 Ss   xvfb-run
+2727334 2727269 12-18:13:25  0.0  0.0 S    Xvfb
+2896739       1 12-00:54:54  0.0  0.0 Ssl  adb
+2912942       2  1-00:54:24  0.0  0.0 I    kworker/9:1-mm_percpu_wq
+2914313       2  1-00:50:54  0.0  0.0 S<   z_rd_iss
+2914314       2  1-00:50:54  0.0  0.0 S<   z_rd_iss
+2914315       2  1-00:50:54  0.0  0.0 S<   z_rd_iss
+2914316       2  1-00:50:54  0.0  0.0 S<   z_rd_iss
+2915839       1  1-00:45:55  0.0  0.1 Ssl  snapd
+2967025       2    22:32:50  0.0  0.0 I    kworker/5:0-events
+2977488       2    21:17:02  0.0  0.0 S<   z_rd_iss
+2977818    3626    21:14:06  0.0  0.0 S    sh
+2977823 2977818    21:14:06  0.0  0.2 Sl   MainThread
+2978110 2977823    21:14:06  0.0  0.4 Sl   MainThread
+2978131 2978110    21:14:05  0.0  0.1 Sl   copilot-runtime
+2979342    1911    21:12:25  0.0  0.0 Ss   sshd
+2979382 2979342    21:12:25  0.0  0.0 S    sshd
+2979383 2979382    21:12:25  0.0  0.0 Ss   sh
+2979401 2979383    21:12:25  0.0  0.0 Sl   code-69047191fc
+2979453 1866191    21:12:25  0.0  0.4 Sl   MainThread
+2979702 2979442    21:12:22  0.0  0.1 Sl   MainThread
+2979791 2979442    21:12:22  0.0  0.0 Sl   pet
+2980033 1867102    21:12:21  0.0  0.0 Ss+  bash
+2980241 2979442    21:12:17  0.0  1.6 Sl   MainThread
+2980314 2979442    21:12:15  0.0  0.2 Sl   MainThread
+2980708 2979625    21:09:08  0.0  0.0 Sl   codex-code-mode
+2984151    1911    20:52:03  0.0  0.0 Ss   sshd
+2984191 2984151    20:52:03  0.0  0.0 S    sshd
+2984192 2984191    20:52:03  0.0  0.0 Ss+  bash
+3003070       1 11-20:56:38  0.0  0.0 Ss   postgres
+3003071 3003070 11-20:56:38  0.0  0.0 Ss   postgres
+3003072 3003070 11-20:56:38  0.0  0.0 Ss   postgres
+3003074 3003070 11-20:56:38  0.0  0.0 Ss   postgres
+3003075 3003070 11-20:56:38  0.0  0.0 Ss   postgres
+3003076 3003070 11-20:56:38  0.0  0.0 Ss   postgres
+3061335       2    16:06:54  0.0  0.0 I    kworker/3:1-events
+3088489       1    10:34:21  0.0  0.0 Ss   cupsd
+3088491       2    10:34:21  0.0  0.0 I    kworker/7:3-mm_percpu_wq
+3088492       1    10:34:21  0.0  0.0 Ssl  cups-browsed
+3088499 3088489    10:34:16  0.0  0.0 S    dbus
+3088500 3088489    10:34:16  0.0  0.0 S    dbus
+3097355       2    08:46:25  0.0  0.0 I    kworker/15:0-events
+3104482       2    07:08:50  0.0  0.0 I    kworker/19:2-events
+3112940       2    05:13:27  0.0  0.0 I    kworker/16:0-events
+3113048       2    05:11:57  0.0  0.0 I    kworker/18:0-events
+3131260       2    02:04:52  0.0  0.0 I    kworker/12:2-events
+3140134       2    01:29:20  0.0  0.0 I    kworker/13:2-cgroup_release
+3147680       2    01:20:05  0.0  0.0 I    kworker/0:0-rcu_gp
+3147853       2    01:19:12  0.0  0.0 I    kworker/4:2-rcu_gp
+3147939       2    01:18:36  0.0  0.0 I    kworker/1:1-rcu_gp
+3148080       2    01:17:17  0.0  0.0 I    kworker/7:1-cgroup_free
+3148403       2    01:14:55  0.0  0.0 I    kworker/14:1-rcu_par_gp
+3155609 2979442       50:58  0.0  0.2 Sl   MainThread
+3157151       2       42:35  0.0  0.0 I    kworker/6:1-events
+3158044       2       37:13  0.0  0.0 S<   z_metaslab
+3158045       2       37:13  0.0  0.0 S<   z_metaslab
+3158046       2       37:13  0.0  0.0 S<   z_metaslab
+3158079       2       36:58  0.0  0.0 S<   z_metaslab
+3158136       2       36:52  0.0  0.0 I    kworker/8:2-events
+3158253       2       36:03  0.0  0.0 I    kworker/2:0-cgroup_free
+3158773       2       33:48  0.0  0.0 I    kworker/u40:0-iou_exit
+3159006       2       32:45  0.0  0.0 I    kworker/10:2-events
+3159121       2       32:16  0.0  0.0 S<   z_metaslab
+3159751       2       30:13  0.0  0.0 S<   z_metaslab
+3162397       2       25:25  0.0  0.0 I    kworker/11:2-cgroup_free
+3162772       2       24:56  0.0  0.0 S<   z_metaslab
+3163591       2       23:09  0.0  0.0 I    kworker/9:2-rcu_par_gp
+3165936       2       20:16  0.0  0.0 I    kworker/u40:2-iou_exit
+3166833       2       19:30  0.0  0.0 I    kworker/5:1-cgroup_release
+3167858       2       18:48  0.0  0.0 S<   z_metaslab
+3168546       2       18:21  0.0  0.0 S<   zvol
+3168547       2       18:21  0.0  0.0 S<   zvol
+3168549       2       18:21  0.0  0.0 S<   zvol
+3168550       2       18:21  0.0  0.0 S<   zvol
+3168551       2       18:21  0.0  0.0 S<   zvol
+3168552       2       18:21  0.0  0.0 S<   zvol
+3168553       2       18:21  0.0  0.0 S<   zvol
+3168554       2       18:21  0.0  0.0 S<   zvol
+3168555       2       18:21  0.0  0.0 S<   zvol
+3168556       2       18:21  0.0  0.0 S<   zvol
+3168557       2       18:21  0.0  0.0 S<   zvol
+3168559       2       18:21  0.0  0.0 S<   zvol
+3168562       2       18:21  0.0  0.0 S<   zvol
+3168563       2       18:21  0.0  0.0 S<   zvol
+3168564       2       18:21  0.0  0.0 S<   zvol
+3168565       2       18:21  0.0  0.0 S<   zvol
+3168568       2       18:21  0.0  0.0 S<   zvol
+3169207       2       16:30  0.0  0.0 I    kworker/3:0
+3169404       2       15:09  0.0  0.0 I    kworker/u40:3-thermal_events
+3169435       2       14:59  0.0  0.0 S<   z_trim_iss
+3169449       2       14:50  0.0  0.0 I    kworker/17:2-events
+3169825       2       12:23  0.0  0.0 I    kworker/13:1-cgroup_release
+3170128       2       10:43  0.0  0.0 S<   z_metaslab
+3170192       2       10:38  0.0  0.0 S<   z_trim_iss
+3170253       2       10:18  0.0  0.0 I    kworker/8:0-cgroup_free
+3170278       2       09:59  0.0  0.0 I    kworker/15:2-cgroup_release
+3170473       2       09:41  0.0  0.0 I    kworker/14:2-events
+3170696       2       09:25  0.0  0.0 I    kworker/4:1-cgroup_release
+3171314       2       08:38  0.0  0.0 I    kworker/5:2
+3171455       2       08:29  0.0  0.0 I    kworker/17:1-cgroup_release
+3171603       2       08:12  0.0  0.0 I    kworker/6:0-cgroup_release
+3171817       2       07:58  0.0  0.0 I    kworker/16:2-cgroup_release
+3172179       2       07:20  0.0  0.0 I    kworker/12:0-cgroup_release
+3172380       2       06:53  0.0  0.0 I    kworker/18:2-cgroup_free
+3172847       2       06:27  0.0  0.0 I    kworker/19:0-rcu_par_gp
+3173194       2       06:04  0.0  0.0 I    kworker/u40:1-iou_exit
+3173210       2       06:01  0.0  0.0 I    kworker/2:1-cgroup_free
+3173246       2       05:58  0.0  0.0 I    kworker/1:0-events
+3173368       2       05:51  0.0  0.0 I    kworker/0:1-cgroup_free
+3173862       2       05:24  0.0  0.0 I    kworker/10:1-i915-unordered
+3174298       2       04:37  0.0  0.0 I    kworker/15:1-rcu_par_gp
+3174348       2       04:37  0.0  0.0 I    kworker/u40:4-iou_exit
+3174421       2       04:36  0.0  0.0 I    kworker/u40:5-iou_exit
+3174422       2       04:36  0.0  0.0 I    kworker/u40:6-iou_exit
+3174423       2       04:36  0.0  0.0 I    kworker/u40:7-events_unbound
+3174923       2       04:33  0.0  0.0 I    kworker/u40:8-iou_exit
+3175332       2       04:21  0.0  0.0 I    kworker/u40:9-iou_exit
+3175333       2       04:21  0.0  0.0 I    kworker/u40:10-events_unbound
+3175334       2       04:21  0.0  0.0 I    kworker/u40:11-iou_exit
+3175335       2       04:21  0.0  0.0 I    kworker/u40:12-iou_exit
+3175336       2       04:21  0.0  0.0 I    kworker/u40:13-iou_exit
+3175337       2       04:21  0.0  0.0 I    kworker/u40:14-iou_exit
+3175483       2       04:11  0.0  0.0 I    kworker/8:1-cgroup_release
+3175511       2       04:01  0.0  0.0 I    kworker/4:0-cgroup_free
+3175534       2       03:58  0.0  0.0 I    kworker/14:0-cgroup_free
+3175587       2       03:41  0.0  0.0 S<   z_trim_iss
+3175646       2       03:13  0.0  0.0 I    kworker/17:0-cgroup_release
+3176307       2       02:20  0.0  0.0 I    kworker/u40:15
+3176397       2       02:11  0.0  0.0 I    kworker/6:2-cgroup_free
+3176417       2       02:10  0.0  0.0 S<   z_wr_iss_h
+3176492       2       01:39  0.0  0.0 I    kworker/16:1-cgroup_free
+3176496       2       01:34  0.0  0.0 I    kworker/12:1-cgroup_release
+3176534       2       01:23  0.0  0.0 I    kworker/13:0-events
+3177010       2       00:43  0.0  0.0 S<   z_wr_int_h
+3177011       2       00:43  0.0  0.0 S<   z_wr_int_h
+3177012       2       00:43  0.0  0.0 S<   z_wr_int_h
+3177013       2       00:43  0.0  0.0 S<   z_wr_int_h
+3177050       2       00:33  0.0  0.0 I    kworker/18:1
+3177134       2       00:31  0.0  0.0 I    kworker/7:0
+3177659 2979383       00:24  0.0  0.0 S    sleep
+3177669       2       00:16  0.0  0.0 I    kworker/2:2-cgroup_release
+3178078       2       00:11  0.0  0.0 I    kworker/11:1
+3178278 2979625       00:00  0.0  0.0 Ss   python3
+3178281 3178278       00:00  0.0  0.0 S    python3
+3178282 3178281       00:00  0.0  0.0 S    python3
+3178283 3178282       00:00  0.0  0.0 R    ps
+
+COMMAND ['free', '-b']
+               total        used        free      shared  buff/cache   available
+内存：33412538368 19894435840 11548004352    78909440  1970098176 12725075968
+交换：36507213824  1288409088 35218804736
+

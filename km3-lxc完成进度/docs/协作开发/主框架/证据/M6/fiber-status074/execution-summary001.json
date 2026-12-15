@@ -1,0 +1,247 @@
+{
+  "status": "TRACE_REJECTED",
+  "runner_exit_code": 2,
+  "failures": [
+    "COMPOSE_CADENCE"
+  ],
+  "pins": {
+    "receipt": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-status074/actual-receipt.json",
+      "sha256": "b6c2c32737e610c3644e3e532b897642013165f0847fb285f7f4e6b777fd55e2",
+      "bytes": 80465
+    },
+    "old_forensic": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-status074/old-window-forensic-public.json",
+      "sha256": "7e2a5fd74002adc92843580b8560e5e63af6ec1e814928b71d846eb09749b275",
+      "bytes": 28702
+    },
+    "new_public_trace": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-status074/trace-public.json",
+      "sha256": "9d4083a7abaf9239bad0e8faf86b936c86cc2f01d31256cd30ac41d821ad7876",
+      "bytes": 21984
+    },
+    "plan": {
+      "path": "/home/zakiu/km3/tools/testing/fiber-status074/plan.json",
+      "sha256": "bb61e1ba64747713287f27dde1b00e39eb9555f6bc6a444284eea966ef7f9c69",
+      "bytes": 5922
+    },
+    "freeze": {
+      "path": "/home/zakiu/km3/tools/testing/fiber-status074/freeze.json",
+      "sha256": "717b772db635cb4f783c985f08e19cde82f00ea02c5cab906742b3121239bd44",
+      "bytes": 1393
+    }
+  },
+  "trace_uuid": "36ab8635-d1de-4734-bfa6-ad7afdd86df9",
+  "old_window": {
+    "window_id": 1,
+    "active": false,
+    "elapsed_ms": 1619922,
+    "retained_reports": 64,
+    "window_counts": {
+      "app_decoded": 1611,
+      "repository_accepted": 1611,
+      "status_compose_committed": 44,
+      "invalid_id": 0,
+      "duplicate": 0,
+      "out_of_order": 0,
+      "source_nonunit_steps": 1610,
+      "source_seq_advance_total": 3227,
+      "boot_changes": 0,
+      "connection_events": 0,
+      "connection_events_overwritten": 0,
+      "boot_history_evicted": 0,
+      "reports_overwritten": 1547,
+      "unmatched_stage_dropped": 0,
+      "compose_repeat_ignored": 0,
+      "attribution_ambiguous_stage_dropped": 0
+    },
+    "forensic_only_not_accepted_as_cadence": true
+  },
+  "new_window": {
+    "window_id": 2,
+    "active": false,
+    "elapsed_ms": 46826,
+    "begin_ms": 276696949,
+    "end_ms": 276743775,
+    "window_counts": {
+      "app_decoded": 47,
+      "repository_accepted": 47,
+      "status_compose_committed": 41,
+      "invalid_id": 0,
+      "duplicate": 0,
+      "out_of_order": 0,
+      "source_nonunit_steps": 46,
+      "source_seq_advance_total": 93,
+      "boot_changes": 0,
+      "connection_events": 0,
+      "connection_events_overwritten": 0,
+      "boot_history_evicted": 0,
+      "reports_overwritten": 0,
+      "unmatched_stage_dropped": 0,
+      "compose_repeat_ignored": 3,
+      "attribution_ambiguous_stage_dropped": 0
+    },
+    "collection_failures": 0,
+    "counter_saturated": false,
+    "connection_events": [],
+    "measurement_counts": {
+      "received": 47,
+      "accepted": 47,
+      "compose_committed": 41,
+      "unconsumed": 6,
+      "repository_null": 0,
+      "repository_rejected": {
+        "DEVICE_OR_CHANNEL": 0,
+        "RETIRED_BOOT": 0,
+        "NON_INCREASING": 0,
+        "UPDATE_RACE": 0
+      }
+    },
+    "cadence_ms": {
+      "retained_frame_read": {
+        "interval_count": 46,
+        "min_ms": 1000,
+        "max_ms": 1007,
+        "mean_ms": 1005.2608695652174,
+        "p95_ms": 1006
+      },
+      "retained_app_decoded": {
+        "interval_count": 46,
+        "min_ms": 988,
+        "max_ms": 1024,
+        "mean_ms": 1005.3913043478261,
+        "p95_ms": 1012
+      },
+      "retained_repository_accepted": {
+        "interval_count": 46,
+        "min_ms": 986,
+        "max_ms": 1024,
+        "mean_ms": 1005.4130434782609,
+        "p95_ms": 1015
+      },
+      "retained_status_compose_committed": {
+        "interval_count": 40,
+        "min_ms": 443,
+        "max_ms": 1042,
+        "mean_ms": 992.275,
+        "p95_ms": 1036
+      }
+    },
+    "decoded_interval_hz": 0.9946376059505276,
+    "compose_internal_holes": [],
+    "compose_prefix_unconsumed": 3,
+    "compose_suffix_unconsumed": 3,
+    "out_of_range_compose_intervals": [
+      {
+        "first_ordinal": 1615,
+        "second_ordinal": 1616,
+        "interval_ms": 443
+      }
+    ],
+    "last_three_reports": [
+      {
+        "ordinal": 1656,
+        "connection_generation": 1,
+        "boot_uuid": "2d1a2731-38b2-4516-a7be-92267c45057c",
+        "sample_seq": "60066",
+        "frame_read_ms": 276741270,
+        "app_decoded_ms": 276741272,
+        "sequence_status": "ADVANCED",
+        "source_seq_delta": "2",
+        "repository_status": "ACCEPTED",
+        "repository_ms": 276741280,
+        "status_compose_commit_ms": null
+      },
+      {
+        "ordinal": 1657,
+        "connection_generation": 1,
+        "boot_uuid": "2d1a2731-38b2-4516-a7be-92267c45057c",
+        "sample_seq": "60068",
+        "frame_read_ms": 276742275,
+        "app_decoded_ms": 276742296,
+        "sequence_status": "ADVANCED",
+        "source_seq_delta": "2",
+        "repository_status": "ACCEPTED",
+        "repository_ms": 276742304,
+        "status_compose_commit_ms": null
+      },
+      {
+        "ordinal": 1658,
+        "connection_generation": 1,
+        "boot_uuid": "2d1a2731-38b2-4516-a7be-92267c45057c",
+        "sample_seq": "60070",
+        "frame_read_ms": 276743281,
+        "app_decoded_ms": 276743301,
+        "sequence_status": "ADVANCED",
+        "source_seq_delta": "2",
+        "repository_status": "ACCEPTED",
+        "repository_ms": 276743307,
+        "status_compose_commit_ms": null
+      }
+    ]
+  },
+  "transport_counts": {
+    "calls": 122,
+    "navigation": 3,
+    "scroll": 2,
+    "about": 0,
+    "begin": 1,
+    "end": 1,
+    "export": 1,
+    "old_end": 1,
+    "old_export": 1,
+    "back": 1
+  },
+  "final_status": {
+    "page": "status",
+    "fresh_a_verified": true,
+    "last_public_samples": [
+      {
+        "observed_epoch": 1794205370.1763175,
+        "observed_monotonic": 1829734.239358348,
+        "channel": "路径 A · 直连",
+        "fresh_0_to_2": true,
+        "sequence_observable": false
+      },
+      {
+        "observed_epoch": 1794205375.0067663,
+        "observed_monotonic": 1829739.069806674,
+        "channel": "路径 A · 直连",
+        "fresh_0_to_2": true,
+        "sequence_observable": false
+      },
+      {
+        "observed_epoch": 1794205393.6936295,
+        "observed_monotonic": 1829757.756669848,
+        "channel": "路径 A · 直连",
+        "fresh_0_to_2": true,
+        "sequence_observable": false
+      }
+    ],
+    "three_public_samples_increasing_same_boot": false,
+    "sequence_query_or_scroll_added": false
+  },
+  "foreground_task": {
+    "component": "com.km3.console/com.km3.console.MainActivity",
+    "task_id": 74
+  },
+  "bound_pid": 28215,
+  "bound_uid": 10140,
+  "last_verified_foreground": {
+    "component": "com.km3.console/com.km3.console.MainActivity",
+    "task_id": 74,
+    "pid": 28215,
+    "observed_epoch": 1794205393.5386815
+  },
+  "first_device_call_utc": "2026-11-09T06:21:40.487380+00:00",
+  "last_device_call_utc": "2026-11-09T06:23:13.686860+00:00",
+  "all_transport_rc_zero": true,
+  "stop_event": null,
+  "no_retry": true,
+  "no_tolerance_or_sample_changes": true,
+  "exclusive_adb_released": true,
+  "physical_display_frames_measured": false,
+  "path_b_measured": false,
+  "raw_ui_or_foreground_persisted_or_hashed": false,
+  "cleanup": "NO_DEVICE_CLEANUP"
+}

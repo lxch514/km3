@@ -1,0 +1,11 @@
+[
+  "/usr/bin/python3",
+  "-c",
+  "from lift_bench import unified_app\nfrom ts5009_bench.__main__ import main\nOriginal=unified_app.UnifiedBenchApp\nclass Bad(Original):\n def poll(self):\n  super().poll()\n  self.ts_owner.ready.result(timeout=2)\n  raise RuntimeError('PTY统一界面测试异常')\nunified_app.UnifiedBenchApp=Bad\nraise SystemExit(main())\n",
+  "--mock",
+  "--interactive",
+  "--library",
+  "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+  "--log-root",
+  "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/UNIFIED-R1/frontend/ts-pty-reviewed/80x24-exception/logs"
+]

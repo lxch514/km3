@@ -1,0 +1,739 @@
+{
+  "mode": "execute",
+  "runner_sha256": "2d4b3c0ae368517ca9218f4ae0d2da9b90591e28c1f3c20b2f6c75f1f62dba4d",
+  "plan_sha256": "aa2bdc8da90e0f6189cdae00692043cb7cb77683653bc6e5d73935ad616446ab",
+  "status": "STOPPED",
+  "commands": [
+    {
+      "phase": "local_cert_new_com.km3.console",
+      "argv": [
+        "/home/zakiu/Android/Sdk/build-tools/34.0.0/apksigner",
+        "verify",
+        "--verbose",
+        "--print-certs",
+        "/tmp/km3-mainframework-release-artifacts/m5-g30-input-options-003/app-debug.apk"
+      ],
+      "started_utc": "2026-11-08T04:59:13.728779+00:00",
+      "rc": 0,
+      "stdout": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): false\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: C=US, O=Android, CN=Android Debug\nSigner #1 certificate SHA-256 digest: 9e76304b1179aefc9f81ad46dc8e4be1e7d05bab93c01b4312f5597f8605612b\nSigner #1 certificate SHA-1 digest: 52938c15063ac2ccb66828d15ba7b55f14bf00d4\nSigner #1 certificate MD5 digest: 50f244c5b96b16f6c62bd743573a464a\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 2048\nSigner #1 public key SHA-256 digest: 7d7331060ddbb84b2707efaa3c7204fc46504de0a79f3d2d927827447af8a766\nSigner #1 public key SHA-1 digest: e388df81d58a9fb042079009d87bc349833ffc3e\nSigner #1 public key MD5 digest: 59413686316642b94414f45a6d6d54b1\n",
+      "stderr": ""
+    },
+    {
+      "phase": "local_cert_new_com.km3.console.test",
+      "argv": [
+        "/home/zakiu/Android/Sdk/build-tools/34.0.0/apksigner",
+        "verify",
+        "--verbose",
+        "--print-certs",
+        "/tmp/km3-mainframework-release-artifacts/m5-g30-input-options-003/app-debug-androidTest.apk"
+      ],
+      "started_utc": "2026-11-08T04:59:13.856607+00:00",
+      "rc": 0,
+      "stdout": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): false\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: C=US, O=Android, CN=Android Debug\nSigner #1 certificate SHA-256 digest: 9e76304b1179aefc9f81ad46dc8e4be1e7d05bab93c01b4312f5597f8605612b\nSigner #1 certificate SHA-1 digest: 52938c15063ac2ccb66828d15ba7b55f14bf00d4\nSigner #1 certificate MD5 digest: 50f244c5b96b16f6c62bd743573a464a\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 2048\nSigner #1 public key SHA-256 digest: 7d7331060ddbb84b2707efaa3c7204fc46504de0a79f3d2d927827447af8a766\nSigner #1 public key SHA-1 digest: e388df81d58a9fb042079009d87bc349833ffc3e\nSigner #1 public key MD5 digest: 59413686316642b94414f45a6d6d54b1\n",
+      "stderr": ""
+    },
+    {
+      "phase": "local_cert_old_com.km3.console",
+      "argv": [
+        "/home/zakiu/Android/Sdk/build-tools/34.0.0/apksigner",
+        "verify",
+        "--verbose",
+        "--print-certs",
+        "/tmp/km3-mainframework-release-artifacts/m5-g30-input-options-002/app-debug.apk"
+      ],
+      "started_utc": "2026-11-08T04:59:13.970408+00:00",
+      "rc": 0,
+      "stdout": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): false\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: C=US, O=Android, CN=Android Debug\nSigner #1 certificate SHA-256 digest: 9e76304b1179aefc9f81ad46dc8e4be1e7d05bab93c01b4312f5597f8605612b\nSigner #1 certificate SHA-1 digest: 52938c15063ac2ccb66828d15ba7b55f14bf00d4\nSigner #1 certificate MD5 digest: 50f244c5b96b16f6c62bd743573a464a\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 2048\nSigner #1 public key SHA-256 digest: 7d7331060ddbb84b2707efaa3c7204fc46504de0a79f3d2d927827447af8a766\nSigner #1 public key SHA-1 digest: e388df81d58a9fb042079009d87bc349833ffc3e\nSigner #1 public key MD5 digest: 59413686316642b94414f45a6d6d54b1\n",
+      "stderr": ""
+    },
+    {
+      "phase": "local_cert_old_com.km3.console.test",
+      "argv": [
+        "/home/zakiu/Android/Sdk/build-tools/34.0.0/apksigner",
+        "verify",
+        "--verbose",
+        "--print-certs",
+        "/tmp/km3-mainframework-release-artifacts/m5-g30-input-options-002/app-debug-androidTest.apk"
+      ],
+      "started_utc": "2026-11-08T04:59:14.111463+00:00",
+      "rc": 0,
+      "stdout": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): false\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: C=US, O=Android, CN=Android Debug\nSigner #1 certificate SHA-256 digest: 9e76304b1179aefc9f81ad46dc8e4be1e7d05bab93c01b4312f5597f8605612b\nSigner #1 certificate SHA-1 digest: 52938c15063ac2ccb66828d15ba7b55f14bf00d4\nSigner #1 certificate MD5 digest: 50f244c5b96b16f6c62bd743573a464a\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 2048\nSigner #1 public key SHA-256 digest: 7d7331060ddbb84b2707efaa3c7204fc46504de0a79f3d2d927827447af8a766\nSigner #1 public key SHA-1 digest: e388df81d58a9fb042079009d87bc349833ffc3e\nSigner #1 public key MD5 digest: 59413686316642b94414f45a6d6d54b1\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "get-state"
+      ],
+      "started_utc": "2026-11-08T04:59:14.217419+00:00",
+      "rc": 0,
+      "stdout": "device\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.boot.Board"
+      ],
+      "started_utc": "2026-11-08T04:59:14.220037+00:00",
+      "rc": 0,
+      "stdout": "0\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.build.fingerprint"
+      ],
+      "started_utc": "2026-11-08T04:59:14.313205+00:00",
+      "rc": 0,
+      "stdout": "qti/lahaina/lahaina:14/UKQ1.230924.001/eng.sdroid.20260403.002005:user/test-keys\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "started_utc": "2026-11-08T04:59:14.355642+00:00",
+      "rc": 0,
+      "stdout": "34\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.product.cpu.abi"
+      ],
+      "started_utc": "2026-11-08T04:59:14.409380+00:00",
+      "rc": 0,
+      "stdout": "arm64-v8a\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.product.manufacturer"
+      ],
+      "started_utc": "2026-11-08T04:59:14.465258+00:00",
+      "rc": 0,
+      "stdout": "QUALCOMM\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.product.model"
+      ],
+      "started_utc": "2026-11-08T04:59:14.527825+00:00",
+      "rc": 0,
+      "stdout": "Lahaina for arm64\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "id",
+        "-u"
+      ],
+      "started_utc": "2026-11-08T04:59:14.579878+00:00",
+      "rc": 0,
+      "stdout": "2000\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "id",
+        "-u"
+      ],
+      "started_utc": "2026-11-08T04:59:14.643888+00:00",
+      "rc": 0,
+      "stdout": "10140\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_apks",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "pm",
+        "path",
+        "com.km3.console"
+      ],
+      "started_utc": "2026-11-08T04:59:14.707674+00:00",
+      "rc": 0,
+      "stdout": "package:/data/app/~~_lLYmlKw1I7iYV-0Nfy8zA==/com.km3.console-uNyaATbYCntx5L8m8FrOJg==/base.apk\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_apks",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "sha256sum",
+        "/data/app/~~_lLYmlKw1I7iYV-0Nfy8zA==/com.km3.console-uNyaATbYCntx5L8m8FrOJg==/base.apk"
+      ],
+      "started_utc": "2026-11-08T04:59:14.806324+00:00",
+      "rc": 0,
+      "stdout": "0e7e0e6821e7d4140e6d8fd254ff89099f2cc822420a2a4cb3e208b8007e4323  /data/app/~~_lLYmlKw1I7iYV-0Nfy8zA==/com.km3.console-uNyaATbYCntx5L8m8FrOJg==/base.apk\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_apks",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "pm",
+        "path",
+        "com.km3.console.test"
+      ],
+      "started_utc": "2026-11-08T04:59:14.919917+00:00",
+      "rc": 0,
+      "stdout": "package:/data/app/~~h2JhXb00Y1m55DfK4X3yMg==/com.km3.console.test-qqT4bqqt1muJBcsqLdb4Fg==/base.apk\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_apks",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "sha256sum",
+        "/data/app/~~h2JhXb00Y1m55DfK4X3yMg==/com.km3.console.test-qqT4bqqt1muJBcsqLdb4Fg==/base.apk"
+      ],
+      "started_utc": "2026-11-08T04:59:14.993379+00:00",
+      "rc": 0,
+      "stdout": "0c3215cb1ccba31a49d7fe3f2bc47e3ea9dc2e6492424a449cb79ca3d9d9325c  /data/app/~~h2JhXb00Y1m55DfK4X3yMg==/com.km3.console.test-qqT4bqqt1muJBcsqLdb4Fg==/base.apk\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_policy",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "stat",
+        "-c",
+        "%u:%a:%F",
+        "no_backup/signing-policy.json"
+      ],
+      "started_utc": "2026-11-08T04:59:15.067800+00:00",
+      "rc": 0,
+      "stdout": "10140:600:regular file\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_policy",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "sha256sum",
+        "no_backup/signing-policy.json"
+      ],
+      "started_utc": "2026-11-08T04:59:15.204204+00:00",
+      "rc": 0,
+      "stdout": "3e4b699e50b4feb9bab72aebdc9119340d131d8756f2efa8dc222c8725af26a6  no_backup/signing-policy.json\n",
+      "stderr": ""
+    },
+    {
+      "phase": "secure_false_guard",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "window",
+        "policy"
+      ],
+      "started_utc": "2026-11-08T04:59:15.273208+00:00",
+      "rc": 0,
+      "stdout": "<raw policy omitted; secure flags only>",
+      "stderr": "",
+      "secure_flags": [
+        "false"
+      ]
+    },
+    {
+      "phase": "normal_wake",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "keyevent",
+        "KEYCODE_WAKEUP"
+      ],
+      "started_utc": "2026-11-08T04:59:15.349109+00:00",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "phase": "nonsecure_dismiss",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "wm",
+        "dismiss-keyguard"
+      ],
+      "started_utc": "2026-11-08T04:59:15.444481+00:00",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "phase": "secure_false_guard",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "window",
+        "policy"
+      ],
+      "started_utc": "2026-11-08T04:59:15.543502+00:00",
+      "rc": 0,
+      "stdout": "<raw policy omitted; secure flags only>",
+      "stderr": "",
+      "secure_flags": [
+        "false"
+      ]
+    },
+    {
+      "phase": "exact_public_fixture",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "am",
+        "instrument",
+        "-w",
+        "-r",
+        "-e",
+        "class",
+        "com.km3.console.acceptance.LoginInputExactnessTest",
+        "com.km3.console.test/androidx.test.runner.AndroidJUnitRunner"
+      ],
+      "timeout_seconds": 300,
+      "started_utc": "2026-11-08T04:59:15.600374+00:00",
+      "rc": 0,
+      "stdout_file": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-input-exactness/live-v003/run-001/instrument.stdout",
+      "stderr_file": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-input-exactness/live-v003/run-001/instrument.stderr"
+    },
+    {
+      "phase": "cleanup_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "get-state"
+      ],
+      "started_utc": "2026-11-08T04:59:32.723714+00:00",
+      "rc": 0,
+      "stdout": "device\n",
+      "stderr": ""
+    },
+    {
+      "phase": "cleanup_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.boot.Board"
+      ],
+      "started_utc": "2026-11-08T04:59:32.728624+00:00",
+      "rc": 0,
+      "stdout": "0\n",
+      "stderr": ""
+    },
+    {
+      "phase": "cleanup_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.build.fingerprint"
+      ],
+      "started_utc": "2026-11-08T04:59:32.752557+00:00",
+      "rc": 0,
+      "stdout": "qti/lahaina/lahaina:14/UKQ1.230924.001/eng.sdroid.20260403.002005:user/test-keys\n",
+      "stderr": ""
+    },
+    {
+      "phase": "cleanup_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "started_utc": "2026-11-08T04:59:32.776252+00:00",
+      "rc": 0,
+      "stdout": "34\n",
+      "stderr": ""
+    },
+    {
+      "phase": "cleanup_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.product.cpu.abi"
+      ],
+      "started_utc": "2026-11-08T04:59:32.799777+00:00",
+      "rc": 0,
+      "stdout": "arm64-v8a\n",
+      "stderr": ""
+    },
+    {
+      "phase": "cleanup_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.product.manufacturer"
+      ],
+      "started_utc": "2026-11-08T04:59:32.822534+00:00",
+      "rc": 0,
+      "stdout": "QUALCOMM\n",
+      "stderr": ""
+    },
+    {
+      "phase": "cleanup_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.product.model"
+      ],
+      "started_utc": "2026-11-08T04:59:32.845609+00:00",
+      "rc": 0,
+      "stdout": "Lahaina for arm64\n",
+      "stderr": ""
+    },
+    {
+      "phase": "cleanup_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "id",
+        "-u"
+      ],
+      "started_utc": "2026-11-08T04:59:32.869408+00:00",
+      "rc": 0,
+      "stdout": "2000\n",
+      "stderr": ""
+    },
+    {
+      "phase": "cleanup_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "id",
+        "-u"
+      ],
+      "started_utc": "2026-11-08T04:59:32.894920+00:00",
+      "rc": 0,
+      "stdout": "10140\n",
+      "stderr": ""
+    },
+    {
+      "phase": "close_isolated_fixture",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "am",
+        "force-stop",
+        "com.km3.console"
+      ],
+      "started_utc": "2026-11-08T04:59:32.926068+00:00",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "phase": "confirm_fixture_closed",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "pidof",
+        "com.km3.console"
+      ],
+      "started_utc": "2026-11-08T04:59:32.969446+00:00",
+      "rc": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "phase": "post_fixture_policy",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "stat",
+        "-c",
+        "%u:%a:%F",
+        "no_backup/signing-policy.json"
+      ],
+      "started_utc": "2026-11-08T04:59:33.004216+00:00",
+      "rc": 0,
+      "stdout": "10140:600:regular file\n",
+      "stderr": ""
+    },
+    {
+      "phase": "post_fixture_policy",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "sha256sum",
+        "no_backup/signing-policy.json"
+      ],
+      "started_utc": "2026-11-08T04:59:33.038791+00:00",
+      "rc": 0,
+      "stdout": "3e4b699e50b4feb9bab72aebdc9119340d131d8756f2efa8dc222c8725af26a6  no_backup/signing-policy.json\n",
+      "stderr": ""
+    }
+  ],
+  "instrumentation_attempted": true,
+  "cleanup": "ONLY_KM3_FORCE_STOPPED_PID_ABSENT",
+  "parser_selfcheck": {
+    "positive": 1,
+    "negative_rejected": 6
+  },
+  "installed": {
+    "com.km3.console": {
+      "path": "/data/app/~~_lLYmlKw1I7iYV-0Nfy8zA==/com.km3.console-uNyaATbYCntx5L8m8FrOJg==/base.apk",
+      "sha256": "0e7e0e6821e7d4140e6d8fd254ff89099f2cc822420a2a4cb3e208b8007e4323"
+    },
+    "com.km3.console.test": {
+      "path": "/data/app/~~h2JhXb00Y1m55DfK4X3yMg==/com.km3.console.test-qqT4bqqt1muJBcsqLdb4Fg==/base.apk",
+      "sha256": "0c3215cb1ccba31a49d7fe3f2bc47e3ea9dc2e6492424a449cb79ca3d9d9325c"
+    }
+  },
+  "failure": "EXACT_OK_THREE_REQUIRED"
+}

@@ -1,0 +1,82 @@
+{
+  "phase": "explicit-junit-entry-sourcefix-retry-local-preparation",
+  "artifacts": {
+    "driver": {
+      "path": "/home/zakiu/km3/tools/testing/g30_acceptance.py",
+      "sha256": "1293cdbb0ad50d543ce460d432e920a92c2d2d07ca8a876fbdbef82fb78fd52f",
+      "bytes": 75669
+    },
+    "fixed_test_apk": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m5-g30-device-bound-testfix-001/app-debug-androidTest.apk",
+      "sha256": "6610eea2bbcdadaa9d918dac18c1ed6d5fb53ecabd7bc5a7596225911a851eb1",
+      "bytes": 1048018
+    },
+    "fixed_formal_test_source": {
+      "path": "/home/zakiu/km3/android/app/src/androidTest/java/com/km3/console/acceptance/DeviceBoundKeystoreAcceptanceTest.kt",
+      "sha256": "be99263ad4776f98343b2006acc95cb43b3ac9a245eddc8901ffbbf780a3b2ee",
+      "bytes": 6542
+    },
+    "main_unchanged": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m5-g30-device-bound-001/app-debug.apk",
+      "sha256": "2be970c783f4421f7866a35d67a0230f80e4568e3239cc63031f7ec7348ad7c8",
+      "bytes": 22673508
+    },
+    "policy_unchanged": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m5-g30-device-bound-001/signing-policy.g30.json",
+      "sha256": "3e4b699e50b4feb9bab72aebdc9119340d131d8756f2efa8dc222c8725af26a6",
+      "bytes": 244
+    },
+    "original_failed_state": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-device-bound-live-001/state.json",
+      "sha256": "de97e9d7f2b5df0b2d6aff32d182b06160dce12a9e217043d159f33813b0ccf6",
+      "bytes": 2429
+    },
+    "original_failed_result": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-device-bound-live-001/live-result.json",
+      "sha256": "ad62f738296c7f12f302d0e46b0e0e973fb9639e41610b8cf6fafed73c1d63c0",
+      "bytes": 27974
+    },
+    "original_raw_initialization_error": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-device-bound-live-001/command-080.stdout",
+      "sha256": "7b609984d0af20c6ed225f05cf11f5ced2b0c5da1affc3a5ae66dbcf78a30369",
+      "bytes": 5625
+    }
+  },
+  "source_owner_fix": "ONLY explicit : Unit return type on formal test method; actual JVM void proof and all7@Test methods public void are in source-owner g30-test-entry-fix evidence.",
+  "dry_run": "plan/dry-run.json",
+  "previous_failure_qualifier": "Only InvalidTestClassError/should be void/initializationError/no public status/empty JSON; actual body/TEE/signature failures refused.",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "docs/协作开发/主框架/证据/M5/g30-formal-testfix-preparation/verify_testfix_retry_locally.py"
+      ],
+      "rc": 0,
+      "tests": 63,
+      "failures": 0,
+      "log": "local-driver-checks.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/testing/g30_acceptance.py"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "tools/testing/g30_acceptance.py",
+        "docs/协作开发/主框架/证据/M5/g30-formal-testfix-preparation"
+      ],
+      "rc": 0
+    }
+  ],
+  "new_device_actions": 0,
+  "cleanup": "Local stub-test TemporaryDirectory removed; root-reviewed frozen APK/main/config retained. Original failed raw/state/results untouched; fresh retry awaits exact root approval."
+}

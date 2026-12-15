@@ -1,0 +1,59 @@
+[
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tools/tests -p test_deploy_board.py -v",
+    "phase": "before new tests",
+    "rc": 0,
+    "tests": 54,
+    "log": "deploy-board-tests-initial.log"
+  },
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tools/tests -p test_deploy_server.py -v",
+    "phase": "initial new tests",
+    "rc": 1,
+    "tests": 38,
+    "failure": "test module isolated import of provision_user_key lacked tools sys.path; fixed only test discovery path",
+    "log": "deploy-server-tests-initial.log"
+  },
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tools/tests -p test_server_acme_renew.py -v",
+    "phase": "initial new tests",
+    "rc": 0,
+    "tests": 13,
+    "log": "acme-tests-initial.log"
+  },
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tools/tests -p test_deploy_board.py -v",
+    "phase": "final",
+    "rc": 0,
+    "tests": 59,
+    "log": "deploy-board-tests.log"
+  },
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tools/tests -p test_deploy_server.py -v",
+    "phase": "final",
+    "rc": 0,
+    "tests": 40,
+    "log": "deploy-server-tests.log"
+  },
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tools/tests -p test_server_acme_renew.py -v",
+    "phase": "final",
+    "rc": 0,
+    "tests": 16,
+    "log": "acme-tests.log"
+  },
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B docs/协作开发/主框架/证据/M7/p1-tools/admin-host-test-runner.py",
+    "phase": "host logic only, no native/PG",
+    "rc": 0,
+    "tests": 3,
+    "log": "admin-host-tests.log"
+  },
+  {
+    "command": "compile(source_text,path,\"exec\") for every changed Python file; ast compare 120 existing test methods / 417 assertions against external before snapshot, single expected vhost literal normalization",
+    "phase": "local audit",
+    "rc": 0,
+    "missing_assertions": 0,
+    "log": "assertion-audit.json"
+  }
+]

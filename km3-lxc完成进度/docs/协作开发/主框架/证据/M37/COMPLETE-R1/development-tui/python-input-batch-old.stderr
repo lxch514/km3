@@ -1,0 +1,203 @@
+test_full_input_batch_without_stop_cancels_pending_before_dispatch (test_ui.UiTests) ... test_getch_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) ... test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) ... 
+======================================================================
+FAIL: test_full_input_batch_without_stop_cancels_pending_before_dispatch (test_ui.UiTests) (path='poll', starter='j')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 366, in test_full_input_batch_without_stop_cancels_pending_before_dispatch
+    self.assertFalse(backend.calls)
+AssertionError: [('action', 1, 5, 3600, 3600, 0)] is not false
+
+======================================================================
+FAIL: test_full_input_batch_without_stop_cancels_pending_before_dispatch (test_ui.UiTests) (path='poll', starter='b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 366, in test_full_input_batch_without_stop_cancels_pending_before_dispatch
+    self.assertFalse(backend.calls)
+AssertionError: [('action', 1, 4, 0, 0, 1)] is not false
+
+======================================================================
+FAIL: test_full_input_batch_without_stop_cancels_pending_before_dispatch (test_ui.UiTests) (path='poll', starter='o')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 366, in test_full_input_batch_without_stop_cancels_pending_before_dispatch
+    self.assertFalse(backend.calls)
+AssertionError: [('action', 1, 2, 0, 0, 1)] is not false
+
+======================================================================
+FAIL: test_full_input_batch_without_stop_cancels_pending_before_dispatch (test_ui.UiTests) (path='getch', starter='j')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 366, in test_full_input_batch_without_stop_cancels_pending_before_dispatch
+    self.assertFalse(backend.calls)
+AssertionError: [('action', 1, 5, 3600, 3600, 0)] is not false
+
+======================================================================
+FAIL: test_full_input_batch_without_stop_cancels_pending_before_dispatch (test_ui.UiTests) (path='getch', starter='b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 366, in test_full_input_batch_without_stop_cancels_pending_before_dispatch
+    self.assertFalse(backend.calls)
+AssertionError: [('action', 1, 4, 0, 0, 1)] is not false
+
+======================================================================
+FAIL: test_full_input_batch_without_stop_cancels_pending_before_dispatch (test_ui.UiTests) (path='getch', starter='o')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 366, in test_full_input_batch_without_stop_cancels_pending_before_dispatch
+    self.assertFalse(backend.calls)
+AssertionError: [('action', 1, 2, 0, 0, 1)] is not false
+
+======================================================================
+FAIL: test_getch_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) (starter='j', stop_position=66)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 350, in test_getch_input_batch_boundaries_never_submit_ahead_of_later_stop
+    self._input_batch_stop_case("getch",starter,stop_position)
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 333, in _input_batch_stop_case
+    self.assertTrue(all(call==("action",1,STOP,0,0,0) for call in backend.calls),
+AssertionError: False is not true : ('getch', 'j', 66, [('action', 1, 5, 3600, 3600, 0)])
+
+======================================================================
+FAIL: test_getch_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) (starter='j', stop_position=130)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 350, in test_getch_input_batch_boundaries_never_submit_ahead_of_later_stop
+    self._input_batch_stop_case("getch",starter,stop_position)
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 333, in _input_batch_stop_case
+    self.assertTrue(all(call==("action",1,STOP,0,0,0) for call in backend.calls),
+AssertionError: False is not true : ('getch', 'j', 130, [('action', 1, 5, 3600, 3600, 0)])
+
+======================================================================
+FAIL: test_getch_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) (starter='b', stop_position=66)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 350, in test_getch_input_batch_boundaries_never_submit_ahead_of_later_stop
+    self._input_batch_stop_case("getch",starter,stop_position)
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 333, in _input_batch_stop_case
+    self.assertTrue(all(call==("action",1,STOP,0,0,0) for call in backend.calls),
+AssertionError: False is not true : ('getch', 'b', 66, [('action', 1, 4, 0, 0, 1)])
+
+======================================================================
+FAIL: test_getch_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) (starter='b', stop_position=130)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 350, in test_getch_input_batch_boundaries_never_submit_ahead_of_later_stop
+    self._input_batch_stop_case("getch",starter,stop_position)
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 333, in _input_batch_stop_case
+    self.assertTrue(all(call==("action",1,STOP,0,0,0) for call in backend.calls),
+AssertionError: False is not true : ('getch', 'b', 130, [('action', 1, 4, 0, 0, 1)])
+
+======================================================================
+FAIL: test_getch_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) (starter='o', stop_position=66)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 350, in test_getch_input_batch_boundaries_never_submit_ahead_of_later_stop
+    self._input_batch_stop_case("getch",starter,stop_position)
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 333, in _input_batch_stop_case
+    self.assertTrue(all(call==("action",1,STOP,0,0,0) for call in backend.calls),
+AssertionError: False is not true : ('getch', 'o', 66, [('action', 1, 2, 0, 0, 1)])
+
+======================================================================
+FAIL: test_getch_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) (starter='o', stop_position=130)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 350, in test_getch_input_batch_boundaries_never_submit_ahead_of_later_stop
+    self._input_batch_stop_case("getch",starter,stop_position)
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 333, in _input_batch_stop_case
+    self.assertTrue(all(call==("action",1,STOP,0,0,0) for call in backend.calls),
+AssertionError: False is not true : ('getch', 'o', 130, [('action', 1, 2, 0, 0, 1)])
+
+======================================================================
+FAIL: test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) (starter='j', stop_position=65)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 344, in test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop
+    self._input_batch_stop_case("poll",starter,stop_position)
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 333, in _input_batch_stop_case
+    self.assertTrue(all(call==("action",1,STOP,0,0,0) for call in backend.calls),
+AssertionError: False is not true : ('poll', 'j', 65, [('action', 1, 5, 3600, 3600, 0)])
+
+======================================================================
+FAIL: test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) (starter='j', stop_position=66)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 344, in test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop
+    self._input_batch_stop_case("poll",starter,stop_position)
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 333, in _input_batch_stop_case
+    self.assertTrue(all(call==("action",1,STOP,0,0,0) for call in backend.calls),
+AssertionError: False is not true : ('poll', 'j', 66, [('action', 1, 5, 3600, 3600, 0)])
+
+======================================================================
+FAIL: test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) (starter='j', stop_position=130)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 344, in test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop
+    self._input_batch_stop_case("poll",starter,stop_position)
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 333, in _input_batch_stop_case
+    self.assertTrue(all(call==("action",1,STOP,0,0,0) for call in backend.calls),
+AssertionError: False is not true : ('poll', 'j', 130, [('action', 1, 5, 3600, 3600, 0)])
+
+======================================================================
+FAIL: test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) (starter='b', stop_position=65)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 344, in test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop
+    self._input_batch_stop_case("poll",starter,stop_position)
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 333, in _input_batch_stop_case
+    self.assertTrue(all(call==("action",1,STOP,0,0,0) for call in backend.calls),
+AssertionError: False is not true : ('poll', 'b', 65, [('action', 1, 4, 0, 0, 1)])
+
+======================================================================
+FAIL: test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) (starter='b', stop_position=66)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 344, in test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop
+    self._input_batch_stop_case("poll",starter,stop_position)
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 333, in _input_batch_stop_case
+    self.assertTrue(all(call==("action",1,STOP,0,0,0) for call in backend.calls),
+AssertionError: False is not true : ('poll', 'b', 66, [('action', 1, 4, 0, 0, 1)])
+
+======================================================================
+FAIL: test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) (starter='b', stop_position=130)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 344, in test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop
+    self._input_batch_stop_case("poll",starter,stop_position)
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 333, in _input_batch_stop_case
+    self.assertTrue(all(call==("action",1,STOP,0,0,0) for call in backend.calls),
+AssertionError: False is not true : ('poll', 'b', 130, [('action', 1, 4, 0, 0, 1)])
+
+======================================================================
+FAIL: test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) (starter='o', stop_position=65)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 344, in test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop
+    self._input_batch_stop_case("poll",starter,stop_position)
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 333, in _input_batch_stop_case
+    self.assertTrue(all(call==("action",1,STOP,0,0,0) for call in backend.calls),
+AssertionError: False is not true : ('poll', 'o', 65, [('action', 1, 2, 0, 0, 1)])
+
+======================================================================
+FAIL: test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) (starter='o', stop_position=66)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 344, in test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop
+    self._input_batch_stop_case("poll",starter,stop_position)
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 333, in _input_batch_stop_case
+    self.assertTrue(all(call==("action",1,STOP,0,0,0) for call in backend.calls),
+AssertionError: False is not true : ('poll', 'o', 66, [('action', 1, 2, 0, 0, 1)])
+
+======================================================================
+FAIL: test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) (starter='o', stop_position=130)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 344, in test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop
+    self._input_batch_stop_case("poll",starter,stop_position)
+  File "/home/zakiu/km3-worktrees/ts5009-lift/tools/ts5009_bench/tests/test_ui.py", line 333, in _input_batch_stop_case
+    self.assertTrue(all(call==("action",1,STOP,0,0,0) for call in backend.calls),
+AssertionError: False is not true : ('poll', 'o', 130, [('action', 1, 2, 0, 0, 1)])
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.006s
+
+FAILED (failures=21)

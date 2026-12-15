@@ -1,0 +1,220 @@
+Internal ctest changing into directory: /home/zakiu/km3-worktrees/ts5009-lift/build-tsan
+Test project /home/zakiu/km3-worktrees/ts5009-lift/build-tsan
+        Start   1: driver_host
+  1/103 Test   #1: driver_host ...................................   Passed    0.06 sec
+        Start   2: rs485
+  2/103 Test   #2: rs485 .........................................   Passed    0.13 sec
+        Start   3: core_security
+  3/103 Test   #3: core_security .................................   Passed    3.77 sec
+        Start   4: core_safety_journal
+  4/103 Test   #4: core_safety_journal ...........................   Passed    0.26 sec
+        Start   5: ipc_core_shutdown
+  5/103 Test   #5: ipc_core_shutdown .............................   Passed    0.20 sec
+        Start   6: core_admission
+  6/103 Test   #6: core_admission ................................   Passed   21.91 sec
+        Start   7: rt_pipeline
+  7/103 Test   #7: rt_pipeline ...................................   Passed   40.65 sec
+        Start   8: estop_latch
+  8/103 Test   #8: estop_latch ...................................   Passed    0.26 sec
+        Start   9: stop_correlations
+  9/103 Test   #9: stop_correlations .............................   Passed    2.52 sec
+        Start  10: process_log
+ 10/103 Test  #10: process_log ...................................   Passed    1.45 sec
+        Start  11: rt_pipeline_bridge
+ 11/103 Test  #11: rt_pipeline_bridge ............................   Passed    0.02 sec
+        Start  12: rt_pipeline_lift
+ 12/103 Test  #12: rt_pipeline_lift ..............................   Passed    6.58 sec
+        Start  13: lift_p3g_p65_reply30_oldmid
+ 13/103 Test  #13: lift_p3g_p65_reply30_oldmid ...................   Passed    7.33 sec
+        Start  14: lift_p3g_p65_stale100
+ 14/103 Test  #14: lift_p3g_p65_stale100 .........................   Passed    5.63 sec
+        Start  15: lift_p3g_estop_before_admit
+ 15/103 Test  #15: lift_p3g_estop_before_admit ...................   Passed    4.80 sec
+        Start  16: lift_p3g_estop_after_admit
+ 16/103 Test  #16: lift_p3g_estop_after_admit ....................   Passed    5.13 sec
+        Start  17: lift_p3g_b_enabled_restart
+ 17/103 Test  #17: lift_p3g_b_enabled_restart ....................   Passed    2.73 sec
+        Start  18: lift_p3g_aggregate_send_all_unknown
+ 18/103 Test  #18: lift_p3g_aggregate_send_all_unknown ...........   Passed    3.65 sec
+        Start  19: lift_p3g_sdo_cal_608f_1
+ 19/103 Test  #19: lift_p3g_sdo_cal_608f_1 .......................   Passed    5.47 sec
+        Start  20: lift_p3g_sdo_cal_608f_2
+ 20/103 Test  #20: lift_p3g_sdo_cal_608f_2 .......................   Passed    5.16 sec
+        Start  21: lift_p3g_sdo_cal_6091_1
+ 21/103 Test  #21: lift_p3g_sdo_cal_6091_1 .......................   Passed    5.24 sec
+        Start  22: lift_p3g_sdo_cal_6091_2
+ 22/103 Test  #22: lift_p3g_sdo_cal_6091_2 .......................   Passed    5.24 sec
+        Start  23: lift_p3g_pmmp_warning_history
+ 23/103 Test  #23: lift_p3g_pmmp_warning_history .................   Passed    3.85 sec
+        Start  24: lift_p3g_pmmp_startup_policy
+ 24/103 Test  #24: lift_p3g_pmmp_startup_policy ..................   Passed    6.44 sec
+        Start  25: lift_p3g_sdo_status_read
+ 25/103 Test  #25: lift_p3g_sdo_status_read ......................   Passed    8.72 sec
+        Start  26: lift_p3g_sdo_position_read
+ 26/103 Test  #26: lift_p3g_sdo_position_read ....................   Passed    4.30 sec
+        Start  27: lift_p3g_sdo_history_read
+ 27/103 Test  #27: lift_p3g_sdo_history_read .....................   Passed    4.69 sec
+        Start  28: lift_p3g_sdo_anchor_write
+ 28/103 Test  #28: lift_p3g_sdo_anchor_write .....................   Passed    4.10 sec
+        Start  29: lift_p3g_sdo_goal_write
+ 29/103 Test  #29: lift_p3g_sdo_goal_write .......................   Passed    4.30 sec
+        Start  30: lift_p3g_sdo_setpoint_control
+ 30/103 Test  #30: lift_p3g_sdo_setpoint_control .................   Passed    5.77 sec
+        Start  31: lift_p3g_sdo_stop_write
+ 31/103 Test  #31: lift_p3g_sdo_stop_write .......................   Passed    4.61 sec
+        Start  32: lift_p3g_one_confirmed_three_fail
+ 32/103 Test  #32: lift_p3g_one_confirmed_three_fail .............   Passed    7.73 sec
+        Start  33: lift_p3g_core_mm_direct
+ 33/103 Test  #33: lift_p3g_core_mm_direct .......................   Passed    2.02 sec
+        Start  34: lift_p3g_core_deg_direct
+ 34/103 Test  #34: lift_p3g_core_deg_direct ......................   Passed    2.46 sec
+        Start  35: lift_p3g_host_pmmp_parameters
+ 35/103 Test  #35: lift_p3g_host_pmmp_parameters .................   Passed    1.80 sec
+        Start  36: lift_p3g_host_p65_parameters
+ 36/103 Test  #36: lift_p3g_host_p65_parameters ..................   Passed    2.85 sec
+        Start  37: lift_p3g_core_security_rejects_dedup
+ 37/103 Test  #37: lift_p3g_core_security_rejects_dedup ..........   Passed    2.52 sec
+        Start  38: lift_p3g_core_persist_revalidation_terminal
+ 38/103 Test  #38: lift_p3g_core_persist_revalidation_terminal ...   Passed    6.21 sec
+        Start  39: lift_p3g_core_direct_expiry
+ 39/103 Test  #39: lift_p3g_core_direct_expiry ...................   Passed    4.51 sec
+        Start  40: lift_p3g_core_cold_stops_clear
+ 40/103 Test  #40: lift_p3g_core_cold_stops_clear ................   Passed    2.33 sec
+        Start  41: lift_p3g_sdk_open_hang
+ 41/103 Test  #41: lift_p3g_sdk_open_hang ........................   Passed    4.42 sec
+        Start  42: lift_p3g_sdk_send_hang
+ 42/103 Test  #42: lift_p3g_sdk_send_hang ........................   Passed    1.20 sec
+        Start  43: lift_p3g_sdk_recv_hang
+ 43/103 Test  #43: lift_p3g_sdk_recv_hang ........................   Passed    1.21 sec
+        Start  44: lift_p3g_usb_disconnect_generation
+ 44/103 Test  #44: lift_p3g_usb_disconnect_generation ............   Passed    2.49 sec
+        Start  45: rt_controller_startup
+ 45/103 Test  #45: rt_controller_startup .........................   Passed    0.07 sec
+        Start  46: rt_pipeline_discipline
+ 46/103 Test  #46: rt_pipeline_discipline ........................   Passed    1.26 sec
+        Start  47: m13_offline_registration
+ 47/103 Test  #47: m13_offline_registration ......................   Passed    0.01 sec
+        Start  48: lys_can_device
+ 48/103 Test  #48: lys_can_device ................................   Passed    0.10 sec
+        Start  49: lys_shared_device
+ 49/103 Test  #49: lys_shared_device .............................   Passed    0.04 sec
+        Start  50: driver_api
+ 50/103 Test  #50: driver_api ....................................   Passed    0.01 sec
+        Start  51: proto_contract
+ 51/103 Test  #51: proto_contract ................................   Passed    0.02 sec
+        Start  52: spsc_ring
+ 52/103 Test  #52: spsc_ring .....................................   Passed    0.08 sec
+        Start  53: error_code
+ 53/103 Test  #53: error_code ....................................   Passed    0.01 sec
+        Start  54: frame
+ 54/103 Test  #54: frame .........................................   Passed    0.01 sec
+        Start  55: config
+ 55/103 Test  #55: config ........................................   Passed    0.42 sec
+        Start  56: lift_runtime_config
+ 56/103 Test  #56: lift_runtime_config ...........................   Passed    0.04 sec
+        Start  57: hal
+ 57/103 Test  #57: hal ...........................................   Passed    0.01 sec
+        Start  58: socketcan
+ 58/103 Test  #58: socketcan .....................................   Passed    0.01 sec
+        Start  59: canopen_pdo
+ 59/103 Test  #59: canopen_pdo ...................................   Passed    0.05 sec
+        Start  60: canopen_sync
+ 60/103 Test  #60: canopen_sync ..................................   Passed    0.34 sec
+        Start  61: sync_config_cli
+ 61/103 Test  #61: sync_config_cli ...............................   Passed   10.70 sec
+        Start  62: clock
+ 62/103 Test  #62: clock .........................................   Passed    0.07 sec
+        Start  63: rt_control
+ 63/103 Test  #63: rt_control ....................................   Passed    0.01 sec
+        Start  64: security
+ 64/103 Test  #64: security ......................................   Passed    0.10 sec
+        Start  65: p65max_s
+ 65/103 Test  #65: p65max_s ......................................   Passed    0.46 sec
+        Start  66: hydraulic_reference
+ 66/103 Test  #66: hydraulic_reference ...........................   Passed    0.01 sec
+        Start  67: jc102_rs485
+ 67/103 Test  #67: jc102_rs485 ...................................   Passed    0.10 sec
+        Start  68: ks114_v100
+ 68/103 Test  #68: ks114_v100 ....................................   Passed    0.01 sec
+        Start  69: nvvv_rs485
+ 69/103 Test  #69: nvvv_rs485 ....................................   Passed    0.12 sec
+        Start  70: sht30_rs485
+ 70/103 Test  #70: sht30_rs485 ...................................   Passed    0.11 sec
+        Start  71: ts5009_36b_semantics
+ 71/103 Test  #71: ts5009_36b_semantics ..........................   Passed    0.02 sec
+        Start  72: ts5009_36b_golden
+ 72/103 Test  #72: ts5009_36b_golden .............................   Passed    0.01 sec
+        Start  73: ts5009_36b_controller
+ 73/103 Test  #73: ts5009_36b_controller .........................   Passed    0.05 sec
+        Start  74: wtgahrs02a_reference
+ 74/103 Test  #74: wtgahrs02a_reference ..........................   Passed    0.01 sec
+        Start  75: zs_di0_r_10a_10_r_485
+ 75/103 Test  #75: zs_di0_r_10a_10_r_485 .........................   Passed    0.18 sec
+        Start  76: lift_runtime
+ 76/103 Test  #76: lift_runtime ..................................   Passed   11.06 sec
+        Start  77: lift_adapter
+ 77/103 Test  #77: lift_adapter ..................................   Passed    0.01 sec
+        Start  78: lift_factory
+ 78/103 Test  #78: lift_factory ..................................   Passed    4.18 sec
+        Start  79: lift_ipc
+ 79/103 Test  #79: lift_ipc ......................................   Passed    1.41 sec
+        Start  80: lift_bench_concurrency
+ 80/103 Test  #80: lift_bench_concurrency ........................   Passed    7.43 sec
+        Start  81: lift_bench_helper_signals
+ 81/103 Test  #81: lift_bench_helper_signals .....................   Passed    0.28 sec
+        Start  82: lift_bench_helper_ipc
+ 82/103 Test  #82: lift_bench_helper_ipc .........................   Passed    0.60 sec
+        Start  83: lift_bench_discovery
+ 83/103 Test  #83: lift_bench_discovery ..........................   Passed   14.82 sec
+        Start  84: lift_bench_multi_transport
+ 84/103 Test  #84: lift_bench_multi_transport ....................   Passed    0.77 sec
+        Start  85: lift_bench_multi_p65
+ 85/103 Test  #85: lift_bench_multi_p65 ..........................   Passed    0.12 sec
+        Start  86: lift_bench_multi_runtime
+ 86/103 Test  #86: lift_bench_multi_runtime ......................   Passed   23.17 sec
+        Start  87: ts5009_bench_abi
+ 87/103 Test  #87: ts5009_bench_abi ..............................   Passed    0.48 sec
+        Start  88: pmp4010_mock_contract
+ 88/103 Test  #88: pmp4010_mock_contract .........................   Passed    0.01 sec
+        Start  89: pmp4010_production_od_guard
+ 89/103 Test  #89: pmp4010_production_od_guard ...................   Passed    0.15 sec
+        Start  90: pmp4010_verified_fixture
+ 90/103 Test  #90: pmp4010_verified_fixture ......................   Passed    0.27 sec
+        Start  91: pmp4010_velocity_shared_vectors
+ 91/103 Test  #91: pmp4010_velocity_shared_vectors ...............   Passed    0.01 sec
+        Start  92: pmp4010_protocol_generated_check
+ 92/103 Test  #92: pmp4010_protocol_generated_check ..............   Passed    0.02 sec
+        Start  93: pmp4010_access_generated_check
+ 93/103 Test  #93: pmp4010_access_generated_check ................   Passed    0.02 sec
+        Start  94: pmp4010_linear_session
+ 94/103 Test  #94: pmp4010_linear_session ........................   Passed    3.02 sec
+        Start  95: l7p_offline_pty_contract
+ 95/103 Test  #95: l7p_offline_pty_contract ......................   Passed    0.35 sec
+        Start  96: port_modbus_pty_contract
+ 96/103 Test  #96: port_modbus_pty_contract ......................   Passed    0.13 sec
+        Start  97: lys_usb_identity
+ 97/103 Test  #97: lys_usb_identity ..............................   Passed    0.17 sec
+        Start  98: lys_usb_identity_early_foreign
+ 98/103 Test  #98: lys_usb_identity_early_foreign ................   Passed    0.01 sec
+        Start  99: lys_usb_identity_first_prepare_race
+ 99/103 Test  #99: lys_usb_identity_first_prepare_race ...........   Passed    0.02 sec
+        Start 100: lys_usb_identity_sdk_prebound
+100/103 Test #100: lys_usb_identity_sdk_prebound .................   Passed    0.01 sec
+        Start 101: lys_usb_identity_preexisting_global_usb
+101/103 Test #101: lys_usb_identity_preexisting_global_usb .......   Passed    0.01 sec
+        Start 102: lys_usb_identity_missing_symbol
+102/103 Test #102: lys_usb_identity_missing_symbol ...............   Passed    0.02 sec
+        Start 103: lys_shared_usb_identity
+103/103 Test #103: lys_shared_usb_identity .......................   Passed    0.07 sec
+
+100% tests passed, 0 tests failed out of 103
+
+Label Time Summary:
+l7p        =   0.35 sec*proc (1 test)
+mock       =   3.50 sec*proc (6 tests)
+modbus     =   0.13 sec*proc (1 test)
+offline    =   0.48 sec*proc (2 tests)
+pmp4010    =   3.50 sec*proc (6 tests)
+pty        =   0.48 sec*proc (2 tests)
+
+Total Test time (real) = 299.88 sec

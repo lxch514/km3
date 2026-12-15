@@ -1,0 +1,14 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "root@192.168.0.246",
+    "python3 - /data/km3/hwtools/.ts5009-upload-5f4a2ef8799c4c9aa8d37a198c09f395.tar.gz e09d3b8755f93e90d267835386a91c8491b65c0c8ad7278ece0b17366c9f56ee 79e0ef972bc76680faaaf8a2346e501dadc9b641 '{\"bitrate\": 1000000, \"bitrate_source\": \"docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M37/DEPLOY-R1/preflight-summary.json\uff1acan1 UP\u30011000000\uff0c\u6536\u53d1\u9519\u8bef\u8ba1\u6570\u4e3a 0\uff1bOS \u9884\u68c0\uff0c\u65e0 CAN socket\u3002\", \"response_policy\": \"verified_same_id\", \"response_evidence\": \"docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M37/PID-optional/field-new/remote-evidence/inventory.candump.raw \u4e0e inventory-requests.json\uff1a141\u3001143 \u5747\u6709\u660e\u786e\u540c ID RX\uff1b15 \u8bf7\u6c42 14 RX\uff0c143 \u7684 0x33 \u65e0\u5e94\u7b54\u3002\", \"nodes\": {\"1\": {\"motor_state_profile\": \"pdf_00_10\", \"state_profile_evidence\": \"PDF \u9ed8\u8ba4 00/10\uff1b\u8be5\u8282\u70b9\u672c\u6b21\u72b6\u6001\u8f6c\u6362\u672a\u73b0\u573a\u9a8c\u8bc1\u3002\", \"allow_identical_read_responses\": true, \"rx_origin_evidence\": \"\u5386\u53f2\u660e\u786e RX\uff1adocs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M37/PID-optional/field-new/remote-evidence/inventory.candump.raw \u4e0e inventory-requests.json\uff1b\u4f7f\u7528\u8981\u6c42 HAL \u7981\u7528\u672c\u5730 CAN_RAW_LOOPBACK\uff08device/drivers/ts5009_36b/CONTRACT.md\uff09\uff0c\u5e76\u975e\u672c\u6b21\u91cd\u6d4b\u3002\"}, \"3\": {\"motor_state_profile\": \"firmware_20_30\", \"state_profile_evidence\": \"\u7528\u6237\u622a\u56fe\u663e\u793a 9A \u72b6\u6001 00/10 \u4e0e 20/30 \u7684\u5dee\u5f02\uff1b\u56fa\u4ef6\u7248\u672c\u53f7\u672a\u786e\u8ba4\uff0c20\u219230 \u8f6c\u53d8\u672a\u73b0\u573a\u9a8c\u8bc1\u3002\", \"allow_identical_read_responses\": true, \"rx_origin_evidence\": \"\u5386\u53f2\u660e\u786e RX\uff1adocs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M37/PID-optional/field-new/remote-evidence/inventory.candump.raw \u4e0e inventory-requests.json\uff1b\u4f7f\u7528\u8981\u6c42 HAL \u7981\u7528\u672c\u5730 CAN_RAW_LOOPBACK\uff08device/drivers/ts5009_36b/CONTRACT.md\uff09\uff0c\u5e76\u975e\u672c\u6b21\u91cd\u6d4b\u3002\"}}}'"
+  ],
+  "exit_code": 0
+}

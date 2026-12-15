@@ -1,0 +1,3 @@
+add_executable(test_im57ec20 test_im57ec20.cpp)
+target_link_libraries(test_im57ec20 PRIVATE km3_drv_im57ec20)
+add_test(NAME test_im57ec20 COMMAND test_im57ec20)

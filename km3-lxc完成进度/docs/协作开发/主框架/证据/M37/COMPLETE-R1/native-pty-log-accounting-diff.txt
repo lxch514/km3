@@ -1,0 +1,22 @@
+--- "docs/\345\215\217\344\275\234\345\274\200\345\217\221/\344\270\273\346\241\206\346\236\266/\350\257\201\346\215\256/M37/COMPLETE-R1/native-pty-log-accounting-original.py"	2026-11-17 16:36:53.058575405 +0800
++++ "docs/\345\215\217\344\275\234\345\274\200\345\217\221/\344\270\273\346\241\206\346\236\266/\350\257\201\346\215\256/M37/COMPLETE-R1/native_readonly_pty_acceptance.py"	2026-11-17 16:37:10.784290116 +0800
+@@ -180,8 +180,8 @@
+     return matches
+ 
+ 
+-def new_logs(prior):
+-    return sorted(p for p in BASE.glob('*/bench.jsonl') if p.is_file() and str(p) not in prior)
++def new_logs(prior, evidence_root=None):
++    return sorted(p for p in BASE.glob('*/bench.jsonl') if p.is_file() and str(p) not in prior and p.parent != evidence_root)
+ 
+ 
+ def read_events(path):
+@@ -348,7 +348,7 @@
+         if err: err.close()
+         if prior is not None:
+             try:
+-                paths=new_logs(prior); summary['new_bench_files']=[str(p) for p in paths]
++                paths=new_logs(prior, ev.root); summary['new_bench_files']=[str(p) for p in paths]
+                 for i,path in enumerate(paths): (ev.root/('bench-new-%d.jsonl' % i)).write_bytes(path.read_bytes())
+                 require(len(paths)==1, 'expected exactly one new session')
+             except BaseException as exc: failure=(failure+'; ' if failure else '')+'bench: '+str(exc)

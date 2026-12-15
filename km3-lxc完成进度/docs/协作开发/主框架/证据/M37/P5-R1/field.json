@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "command": [
+      "ssh",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "StrictHostKeyChecking=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "root@192.168.0.246",
+      "python3 - inventory '{\"141\": \"141\", \"143\": \"143\"}' 1000000"
+    ],
+    "stage": "inventory",
+    "remote_script_sha256": "094ba15a7a0c05b0cc8dbf50a150c941a68b9a42ebc0fe90ad0fd557cdd3a475",
+    "remote_log_root": "/data/km3/ts5009-lift",
+    "nodes": [
+      "141",
+      "143"
+    ],
+    "read_frames": [
+      "9A00000000000000",
+      "9C00000000000000",
+      "9000000000000000",
+      "9200000000000000",
+      "9400000000000000",
+      "8C10000000000000",
+      "3000000000000000",
+      "3300000000000000",
+      "3700000000000000"
+    ],
+    "probe_rates": [
+      1000000,
+      500000,
+      250000,
+      125000,
+      100000
+    ],
+    "probe_budget": "each node 3x9A, 200ms window, >=50ms spacing",
+    "switch_condition": "no valid response AND error counters grew",
+    "nonread_control_tx": 0,
+    "restoration": "finally restore initial can1 bitrate/sample-point/UP; no can0 changes",
+    "unknown_owner_policy": "record can1/any filters, stop for root review; never stop services/processes"
+  },
+  "exit_code": 1,
+  "timeout": false,
+  "timeout_seconds": null,
+  "restoration_status": "inspect remote summary"
+}

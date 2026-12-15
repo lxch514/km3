@@ -1,0 +1,82 @@
+[
+  {
+    "gate": "final-lift-python",
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/lift_bench/tests",
+      "-p",
+      "test_*.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 32.56145112076774,
+    "source_manifest_sha256": "0bbd779e6f059019f0385eb9527ad366d324825c7543713caf01692aa8c52650"
+  },
+  {
+    "gate": "final-ts-python",
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/ts5009_bench/tests",
+      "-p",
+      "test_*.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.43041241029277444,
+    "source_manifest_sha256": "0bbd779e6f059019f0385eb9527ad366d324825c7543713caf01692aa8c52650"
+  },
+  {
+    "gate": "final-unified-pty",
+    "command": [
+      "python3",
+      "tools/lift_bench/tests/verify_unified_pty.py",
+      "--library",
+      "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/libkm3_lift_bench.so.2.0.0",
+      "--ts5009-library",
+      "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+      "--output",
+      "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/UNIFIED-R1/frontend/final-unified-pty"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 47.60459042200819,
+    "source_manifest_sha256": "0bbd779e6f059019f0385eb9527ad366d324825c7543713caf01692aa8c52650"
+  },
+  {
+    "gate": "final-multiple-pty",
+    "command": [
+      "python3",
+      "tools/lift_bench/tests/verify_unified_pty.py",
+      "--library",
+      "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/libkm3_lift_bench.so.2.0.0",
+      "--ts5009-library",
+      "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+      "--mock-discovery",
+      "multiple",
+      "--output",
+      "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/UNIFIED-R1/frontend/final-multiple-pty"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 17.295765398070216,
+    "source_manifest_sha256": "0bbd779e6f059019f0385eb9527ad366d324825c7543713caf01692aa8c52650"
+  },
+  {
+    "gate": "final-ts-pty",
+    "command": [
+      "python3",
+      "tools/ts5009_bench/tests/verify_pty.py",
+      "--library",
+      "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+      "--output",
+      "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/UNIFIED-R1/frontend/final-ts-pty"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 29.15695012314245,
+    "source_manifest_sha256": "0bbd779e6f059019f0385eb9527ad366d324825c7543713caf01692aa8c52650"
+  }
+]

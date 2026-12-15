@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.20)
+add_library(km3_drv_wtgahrs02a driver/wtgahrs02a_driver.cpp driver/wtgahrs02a_registration.cpp)
+target_compile_features(km3_drv_wtgahrs02a PUBLIC cxx_std_17)
+set_target_properties(km3_drv_wtgahrs02a PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(km3_drv_wtgahrs02a PUBLIC driver)
+target_link_libraries(km3_drv_wtgahrs02a PUBLIC km3_driver_api km3_hal km3_core)
+
+if(KM3_BUILD_TESTS)
+  add_subdirectory(tests)
+endif()

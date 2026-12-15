@@ -1,0 +1,31 @@
+{
+  "model": "im57ec20",
+  "protocol": "canopen",
+  "source": "docs/硬件手册/IM57EC20/协议/事实表.md",
+  "facts": [
+    {
+      "key": "observed_peer",
+      "value": "节点 0x16，1 Mbit/s，厂商/产品 0x04CD/0x5AB9；SDO 616/596、心跳 716、EMCY 096。",
+      "status": "verified",
+      "cite": "docs/硬件手册/IM57EC20/协议/事实表.md"
+    },
+    {
+      "key": "pp",
+      "value": "6061 模式 1；6040 bit4 上升沿触发，6041 bit12 接收应答；607A 和 6064 为有符号 32 位原始计数。",
+      "status": "verified",
+      "cite": "docs/硬件手册/IM57EC20/协议/事实表.md（手册 p33–36）"
+    },
+    {
+      "key": "quick_stop_command",
+      "value": "手册指定 6040=0002 请求快停；6085 并非该转换的准入条件。ACK 不代表停稳。",
+      "status": "verified",
+      "cite": "docs/硬件手册/IM57EC20/协议/事实表.md（手册 p27、p33）"
+    },
+    {
+      "key": "installed_scale_and_stop",
+      "value": "装机位移比例、机械停距、快停实际时限和物理保护未验收。",
+      "status": "unverified",
+      "cite": null
+    }
+  ]
+}

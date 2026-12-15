@@ -1,0 +1,13 @@
+add_library(km3_drv_im57ec20 STATIC im57ec20.cpp driver/im57ec20_registration.cpp)
+option(KM3_IM57EC20_ENABLE_FIELD_MOTION "Build the explicit IM57EC20 field session transport" OFF)
+if(KM3_IM57EC20_ENABLE_FIELD_MOTION)
+  target_compile_definitions(km3_drv_im57ec20 PRIVATE KM3_IM57EC20_FIELD_MOTION_BUILT=1)
+endif()
+target_include_directories(km3_drv_im57ec20 PUBLIC include driver)
+target_compile_features(km3_drv_im57ec20 PUBLIC cxx_std_17)
+target_link_libraries(km3_drv_im57ec20 PUBLIC km3_canopen km3_hal km3_driver_api)
+set_target_properties(km3_drv_im57ec20 PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+if(KM3_BUILD_TESTS OR BUILD_TESTING)
+  add_subdirectory(tests)
+endif()

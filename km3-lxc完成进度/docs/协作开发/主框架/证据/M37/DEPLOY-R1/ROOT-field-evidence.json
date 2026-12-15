@@ -1,0 +1,20 @@
+{
+  "bitrate": 1000000,
+  "bitrate_source": "docs/协作开发/主框架/证据/M37/DEPLOY-R1/preflight-summary.json：can1 UP、1000000，收发错误计数为 0；OS 预检，无 CAN socket。",
+  "response_policy": "verified_same_id",
+  "response_evidence": "docs/协作开发/主框架/证据/M37/PID-optional/field-new/remote-evidence/inventory.candump.raw 与 inventory-requests.json：141、143 均有明确同 ID RX；15 请求 14 RX，143 的 0x33 无应答。",
+  "nodes": {
+    "1": {
+      "motor_state_profile": "pdf_00_10",
+      "state_profile_evidence": "PDF 默认 00/10；该节点本次状态转换未现场验证。",
+      "allow_identical_read_responses": true,
+      "rx_origin_evidence": "历史明确 RX：docs/协作开发/主框架/证据/M37/PID-optional/field-new/remote-evidence/inventory.candump.raw 与 inventory-requests.json；使用要求 HAL 禁用本地 CAN_RAW_LOOPBACK（device/drivers/ts5009_36b/CONTRACT.md），并非本次重测。"
+    },
+    "3": {
+      "motor_state_profile": "firmware_20_30",
+      "state_profile_evidence": "用户截图显示 9A 状态 00/10 与 20/30 的差异；固件版本号未确认，20→30 转变未现场验证。",
+      "allow_identical_read_responses": true,
+      "rx_origin_evidence": "历史明确 RX：docs/协作开发/主框架/证据/M37/PID-optional/field-new/remote-evidence/inventory.candump.raw 与 inventory-requests.json；使用要求 HAL 禁用本地 CAN_RAW_LOOPBACK（device/drivers/ts5009_36b/CONTRACT.md），并非本次重测。"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "status": "INCOMING_FOUR_FILES_VERIFIED_NO_ACTIVATION",
+  "executed_once": true,
+  "command_utc": "2026-11-08T12:30:16.085075+00:00",
+  "completed_utc": "2026-11-08T12:30:16.696638+00:00",
+  "rc": 0,
+  "raw_records": {
+    "upload006-001.command.json": {
+      "sha256": "ac37b8a3f585bd459df25e9003a61f74146658a7772e13693aa604da4ec9204d",
+      "bytes": 19310
+    },
+    "upload006-001.stdout": {
+      "sha256": "2a11284983d4fff2bc85bc7897136a2eaabdb0b78b8fbcb3e4c22713f7a43c88",
+      "bytes": 10553
+    },
+    "upload006-001.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "receipt": {
+    "status": "INCOMING_FOUR_FILES_VERIFIED_NO_ACTIVATION",
+    "target": "/opt/km3/.c6-runtime001-input-006",
+    "written": [
+      {
+        "name": "km3-rt-controller",
+        "sha256": "3d2d5d3767b2bafeac540ecbda2d2a593f504e00b7f3b76603c4402a32c465cf",
+        "size": 963728,
+        "mode": 384
+      },
+      {
+        "name": "board_backend.py",
+        "sha256": "907d69e7dfa91923214f0ad35039eca0736159f7053badd450cc1b440a21b689",
+        "size": 24802,
+        "mode": 384
+      },
+      {
+        "name": "prepare.py",
+        "sha256": "20c707d3578b0b6da71c8739dfbf0ed8f5948d352c058187ac2364f9a07d1d92",
+        "size": 32635,
+        "mode": 384
+      },
+      {
+        "name": "board-plan.approved-baseline006.json",
+        "sha256": "5d8f10363cde22c91ba6175889be521ea77903c93a0b0cd9994c2f5ddd2f9345",
+        "size": 38120,
+        "mode": 384
+      }
+    ],
+    "before": {
+      "serial": "f0f4bb9470d87104",
+      "os_boot_id": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3",
+      "config_sha256": "054564a1c8e6799457e0039ce7c950d4cb37dcb6f35573aaa53476dd90120503",
+      "current": "releases/m5-framework-20261106",
+      "can_tx_packets": {
+        "can0": 0,
+        "can1": 0
+      }
+    },
+    "after": {
+      "serial": "f0f4bb9470d87104",
+      "os_boot_id": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3",
+      "config_sha256": "054564a1c8e6799457e0039ce7c950d4cb37dcb6f35573aaa53476dd90120503",
+      "current": "releases/m5-framework-20261106",
+      "can_tx_packets": {
+        "can0": 0,
+        "can1": 0
+      }
+    },
+    "no_rt_elf_invocations": true,
+    "no_service_actions": true
+  },
+  "next_stage_remote_gate": "CLOSED",
+  "no_retry_or_cleanup": true
+}

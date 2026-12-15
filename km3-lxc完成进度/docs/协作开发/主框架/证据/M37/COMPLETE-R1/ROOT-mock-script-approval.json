@@ -1,0 +1,16 @@
+{
+  "scope": "Root independent script review; target ARM mock only, no physical control claims",
+  "script_sha256": "5fb8459d5bdd65bd123c3b0eabab66180ba4ffd359af94c2b4e2b1c38a73bd4e",
+  "backend_calls": 1,
+  "fixed_backend_keywords": {
+    "mock": true,
+    "readonly": false
+  },
+  "reviewed": "package exact hashes; fixed mock backend; fixed 3600raw/3600dps workflow per node; all audits whitelist; same-thread close; exact pre/post CAN including statistics; protected files/serial/boot checks; stdout/raw retained",
+  "approved_for": "new frozen ARM package mock validation only",
+  "identity_guard_required": {
+    "serial": "f0f4bb9470d87104",
+    "boot": "79624970-e83a-4a21-87e2-4f21d1976ff6"
+  },
+  "not_approved": "physical brake, Run, Jog or stop acceptance"
+}

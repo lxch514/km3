@@ -1,0 +1,233 @@
+{
+  "schema": "b4-current014017-executor010/prep005-once-execution-receipt/v1",
+  "recorded_utc": "2026-11-08T23:38:27.362672+00:00",
+  "command": [
+    "python3",
+    "-B",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-005/prepare.py",
+    "--root-gate",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-005/root-gate001.json"
+  ],
+  "execution_count": 1,
+  "process_exit_code": 1,
+  "process_stdout": "",
+  "process_stderr": "",
+  "status": "STOPPED_NO_RETRY",
+  "phase": "RETURNED_SOURCE_DEBUG_DEEP_ALLOWED",
+  "error_type": "ValueError",
+  "error_code": "FROZEN_PREDICATE_FAILURE",
+  "counts": {
+    "adb": 58,
+    "settings_nav": 1,
+    "tap": 1,
+    "navigation_back": 1,
+    "scroll": 4,
+    "save": 0,
+    "timeout_edit": 0,
+    "zero_edit": 0,
+    "sign": 0,
+    "send": 0,
+    "ssh": 0,
+    "sql": 0,
+    "lifecycle": 0
+  },
+  "all_58_recorded_adb_rc_zero": true,
+  "actual_input_commands": [
+    {
+      "argv": [
+        "shell",
+        "input",
+        "tap",
+        "727",
+        "270"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "shell",
+        "input",
+        "swipe",
+        "600",
+        "941",
+        "600",
+        "639",
+        "350"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "shell",
+        "input",
+        "swipe",
+        "600",
+        "941",
+        "600",
+        "639",
+        "350"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "shell",
+        "input",
+        "swipe",
+        "600",
+        "941",
+        "600",
+        "639",
+        "350"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "shell",
+        "input",
+        "keyevent",
+        "4"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "shell",
+        "input",
+        "swipe",
+        "600",
+        "639",
+        "600",
+        "941",
+        "350"
+      ],
+      "rc": 0
+    }
+  ],
+  "settings_measurement": {
+    "fresh_scan_control_flow_reached_and_passed_equality": true,
+    "basis": "Pinned helper reached RETURNED_SOURCE_DEBUG_DEEP_ALLOWED after FRESH_EIGHT_SCAN equality and settings IME guard; receipt output was not reached.",
+    "settings_measured_utc": null,
+    "utc_status": "NOT_PERSISTED_BY_FAILED_HELPER_NO_RESTAMP",
+    "fresh_accepted_settings_receipt": false
+  },
+  "geometry": {
+    "final_sign_geometry_created": false,
+    "initial_normal_body_bounds": [
+      0,
+      488,
+      1920,
+      1092
+    ],
+    "last_window_geometry": {
+      "body_bounds": [
+        [
+          0,
+          488,
+          1920,
+          1092
+        ]
+      ],
+      "nav_bounds": [
+        [
+          0,
+          216,
+          1920,
+          324
+        ]
+      ],
+      "root_node_bounds": [
+        [
+          0,
+          0,
+          1920,
+          1200
+        ]
+      ]
+    },
+    "last_normal_app_frame": {
+      "error_code": null,
+      "error_type": null,
+      "status": "PASS"
+    },
+    "last_focused_zero_input": false,
+    "last_known_labels": [
+      {
+        "known_label": "up",
+        "bounds": [
+          72,
+          518,
+          126,
+          557
+        ]
+      },
+      {
+        "known_label": "down",
+        "bounds": [
+          216,
+          518,
+          270,
+          557
+        ]
+      },
+      {
+        "known_label": "sign",
+        "bounds": [
+          90,
+          653,
+          249,
+          692
+        ]
+      }
+    ],
+    "observation_only_not_root_cause": true
+  },
+  "password_seen": false,
+  "unknown_raw_xml_persisted": false,
+  "files": {
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-005/prepare.py": {
+      "sha256": "da7b5dff2b3bd50ea59219531f15b2ae7a8f7c5908f2336c3164b2c915b35055",
+      "mode": "0664"
+    },
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-005/root-gate001.json": {
+      "sha256": "301eea2219067d6c2e3dc929cda453cc368032875262849ef0d465cf63d3694c",
+      "mode": "0600"
+    },
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-005/source-freeze.json": {
+      "sha256": "21c6c33862b57170bee1e8b45b0d42b80280e94f29ecdd54c6defc03aae68ba5",
+      "mode": "0664"
+    },
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-005/consumed.json": {
+      "sha256": "67e52b95f38b16cc2b0da816a9274d433daccf554e1b5fe44c07ced86f729cc7",
+      "mode": "0600"
+    },
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-005/actual-once-001/receipt.json": {
+      "sha256": "e0d90d0f870d09417047b74e28febde6072bf06460b1b978562a47987bdd8ebe",
+      "mode": "0600"
+    },
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-005/actual-once-001/commands.json": {
+      "sha256": "c53592bcb6c722c7cc29b03b916fee42743b7a7929a406f80b198c2fa346527d",
+      "mode": "0600"
+    }
+  },
+  "absent_outputs": [
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-005/actual-once-001/sign-geometry.json",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-005/actual-once-001/settings-receipt.json",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-005/actual-once-001/completion-provenance.json"
+  ],
+  "stopped_after_once": true,
+  "extra_device_queries_after_exit": 0,
+  "retry_count": 0,
+  "actual014_and017_sign_gates_issued": false,
+  "cleanup": "Retained consumed marker and all failed outputs. No files removed; no extra device query/input/retry; only this new owned receipt added after exit.",
+  "route": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "medium",
+    "runtime_model": "unknown",
+    "runtime_effort": "unknown",
+    "last_token_usage_input_tokens": "unknown",
+    "conservative_estimate": 66000,
+    "estimate_source": "parent follow-up packet"
+  }
+}

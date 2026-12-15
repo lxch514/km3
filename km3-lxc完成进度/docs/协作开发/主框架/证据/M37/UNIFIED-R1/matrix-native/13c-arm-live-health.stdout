@@ -1,0 +1,78 @@
+    PID    PPID STAT     ELAPSED     TIME %CPU %MEM   RSS    VSZ WCHAN                    COMMAND
+3184795 2979625 Ss         26:26 00:00:00  0.0  0.0 10952  25360 do_wait                  python3
+3184809 3184795 S          26:26 00:00:00  0.0  0.0 12728  63760 do_select                cmake
+3184810 3184809 S          26:26 00:00:00  0.0  0.0  2600  12512 do_wait                  gmake
+3184814 3184810 S          26:26 00:00:00  0.0  0.0  3272  13028 do_wait                  gmake
+3186242 3184814 S          26:13 00:00:00  0.0  0.0  2884  12644 do_wait                  gmake
+3186259 3186242 S          26:13 00:00:00  0.0  0.0  2372  13236 do_wait                  aarch64-linux-g
+3186261 3186259 R          26:13 00:26:12 99.9 25.8 8444392 8540168 -                     cc1plus
+3186263 3186259 S          26:13 00:00:00  0.0  0.5 168924 179836 pipe_read               as
+               total        used        free      shared  buff/cache   available
+内存：       31Gi        26Gi       2.3Gi        75Mi       1.9Gi       3.5Gi
+交换：       33Gi       1.2Gi        32Gi
+2026-11-18T03:06:33.566764+00:00
+some avg10=0.00 avg60=0.00 avg300=0.00 total=14361753
+full avg10=0.00 avg60=0.00 avg300=0.00 total=14090070
+
+Name:	cc1plus
+Umask:	0002
+State:	R (running)
+Tgid:	3186261
+Ngid:	0
+Pid:	3186261
+PPid:	3186259
+TracerPid:	0
+Uid:	1001	1001	1001	1001
+Gid:	1001	1001	1001	1001
+FDSize:	64
+Groups:	4 24 27 30 46 122 135 136 998 999 1001 
+NStgid:	3186261
+NSpid:	3186261
+NSpgid:	3184795
+NSsid:	3184795
+Kthread:	0
+VmPeak:	 9511024 kB
+VmSize:	 8540168 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	 8527800 kB
+VmRSS:	 8444392 kB
+RssAnon:	 8426584 kB
+RssFile:	   17808 kB
+RssShmem:	       0 kB
+VmData:	 8492148 kB
+VmStk:	     284 kB
+VmExe:	   18948 kB
+VmLib:	    5420 kB
+VmPTE:	   16712 kB
+VmSwap:	       0 kB
+HugetlbPages:	       0 kB
+CoreDumping:	0
+THP_enabled:	1
+untag_mask:	0xffffffffffffffff
+Threads:	1
+SigQ:	3/126129
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000180000000
+SigCgt:	00000000000004e8
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+Seccomp_filters:	0
+Speculation_Store_Bypass:	thread vulnerable
+SpeculationIndirectBranch:	conditional enabled
+Cpus_allowed:	fffff
+Cpus_allowed_list:	0-19
+Mems_allowed:	00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	225
+nonvoluntary_ctxt_switches:	6133
+x86_Thread_features:	
+x86_Thread_features_locked:	
+

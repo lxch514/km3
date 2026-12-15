@@ -1,0 +1,23 @@
+{
+  "command": [
+    "env",
+    "KM3_TS5009_TEST_LIBRARY=/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/libkm3_ts5009_bench.so",
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/ts5009_bench/tests",
+    "-p",
+    "test_abi.py",
+    "-v"
+  ],
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "start": "2026-11-18T02:02:37.929363+00:00",
+  "end": "2026-11-18T02:02:37.985510+00:00",
+  "rc": 0,
+  "environment": {
+    "PYTHONPATH": "/home/zakiu/km3-worktrees/ts5009-lift/tools",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

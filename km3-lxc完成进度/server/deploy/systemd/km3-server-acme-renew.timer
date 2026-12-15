@@ -1,0 +1,12 @@
+[Unit]
+Description=Check KM3 API certificate away from dashboard renewal
+
+[Timer]
+OnCalendar=*-*-* 05,17:40:00
+RandomizedDelaySec=10min
+AccuracySec=1min
+Persistent=true
+Unit=km3-server-acme-renew.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "cmake",
+    "-S",
+    "device",
+    "-B",
+    "/home/zakiu/km3-artifacts/M8/clear-device/build-asan",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DKM3_SANITIZER=address",
+    "-DKM3_BUILD_TESTS=ON",
+    "-DKM3_ENABLE_PROTO=ON",
+    "-DKM3_DRV_MODEL=pmp4010"
+  ],
+  "cwd": "/home/zakiu/km3",
+  "env_overrides": {},
+  "rc": 0,
+  "start": 1794282451.093842,
+  "end": 1794282453.1387086,
+  "duration": 2.0448668003082275
+}

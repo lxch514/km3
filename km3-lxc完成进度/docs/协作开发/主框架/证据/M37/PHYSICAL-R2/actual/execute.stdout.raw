@@ -1,0 +1,37 @@
+SCRIPT_EVIDENCE=/data/km3/ts5009-lift/20261118T004138.835573Z-physical-script
+COMMAND mountpoint -q /data
+EVIDENCE /data/km3/ts5009-lift/20261118T004138.883717Z-physical-accept
+COMMAND hostname
+COMMAND uname -m
+COMMAND cat /sys/firmware/devicetree/base/serial-number
+COMMAND cat /proc/sys/kernel/random/boot_id
+COMMAND ip -j -details -statistics link show can0
+COMMAND ip -j -details -statistics link show can1
+COMMAND cat /proc/net/can/rcvlist_all
+COMMAND cat /proc/net/can/rcvlist_fil
+COMMAND cat /proc/net/can/rcvlist_inv
+COMMAND cat /proc/net/can/rcvlist_sff
+COMMAND cat /proc/net/can/rcvlist_eff
+COMMAND cat /proc/net/can/rcvlist_err
+COMMAND systemctl is-active km3-core km3-rt-controller km3-video
+COMMAND candump -t a -x can1
+API create readonly
+API readonly close
+API create control
+API release
+API J2 A4
+COMMAND terminate own candump pid=2803
+COMMAND hostname
+COMMAND uname -m
+COMMAND cat /sys/firmware/devicetree/base/serial-number
+COMMAND cat /proc/sys/kernel/random/boot_id
+COMMAND ip -j -details -statistics link show can0
+COMMAND ip -j -details -statistics link show can1
+COMMAND cat /proc/net/can/rcvlist_all
+COMMAND cat /proc/net/can/rcvlist_fil
+COMMAND cat /proc/net/can/rcvlist_inv
+COMMAND cat /proc/net/can/rcvlist_sff
+COMMAND cat /proc/net/can/rcvlist_eff
+COMMAND cat /proc/net/can/rcvlist_err
+COMMAND systemctl is-active km3-core km3-rt-controller km3-video
+{"success": false, "evidence": "/data/km3/ts5009-lift/20261118T004138.883717Z-physical-accept", "failure": "BenchError: \u53f0\u67b6\u8fd4\u56de\u9519\u8bef 2003", "postcheck_failure": null}

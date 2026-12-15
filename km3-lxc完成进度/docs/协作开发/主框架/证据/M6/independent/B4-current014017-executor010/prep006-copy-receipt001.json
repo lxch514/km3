@@ -1,0 +1,50 @@
+{
+  "schema": "b4-current014017-executor010/prep006-local-input-copy/v1",
+  "recorded_utc": "2026-11-08T23:48:12.974575+00:00",
+  "root_acceptance_path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-006/root-actual-acceptance001.json",
+  "root_acceptance_sha256": "b49dd2ba8ab15cf969b5aabb090d4312deabd28fe322d9a2e95fa272b451109a",
+  "source014_freeze_sha256": "956f139ae5597cd0770a2dfa28e82925ca34013dfcd2d64e41cbdf9fea08c4c6",
+  "original_settings_measured_utc": "2026-11-08T23:45:32.953166Z",
+  "settings_expires_utc": "2026-11-09T00:00:32.953166Z",
+  "measurement_restamped": false,
+  "copies": [
+    {
+      "source_path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-006/actual-once-001/settings-receipt.json",
+      "source_sha256": "4c6e3569ef667a78b62eaa3611f6015d451939f18bcc5b6685c86946fdf747e2",
+      "source_mode": "0600",
+      "target_path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/B4-live-prep-014/root-publicprep006-settings-receipt001.json",
+      "target_sha256": "4c6e3569ef667a78b62eaa3611f6015d451939f18bcc5b6685c86946fdf747e2",
+      "target_mode": "0600",
+      "exclusive_create": true,
+      "no_symlinks": true,
+      "byte_equal": true
+    },
+    {
+      "source_path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-006/actual-once-001/sign-geometry.json",
+      "source_sha256": "6773604e3762a762eb958a698c752584fc314ef28958a94afda54a26b1c98011",
+      "source_mode": "0600",
+      "target_path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/B4-live-prep-014/root-publicprep006-sign-geometry001.json",
+      "target_sha256": "6773604e3762a762eb958a698c752584fc314ef28958a94afda54a26b1c98011",
+      "target_mode": "0600",
+      "exclusive_create": true,
+      "no_symlinks": true,
+      "byte_equal": true
+    }
+  ],
+  "actual_external_calls": 0,
+  "adb_calls": 0,
+  "ssh_calls": 0,
+  "sign_taps": 0,
+  "actual014_gate_issued": false,
+  "status": "COPIES_VERIFIED_ACTUAL_CLOSED_WAIT_ROOT_GATE",
+  "cleanup": "No temporary files; preserve all existing source, evidence, markers and failed attempts. Only two authorized new input copies and this owned record created.",
+  "route": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "medium",
+    "runtime_model": "unknown",
+    "runtime_effort": "unknown",
+    "last_token_usage_input_tokens": "unknown",
+    "conservative_estimate": 115000,
+    "estimate_source": "parent packet"
+  }
+}

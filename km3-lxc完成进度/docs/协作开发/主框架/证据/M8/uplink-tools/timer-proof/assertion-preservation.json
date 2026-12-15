@@ -1,0 +1,24 @@
+{
+  "before_methods": 335,
+  "after_methods": 345,
+  "prior_assertion_asts_unchanged": true,
+  "prior_method_assertions": 1208,
+  "fixture_only_changed_methods": [
+    "tools/tests/test_backup_uplink.py:ProvisionUplinkTests.test_timer_is_verified_before_return_and_disarm_refuses_a_fired_watchdog"
+  ],
+  "fixture_reason": "Typed fake systemd responses replace the previous human-format fake; all prior assertions remain unchanged.",
+  "new_methods": [
+    "tools/tests/test_backup_uplink_v2.py:WatchdogProofTests.test_arm_captures_actual_deadline_and_never_extends_it_after_readback",
+    "tools/tests/test_backup_uplink_v2.py:WatchdogProofTests.test_callback_lock_prevents_cancel_from_removing_markers",
+    "tools/tests/test_backup_uplink_v2.py:WatchdogProofTests.test_deadline_expiring_during_cancel_keeps_recovery_ready",
+    "tools/tests/test_backup_uplink_v2.py:WatchdogProofTests.test_execstart_requires_one_exact_command_arguments_and_prerun_metadata",
+    "tools/tests/test_backup_uplink_v2.py:WatchdogProofTests.test_invalid_timer_or_nonexact_execstart_refuses_before_managed_writes_and_cleans_units",
+    "tools/tests/test_backup_uplink_v2.py:WatchdogProofTests.test_pending_and_cancelled_callbacks_cannot_restore_files_or_run_commands",
+    "tools/tests/test_backup_uplink_v2.py:WatchdogProofTests.test_queued_job_with_inactive_service_keeps_both_markers",
+    "tools/tests/test_backup_uplink_v2.py:WatchdogProofTests.test_timer_still_active_after_stop_or_firing_marker_during_proof_refuses_cancel",
+    "tools/tests/test_backup_uplink_v2.py:WatchdogProofTests.test_typed_deadline_rejects_zero_past_far_future_wrong_duration_and_schema",
+    "tools/tests/test_backup_uplink_v2.py:WatchdogProofTests.test_unloaded_units_need_typed_absence_and_malformed_proof_never_means_absent"
+  ],
+  "new_assertions": 44,
+  "baseline_file_sha256": "0e810d85a145b0bd714fe1b0b7f564eb33f811a99c194fa3d67ae43ea0685abc"
+}

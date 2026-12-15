@@ -1,0 +1,327 @@
+{
+  "utc": "2026-11-08T10:45:50.599555+00:00",
+  "status": "UPGRADED_EXACT_PAIR_UID_POLICY_VERIFIED_APP_NOT_STARTED",
+  "runner_rc": 0,
+  "receipt": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-nav-upgrade-001/apply-001/receipt.json",
+  "receipt_sha256": "0a3402805e58eb54f47a6fefdd8118c60d1bc8cd34b7ccb728350ca6f99138ae",
+  "raw_commands_in_receipt": 54,
+  "all_command_rc_zero": true,
+  "rollback": "NOT_NEEDED",
+  "before": {
+    "com.km3.console": {
+      "path": "/data/app/~~QviffncdK2_DAzabqT0-Rg==/com.km3.console-u1wtadUc86sOQOQHiRrqTA==/base.apk",
+      "sha256": "2aa11e9fe0921b8dca03ee4769cef1a4318e199367be2418fd2e940d52e86afa"
+    },
+    "com.km3.console.test": {
+      "path": "/data/app/~~EbiluWnt8DLyzCoZk-SbSQ==/com.km3.console.test--VWSR9Er6uGTb4qmEHfPNg==/base.apk",
+      "sha256": "e2d279ec4d64671e3fc987a82c2d3fc9bbef0600618f082a2ef6bbf2ede36026"
+    }
+  },
+  "after": {
+    "com.km3.console": {
+      "path": "/data/app/~~saPWfFjrZuAwd3tE98IXQw==/com.km3.console-VwcLmk1eXjWwwQUqukChZQ==/base.apk",
+      "sha256": "63a89647ad58ac7203a059237228882f1f4a9fb264bf3c3880a8d59f6fd48cda"
+    },
+    "com.km3.console.test": {
+      "path": "/data/app/~~o2FbZbz2W_qGD2whKsPU0g==/com.km3.console.test-WgtL9wcoZOdNkiBQUkewUQ==/base.apk",
+      "sha256": "844c38e047f468a8e84e0f7cd4ef91089e32283d7a98e9f962e563a13db252e4"
+    }
+  },
+  "install_commands": [
+    {
+      "phase": "new_install_com.km3.console",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "install",
+        "-r",
+        "/tmp/km3-postselect-nav-1lsbbbql/artifacts/app-debug.apk"
+      ],
+      "started_utc": "2026-11-08T10:45:31.836738+00:00",
+      "rc": 0,
+      "stdout": "Performing Streamed Install\nSuccess\n",
+      "stderr": ""
+    },
+    {
+      "phase": "new_install_com.km3.console.test",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "install",
+        "-r",
+        "-t",
+        "/tmp/km3-postselect-nav-1lsbbbql/artifacts/app-debug-androidTest.apk"
+      ],
+      "started_utc": "2026-11-08T10:45:33.679726+00:00",
+      "rc": 0,
+      "stdout": "Performing Streamed Install\nSuccess\n",
+      "stderr": ""
+    }
+  ],
+  "uid_policy_checks": [
+    {
+      "phase": "preflight_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "id",
+        "-u"
+      ],
+      "started_utc": "2026-11-08T10:45:30.696132+00:00",
+      "rc": 0,
+      "stdout": "2000\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "id",
+        "-u"
+      ],
+      "started_utc": "2026-11-08T10:45:30.751271+00:00",
+      "rc": 0,
+      "stdout": "10140\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_policy",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "stat",
+        "-c",
+        "%u:%a:%F",
+        "no_backup/signing-policy.json"
+      ],
+      "started_utc": "2026-11-08T10:45:31.157015+00:00",
+      "rc": 0,
+      "stdout": "10140:600:regular file\n",
+      "stderr": ""
+    },
+    {
+      "phase": "preflight_policy",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "sha256sum",
+        "no_backup/signing-policy.json"
+      ],
+      "started_utc": "2026-11-08T10:45:31.238716+00:00",
+      "rc": 0,
+      "stdout": "3e4b699e50b4feb9bab72aebdc9119340d131d8756f2efa8dc222c8725af26a6  no_backup/signing-policy.json\n",
+      "stderr": ""
+    },
+    {
+      "phase": "new_preinstall_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "id",
+        "-u"
+      ],
+      "started_utc": "2026-11-08T10:45:31.686891+00:00",
+      "rc": 0,
+      "stdout": "2000\n",
+      "stderr": ""
+    },
+    {
+      "phase": "new_preinstall_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "id",
+        "-u"
+      ],
+      "started_utc": "2026-11-08T10:45:31.740209+00:00",
+      "rc": 0,
+      "stdout": "10140\n",
+      "stderr": ""
+    },
+    {
+      "phase": "new_preinstall_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "id",
+        "-u"
+      ],
+      "started_utc": "2026-11-08T10:45:33.548154+00:00",
+      "rc": 0,
+      "stdout": "2000\n",
+      "stderr": ""
+    },
+    {
+      "phase": "new_preinstall_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "id",
+        "-u"
+      ],
+      "started_utc": "2026-11-08T10:45:33.603940+00:00",
+      "rc": 0,
+      "stdout": "10140\n",
+      "stderr": ""
+    },
+    {
+      "phase": "postinstall_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "id",
+        "-u"
+      ],
+      "started_utc": "2026-11-08T10:45:34.303581+00:00",
+      "rc": 0,
+      "stdout": "2000\n",
+      "stderr": ""
+    },
+    {
+      "phase": "postinstall_identity",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "id",
+        "-u"
+      ],
+      "started_utc": "2026-11-08T10:45:34.360440+00:00",
+      "rc": 0,
+      "stdout": "10140\n",
+      "stderr": ""
+    },
+    {
+      "phase": "postinstall_policy",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "stat",
+        "-c",
+        "%u:%a:%F",
+        "no_backup/signing-policy.json"
+      ],
+      "started_utc": "2026-11-08T10:45:34.753560+00:00",
+      "rc": 0,
+      "stdout": "10140:600:regular file\n",
+      "stderr": ""
+    },
+    {
+      "phase": "postinstall_policy",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "run-as",
+        "com.km3.console",
+        "sha256sum",
+        "no_backup/signing-policy.json"
+      ],
+      "started_utc": "2026-11-08T10:45:34.822517+00:00",
+      "rc": 0,
+      "stdout": "3e4b699e50b4feb9bab72aebdc9119340d131d8756f2efa8dc222c8725af26a6  no_backup/signing-policy.json\n",
+      "stderr": ""
+    }
+  ],
+  "runner_sha256_after": "9285a3b06c24aa09b88e1e2a41bf0855345764d83b8c058e38da3948b363a4b7",
+  "plan_sha256_after": "4a8bbdb1dcb88c8de2548fe22a9e258258ce3d2bd87910b9465581c93be2569f",
+  "readiness_sha256_after": "ed12a292b1ad3a6a3ce1c9b79205f9a3bbd7070d38c94a44d0d33f8a7f0cb112",
+  "instrumentation_executed": false,
+  "app_started_by_helper": false,
+  "cleanup": "No rollback needed. Helper lock closed. No other device action performed; instrumentation gate remains closed."
+}

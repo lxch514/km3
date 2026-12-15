@@ -1,0 +1,94 @@
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In function ‘{anonymous}::Parsed {anonymous}::Parse(const char*, bool, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:114:29: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  114 |     parsed.bitrate = Integer(top, "bitrate", 1000000, 100000, 1000000);
+      |                      ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:226:35: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  226 |         node.jog_max_raw = Integer(row, "jog_max_raw", 18000, 1, KM3_TS5009_JOG_MAX_RAW);
+      |                            ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:228:20: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  228 |             Integer(row, "cumulative_max_raw", 4608000, 1, KM3_TS5009_TOTAL_MAX_RAW);
+      |             ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:229:37: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  229 |         node.jog_speed_dps = Integer(row, "jog_speed_dps", 3600, 1, KM3_TS5009_A4_MAX_DPS);
+      |                              ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘virtual km3::Status {anonymous}::MockPeer::Send(const km3::CanFrame&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:335:79: warning: conversion from ‘long unsigned int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  335 |                 for (unsigned i = 0; i < 7; ++i) response.data[1 + i] = value >> (i * 8);
+      |                                                                         ~~~~~~^~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:339:79: warning: conversion from ‘unsigned int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  339 |                 for (unsigned i = 0; i < 4; ++i) response.data[4 + i] = value >> (i * 8);
+      |                                                                         ~~~~~~^~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘int {anonymous}::Session::Refresh(unsigned int, bool, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:574:44: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  574 |         auto result = controller_->Refresh(node, full ? RefreshKind::Full : RefreshKind::Safety);
+      |                                            ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘int {anonymous}::Session::Action(unsigned int, unsigned int, int64_t, unsigned int, unsigned int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:745:47: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  745 |             result = controller_->RequestStop(node);
+      |                                               ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:749:39: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  749 |             result = controller_->Run(node);
+      |                                       ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:753:44: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  753 |             result = controller_->SetBrake(node, action == KM3_TS5009_BRAKE_APPLY
+      |                                            ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:762:58: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  762 |                 const auto state = controller_->Snapshot(node);
+      |                                                          ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:775:57: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  775 |             const auto snapshot = controller_->Snapshot(node);
+      |                                                         ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:782:45: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  782 |             result = controller_->SubmitJog(node, delta, speed);
+      |                                             ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘void {anonymous}::Session::Capture(unsigned int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:1016:45: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+ 1016 |         auto result = controller_->Snapshot(id);
+      |                                             ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In function ‘{anonymous}::Parsed {anonymous}::Parse(const char*, bool, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:114:29: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  114 |     parsed.bitrate = Integer(top, "bitrate", 1000000, 100000, 1000000);
+      |                      ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:226:35: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  226 |         node.jog_max_raw = Integer(row, "jog_max_raw", 18000, 1, KM3_TS5009_JOG_MAX_RAW);
+      |                            ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:228:20: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  228 |             Integer(row, "cumulative_max_raw", 4608000, 1, KM3_TS5009_TOTAL_MAX_RAW);
+      |             ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:229:37: warning: conversion from ‘int64_t’ {aka ‘long int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  229 |         node.jog_speed_dps = Integer(row, "jog_speed_dps", 3600, 1, KM3_TS5009_A4_MAX_DPS);
+      |                              ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘virtual km3::Status {anonymous}::MockPeer::Send(const km3::CanFrame&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:335:79: warning: conversion from ‘long unsigned int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  335 |                 for (unsigned i = 0; i < 7; ++i) response.data[1 + i] = value >> (i * 8);
+      |                                                                         ~~~~~~^~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:339:79: warning: conversion from ‘unsigned int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  339 |                 for (unsigned i = 0; i < 4; ++i) response.data[4 + i] = value >> (i * 8);
+      |                                                                         ~~~~~~^~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘int {anonymous}::Session::Refresh(unsigned int, bool, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:574:44: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  574 |         auto result = controller_->Refresh(node, full ? RefreshKind::Full : RefreshKind::Safety);
+      |                                            ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘int {anonymous}::Session::Action(unsigned int, unsigned int, int64_t, unsigned int, unsigned int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:745:47: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  745 |             result = controller_->RequestStop(node);
+      |                                               ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:749:39: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  749 |             result = controller_->Run(node);
+      |                                       ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:753:44: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  753 |             result = controller_->SetBrake(node, action == KM3_TS5009_BRAKE_APPLY
+      |                                            ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:762:58: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  762 |                 const auto state = controller_->Snapshot(node);
+      |                                                          ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:775:57: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  775 |             const auto snapshot = controller_->Snapshot(node);
+      |                                                         ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:782:45: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  782 |             result = controller_->SubmitJog(node, delta, speed);
+      |                                             ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp: In member function ‘void {anonymous}::Session::Capture(unsigned int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/ts5009_bench/ts5009_bench.cpp:1016:45: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+ 1016 |         auto result = controller_->Snapshot(id);
+      |                                             ^~

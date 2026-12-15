@@ -1,0 +1,20 @@
+2026-11-17T11:11:21+08:00
+command: PYTHONPATH=tools/testing/ts5009-bench-delivery python3 -B -m unittest discover -s tools/testing/ts5009-bench-delivery/tests -v
+test_configuration_comparison_excludes_counters (test_delivery.DeliveryTests) ... ok
+test_declared_exports_required (test_delivery.DeliveryTests) ... ok
+test_exact_paths_and_hostkey (test_delivery.DeliveryTests) ... ok
+test_fake_ssh_timeout_keeps_partial_receipt (test_delivery.DeliveryTests) ... ok
+test_interrupt_and_restoration_signal_guard (test_delivery.DeliveryTests) ... ok
+test_nonread_frames_hard_rejected (test_delivery.DeliveryTests) ... ok
+test_nonrequest_response_and_rx_evidence (test_delivery.DeliveryTests) ... ok
+test_probe_failed_sends_follow_evidence_and_restore (test_delivery.DeliveryTests) ... ok
+test_probe_plan_is_pure (test_delivery.DeliveryTests) ... ok
+test_receive_tables_do_not_claim_ownership (test_delivery.DeliveryTests) ... ok
+test_tar_path_rejections (test_delivery.DeliveryTests) ... ok
+test_wrong_archive_source_rejected (test_delivery.DeliveryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.005s
+
+OK
+exit_code: 0

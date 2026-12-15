@@ -1,0 +1,33 @@
+{
+  "schema": "km3-g30-login-v1",
+  "authorized_mode": "execute",
+  "adb": "REPLACED_BY_TEST_EXECUTABLE",
+  "adb_host": "127.0.0.1",
+  "adb_port": 5037,
+  "serial": "192.0.2.30:1234",
+  "identity": {
+    "ro.product.model": "Synthetic G30",
+    "ro.product.manufacturer": "Fixture",
+    "ro.build.version.sdk": "34",
+    "ro.product.cpu.abi": "arm64-v8a",
+    "ro.build.fingerprint": "fixture/g30/test:14/TEST/1:user/test-keys",
+    "ro.boot.Board": "0"
+  },
+  "shell_uid": 2000,
+  "app_uid": 10140,
+  "apks": {
+    "com.km3.console": {
+      "path": "/data/app/~~fixture/com.km3.console-fixture/base.apk",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "com.km3.console.test": {
+      "path": "/data/app/~~fixture/com.km3.console.test-fixture/base.apk",
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  },
+  "policy_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+  "server_url": "https://example.invalid",
+  "username": "zakiu",
+  "source_sha256": {},
+  "attempt": "attempt-fixture"
+}

@@ -1,0 +1,209 @@
+{
+  "started_utc": "2026-11-08T18:57:32.965134+00:00",
+  "source_sha256": "9a63dba6ecf2de8ea16ac51542afe3c80a2e03bbec0faea4144d6bcac139219f",
+  "runner_sha256": "0e63268144e9187de2b499fec206057e688b45940c2ca5c0665ec050e340674b",
+  "plan_sha256": "53de5f52a4fe77da83407502f6fbcba407d7c82ace3daefdf1d82d8d4988569e",
+  "header_source_sha256": "a674a39c9d858f9af49aff73d88880e2773600566d05fca8829e1377764845d0",
+  "phase_lock": "exclusive_nonblocking_acquired_existing_file",
+  "hold_absent_before": true,
+  "existing_listener_before": true,
+  "once_marker_created": true,
+  "raw_xml_or_dumpsys_saved": false,
+  "unknown_ui_text_saved_or_hashed": false,
+  "screenshots": 0,
+  "inputs": 0,
+  "status": "COMPLETE_READONLY",
+  "gate_issued_epoch": 1794164252.9651659,
+  "commands": [
+    {
+      "phase": "public_ui",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-08T18:57:32.966027+00:00",
+      "retention": "MEMORY_ONLY",
+      "stdout_bytes": 14557,
+      "stderr_bytes": 0,
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:57:35.312349+00:00"
+    },
+    {
+      "phase": "foreground",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-08T18:57:35.321613+00:00",
+      "retention": "MEMORY_ONLY",
+      "stdout_bytes": 27271,
+      "stderr_bytes": 0,
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:57:35.392368+00:00"
+    },
+    {
+      "phase": "readonly_postback_ime_visibility",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "input_method"
+      ],
+      "started_utc": "2026-11-08T18:57:35.399130+00:00",
+      "retention": "MEMORY_ONLY",
+      "stdout_bytes": 65701,
+      "stderr_bytes": 0,
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:57:35.481894+00:00"
+    }
+  ],
+  "adb_calls": 3,
+  "password_latched": false,
+  "ui_unverified_latched": false,
+  "numeric_layout": {
+    "app_package_node_count": 44,
+    "other_package_node_count": 0,
+    "scrollview_count": 1,
+    "unique_scrollview_bounds": [
+      0,
+      324,
+      1920,
+      1092
+    ],
+    "nav_horizontal_count": 1,
+    "nav_horizontal_bounds": [
+      [
+        0,
+        216,
+        1920,
+        324
+      ]
+    ],
+    "focused_edittext_count": 1,
+    "focused_edittext_bounds_and_flags": [
+      {
+        "bounds": [
+          36,
+          581,
+          1476,
+          725
+        ],
+        "flags": {
+          "focused": "true",
+          "focusable": "true",
+          "enabled": "true",
+          "clickable": "true",
+          "scrollable": "false",
+          "selected": "false",
+          "visible-to-user": "UNKNOWN"
+        }
+      }
+    ],
+    "identity_and_values_omitted": true
+  },
+  "header_device_B_fresh": true,
+  "input_method_stdout_bytes": 65700,
+  "ime_metadata": {
+    "mInputShown": {
+      "values": [
+        "false"
+      ],
+      "absent_unknown": false,
+      "invalid_value_count": 0,
+      "match_count": 1,
+      "truncated": false
+    },
+    "mIsInputViewShown": {
+      "values": [
+        "true"
+      ],
+      "absent_unknown": false,
+      "invalid_value_count": 0,
+      "match_count": 1,
+      "truncated": false
+    },
+    "mShowRequested": {
+      "values": [],
+      "absent_unknown": true,
+      "invalid_value_count": 0,
+      "match_count": 0,
+      "truncated": false
+    },
+    "mShowExplicitlyRequested": {
+      "values": [],
+      "absent_unknown": true,
+      "invalid_value_count": 0,
+      "match_count": 0,
+      "truncated": false
+    },
+    "mShowForced": {
+      "values": [
+        "false"
+      ],
+      "absent_unknown": false,
+      "invalid_value_count": 0,
+      "match_count": 1,
+      "truncated": false
+    },
+    "mImeWindowVis": {
+      "values": [],
+      "absent_unknown": true,
+      "invalid_value_count": 0,
+      "match_count": 0,
+      "truncated": false
+    },
+    "mCurTokenDisplayId": {
+      "values": [
+        "0"
+      ],
+      "absent_unknown": false,
+      "invalid_value_count": 0,
+      "match_count": 1,
+      "truncated": false
+    },
+    "mDisplayIdToShowIme": {
+      "values": [],
+      "absent_unknown": true,
+      "invalid_value_count": 0,
+      "match_count": 0,
+      "truncated": false
+    },
+    "mCurId": {
+      "values": [
+        "com.google.android.inputmethod.pinyin/.PinyinIME"
+      ],
+      "absent_unknown": false,
+      "invalid_value_count": 0,
+      "match_count": 1,
+      "truncated": false
+    }
+  },
+  "ended_utc": "2026-11-08T18:57:35.499577+00:00",
+  "hold_absent_after_local_check": true,
+  "phase_lock_released_by_finally": true
+}

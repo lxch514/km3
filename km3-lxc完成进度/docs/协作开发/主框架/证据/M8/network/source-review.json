@@ -1,0 +1,148 @@
+[
+  {
+    "name": "nm-manager.c",
+    "url": "https://github.com/NetworkManager/NetworkManager/blob/1.36.6/src/core/nm-manager.c",
+    "upstream_tag": "1.36.6",
+    "sha256": "0d45766208df1bd76349175ad97c6c9f43df2ac048b7f0552352dcf6ae385e0f",
+    "upstream_not_exact_vendor_kernel": false,
+    "critical_excerpts": [
+      {
+        "first_line": 3227,
+        "last_line": 3242,
+        "text": "3227:     /* Remove existing devices owned by the new device; eg remove ethernet\n3228:      * ports that are owned by a WWAN modem, since udev may announce them\n3229:      * before the modem is fully discovered.\n3230:      *\n3231:      * FIXME: use parent/child device relationships instead of removing\n3232:      * the child NMDevice entirely\n3233:      */\n3234:     c_list_for_each_entry (candidate, &priv->devices_lst_head, devices_lst) {\n3235:         if (nm_device_is_real(candidate) && (iface = nm_device_get_ip_iface(candidate))\n3236:             && nm_device_owns_iface(device, iface))\n3237:             remove = g_slist_prepend(remove, candidate);\n3238:     }\n3239:     for (iter = remove; iter; iter = iter->next)\n3240:         remove_device(self, NM_DEVICE(iter->data), FALSE);\n3241:     g_slist_free(remove);\n3242: "
+      },
+      {
+        "first_line": 3623,
+        "last_line": 3642,
+        "text": "3623:     const NMPlatformSignalChangeType change_type = change_type_i;\n3624:     PlatformLinkCbData              *data;\n3625: \n3626:     switch (change_type) {\n3627:     case NM_PLATFORM_SIGNAL_ADDED:\n3628:     case NM_PLATFORM_SIGNAL_REMOVED:\n3629:         self = NM_MANAGER(user_data);\n3630:         priv = NM_MANAGER_GET_PRIVATE(self);\n3631: \n3632:         data          = g_slice_new(PlatformLinkCbData);\n3633:         data->self    = self;\n3634:         data->ifindex = ifindex;\n3635:         c_list_link_tail(&priv->link_cb_lst, &data->lst);\n3636:         data->idle_id = g_idle_add((GSourceFunc) _platform_link_cb_idle, data);\n3637:         break;\n3638:     default:\n3639:         break;\n3640:     }\n3641: }\n3642: "
+      }
+    ]
+  },
+  {
+    "name": "nm-modem-broadband.c",
+    "url": "https://github.com/NetworkManager/NetworkManager/blob/1.36.6/src/core/devices/wwan/nm-modem-broadband.c",
+    "upstream_tag": "1.36.6",
+    "sha256": "7c79be269b62b8d637838ed10bfbd73ee7e54288d0591b713d59f379d13a4fac",
+    "upstream_not_exact_vendor_kernel": false,
+    "critical_excerpts": [
+      {
+        "first_line": 218,
+        "last_line": 234,
+        "text": "218: \n219: static gboolean\n220: owns_port(NMModem *_self, const char *iface)\n221: {\n222:     NMModemBroadband      *self    = NM_MODEM_BROADBAND(_self);\n223:     const MMModemPortInfo *ports   = NULL;\n224:     guint                  n_ports = 0, i;\n225: \n226:     mm_modem_peek_ports(self->_priv.modem_iface, &ports, &n_ports);\n227:     for (i = 0; i < n_ports; i++) {\n228:         if (nm_streq0(iface, ports[i].name))\n229:             return TRUE;\n230:     }\n231:     return FALSE;\n232: }\n233: \n234: /*****************************************************************************/"
+      }
+    ]
+  },
+  {
+    "name": "mm-base-manager.c",
+    "url": "https://github.com/linux-mobile-broadband/ModemManager/blob/1.20.0/src/mm-base-manager.c",
+    "upstream_tag": "1.20.0",
+    "sha256": "9ae97413fb74fce06b1f072f4a68dfcdc4612db384b4644e35c3eda650d57e62",
+    "upstream_not_exact_vendor_kernel": false,
+    "critical_excerpts": [
+      {
+        "first_line": 248,
+        "last_line": 281,
+        "text": "248: {\n249:     g_autoptr(MMDevice) device = NULL;\n250: \n251:     g_assert (subsystem);\n252:     g_assert (name);\n253:     device = find_device_by_port_name (self, subsystem, name);\n254:     if (!device) {\n255:         /* If the device was inhibited and the port is gone, untrack it.\n256:          * This is only needed for ports that were tracked out of device objects.\n257:          * In this case we don't rely on the physdev uid, as API-reported\n258:          * remove kernel events may not include uid. */\n259:         device_inhibited_untrack_port (self, subsystem, name);\n260:         return;\n261:     }\n262: \n263:     /* The callbacks triggered when the port is released or device support is\n264:      * cancelled may end up unreffing the device or removing it from the HT, and\n265:      * so in order to make sure the reference is still valid when we call\n266:      * support_check_cancel() and g_hash_table_remove(), we hold a full reference\n267:      * ourselves. */\n268:     g_object_ref (device);\n269: \n270:     mm_obj_info (self, \"port %s released by device '%s'\", name, mm_device_get_uid (device));\n271:     mm_device_release_port_name (device, subsystem, name);\n272: \n273:     /* If port probe list gets empty, remove the device object iself */\n274:     if (!mm_device_peek_port_probe_list (device)) {\n275:         mm_obj_dbg (self, \"removing empty device '%s'\", mm_device_get_uid (device));\n276:         if (mm_plugin_manager_device_support_check_cancel (self->priv->plugin_manager, device))\n277:             mm_obj_dbg (self, \"device support check has been cancelled\");\n278: \n279:         /* The device may have already been removed from the tracking HT, we\n280:          * just try to remove it and if it fails, we ignore it */\n281:         mm_device_remove_modem (device);"
+      },
+      {
+        "first_line": 303,
+        "last_line": 335,
+        "text": "303:     /* Ignore devices that aren't completely configured by udev yet.  If\n304:      * ModemManager is started in parallel with udev, explicitly requesting\n305:      * devices may return devices for which not all udev rules have yet been\n306:      * applied (a bug in udev/gudev).  Since we often need those rules to match\n307:      * the device to a specific ModemManager driver, we need to ensure that all\n308:      * rules have been processed before handling a device.\n309:      *\n310:      * This udev tag applies to each port in a device. In other words, the flag\n311:      * may be set in some ports, but not in others */\n312:     if (!mm_kernel_device_get_property_as_boolean (port, ID_MM_CANDIDATE)) {\n313:         /* This could mean that device changed, losing its candidate\n314:          * flags (such as Bluetooth RFCOMM devices upon disconnect.\n315:          * Try to forget it. */\n316:         device_removed (self, mm_kernel_device_get_subsystem (port), name);\n317:         mm_obj_dbg (self, \"port %s not candidate\", name);\n318:         return;\n319:     }\n320: \n321:     /* Get the port's physical device's uid. All ports of the same physical\n322:      * device will share the same uid. */\n323:     physdev_uid = mm_kernel_device_get_physdev_uid (port);\n324:     g_assert (physdev_uid);\n325: \n326:     /* If the device is inhibited, do nothing else */\n327:     if (is_device_inhibited (self, physdev_uid)) {\n328:         /* Note: we will not report as hotplugged an inhibited device port\n329:          * because we don't know what was done with the port out of our\n330:          * context. */\n331:         device_inhibited_track_port (self, physdev_uid, port, manual_scan);\n332:         return;\n333:     }\n334: \n335:     /* Run port filter */"
+      },
+      {
+        "first_line": 875,
+        "last_line": 889,
+        "text": "875: handle_scan_devices (MmGdbusOrgFreedesktopModemManager1 *manager,\n876:                      GDBusMethodInvocation *invocation)\n877: {\n878:     ScanDevicesContext *ctx;\n879: \n880:     ctx = g_new (ScanDevicesContext, 1);\n881:     ctx->self = MM_BASE_MANAGER (g_object_ref (manager));\n882:     ctx->invocation = g_object_ref (invocation);\n883: \n884:     mm_auth_provider_authorize (ctx->self->priv->authp,\n885:                                 invocation,\n886:                                 MM_AUTHORIZATION_MANAGER_CONTROL,\n887:                                 ctx->self->priv->authp_cancellable,\n888:                                 (GAsyncReadyCallback)scan_devices_auth_ready,\n889:                                 ctx);"
+      }
+    ]
+  },
+  {
+    "name": "mm-device.c",
+    "url": "https://github.com/linux-mobile-broadband/ModemManager/blob/1.20.0/src/mm-device.c",
+    "upstream_tag": "1.20.0",
+    "sha256": "0408cefaefba7ff6a466d117fc495ccdc25941fece978ada043e3035294b1a2e",
+    "upstream_not_exact_vendor_kernel": false,
+    "critical_excerpts": [
+      {
+        "first_line": 281,
+        "last_line": 307,
+        "text": "281: void\n282: mm_device_release_port_name (MMDevice    *self,\n283:                              const gchar *subsystem,\n284:                              const gchar *name)\n285: {\n286:     MMPortProbe *probe;\n287: \n288:     /* If modem exists, try to remove it as a link port. We also avoid emitting\n289:      * the PORT_RELEASED signal in this case, as the link ports are not associated\n290:      * to the port probe list */\n291:     if (self->priv->modem && mm_base_modem_release_link_port (self->priv->modem, subsystem, name, NULL))\n292:         return;\n293: \n294:     probe = device_find_probe_with_name (self, subsystem, name);\n295:     if (probe) {\n296:         /* Found, remove from lists and destroy probe */\n297:         if (g_list_find (self->priv->port_probes, probe))\n298:             self->priv->port_probes = g_list_remove (self->priv->port_probes, probe);\n299:         else if (g_list_find (self->priv->ignored_port_probes, probe))\n300:             self->priv->ignored_port_probes = g_list_remove (self->priv->ignored_port_probes, probe);\n301:         else\n302:             g_assert_not_reached ();\n303:         g_signal_emit (self, signals[SIGNAL_PORT_RELEASED], 0, mm_port_probe_peek_port (probe));\n304:         g_object_unref (probe);\n305:     }\n306: }\n307: "
+      }
+    ]
+  },
+  {
+    "name": "mm-base-modem.c",
+    "url": "https://github.com/linux-mobile-broadband/ModemManager/blob/1.20.0/src/mm-base-modem.c",
+    "upstream_tag": "1.20.0",
+    "sha256": "d364cf31221d8b2165c974bdefebbc86817a20ca67d809343ee1428df41fdc79",
+    "upstream_not_exact_vendor_kernel": false,
+    "critical_excerpts": [
+      {
+        "first_line": 1123,
+        "last_line": 1173,
+        "text": "1123: mm_base_modem_get_port_infos (MMBaseModem *self,\n1124:                               guint       *n_port_infos)\n1125: {\n1126:     GHashTableIter  iter;\n1127:     GArray         *port_infos;\n1128:     MMPort         *port;\n1129: \n1130:     *n_port_infos = g_hash_table_size (self->priv->ports);\n1131:     port_infos = g_array_sized_new (FALSE, FALSE, sizeof (MMModemPortInfo), *n_port_infos);\n1132:     g_hash_table_iter_init (&iter, self->priv->ports);\n1133:     while (g_hash_table_iter_next (&iter, NULL, (gpointer)&port)) {\n1134:         MMModemPortInfo port_info;\n1135: \n1136:         port_info.name = g_strdup (mm_port_get_device (port));\n1137:         switch (mm_port_get_port_type (port)) {\n1138:         case MM_PORT_TYPE_NET:\n1139:             port_info.type = MM_MODEM_PORT_TYPE_NET;\n1140:             break;\n1141:         case MM_PORT_TYPE_AT:\n1142:             port_info.type = MM_MODEM_PORT_TYPE_AT;\n1143:             break;\n1144:         case MM_PORT_TYPE_QCDM:\n1145:             port_info.type = MM_MODEM_PORT_TYPE_QCDM;\n1146:             break;\n1147:         case MM_PORT_TYPE_GPS:\n1148:             port_info.type = MM_MODEM_PORT_TYPE_GPS;\n1149:             break;\n1150:         case MM_PORT_TYPE_AUDIO:\n1151:             port_info.type = MM_MODEM_PORT_TYPE_AUDIO;\n1152:             break;\n1153:         case MM_PORT_TYPE_QMI:\n1154:             port_info.type = MM_MODEM_PORT_TYPE_QMI;\n1155:             break;\n1156:         case MM_PORT_TYPE_MBIM:\n1157:             port_info.type = MM_MODEM_PORT_TYPE_MBIM;\n1158:             break;\n1159:         case MM_PORT_TYPE_IGNORED:\n1160:             port_info.type = MM_MODEM_PORT_TYPE_IGNORED;\n1161:             break;\n1162:         case MM_PORT_TYPE_UNKNOWN:\n1163:         default:\n1164:             port_info.type = MM_MODEM_PORT_TYPE_UNKNOWN;\n1165:             break;\n1166:         }\n1167: \n1168:         g_array_append_val (port_infos, port_info);\n1169:     }\n1170: \n1171:     g_assert (*n_port_infos == port_infos->len);\n1172:     g_array_sort (port_infos, (GCompareFunc) port_info_cmp);\n1173:     return (MMModemPortInfo *) g_array_free (port_infos, FALSE);"
+      }
+    ]
+  },
+  {
+    "name": "mm-port-probe.c",
+    "url": "https://github.com/linux-mobile-broadband/ModemManager/blob/1.20.0/src/mm-port-probe.c",
+    "upstream_tag": "1.20.0",
+    "sha256": "f1109fee0b056aa27b2ee51c8d228be925cc18312a867ca5308919a391294710",
+    "upstream_not_exact_vendor_kernel": false,
+    "critical_excerpts": [
+      {
+        "first_line": 1886,
+        "last_line": 1897,
+        "text": "1886:     case PROP_DEVICE:\n1887:         /* construct only, no new reference! */\n1888:         self->priv->device = g_value_get_object (value);\n1889:         break;\n1890:     case PROP_PORT:\n1891:         /* construct only */\n1892:         self->priv->port = g_value_dup_object (value);\n1893:         self->priv->is_ignored = mm_kernel_device_get_property_as_boolean (self->priv->port, ID_MM_PORT_IGNORE);\n1894:         self->priv->is_gps = mm_kernel_device_get_property_as_boolean (self->priv->port, ID_MM_PORT_TYPE_GPS);\n1895:         self->priv->is_audio = mm_kernel_device_get_property_as_boolean (self->priv->port, ID_MM_PORT_TYPE_AUDIO);\n1896:         self->priv->maybe_at_primary = mm_kernel_device_get_property_as_boolean (self->priv->port, ID_MM_PORT_TYPE_AT_PRIMARY);\n1897:         self->priv->maybe_at_secondary = mm_kernel_device_get_property_as_boolean (self->priv->port, ID_MM_PORT_TYPE_AT_SECONDARY);"
+      }
+    ]
+  },
+  {
+    "name": "mm-plugin.c",
+    "url": "https://github.com/linux-mobile-broadband/ModemManager/blob/1.20.0/src/mm-plugin.c",
+    "upstream_tag": "1.20.0",
+    "sha256": "de5c32f7c098f63d6d6bdbb577f88bf37def253e837b835514c170b7674d6d20",
+    "upstream_not_exact_vendor_kernel": false,
+    "critical_excerpts": [
+      {
+        "first_line": 1000,
+        "last_line": 1010,
+        "text": "1000:                                            subsys);\n1001:                 goto next;\n1002:             }\n1003: \n1004:             /* Ports that are explicitly blacklisted will be grabbed as ignored */\n1005:             if (mm_port_probe_is_ignored (probe)) {\n1006:                 mm_obj_dbg (self, \"port %s is blacklisted\", name);\n1007:                 force_ignored = TRUE;\n1008:                 goto grab_port;\n1009:             }\n1010: "
+      },
+      {
+        "first_line": 1071,
+        "last_line": 1081,
+        "text": "1071: \n1072:         grab_port:\n1073:             if (force_ignored)\n1074:                 grabbed = mm_base_modem_grab_port (modem,\n1075:                                                    mm_port_probe_peek_port (probe),\n1076:                                                    MM_PORT_TYPE_IGNORED,\n1077:                                                    MM_PORT_SERIAL_AT_FLAG_NONE,\n1078:                                                    &inner_error);\n1079:             else if (MM_PLUGIN_GET_CLASS (self)->grab_port)\n1080:                 grabbed = MM_PLUGIN_GET_CLASS (self)->grab_port (MM_PLUGIN (self),\n1081:                                                                  modem,"
+      }
+    ]
+  },
+  {
+    "name": "cdc_ether.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.1/drivers/net/usb/cdc_ether.c",
+    "upstream_tag": "v6.1",
+    "sha256": "3df01768fda94dbd78522c6b11045088f9a9d027cb2fae905519409b15c28838",
+    "upstream_not_exact_vendor_kernel": true,
+    "critical_excerpts": [
+      {
+        "first_line": 360,
+        "last_line": 385,
+        "text": "360: void usbnet_cdc_unbind(struct usbnet *dev, struct usb_interface *intf)\n361: {\n362: \tstruct cdc_state\t\t*info = (void *) &dev->data;\n363: \tstruct usb_driver\t\t*driver = driver_of(intf);\n364: \n365: \t/* combined interface - nothing  to do */\n366: \tif (info->data == info->control)\n367: \t\treturn;\n368: \n369: \t/* disconnect master --> disconnect slave */\n370: \tif (intf == info->control && info->data) {\n371: \t\t/* ensure immediate exit from usbnet_disconnect */\n372: \t\tusb_set_intfdata(info->data, NULL);\n373: \t\tusb_driver_release_interface(driver, info->data);\n374: \t\tinfo->data = NULL;\n375: \t}\n376: \n377: \t/* and vice versa (just in case) */\n378: \telse if (intf == info->data && info->control) {\n379: \t\t/* ensure immediate exit from usbnet_disconnect */\n380: \t\tusb_set_intfdata(info->control, NULL);\n381: \t\tusb_driver_release_interface(driver, info->control);\n382: \t\tinfo->control = NULL;\n383: \t}\n384: }\n385: EXPORT_SYMBOL_GPL(usbnet_cdc_unbind);"
+      }
+    ]
+  },
+  {
+    "name": "usbnet.c",
+    "url": "https://github.com/torvalds/linux/blob/v6.1/drivers/net/usb/usbnet.c",
+    "upstream_tag": "v6.1",
+    "sha256": "35809a2e59d00dae94c835279de142265a4dae19e0bf7e33d536e4046ad0729e",
+    "upstream_not_exact_vendor_kernel": true,
+    "critical_excerpts": [
+      {
+        "first_line": 1596,
+        "last_line": 1634,
+        "text": "1596: void usbnet_disconnect (struct usb_interface *intf)\n1597: {\n1598: \tstruct usbnet\t\t*dev;\n1599: \tstruct usb_device\t*xdev;\n1600: \tstruct net_device\t*net;\n1601: \tstruct urb\t\t*urb;\n1602: \n1603: \tdev = usb_get_intfdata(intf);\n1604: \tusb_set_intfdata(intf, NULL);\n1605: \tif (!dev)\n1606: \t\treturn;\n1607: \n1608: \txdev = interface_to_usbdev (intf);\n1609: \n1610: \tnetif_info(dev, probe, dev->net, \"unregister '%s' usb-%s-%s, %s\\n\",\n1611: \t\t   intf->dev.driver->name,\n1612: \t\t   xdev->bus->bus_name, xdev->devpath,\n1613: \t\t   dev->driver_info->description);\n1614: \n1615: \tnet = dev->net;\n1616: \tunregister_netdev (net);\n1617: \n1618: \twhile ((urb = usb_get_from_anchor(&dev->deferred))) {\n1619: \t\tdev_kfree_skb(urb->context);\n1620: \t\tkfree(urb->sg);\n1621: \t\tusb_free_urb(urb);\n1622: \t}\n1623: \n1624: \tif (dev->driver_info->unbind)\n1625: \t\tdev->driver_info->unbind(dev, intf);\n1626: \n1627: \tusb_kill_urb(dev->interrupt);\n1628: \tusb_free_urb(dev->interrupt);\n1629: \tkfree(dev->padding_pkt);\n1630: \n1631: \tfree_percpu(net->tstats);\n1632: \tfree_netdev(net);\n1633: }\n1634: EXPORT_SYMBOL_GPL(usbnet_disconnect);"
+      }
+    ]
+  }
+]

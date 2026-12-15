@@ -1,0 +1,10 @@
+{
+  "step": "13-tsan-config",
+  "command": "cmake -S device -B build-tsan -U '*ZMQ*' -U '*ZeroMQ*' -U '*zmq*' -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=thread -DCMAKE_EXE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12 -DCMAKE_SHARED_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12 -DCMAKE_MODULE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12 -DCMAKE_BUILD_RPATH=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib",
+  "environment": {
+    "PKG_CONFIG_PATH": "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib/pkgconfig"
+  },
+  "rc": 0,
+  "stdout": "13-tsan-config.stdout",
+  "stderr": "13-tsan-config.stderr"
+}

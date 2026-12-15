@@ -1,0 +1,36 @@
+{
+  "audit": {
+    "exists": true,
+    "records": 1,
+    "sha256": "86a95b14176ac45becd2f6cf977a74a3283a1a0da82ae85bc601d49e20434bb2",
+    "metadata": {
+      "uid": 999,
+      "gid": 999,
+      "mode": 384,
+      "nlink": 1
+    },
+    "rows": [
+      {
+        "action": "durable_clear_intent",
+        "command_id": "01a1c3c2-0bcd-7a70-8ad8-8f1a8981f7ba",
+        "original_reasons": [
+          "signed_estop"
+        ],
+        "timestamp_us": 1794285637474368,
+        "key_prefix": "0221f9"
+      }
+    ]
+  },
+  "ui_exact_card": {
+    "classification": "PUBLIC_CONTROL_RECEIPT",
+    "node_count": 63,
+    "editable_count": 1,
+    "command_id_sha256": "ce496e3ee4659f79d331d37ab25971fd488d826c3baeaea00b6c25278b5e7db2",
+    "same_card_ack_accepted": true,
+    "same_card_result_confirmed_feedback": true,
+    "contains_other_command_uuid": false
+  },
+  "state_log": "live-29-round1-rt-state.log",
+  "board_log": "live-28-round1-board.log",
+  "accepted": true
+}

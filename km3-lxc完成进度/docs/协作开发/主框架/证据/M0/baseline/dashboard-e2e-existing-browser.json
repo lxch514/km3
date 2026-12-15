@@ -1,0 +1,16 @@
+{
+  "label": "dashboard-e2e-existing-browser",
+  "command": [
+    "env",
+    "E2E_TEST_PORT=13240",
+    "PLAYWRIGHT_CHROMIUM_EXECUTABLE=/home/zakiu/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell",
+    "/home/zakiu/km3/tools/driver-dashboard/apps/web/node_modules/.bin/playwright",
+    "test",
+    "--workers=2"
+  ],
+  "display": "env E2E_TEST_PORT=13240 PLAYWRIGHT_CHROMIUM_EXECUTABLE=/home/zakiu/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell /home/zakiu/km3/tools/driver-dashboard/apps/web/node_modules/.bin/playwright test --workers=2",
+  "cwd": "/tmp/km3-mainframework-m0-dashboard/apps/web",
+  "start_utc": "2026-11-06T02:54:13.397280+00:00",
+  "duration_seconds": 13.801,
+  "exit_code": 0
+}

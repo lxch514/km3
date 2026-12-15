@@ -1,0 +1,113 @@
+{
+  "schema": "executor012-native018-local-summary-v1",
+  "status": "FAILED_BEFORE_SIGN_OR_CONSUMER_NO_RETRY",
+  "rc": 1,
+  "experiment_id": "0204e18e-5908-4129-b02d-36ea31a41660",
+  "failure_boundary": "first board read-only collector: board NTP synchronized guard",
+  "collector_error": "ValueError: board NTP synchronized",
+  "board_collector": {
+    "argv": [
+      "ssh",
+      "-F",
+      "/dev/null",
+      "-T",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "StrictHostKeyChecking=yes",
+      "-o",
+      "UserKnownHostsFile=/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/B4-server-rewrite-018/root-known-hosts-001",
+      "-o",
+      "GlobalKnownHostsFile=/dev/null",
+      "-o",
+      "ConnectTimeout=3",
+      "-o",
+      "ConnectionAttempts=1",
+      "-o",
+      "ControlMaster=no",
+      "-o",
+      "ControlPath=none",
+      "-o",
+      "ServerAliveInterval=3",
+      "-o",
+      "ServerAliveCountMax=1",
+      "root@192.168.0.246",
+      "timeout",
+      "45s",
+      "python3",
+      "-I",
+      "-"
+    ],
+    "ended_utc": "2026-11-09T01:07:03.260106Z",
+    "rc": 1,
+    "source_sha256": "4fd074343eea942a2dbe4ed50093f0913a3024a35a3479d63c31c39518510edc",
+    "started_utc": "2026-11-09T01:07:02.608825Z",
+    "template_sha256": "594398ec9ac53d5444e5d29ce10deb7cc7858801814da136a3e5c672a3070ce6"
+  },
+  "capture_calls": 0,
+  "consumer_calls": 0,
+  "vps_collector_started": false,
+  "public_uuid": null,
+  "public_seq": null,
+  "sql_rows_inserted_by_operator": 0,
+  "rewrite_audit_created_by_operator": 0,
+  "core_restart_invocations": 0,
+  "recovery_invocations": 0,
+  "native_ack": null,
+  "rt_ipc_deltas": "not measured; board collector stopped before observer",
+  "runtime_after": "not queried; no additional external calls authorized",
+  "ui_identity_events": 17,
+  "markers": {
+    "operator-consumed.json": {
+      "exists": true,
+      "sha256": "61d991a37b9cbf36d19b45e41da005712610336a10d58f2ad169f66cf7e3be0f"
+    },
+    "sign-consumed.json": {
+      "exists": false,
+      "sha256": null
+    }
+  },
+  "files": {
+    "operator-result.json": {
+      "path": "/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/B4-server-rewrite-018/actual-once-001/operator-result.json",
+      "sha256": "18d76ff8e754870ace7e93e0e9b6bcda4c7eff67de89c0daa36ed08059362735",
+      "bytes": 3447
+    },
+    "board-collector-transport.json": {
+      "path": "/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/B4-server-rewrite-018/actual-once-001/board-collector-transport.json",
+      "sha256": "36b4c28ac2b14bce0e915321ced6505831f5b8ab483c94024ee53a04683e3070",
+      "bytes": 728
+    },
+    "board-collector.stdout.raw": {
+      "path": "/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/B4-server-rewrite-018/actual-once-001/board-collector.stdout.raw",
+      "sha256": "b3ea85541df8da8c465b5895411ec4269124a0d1b813cf23cfab0c790e635319",
+      "bytes": 69
+    },
+    "board-collector.stderr.raw": {
+      "path": "/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/B4-server-rewrite-018/actual-once-001/board-collector.stderr.raw",
+      "sha256": "0500c987a0c0f6fc7afb5969a274781f4790b48a84b1574451696af78c0c0305",
+      "bytes": 188
+    },
+    "board-collector.py": {
+      "path": "/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/B4-server-rewrite-018/actual-once-001/board-collector.py",
+      "sha256": "4fd074343eea942a2dbe4ed50093f0913a3024a35a3479d63c31c39518510edc",
+      "bytes": 20072
+    },
+    "ui-commands.json": {
+      "path": "/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/B4-server-rewrite-018/actual-once-001/ui-commands.json",
+      "sha256": "12eabcab8af70a6d1fc3dafa982343fee9852089d85903fd89c08a2daa300293",
+      "bytes": 4100
+    },
+    "outer-gate.json": {
+      "path": "/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/B4-server-rewrite-018/actual-once-001/outer-gate.json",
+      "sha256": "f6c8da1ab68e30082b767da58dbe4cb98c767a58523a1ed5433560c6baa42071",
+      "bytes": 5996
+    },
+    "android-source77.json": {
+      "path": "/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/B4-server-rewrite-018/actual-once-001/android-source77.json",
+      "sha256": "e8dfcf3789052d0e2488c7f733ea1a6aae2905942dfda35e9387628970fdf023",
+      "bytes": 245
+    }
+  },
+  "cleanup": "No retries, repairs, remote queries, resets or cleanup actions; consumed marker and all raw failure evidence retained. Settings restoration remains separate authorization."
+}

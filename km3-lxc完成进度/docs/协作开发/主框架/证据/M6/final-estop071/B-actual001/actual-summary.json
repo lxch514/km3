@@ -1,0 +1,83 @@
+{
+  "schema": "km3-final-estop071-B-actual-summary-v1",
+  "status": "SINGLE_ESTOP_TAPPED_THEN_UI_GUARD_STOP_UNRECONCILED",
+  "process_exit": 1,
+  "gate": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop071/root-gate-B001.json",
+    "sha256": "d86ae4b319d2b04ca261ab081dfe747f279e68e95c0ea567be8afd3b37d0afc9"
+  },
+  "issued_marker": {
+    "utc": "2026-11-09T07:47:16.219669+00:00",
+    "path": "B",
+    "state": "MAY_BE_SENT_NEVER_RETRY",
+    "gate_sha256": "d86ae4b319d2b04ca261ab081dfe747f279e68e95c0ea567be8afd3b37d0afc9",
+    "send_plan_sha256": "db7afaed2f717a57d3443a10b9bcf614fbf88eef10d8b7ab4bbe40540fff024a"
+  },
+  "single_tap": {
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-H",
+      "127.0.0.1",
+      "-P",
+      "5037",
+      "-s",
+      "192.168.0.199:1234",
+      "shell",
+      "input",
+      "tap",
+      "1788",
+      "135"
+    ],
+    "started_utc": "2026-11-09T07:47:16.298464+00:00",
+    "rc": 0,
+    "private_memory_only": true,
+    "ended_utc": "2026-11-09T07:47:16.384642+00:00"
+  },
+  "last_posttap_operation": {
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-H",
+      "127.0.0.1",
+      "-P",
+      "5037",
+      "-s",
+      "192.168.0.199:1234",
+      "shell",
+      "-tt",
+      "uiautomator",
+      "dump",
+      "/dev/tty"
+    ],
+    "started_utc": "2026-11-09T07:47:16.472867+00:00",
+    "rc": 0,
+    "private_memory_only": true,
+    "ended_utc": "2026-11-09T07:47:18.911490+00:00"
+  },
+  "counts": {
+    "adb": 25,
+    "board": 1,
+    "vps": 1,
+    "navigation": 0,
+    "estop": 1,
+    "history": 0
+  },
+  "all_actual_transport_rc0": true,
+  "all_later_adb_ssh_cleanup_stopped": true,
+  "post_board_probe_done": false,
+  "post_vps_correlation_done": false,
+  "ordered_UI_ACK_RESULT_confirmed": false,
+  "new_UUID7_observed": false,
+  "device_counter_delta_confirmed": false,
+  "SQL_accepted_attempt_result_confirmed": false,
+  "no_retry_reset_estopclear": true,
+  "raw_UI_unknown_text_saved_or_hashed": false,
+  "root_notified_immediately": true,
+  "locks_released_by_runner_finally": true,
+  "no_device_cleanup": true,
+  "files_sha256": {
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop071/B-actual001/result.json": "023d348c5911c313deaca73067a572aae17d71bd395a10b79547f89d2909ee48",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop071/B-consumed.json": "cef9bfb516f3ccc564fe28c34a8fe4a059492338a888ccc68bccd6a945c9c658",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop071/B-issued.json": "cb9848ec8da87857823d5f7402386f71fd614247d5b793307b4ab7898be3e8dc",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop071/ALL-DEVICEOPS-STOP.json": "395c6b3fbdd82020a3347ab2745850afbea48205b634806108053c8058be8c84"
+  }
+}

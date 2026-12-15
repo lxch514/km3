@@ -1,0 +1,134 @@
+{
+  "state": "c0f1be923eb41c69c11d2f3fadef8a77ee230e144c3ce7c01c542da46f9ae2d7",
+  "ts_state": "6258581297fd5bb702c780f481ec35f0214e828b0dfd6fea62592261df1becf3",
+  "config": "135b1bc88608cc6a005cf77fa4c30c5d2291886c514416b4c1022bd0403c77bf",
+  "stable_before": "/data/km3/hwtools/lift-bench-c00b4fa3ccad",
+  "stable_after": "/data/km3/hwtools/lift-bench-65d59bb0ed05",
+  "same_protected_values": [
+    "config",
+    "state",
+    "ts_state",
+    "ts_stable",
+    "protected",
+    "boot",
+    "services"
+  ],
+  "old_pids_before": [
+    "2572"
+  ],
+  "old_pids_after": [
+    "2572"
+  ],
+  "can": {
+    "can0": {
+      "before": {
+        "state": "ERROR-ACTIVE",
+        "bitrate": 500000,
+        "berr": {
+          "tx": 0,
+          "rx": 0
+        },
+        "stats": {
+          "rx": {
+            "bytes": 0,
+            "packets": 0,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 0,
+            "packets": 0,
+            "errors": 0,
+            "dropped": 0,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "after": {
+        "state": "ERROR-ACTIVE",
+        "bitrate": 500000,
+        "berr": {
+          "tx": 0,
+          "rx": 0
+        },
+        "stats": {
+          "rx": {
+            "bytes": 0,
+            "packets": 0,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 0,
+            "packets": 0,
+            "errors": 0,
+            "dropped": 0,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "full_equal": true
+    },
+    "can1": {
+      "before": {
+        "state": "ERROR-ACTIVE",
+        "bitrate": 1000000,
+        "berr": {
+          "tx": 0,
+          "rx": 0
+        },
+        "stats": {
+          "rx": {
+            "bytes": 469568,
+            "packets": 58696,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 512,
+            "packets": 58690,
+            "errors": 0,
+            "dropped": 0,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "after": {
+        "state": "ERROR-ACTIVE",
+        "bitrate": 1000000,
+        "berr": {
+          "tx": 0,
+          "rx": 0
+        },
+        "stats": {
+          "rx": {
+            "bytes": 480032,
+            "packets": 60004,
+            "errors": 0,
+            "dropped": 0,
+            "over_errors": 0,
+            "multicast": 0
+          },
+          "tx": {
+            "bytes": 512,
+            "packets": 59998,
+            "errors": 0,
+            "dropped": 0,
+            "carrier_errors": 0,
+            "collisions": 0
+          }
+        }
+      },
+      "full_equal": false
+    }
+  }
+}

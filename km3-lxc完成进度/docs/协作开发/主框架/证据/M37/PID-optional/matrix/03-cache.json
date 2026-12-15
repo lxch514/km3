@@ -1,0 +1,8 @@
+{
+  "step": "03-cache",
+  "command": "bash -c 'rg -n '\"'\"'CMAKE_HOME_DIRECTORY|CMAKE_BUILD_TYPE|KM3_SANITIZER|CMAKE_TOOLCHAIN_FILE|CMAKE_.*LINKER_FLAGS:|CMAKE_BUILD_RPATH|pkgcfg_lib_ZeroMQ_zmq'\"'\"' build-host/CMakeCache.txt build-tsan/CMakeCache.txt build-arm64/CMakeCache.txt build-ts5009-bench/CMakeCache.txt'",
+  "environment": {},
+  "rc": 0,
+  "stdout": "03-cache.stdout",
+  "stderr": "03-cache.stderr"
+}

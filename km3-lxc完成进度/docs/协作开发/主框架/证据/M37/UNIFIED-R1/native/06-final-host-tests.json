@@ -1,0 +1,19 @@
+{
+  "command": [
+    "ctest",
+    "--test-dir",
+    "build-host",
+    "-R",
+    "^(ts5009_36b_controller|ts5009_bench_abi)$",
+    "--output-on-failure",
+    "-V"
+  ],
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "start": "2026-11-18T02:02:16.909743+00:00",
+  "end": "2026-11-18T02:02:17.106826+00:00",
+  "rc": 0,
+  "environment": {
+    "PYTHONPATH": "/home/zakiu/km3-worktrees/ts5009-lift/tools",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

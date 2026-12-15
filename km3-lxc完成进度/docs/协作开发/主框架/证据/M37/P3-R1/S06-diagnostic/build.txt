@@ -1,0 +1,67 @@
+COMMAND /usr/bin/c++ -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 '-DKM3_LIFT_BUILD_IDENTITY="20cc02d7ed43d2a6a81bd1bb83b0f76f12aede73deefcf019f90e43472aa43ba"' -I/home/zakiu/km3-worktrees/ts5009-lift/device/include -I/home/zakiu/km3-worktrees/ts5009-lift/device/vendor/lys-sdk/include -I/home/zakiu/km3-worktrees/ts5009-lift/common/include -I/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/pmp4010/driver -I/home/zakiu/km3-worktrees/ts5009-lift/device/../common/include -I/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/pmp4010/native/../driver -I/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/driver -g -Wall -Wextra -Wpedantic -Wshadow -Wconversion -g -O1 -fsanitize=thread -fno-omit-frame-pointer -std=c++17 -I/home/zakiu/km3-worktrees/ts5009-lift/device/src/lift -I/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src -c /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src/binding.cpp -o /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/binding.o
+RC 0
+COMMAND /usr/bin/c++ -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 '-DKM3_LIFT_BUILD_IDENTITY="20cc02d7ed43d2a6a81bd1bb83b0f76f12aede73deefcf019f90e43472aa43ba"' -I/home/zakiu/km3-worktrees/ts5009-lift/device/include -I/home/zakiu/km3-worktrees/ts5009-lift/device/vendor/lys-sdk/include -I/home/zakiu/km3-worktrees/ts5009-lift/common/include -I/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/pmp4010/driver -I/home/zakiu/km3-worktrees/ts5009-lift/device/../common/include -I/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/pmp4010/native/../driver -I/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/driver -g -Wall -Wextra -Wpedantic -Wshadow -Wconversion -g -O1 -fsanitize=thread -fno-omit-frame-pointer -std=c++17 -I/home/zakiu/km3-worktrees/ts5009-lift/device/src/lift -I/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src -c /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src/owner.cpp -o /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/owner.o
+RC 0
+COMMAND /usr/bin/c++ -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 '-DKM3_LIFT_BUILD_IDENTITY="20cc02d7ed43d2a6a81bd1bb83b0f76f12aede73deefcf019f90e43472aa43ba"' -I/home/zakiu/km3-worktrees/ts5009-lift/device/include -I/home/zakiu/km3-worktrees/ts5009-lift/device/vendor/lys-sdk/include -I/home/zakiu/km3-worktrees/ts5009-lift/common/include -I/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/pmp4010/driver -I/home/zakiu/km3-worktrees/ts5009-lift/device/../common/include -I/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/pmp4010/native/../driver -I/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/driver -g -Wall -Wextra -Wpedantic -Wshadow -Wconversion -g -O1 -fsanitize=thread -fno-omit-frame-pointer -std=c++17 -I/home/zakiu/km3-worktrees/ts5009-lift/device/src/lift -I/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src -c /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src/diagnostic.cpp -o /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/diagnostic.o
+/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src/diagnostic.cpp: In function ‘void s06diag::Dump()’:
+/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src/diagnostic.cpp:25:2: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   25 |  for(const auto v:x.values)std::fprintf(f,"\t%llu",(unsigned long long)v);std::fputc('\n',f);}
+      |  ^~~
+/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src/diagnostic.cpp:25:75: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   25 |  for(const auto v:x.values)std::fprintf(f,"\t%llu",(unsigned long long)v);std::fputc('\n',f);}
+      |                                                                           ^~~
+/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src/diagnostic.cpp: In function ‘char* __wrap_mkdtemp(char*)’:
+/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src/diagnostic.cpp:32:2: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   32 |  if(!base)return nullptr;std::snprintf(path,sizeof(path),"%s/tXXXXXX",base);return __real_mkdtemp(path);
+      |  ^~
+/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src/diagnostic.cpp:32:26: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   32 |  if(!base)return nullptr;std::snprintf(path,sizeof(path),"%s/tXXXXXX",base);return __real_mkdtemp(path);
+      |                          ^~~
+RC 0
+COMMAND /usr/bin/c++ -DBOOST_ERROR_CODE_HEADER_ONLY -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1 '-DKM3_LIFT_BUILD_IDENTITY="20cc02d7ed43d2a6a81bd1bb83b0f76f12aede73deefcf019f90e43472aa43ba"' -I/home/zakiu/km3-worktrees/ts5009-lift/device/tests -I/home/zakiu/km3-worktrees/ts5009-lift/device/src/lift -I/home/zakiu/km3-worktrees/ts5009-lift/device/include -I/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/proto-gen -I/home/zakiu/km3-worktrees/ts5009-lift/common/include -I/home/zakiu/km3-worktrees/ts5009-lift/device/../common/include -I/home/zakiu/km3-worktrees/ts5009-lift/device/vendor/lys-sdk/include -I/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/pmp4010/driver -I/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/pmp4010/native/../driver -I/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/driver -g -Wall -Wextra -Wpedantic -Wshadow -Wconversion -g -O1 -fsanitize=thread -fno-omit-frame-pointer -pthread -std=c++17 -I/home/zakiu/km3-worktrees/ts5009-lift/device/src/lift -I/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src -c /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src/test_lift_p3g_sdo.cpp -o /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/test_lift_p3g_sdo.o
+/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src/test_lift_p3g_sdo.cpp: In function ‘void {anonymous}::CalFault(unsigned int, bool, const string&, const string&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src/test_lift_p3g_sdo.cpp:280:28: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+  280 |     expected.instance_id = node;
+      |                            ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src/test_lift_p3g_sdo.cpp: In function ‘void {anonymous}::ReadWriteFault(unsigned int, bool, bool, const string&, const string&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src/test_lift_p3g_sdo.cpp:975:32: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+  975 |         expected.instance_id = node;
+      |                                ^~~~
+RC 0
+COMMAND /usr/bin/c++ -g -L/usr/lib/gcc/x86_64-linux-gnu/12 -fsanitize=thread -Wl,--wrap=poll -Wl,--wrap=send -Wl,--wrap=recv -Wl,--wrap=pthread_mutex_lock -Wl,--wrap=nanosleep -Wl,--wrap=waitpid -Wl,--wrap=readlink -Wl,--wrap=open -Wl,--wrap=_ZN3km34lift9ModuleIpc11SendOnOwnerEjRKNS_8CanFrameE -Wl,--wrap=_ZN3km34lift9ModuleIpc14ReceiveOnOwnerEj -Wl,--wrap=_ZN3km34core16CommandProcessor5AdmitERKNS_8protocol13SignedCommandENS0_7ChannelE -Wl,--wrap=_ZN3km34core16ParseTimestampUsERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE -Wl,--wrap=_ZN3km311WallClockUsEv -Wl,--wrap=_ZN3km311MonotonicUsEv -Wl,--wrap=_ZN3km310middleware11RtIpcServer9SendReplyERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS_3ipc5ReplyE -Wl,-Map=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/diagnostic.map /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/binding.o /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/owner.o /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/diagnostic.o -Wl,--wrap=mkdtemp /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/test_lift_p3g_sdo.o -o /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/test_lift_p3g_sdo_diagnostic -Wl,-rpath,/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib:/home/zakiu/km3-worktrees/ts5009-lift/build-tsan libkm3_lift_p3g_fixture.a libkm3_rt_pipeline.a libkm3_driver_host.a drivers/hydraulic_reference/libkm3_drv_hydraulic_reference.a drivers/jc102_rs485/libkm3_drv_jc102_rs485.a drivers/ks114_v100/libkm3_drv_ks114_v100.a drivers/l7p/libkm3_drv_l7p.a drivers/mock_c6_probe/libkm3_drv_mock_c6_probe.a drivers/mock_climber/libkm3_drv_mock_climber.a drivers/mock_thruster/libkm3_drv_mock_thruster.a drivers/nvvv_rs485/libkm3_drv_nvvv_rs485.a drivers/sht30_rs485/libkm3_drv_sht30_rs485.a drivers/ts5009_36b/libkm3_drv_ts5009_36b.a drivers/wtgahrs02a_reference/libkm3_drv_wtgahrs02a_reference.a drivers/zs_di0_r_10a_10_r_485/libkm3_drv_zs_di0_r_10a_10_r_485.a libkm3_rt_control.a src/lift/libkm3_lift_runtime.a src/lift/libkm3_lift_runtime_config.a drivers/pmp4010/libkm3_drv_pmp4010.a libkm3_canopen.a libpmp4010_velocity.so.1.0.0 src/lift/libkm3_lift_ipc.a src/lift/libkm3_lift_protocol.a -ldl src/lift/libkm3_lift_bus.a libkm3_device_core_runtime.a libkm3_ipc.a m37-deps/zmq-prefix/lib/libzmq.so libkm3_command_security.a libkm3_config.a drivers/p65max_s/libkm3_drv_p65max_s.a libkm3_hal.a libkm3_link.a /usr/lib/x86_64-linux-gnu/libssl.so libkm3_safety_journal.a common/libkm3_security.a /usr/lib/x86_64-linux-gnu/libcrypto.so /usr/lib/x86_64-linux-gnu/libsodium.so libkm3_log_retention.a libkm3_core.a common/libkm3_common.a libkm3_ipc_proto.a libkm3_proto.a /usr/lib/x86_64-linux-gnu/libprotobuf.so
+RC 0
+COMMAND ldd /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/test_lift_p3g_sdo_diagnostic
+	linux-vdso.so.1 (0x00007ffc3ed7d000)
+	libtsan.so.2 => /lib/x86_64-linux-gnu/libtsan.so.2 (0x00007276a1ba8000)
+	libpmp4010_velocity.so.1 => /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/libpmp4010_velocity.so.1 (0x00007276a1ba2000)
+	libzmq.so.5 => /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib/libzmq.so.5 (0x00007276a1a84000)
+	libssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00007276a19df000)
+	libcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007276a159b000)
+	libsodium.so.23 => /lib/x86_64-linux-gnu/libsodium.so.23 (0x00007276a1542000)
+	libprotobuf.so.23 => /lib/x86_64-linux-gnu/libprotobuf.so.23 (0x00007276a127f000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007276a1053000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007276a0f6c000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007276a0f4c000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007276a0d23000)
+	libbsd.so.0 => /lib/x86_64-linux-gnu/libbsd.so.0 (0x00007276a0d09000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007276a945c000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007276a0ced000)
+	libmd.so.0 => /lib/x86_64-linux-gnu/libmd.so.0 (0x00007276a0ce0000)
+RC 0
+COMMAND nm -C /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/test_lift_p3g_sdo_diagnostic
+                 U BIO_ctrl@OPENSSL_3.0.0
+                 U BIO_ctrl_pending@OPENSSL_3.0.0
+                 U BIO_free@OPENSSL_3.0.0
+                 U BIO_new_bio_pair@OPENSSL_3.0.0
+                 U BIO_read@OPENSSL_3.0.0
+                 U BIO_write@OPENSSL_3.0.0
+                 U CONF_modules_unload@OPENSSL_3.0.0
+                 U CRYPTO_free@OPENSSL_3.0.0
+0000000001a444a0 V DW.ref._ZTIN8nlohmann6detail9exceptionE
+0000000001a444a8 V DW.ref._ZTISt12length_error
+0000000001a44020 V DW.ref._ZTISt12out_of_range
+0000000001a44028 V DW.ref._ZTISt9exception
+0000000001a44018 V DW.ref.__gxx_personality_v0
+                 U ECDSA_SIG_free@OPENSSL_3.0.0
+FULL_OUTPUT /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/build-run1-full.txt
+SHA256 84353d839fcb7403ab0e08adc40555caad81ecf37141d9d4788ad47b181d00df

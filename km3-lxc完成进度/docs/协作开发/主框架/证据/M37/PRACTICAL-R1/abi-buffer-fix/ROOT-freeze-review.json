@@ -1,0 +1,11 @@
+{
+  "time": "2026-11-18T09:24:51.423452+08:00",
+  "source_sha": "1aa68eb7b2ff4d994a900a1520e705a067215fd9",
+  "parent_cpp_matrix_source": "d58bd4cecd8095bbd56c9d5c830e7124d7809877",
+  "source_changes": [
+    "tools/ts5009_bench/abi.py",
+    "tools/ts5009_bench/tests/test_abi.py"
+  ],
+  "device_common_diff_rc": 0,
+  "review": "Bounded at4 pure reads; validates growth/NUL/capacity. No action/refresh/close resubmission. Before-fix regression rc1, adapter13/native7 rc0. Prior fullhost103/TSan103/ARMRelease source bytes unchanged; rebuild/test only Python/PTY/delivery/exact package under newSHA."
+}

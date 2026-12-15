@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-08T06:06:59.653476+00:00",
+  "status": "NEXT_SINGLE_USER_TTY_ENTRY_READY_AFTER_SERVER_LOGIN_FAILED",
+  "prior_execute_receipt_sha256": "f4fa2b44401d23493ceff760d7891809166a517ecc0b0b2fd082408494271e56",
+  "server_diagnosis": "active superadmin account, login_failed auditid11 at2026-11-08T14:03:21.145613+08:00, sessions0; no tokens/passwordhashes read",
+  "source_tool_and_installedAPKpins_unchanged": true,
+  "config_delta": [
+    "attempt005to006 only"
+  ],
+  "plan_sha256": "2f3f37d215a9184dbd06ff866daaed3cb4438d8a08e3008533baf49284701874",
+  "config_sha256": "4c301d315cc18494b41945fa83ac4f331892ffab1c6a99fe2d76787b2b3b7e24",
+  "tool_sha256": "3265fde8e9e0d28b1bc4e72f3985f31956e707342e7119514445a7d87518d1a0",
+  "password_handled_by_agent": false,
+  "agent_retried_login": false,
+  "zeroADB_getpass_plan": true,
+  "single_attempt": "Humanmustenterownpassword; noagentguess/reset/repeatedattempt",
+  "command": "cd /home/zakiu/km3 && python3 -B tools/testing/g30_remote_login.py --execute --approved-plan-sha256 2f3f37d215a9184dbd06ff866daaed3cb4438d8a08e3008533baf49284701874",
+  "next": "waituserresult beforeanyADB; trustedkeysremainunmodified"
+}

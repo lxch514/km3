@@ -1,0 +1,26 @@
+{
+  "single": {
+    "path": "/home/zakiu/km3/docs/硬件手册/TS5009-36B/示例代码/mvd_motor.cpp",
+    "sha256": "7ce52c6009d64179a6db360abc0c8b777c12601d7e2bc25991717bdf76cc2035",
+    "evidence": {
+      "constructor_socket_bind_no_control": "24-52",
+      "destructor_close_only": "54-57",
+      "send_delay_50ms": "59-80",
+      "read_response_default_1000ms": "82-109",
+      "read_status_9A": "171-190",
+      "interactive_input_choice_7_q": "766-850",
+      "return_0_independent_of_status": "807-808,844-850",
+      "socket_loopback": "24-52: no loopback option changed",
+      "receive_filter": "82-109: no CAN ID filter/check"
+    }
+  },
+  "dual": {
+    "path": "/home/zakiu/km3/docs/硬件手册/TS5009-36B/示例代码/mvd_motor2.cpp",
+    "sha256": "e76382a4cd35c968e5f9ba00361a8c9e84f804b115196dc930d03372d7cdd874",
+    "evidence": {
+      "filter_240_plus_id": "29-55",
+      "can0_ids_1_2": "280-290"
+    },
+    "execution": "excluded"
+  }
+}

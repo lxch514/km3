@@ -1,0 +1,479 @@
+{
+  "source_sha": "9c7d2ba08025c8be63350fbbe83bc32fc3988680",
+  "steps": [
+    {
+      "step": "01-head",
+      "command": "git rev-parse HEAD",
+      "environment": {},
+      "rc": 0,
+      "stdout": "01-head.stdout",
+      "stderr": "01-head.stderr"
+    },
+    {
+      "step": "02-source-diff",
+      "command": "git diff --exit-code 9c7d2ba08025c8be63350fbbe83bc32fc3988680 -- device common tools",
+      "environment": {},
+      "rc": 0,
+      "stdout": "02-source-diff.stdout",
+      "stderr": "02-source-diff.stderr"
+    },
+    {
+      "step": "03-cache",
+      "command": "bash -c 'rg -n '\"'\"'CMAKE_HOME_DIRECTORY|CMAKE_BUILD_TYPE|KM3_SANITIZER|CMAKE_TOOLCHAIN_FILE|CMAKE_.*LINKER_FLAGS:|CMAKE_BUILD_RPATH|pkgcfg_lib_ZeroMQ_zmq'\"'\"' build-host/CMakeCache.txt build-tsan/CMakeCache.txt build-arm64/CMakeCache.txt build-ts5009-bench/CMakeCache.txt'",
+      "environment": {},
+      "rc": 0,
+      "stdout": "03-cache.stdout",
+      "stderr": "03-cache.stderr"
+    },
+    {
+      "step": "04-host-config",
+      "command": "cmake -S device -B build-host -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=none",
+      "environment": {},
+      "rc": 0,
+      "stdout": "04-host-config.stdout",
+      "stderr": "04-host-config.stderr"
+    },
+    {
+      "step": "05-host-build",
+      "command": "cmake --build build-host -j8",
+      "environment": {},
+      "rc": 0,
+      "stdout": "05-host-build.stdout",
+      "stderr": "05-host-build.stderr"
+    },
+    {
+      "step": "06-host-ctest",
+      "command": "ctest --test-dir build-host --output-on-failure",
+      "environment": {},
+      "rc": 0,
+      "stdout": "06-host-ctest.stdout",
+      "stderr": "06-host-ctest.stderr",
+      "test_total": 103,
+      "tests_failed": 0,
+      "tests_passed": 103
+    },
+    {
+      "step": "07-abi-config",
+      "command": "cmake -S device/tools/ts5009_bench -B build-ts5009-bench -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=none",
+      "environment": {},
+      "rc": 0,
+      "stdout": "07-abi-config.stdout",
+      "stderr": "07-abi-config.stderr"
+    },
+    {
+      "step": "08-abi-build",
+      "command": "cmake --build build-ts5009-bench -j8",
+      "environment": {},
+      "rc": 0,
+      "stdout": "08-abi-build.stdout",
+      "stderr": "08-abi-build.stderr"
+    },
+    {
+      "step": "09-abi-ctest",
+      "command": "ctest --test-dir build-ts5009-bench --output-on-failure",
+      "environment": {},
+      "rc": 0,
+      "stdout": "09-abi-ctest.stdout",
+      "stderr": "09-abi-ctest.stderr",
+      "test_total": 1,
+      "tests_failed": 0,
+      "tests_passed": 1
+    },
+    {
+      "step": "10-python",
+      "command": "python3 -m unittest discover -s tools/ts5009_bench/tests -p 'test_*.py' -v",
+      "environment": {
+        "PYTHONPATH": "tools",
+        "KM3_TS5009_TEST_LIBRARY": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/libkm3_ts5009_bench.so"
+      },
+      "rc": 0,
+      "stdout": "10-python.stdout",
+      "stderr": "10-python.stderr",
+      "test_total": 27
+    },
+    {
+      "step": "11-delivery",
+      "command": "python3 -m unittest discover -s tools/testing/ts5009-bench-delivery/tests -v",
+      "environment": {},
+      "rc": 0,
+      "stdout": "11-delivery.stdout",
+      "stderr": "11-delivery.stderr",
+      "test_total": 23
+    },
+    {
+      "step": "12-pty",
+      "command": "python3 tools/ts5009_bench/tests/verify_pty.py --library /home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/libkm3_ts5009_bench.so --output '/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PID-optional/matrix/pty-output'",
+      "environment": {
+        "PYTHONPATH": "tools"
+      },
+      "rc": 0,
+      "stdout": "12-pty.stdout",
+      "stderr": "12-pty.stderr"
+    },
+    {
+      "step": "13-tsan-config",
+      "command": "cmake -S device -B build-tsan -U '*ZMQ*' -U '*ZeroMQ*' -U '*zmq*' -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=thread -DCMAKE_EXE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12 -DCMAKE_SHARED_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12 -DCMAKE_MODULE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12 -DCMAKE_BUILD_RPATH=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib",
+      "environment": {
+        "PKG_CONFIG_PATH": "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib/pkgconfig"
+      },
+      "rc": 0,
+      "stdout": "13-tsan-config.stdout",
+      "stderr": "13-tsan-config.stderr"
+    },
+    {
+      "step": "14-tsan-build",
+      "command": "cmake --build build-tsan -j8",
+      "environment": {
+        "PKG_CONFIG_PATH": "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib/pkgconfig"
+      },
+      "rc": 0,
+      "stdout": "14-tsan-build.stdout",
+      "stderr": "14-tsan-build.stderr"
+    },
+    {
+      "step": "15-tsan-ctest",
+      "command": "setarch x86_64 -R ctest --test-dir build-tsan --output-on-failure",
+      "environment": {},
+      "rc": 8,
+      "stdout": "15-tsan-ctest.stdout",
+      "stderr": "15-tsan-ctest.stderr",
+      "test_total": 103,
+      "tests_failed": 1,
+      "tests_passed": 102
+    },
+    {
+      "step": "16-tsan-deps",
+      "command": "sha256sum /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib/libzmq.so.5.2.4 /usr/lib/x86_64-linux-gnu/libtsan.so.2.0.0",
+      "environment": {},
+      "rc": 0,
+      "stdout": "16-tsan-deps.stdout",
+      "stderr": "16-tsan-deps.stderr"
+    },
+    {
+      "step": "17-tsan-symbols",
+      "command": "bash -c 'nm -D build-tsan/m37-deps/zmq-prefix/lib/libzmq.so.5.2.4 | grep -E '\"'\"'__tsan_(read|write|atomic)'\"'\"' '",
+      "environment": {},
+      "rc": 0,
+      "stdout": "17-tsan-symbols.stdout",
+      "stderr": "17-tsan-symbols.stderr"
+    },
+    {
+      "step": "18-tsan-elf",
+      "command": "python3 /home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/pid-optional-elf-audit.py",
+      "environment": {},
+      "rc": 2,
+      "stdout": "18-tsan-elf.stdout",
+      "stderr": "18-tsan-elf.stderr"
+    },
+    {
+      "step": "19-arm-config",
+      "command": "cmake -S device -B build-arm64 -DCMAKE_TOOLCHAIN_FILE=/home/zakiu/km3-worktrees/ts5009-lift/device/cmake/aarch64-linux-gnu.cmake -DCMAKE_BUILD_TYPE=Release -DKM3_SANITIZER=none",
+      "environment": {},
+      "rc": 0,
+      "stdout": "19-arm-config.stdout",
+      "stderr": "19-arm-config.stderr"
+    },
+    {
+      "step": "20-arm-build",
+      "command": "cmake --build build-arm64 -j8",
+      "environment": {},
+      "rc": 0,
+      "stdout": "20-arm-build.stdout",
+      "stderr": "20-arm-build.stderr"
+    },
+    {
+      "step": "21-arm-header",
+      "command": "readelf -h /home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/ts5009_bench/libkm3_ts5009_bench.so",
+      "environment": {},
+      "rc": 0,
+      "stdout": "21-arm-header.stdout",
+      "stderr": "21-arm-header.stderr"
+    },
+    {
+      "step": "22-arm-dynamic",
+      "command": "readelf -d /home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/ts5009_bench/libkm3_ts5009_bench.so",
+      "environment": {},
+      "rc": 0,
+      "stdout": "22-arm-dynamic.stdout",
+      "stderr": "22-arm-dynamic.stderr"
+    },
+    {
+      "step": "23-arm-symbols",
+      "command": "readelf -Ws /home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/ts5009_bench/libkm3_ts5009_bench.so",
+      "environment": {},
+      "rc": 0,
+      "stdout": "23-arm-symbols.stdout",
+      "stderr": "23-arm-symbols.stderr"
+    },
+    {
+      "step": "24-arm-hash",
+      "command": "sha256sum /home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/ts5009_bench/libkm3_ts5009_bench.so",
+      "environment": {},
+      "rc": 0,
+      "stdout": "24-arm-hash.stdout",
+      "stderr": "24-arm-hash.stderr"
+    },
+    {
+      "step": "25-check-docs",
+      "command": "bash tools/check-docs.sh",
+      "environment": {},
+      "rc": 0,
+      "stdout": "25-check-docs.stdout",
+      "stderr": "25-check-docs.stderr"
+    },
+    {
+      "step": "26-check-deps",
+      "command": "bash tools/check-deps.sh",
+      "environment": {},
+      "rc": 0,
+      "stdout": "26-check-deps.stdout",
+      "stderr": "26-check-deps.stderr"
+    },
+    {
+      "step": "27-check-drivers",
+      "command": "bash tools/check-drivers.sh",
+      "environment": {},
+      "rc": 0,
+      "stdout": "27-check-drivers.stdout",
+      "stderr": "27-check-drivers.stderr"
+    },
+    {
+      "step": "28-check-manual-citations",
+      "command": "bash tools/check-manual-citations.sh",
+      "environment": {},
+      "rc": 0,
+      "stdout": "28-check-manual-citations.stdout",
+      "stderr": "28-check-manual-citations.stderr"
+    },
+    {
+      "step": "29-final-diff",
+      "command": "git diff --exit-code 9c7d2ba08025c8be63350fbbe83bc32fc3988680 -- device common tools",
+      "environment": {},
+      "rc": 0,
+      "stdout": "29-final-diff.stdout",
+      "stderr": "29-final-diff.stderr"
+    },
+    {
+      "step": "30-tsan-elf",
+      "command": "python3 build-ts5009-bench/pid-optional-matrix.py",
+      "environment": {},
+      "rc": 0,
+      "stdout": "30-tsan-elf.stdout",
+      "stderr": "30-tsan-elf.stderr"
+    },
+    {
+      "step": "31-arm-abi-check",
+      "command": "python3 build-ts5009-bench/pid-optional-matrix.py",
+      "environment": {},
+      "rc": 0,
+      "stdout": "31-arm-abi-check.stdout",
+      "stderr": "31-arm-abi-check.stderr"
+    },
+    {
+      "step": "32-tsan-recheck-hashes-before",
+      "command": "sha256sum build-tsan/test_lift_p3g_sdo build-tsan/km3-lift-p3g-test-helper build-tsan/m37-deps/zmq-prefix/lib/libzmq.so.5.2.4 /usr/lib/x86_64-linux-gnu/libtsan.so.2.0.0",
+      "environment": {},
+      "rc": 0,
+      "stdout": "32-tsan-recheck-hashes-before.stdout",
+      "stderr": "32-tsan-recheck-hashes-before.stderr"
+    },
+    {
+      "step": "33-tsan-recheck-ctest",
+      "command": "setarch x86_64 -R ctest --test-dir build-tsan --output-on-failure",
+      "environment": {},
+      "rc": 0,
+      "stdout": "33-tsan-recheck-ctest.stdout",
+      "stderr": "33-tsan-recheck-ctest.stderr",
+      "test_total": 103,
+      "tests_failed": 0,
+      "tests_passed": 103
+    },
+    {
+      "step": "34-tsan-recheck-hashes-after",
+      "command": "sha256sum build-tsan/test_lift_p3g_sdo build-tsan/km3-lift-p3g-test-helper build-tsan/m37-deps/zmq-prefix/lib/libzmq.so.5.2.4 /usr/lib/x86_64-linux-gnu/libtsan.so.2.0.0",
+      "environment": {},
+      "rc": 0,
+      "stdout": "34-tsan-recheck-hashes-after.stdout",
+      "stderr": "34-tsan-recheck-hashes-after.stderr"
+    },
+    {
+      "step": "35-freeze-before-package",
+      "command": "git diff --exit-code 9c7d2ba08025c8be63350fbbe83bc32fc3988680 -- device common tools",
+      "cwd": null,
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout": "35-freeze-before-package.stdout",
+      "stderr": "35-freeze-before-package.stderr"
+    },
+    {
+      "step": "36-arm-receipt",
+      "command": "python3 -c 'import pathlib,hashlib,json; root=pathlib.Path('\"'\"'build-arm64'\"'\"'); f=(root/'\"'\"'tools/ts5009_bench/libkm3_ts5009_bench.so'\"'\"').resolve(); rel=f.relative_to(root.resolve()); r={'\"'\"'source_sha'\"'\"':'\"'\"'9c7d2ba08025c8be63350fbbe83bc32fc3988680'\"'\"','\"'\"'architecture'\"'\"':'\"'\"'aarch64'\"'\"','\"'\"'build_type'\"'\"':'\"'\"'Release'\"'\"','\"'\"'artifacts'\"'\"':{str(rel):hashlib.sha256(f.read_bytes()).hexdigest()}}; p=pathlib.Path('\"'\"'docs/协作开发/主框架/证据/M37/PID-optional/matrix/arm-build-receipt.json'\"'\"'); p.write_text(json.dumps(r,indent=2)+'\"'\"'\\n'\"'\"'); print(json.dumps(r,indent=2))'",
+      "cwd": null,
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout": "36-arm-receipt.stdout",
+      "stderr": "36-arm-receipt.stderr"
+    },
+    {
+      "step": "37-package",
+      "command": "python3 tools/testing/ts5009-bench-delivery/package_release.py --source-sha 9c7d2ba08025c8be63350fbbe83bc32fc3988680 --build build-arm64 --build-receipt 'docs/协作开发/主框架/证据/M37/PID-optional/matrix/arm-build-receipt.json' --output build-ts5009-bench/m37-package-9c7d2ba08025-pid-optional",
+      "cwd": null,
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout": "37-package.stdout",
+      "stderr": "37-package.stderr"
+    },
+    {
+      "step": "38-package-checksums",
+      "command": "sha256sum -c SHA256SUMS",
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/m37-package-9c7d2ba08025-pid-optional/ts5009-bench-9c7d2ba08025",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout": "38-package-checksums.stdout",
+      "stderr": "38-package-checksums.stderr"
+    },
+    {
+      "step": "39-package-archive-list",
+      "command": "tar -tzf build-ts5009-bench/m37-package-9c7d2ba08025-pid-optional/ts5009-bench-9c7d2ba08025.tar.gz",
+      "cwd": null,
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout": "39-package-archive-list.stdout",
+      "stderr": "39-package-archive-list.stderr"
+    },
+    {
+      "step": "40-package-hashes",
+      "command": "sha256sum build-ts5009-bench/m37-package-9c7d2ba08025-pid-optional/ts5009-bench-9c7d2ba08025.tar.gz build-ts5009-bench/m37-package-9c7d2ba08025-pid-optional/ts5009-bench-9c7d2ba08025/MANIFEST.json build-ts5009-bench/m37-package-9c7d2ba08025-pid-optional/ts5009-bench-9c7d2ba08025/libkm3_ts5009_bench.so",
+      "cwd": null,
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout": "40-package-hashes.stdout",
+      "stderr": "40-package-hashes.stderr"
+    },
+    {
+      "step": "41-final-source-diff",
+      "command": "git diff --exit-code 9c7d2ba08025c8be63350fbbe83bc32fc3988680 -- device common tools",
+      "cwd": null,
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout": "41-final-source-diff.stdout",
+      "stderr": "41-final-source-diff.stderr"
+    }
+  ],
+  "risk": [
+    "Initial TSan matrix 102/103 rc=8 with S06 OTHER_NODE_REAL_GOAL_CONFIRMED_AFTER_FAULT; exactly one unchanged-binary full recheck passed 103/103. The intermittent S06 failure is not fixed and its cause remains unproven.",
+    "Initial ELF audit helper was mistakenly outside authorized write scope and was deleted immediately; rc=2 retained as step 18; replacement audit step 30 passed.",
+    "ARM binary not executed; hardware and field acceptance pending."
+  ],
+  "06-host-LastTest.log_assertions": [
+    "TS5009 C ABI assertions=266"
+  ],
+  "09-abi-LastTest.log_assertions": [
+    "TS5009 C ABI assertions=266"
+  ],
+  "15-tsan-LastTest.log_assertions": [
+    "TS5009 C ABI assertions=266"
+  ],
+  "success_so_far": false,
+  "test_counts": {
+    "host_ctest": {
+      "passed": 103,
+      "total": 103
+    },
+    "standalone_abi_ctest": {
+      "passed": 1,
+      "total": 1
+    },
+    "python": {
+      "passed": 27,
+      "total": 27
+    },
+    "delivery": {
+      "passed": 23,
+      "total": 23
+    },
+    "pty": {
+      "passed": 21,
+      "total": 21
+    },
+    "tsan_ctest": {
+      "passed": 102,
+      "total": 103,
+      "rc": 8
+    },
+    "tsan_recheck_ctest": {
+      "passed": 103,
+      "total": 103,
+      "rc": 0
+    }
+  },
+  "ts5009_assertions": {
+    "host": {
+      "ts5009_36b_semantics": 1052,
+      "ts5009_36b_golden": 76,
+      "ts5009_36b_controller": 1843,
+      "ts5009_bench_abi": 266
+    },
+    "standalone": {
+      "ts5009_bench_abi": 266
+    },
+    "tsan": {
+      "ts5009_36b_semantics": 1052,
+      "ts5009_36b_golden": 76,
+      "ts5009_36b_controller": 1843,
+      "ts5009_bench_abi": 266
+    },
+    "tsan_recheck": {
+      "ts5009_36b_semantics": 1052,
+      "ts5009_36b_golden": 76,
+      "ts5009_36b_controller": 1843,
+      "ts5009_bench_abi": 266
+    }
+  },
+  "arm_library": {
+    "path": "/home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0",
+    "sha256": "e664b5717ca2507da567e563e90e98265e18bc5b7b7ebd80629628bdb55978fc",
+    "architecture": "AArch64",
+    "build_type": "Release"
+  },
+  "tsan_audit": {
+    "elf_count": 87,
+    "bad": [],
+    "dependency_sha256": {
+      "libzmq.so.5.2.4": "0a0284eee1c49874da296349e03184b959c56d3aef771c8c2a7d14a6c939b5b5",
+      "libtsan.so.2.0.0": "799ef930fae2168efc20041c9b2f9ac9e730101fe35fdcecbd2da622d3a0d16f"
+    }
+  },
+  "package": {
+    "created": true,
+    "archive": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/m37-package-9c7d2ba08025-pid-optional/ts5009-bench-9c7d2ba08025.tar.gz",
+    "archive_sha256": "263ef2898dd1b75a2804ec587c9d6fe6cd33e668912f56a28ab9f24e365f68dd",
+    "bundle": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/m37-package-9c7d2ba08025-pid-optional/ts5009-bench-9c7d2ba08025",
+    "manifest_sha256": "0b9ae109f7b727970bdac7265366c50727b65b155b5b55dc88d7363f97bb1c89",
+    "library_sha256": "e664b5717ca2507da567e563e90e98265e18bc5b7b7ebd80629628bdb55978fc",
+    "receipt": "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PID-optional/matrix/arm-build-receipt.json"
+  },
+  "tsan_recheck": {
+    "hashes_before_after_identical": true,
+    "full_matrix_rechecks": 1,
+    "original_failure_retained": "15-tsan-ctest.stdout",
+    "recheck_output": "33-tsan-recheck-ctest.stdout",
+    "recheck_last_test": "33-tsan-recheck-LastTest.log"
+  },
+  "authorized_recheck_package_gate_passed": true,
+  "success_so_far_explanation": "False means at least one recorded command failed, including the first TSan run and the superseded audit invocation; the authorized one-time recheck and replacement audit passed."
+}

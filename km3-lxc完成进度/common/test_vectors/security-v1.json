@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "scope": "Complete nine-field command signing schema, RFC8785 subset; not arbitrary JSON.",
+  "fixture_notice": "Offline public test fixtures only. P256 scalar=1 and Ed25519 seed=000102...1f have no field trust. Never provision these keys.",
+  "p256": {
+    "spki_der_base64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEaxfR8uEsQkf4vOblY6RA8ncDfYEt6zOg9KE5RdiYwpZP40Li/hp/m47n60p8D54WK84zV2sxXs7LtkBoN79R9Q==",
+    "key_id": "5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3",
+    "wrong_curve_spki_base64": "MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEqofKIr6LBTeOscce8yCtdG4dO2KLp5uYWfdB4IJUKjhVAvJdv1UpbDpUXjhydgq3NhfeSpYmLG9dnpi/kpLcKfj0Hb0omhR86doxE7XwuMAKYLHOHX6BnXpDHXyQ6g5f",
+    "explicit_parameters_spki_base64": "MIIBSzCCAQMGByqGSM49AgEwgfcCAQEwLAYHKoZIzj0BAQIhAP////8AAAABAAAAAAAAAAAAAAAA////////////////MFsEIP////8AAAABAAAAAAAAAAAAAAAA///////////////8BCBaxjXYqjqT57PrvVV2mIa8ZR0GsMxTsPY7zjw+J9JgSwMVAMSdNgiG5wSTamZ44ROdJreBn36QBEEEaxfR8uEsQkf4vOblY6RA8ncDfYEt6zOg9KE5RdiYwpZP40Li/hp/m47n60p8D54WK84zV2sxXs7LtkBoN79R9QIhAP////8AAAAA//////////+85vqtpxeehPO5ysL8YyVRAgEBA0IABGsX0fLhLEJH+Lzm5WOkQPJ3A32BLeszoPShOUXYmMKWT+NC4v4af5uO5+tKfA+eFivOM1drMV7Oy7ZAaDe/UfU="
+  },
+  "commands": [
+    {
+      "name": "seq-above-double-exact",
+      "input": "{\n \"device_id\": \"fixture-\\u8bbe\\u5907\",\n \"command_id\": \"fixture-command-1\",\n \"command_type\": \"climb.set_velocity\",\n \"params\": {\n  \"speed_rpm\": \"20\",\n  \"direction\": \"up\"\n },\n \"priority\": 2,\n \"timeout_ms\": 10000,\n \"ts\": \"2026-11-06T01:02:03.123456789+08:00\",\n \"command_seq\": \"9007199254740993\",\n \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"\n}",
+      "canonical": "{\"command_id\":\"fixture-command-1\",\"command_seq\":\"9007199254740993\",\"command_type\":\"climb.set_velocity\",\"device_id\":\"fixture-\u8bbe\u5907\",\"key_id\":\"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\",\"params\":{\"direction\":\"up\",\"speed_rpm\":\"20\"},\"priority\":2,\"timeout_ms\":10000,\"ts\":\"2026-11-06T01:02:03.123456789+08:00\"}",
+      "signature_base64": "MEUCIA0JcAaQlOYisR6hOeAj7jYoyEy1ar+SiXUURRyNcmtkAiEA6Ss30k8jarzEx0suGpVnmzv7sUzxmT+hO9Se6lLQkmU="
+    },
+    {
+      "name": "utf16-and-escaping",
+      "input": "{\n \"device_id\": \"fixture-\\u8bbe\\u5907\",\n \"command_id\": \"fixture-command-1\",\n \"command_type\": \"climb.set_velocity\",\n \"params\": {\n  \"\\r\": \"CR\",\n  \"1\": \"One\",\n  \"\\u0080\": \"Control\",\n  \"\\u00f6\": \"Latin\",\n  \"\\u20ac\": \"Euro\",\n  \"\\ud83d\\ude00\": \"Emoji\",\n  \"\\ufb33\": \"Hebrew\",\n  \"\\u4e2d\\u6587\": \"\\u503c\\u0000\\u000f\\b\\t\\n\\f\\r\\\"\\\\/\",\n  \"\\u00e9\": \"composed\",\n  \"e\\u0301\": \"decomposed\"\n },\n \"priority\": 5,\n \"timeout_ms\": 4294967295,\n \"ts\": \"2026-11-06T01:02:03.123456789+08:00\",\n \"command_seq\": \"18446744073709551615\",\n \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"\n}",
+      "canonical": "{\"command_id\":\"fixture-command-1\",\"command_seq\":\"18446744073709551615\",\"command_type\":\"climb.set_velocity\",\"device_id\":\"fixture-\u8bbe\u5907\",\"key_id\":\"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\",\"params\":{\"\\r\":\"CR\",\"1\":\"One\",\"e\u0301\":\"decomposed\",\"\u0080\":\"Control\",\"\u00e9\":\"composed\",\"\u00f6\":\"Latin\",\"\u20ac\":\"Euro\",\"\u4e2d\u6587\":\"\u503c\\u0000\\u000f\\b\\t\\n\\f\\r\\\"\\\\/\",\"\ud83d\ude00\":\"Emoji\",\"\ufb33\":\"Hebrew\"},\"priority\":5,\"timeout_ms\":4294967295,\"ts\":\"2026-11-06T01:02:03.123456789+08:00\"}",
+      "signature_base64": "MEYCIQD0lDo/q8GmU3u91XJ4VlzRTqjJ76zeWR6ueskwepT0RwIhAIPphsJY4WZOX8jMIgkCa0JOYGOdsbcL/nhxOVUpmwHQ"
+    },
+    {
+      "name": "seq-min-and-estop",
+      "input": "{\n \"device_id\": \"fixture-\\u8bbe\\u5907\",\n \"command_id\": \"fixture-command-1\",\n \"command_type\": \"estop\",\n \"params\": {},\n \"priority\": 1,\n \"timeout_ms\": 10000,\n \"ts\": \"2024-02-29t23:59:59z\",\n \"command_seq\": \"1\",\n \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"\n}",
+      "canonical": "{\"command_id\":\"fixture-command-1\",\"command_seq\":\"1\",\"command_type\":\"estop\",\"device_id\":\"fixture-\u8bbe\u5907\",\"key_id\":\"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\",\"params\":{},\"priority\":1,\"timeout_ms\":10000,\"ts\":\"2024-02-29t23:59:59z\"}",
+      "signature_base64": "MEQCIE10cj8r8jv9TzAHer+j6Cz3CCxBRgaOVRasEEhxjwh1AiBAQH9KZQQz/PsT3JpoFkRjC46IrKRK/xOu2fZFOfQhfw=="
+    },
+    {
+      "name": "numeric-exponent-input",
+      "input": "{\n \"device_id\": \"fixture-\\u8bbe\\u5907\",\n \"command_id\": \"fixture-command-1\",\n \"command_type\": \"climb.set_velocity\",\n \"params\": {\n  \"speed_rpm\": \"20\",\n  \"direction\": \"up\"\n },\n \"priority\": 2.0,\n \"timeout_ms\": 1e4,\n \"ts\": \"2026-11-06T01:02:03Z\",\n \"command_seq\": \"18446744073709551614\",\n \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"\n}",
+      "canonical": "{\"command_id\":\"fixture-command-1\",\"command_seq\":\"18446744073709551614\",\"command_type\":\"climb.set_velocity\",\"device_id\":\"fixture-\u8bbe\u5907\",\"key_id\":\"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\",\"params\":{\"direction\":\"up\",\"speed_rpm\":\"20\"},\"priority\":2,\"timeout_ms\":10000,\"ts\":\"2026-11-06T01:02:03Z\"}",
+      "signature_base64": "MEUCIFFcbblSK/3tbn2K0Jz/ggYA5MYSNKKAPYX1JY/ay1DEAiEA8OPMh9BHHSY9ktEqyhXZlO9F4w/+WKkMww0dM66e2nA="
+    }
+  ],
+  "invalid_commands": [
+    {
+      "name": "bad-seq-0",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"0\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-seq-01",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"01\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-seq-18446744073709551616",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"18446744073709551616\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-seq--1",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"-1\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-seq-1.0",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"1.0\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-seq-",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-seq-9007199254740993",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": 9007199254740993, \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-priority-0",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 0, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-priority-6",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 6, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-priority--1",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": -1, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-priority-1.5",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 1.5, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-priority-True",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": true, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-priority-2",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": \"2\", \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-priority-None",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": null, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-timeout-0",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 0, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-timeout--1",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": -1, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-timeout-4294967296",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 4294967296, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-timeout-1.5",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 1.5, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-timeout-10",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": \"10\", \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-params-{'rpm': 10}",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"rpm\": 10}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-params-{'rpm': None}",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"rpm\": null}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-params-{'rpm': True}",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"rpm\": true}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-params-[]",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": [], \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-params-{'a': {'nested': 'no'}}",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"a\": {\"nested\": \"no\"}}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-ts-2026-02-29T00:00:00Z",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-02-29T00:00:00Z\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-ts-2026-11-06",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-ts-2026-11-06T24:00:00Z",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T24:00:00Z\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-ts-2026-11-06T00:00:00+24:00",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T00:00:00+24:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "bad-ts-2026-11-06T00:00:00.Z",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T00:00:00.Z\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "wrong-business-name",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"motion.climb\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "uppercase-key",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5CD252FB0CE8932436FAF8CCD1040981B89EE4AD6B9FE9E2A2B7E71AACB27CD3\"}"
+    },
+    {
+      "name": "lone-high-surrogate",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"a\": \"\\ud800\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "lone-low-surrogate",
+      "input": "{\"device_id\": \"\\udead\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "duplicate-root",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\",\"device_id\":\"duplicate\"}"
+    },
+    {
+      "name": "duplicate-escaped-key",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\",\"device_\\u0069d\":\"duplicate\"}"
+    },
+    {
+      "name": "duplicate-params",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"speed_rpm\":\"30\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "unknown-field",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\",\"extra\":1}"
+    },
+    {
+      "name": "missing-field",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "trailing-json",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 2, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"} {}"
+    },
+    {
+      "name": "unsupported-floating-number",
+      "input": "{\"n\":333333333.33333329}"
+    },
+    {
+      "name": "unsupported-array",
+      "input": "[1e30,4.5,0.002]"
+    },
+    {
+      "name": "nan",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": NaN, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    },
+    {
+      "name": "number-overflow",
+      "input": "{\"device_id\": \"fixture-\\u8bbe\\u5907\", \"command_id\": \"fixture-command-1\", \"command_type\": \"climb.set_velocity\", \"params\": {\"speed_rpm\": \"20\", \"direction\": \"up\"}, \"priority\": 1e999, \"timeout_ms\": 10000, \"ts\": \"2026-11-06T01:02:03.123456789+08:00\", \"command_seq\": \"9007199254740993\", \"key_id\": \"5cd252fb0ce8932436faf8ccd1040981b89ee4ad6b9fe9e2a2b7e71aacb27cd3\"}"
+    }
+  ],
+  "invalid_base64": [
+    "AA",
+    "AB==",
+    "AA===",
+    " AA==",
+    "AA==\n",
+    "AA-_",
+    "!!!!"
+  ],
+  "auth": {
+    "device_id": "fixture-\u8bbe\u5907",
+    "ts": "2026-11-06T01:02:03.987654321+08:00",
+    "nonce_hex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "input_hex": "6b6d332d617574682d763100666978747572652de8aebee5a48700202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f00323032362d31312d30365430313a30323a30332e3938373635343332312b30383a3030",
+    "fixture_seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "public_key_hex": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+    "signature_hex": "837ae58decfac58319ada5d81ad07bda7f9f043a6609e60e0b3aedabdb19e8237606c3d4bf471a5fd59c9a167a874b2c80c6c90dc5f862a4c9bc1a065ffe8f06"
+  },
+  "frame_golden_sources": [
+    "device/tests/test_frame.cpp:golden_frames_are_stable",
+    "android/app/src/test/java/com/km3/console/link/FrameCodecTest.kt"
+  ],
+  "invalid_p256_signatures": [
+    {
+      "name": "trailing-data",
+      "base64": "MEUCIA0JcAaQlOYisR6hOeAj7jYoyEy1ar+SiXUURRyNcmtkAiEA6Ss30k8jarzEx0suGpVnmzv7sUzxmT+hO9Se6lLQkmUA"
+    },
+    {
+      "name": "long-form-short-length",
+      "base64": "MIFFAiANCXAGkJTmIrEeoTngI+42KMhMtWq/kol1FEUcjXJrZAIhAOkrN9JPI2q8xMdLLhqVZ5s7+7FM8Zk/oTvUnupS0JJl"
+    },
+    {
+      "name": "zero-r-s",
+      "base64": "MAYCAQACAQA="
+    },
+    {
+      "name": "negative-r",
+      "base64": "MAYCAYACAQE="
+    },
+    {
+      "name": "non-minimal-r",
+      "base64": "MAcCAgABAgEB"
+    }
+  ]
+}

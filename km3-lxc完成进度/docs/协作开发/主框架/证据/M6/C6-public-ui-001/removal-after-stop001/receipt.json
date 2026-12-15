@@ -1,0 +1,56 @@
+{
+  "started_utc": "2026-11-08T14:14:08.696887+00:00",
+  "purpose": "UNSUCCESSFUL_PHASE2_CLEANUP_OBSERVATION_ONLY",
+  "complete_C6_acceptance": false,
+  "original_phase2_status": "STOPPED_UNCHANGED",
+  "original_phase3_gate": "CLOSED_UNCHANGED",
+  "helper_sha256": "4dc358533cb5f3e53e2268dbd2224b2691dde78fb65f4dae426946ad826219e8",
+  "plan_sha256": "e5e2616588f0c91f335d0bbce6aa6a815e5e41935ef81b15ccc793625fe68c0e",
+  "root_restore_final_proof": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/C6-recovery007/root-restoration-acceptance001.json",
+    "sha256": "ec3d8e48e2c6ffce6b621ee754da6876612dd2e98ed444c700b57e99204fb7aa"
+  },
+  "status": "REMOVAL_OBSERVED_AFTER_PHASE2_STOP",
+  "samples": [
+    {
+      "boot_id": "e58b9c94-d046-4b95-9ae7-607f97d21a7d",
+      "sequence": 1575,
+      "observed_utc": "2026-11-08T14:14:14.902443+00:00"
+    },
+    {
+      "boot_id": "e58b9c94-d046-4b95-9ae7-607f97d21a7d",
+      "sequence": 1581,
+      "observed_utc": "2026-11-08T14:14:18.363304+00:00"
+    }
+  ],
+  "capabilities": {
+    "thruster.left": {
+      "kind": "thruster",
+      "availability": "可用 · mock"
+    },
+    "climb.main": {
+      "kind": "climber",
+      "availability": "可用 · mock"
+    }
+  },
+  "public_page_evidence": {
+    "before": "C6 open in bound diagnosis receipt",
+    "after": "fresh status with C6 nav/target absent",
+    "intervening_navigation": "Root exact gate attests none since diagnosis; this observer issues zero navigation/tap/back",
+    "redirect_limit": "Endpoint observation under no intervening navigation, not continuous video of redirect"
+  },
+  "postguard": "IDENTICAL",
+  "ended_utc": "2026-11-08T14:14:50.740160+00:00",
+  "adb_calls": 68,
+  "xml_captures": 13,
+  "content_scrolls": 8,
+  "navigation_taps": 0,
+  "business_commands": 0,
+  "screenshots": 0,
+  "raw_xml_saved": false,
+  "field_values_saved": false,
+  "strict_1Hz_proof": false,
+  "failed_phase2_sha256": "c203d05b4febdbd85f996d120904ddb6fffdab22a486dead3d4d6986b96edf05",
+  "open_c6_diag_sha256": "871879535156d9caf6a6ab785c45948a33a9a4f0621b45116616514ff88942e2",
+  "adb_window": "CLOSED_AFTER_THIS_PROCESS"
+}

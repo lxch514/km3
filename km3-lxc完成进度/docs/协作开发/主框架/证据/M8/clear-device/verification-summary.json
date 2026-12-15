@@ -1,0 +1,1050 @@
+{
+  "base_head": "d1027211a5aa023da0dc06e8a484209f96610368",
+  "scope": "local software mock, no deploy/SSH/ADB/actuator traffic",
+  "final_tests": {
+    "host": {
+      "rc": 0,
+      "ctest_passed": 32,
+      "ctest_total": 32,
+      "assertions": {
+        "driver_host": {
+          "checks": 322,
+          "failures": 0
+        },
+        "rs485": {
+          "checks": 65,
+          "failures": 0
+        },
+        "core_security": {
+          "checks": 302,
+          "failures": 0
+        },
+        "core_safety_journal": {
+          "checks": 90,
+          "failures": 0
+        },
+        "ipc_core_shutdown": {
+          "checks": 15,
+          "failures": 0
+        },
+        "core_admission": {
+          "checks": 178,
+          "failures": 0
+        },
+        "rt_pipeline": {
+          "checks": 13492,
+          "failures": 0
+        },
+        "estop_latch": {
+          "checks": 119,
+          "failures": 0
+        },
+        "stop_correlations": {
+          "checks": 99756,
+          "failures": 0
+        },
+        "process_log": {
+          "checks": 4051,
+          "failures": 0
+        },
+        "rt_pipeline_bridge": {
+          "checks": 290,
+          "failures": 0
+        },
+        "rt_pipeline_discipline": {
+          "checks": 23,
+          "failures": 0
+        },
+        "driver_api": {
+          "checks": 154,
+          "failures": 0
+        },
+        "proto_contract": {
+          "checks": 301,
+          "failures": 0
+        },
+        "spsc_ring": {
+          "checks": 32,
+          "failures": 0
+        },
+        "error_code": {
+          "checks": 13,
+          "failures": 0
+        },
+        "frame": {
+          "checks": 93,
+          "failures": 0
+        },
+        "config": {
+          "checks": 250,
+          "failures": 0
+        },
+        "hal": {
+          "checks": 102,
+          "failures": 0
+        },
+        "socketcan": {
+          "checks": 643,
+          "failures": 0
+        },
+        "canopen_pdo": {
+          "checks": 2310,
+          "failures": 0
+        },
+        "canopen_sync": {
+          "checks": 261,
+          "failures": 0
+        },
+        "sync_config_cli": {
+          "checks": 91,
+          "failures": 0
+        },
+        "clock": {
+          "checks": 1066,
+          "failures": 0
+        },
+        "rt_control": {
+          "checks": 69,
+          "failures": 0
+        },
+        "security": {
+          "checks": 162,
+          "failures": 0
+        },
+        "pmp4010_mock_contract": {
+          "checks": 5540,
+          "failures": 0
+        },
+        "pmp4010_verified_fixture": {
+          "checks": 2306,
+          "failures": 0
+        },
+        "pmp4010_velocity_shared_vectors": {
+          "checks": 490,
+          "failures": 0
+        }
+      },
+      "stop_stall_measurements": [
+        "blocked replay IO: actual mock stop_us=1755 before_2s_unblock=1",
+        "blocked safety-journal IO: actual mock stop_us=6706 before_2s_unblock=1"
+      ],
+      "rt_cyclic_measurements": [
+        "overruns     : 0",
+        "late ticks   : 1 (阈值 100 us；并非\"迟到比例\")",
+        "max late     : 179 us"
+      ]
+    },
+    "asan": {
+      "rc": 0,
+      "ctest_passed": 32,
+      "ctest_total": 32,
+      "assertions": {
+        "driver_host": {
+          "checks": 322,
+          "failures": 0
+        },
+        "rs485": {
+          "checks": 65,
+          "failures": 0
+        },
+        "core_security": {
+          "checks": 302,
+          "failures": 0
+        },
+        "core_safety_journal": {
+          "checks": 90,
+          "failures": 0
+        },
+        "ipc_core_shutdown": {
+          "checks": 15,
+          "failures": 0
+        },
+        "core_admission": {
+          "checks": 178,
+          "failures": 0
+        },
+        "rt_pipeline": {
+          "checks": 13492,
+          "failures": 0
+        },
+        "estop_latch": {
+          "checks": 119,
+          "failures": 0
+        },
+        "stop_correlations": {
+          "checks": 99756,
+          "failures": 0
+        },
+        "process_log": {
+          "checks": 4051,
+          "failures": 0
+        },
+        "rt_pipeline_bridge": {
+          "checks": 290,
+          "failures": 0
+        },
+        "rt_pipeline_discipline": {
+          "checks": 23,
+          "failures": 0
+        },
+        "driver_api": {
+          "checks": 154,
+          "failures": 0
+        },
+        "proto_contract": {
+          "checks": 301,
+          "failures": 0
+        },
+        "spsc_ring": {
+          "checks": 32,
+          "failures": 0
+        },
+        "error_code": {
+          "checks": 13,
+          "failures": 0
+        },
+        "frame": {
+          "checks": 93,
+          "failures": 0
+        },
+        "config": {
+          "checks": 250,
+          "failures": 0
+        },
+        "hal": {
+          "checks": 102,
+          "failures": 0
+        },
+        "socketcan": {
+          "checks": 643,
+          "failures": 0
+        },
+        "canopen_pdo": {
+          "checks": 2310,
+          "failures": 0
+        },
+        "canopen_sync": {
+          "checks": 261,
+          "failures": 0
+        },
+        "sync_config_cli": {
+          "checks": 91,
+          "failures": 0
+        },
+        "clock": {
+          "checks": 1066,
+          "failures": 0
+        },
+        "rt_control": {
+          "checks": 69,
+          "failures": 0
+        },
+        "security": {
+          "checks": 162,
+          "failures": 0
+        },
+        "pmp4010_mock_contract": {
+          "checks": 5540,
+          "failures": 0
+        },
+        "pmp4010_verified_fixture": {
+          "checks": 2306,
+          "failures": 0
+        },
+        "pmp4010_velocity_shared_vectors": {
+          "checks": 490,
+          "failures": 0
+        }
+      },
+      "stop_stall_measurements": [
+        "blocked replay IO: actual mock stop_us=3079 before_2s_unblock=1",
+        "blocked safety-journal IO: actual mock stop_us=8792 before_2s_unblock=1"
+      ],
+      "rt_cyclic_measurements": [
+        "overruns     : 8",
+        "late ticks   : 14 (阈值 100 us；并非\"迟到比例\")",
+        "max late     : 3006 us"
+      ]
+    },
+    "tsan": {
+      "rc": 0,
+      "ctest_passed": 32,
+      "ctest_total": 32,
+      "assertions": {
+        "driver_host": {
+          "checks": 322,
+          "failures": 0
+        },
+        "rs485": {
+          "checks": 65,
+          "failures": 0
+        },
+        "core_security": {
+          "checks": 302,
+          "failures": 0
+        },
+        "core_safety_journal": {
+          "checks": 90,
+          "failures": 0
+        },
+        "ipc_core_shutdown": {
+          "checks": 15,
+          "failures": 0
+        },
+        "core_admission": {
+          "checks": 178,
+          "failures": 0
+        },
+        "rt_pipeline": {
+          "checks": 13492,
+          "failures": 0
+        },
+        "estop_latch": {
+          "checks": 119,
+          "failures": 0
+        },
+        "stop_correlations": {
+          "checks": 99756,
+          "failures": 0
+        },
+        "process_log": {
+          "checks": 4051,
+          "failures": 0
+        },
+        "rt_pipeline_bridge": {
+          "checks": 290,
+          "failures": 0
+        },
+        "rt_pipeline_discipline": {
+          "checks": 23,
+          "failures": 0
+        },
+        "driver_api": {
+          "checks": 154,
+          "failures": 0
+        },
+        "proto_contract": {
+          "checks": 301,
+          "failures": 0
+        },
+        "spsc_ring": {
+          "checks": 32,
+          "failures": 0
+        },
+        "error_code": {
+          "checks": 13,
+          "failures": 0
+        },
+        "frame": {
+          "checks": 93,
+          "failures": 0
+        },
+        "config": {
+          "checks": 250,
+          "failures": 0
+        },
+        "hal": {
+          "checks": 102,
+          "failures": 0
+        },
+        "socketcan": {
+          "checks": 643,
+          "failures": 0
+        },
+        "canopen_pdo": {
+          "checks": 2310,
+          "failures": 0
+        },
+        "canopen_sync": {
+          "checks": 261,
+          "failures": 0
+        },
+        "sync_config_cli": {
+          "checks": 91,
+          "failures": 0
+        },
+        "clock": {
+          "checks": 1066,
+          "failures": 0
+        },
+        "rt_control": {
+          "checks": 69,
+          "failures": 0
+        },
+        "security": {
+          "checks": 162,
+          "failures": 0
+        },
+        "pmp4010_mock_contract": {
+          "checks": 5540,
+          "failures": 0
+        },
+        "pmp4010_verified_fixture": {
+          "checks": 2306,
+          "failures": 0
+        },
+        "pmp4010_velocity_shared_vectors": {
+          "checks": 490,
+          "failures": 0
+        }
+      },
+      "stop_stall_measurements": [
+        "blocked replay IO: actual mock stop_us=23964 before_2s_unblock=1",
+        "blocked safety-journal IO: actual mock stop_us=10033 before_2s_unblock=1"
+      ],
+      "rt_cyclic_measurements": [
+        "overruns     : 0",
+        "late ticks   : 0 (阈值 100 us；并非\"迟到比例\")",
+        "max late     : 65 us"
+      ]
+    }
+  },
+  "commands": {
+    "arm64-build-2": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-arm64",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282768.8347244,
+      "end": 1794282807.477366,
+      "duration": 38.64264154434204
+    },
+    "arm64-build-coherent": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-arm64",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794283035.885414,
+      "end": 1794283048.414057,
+      "duration": 12.528643369674683
+    },
+    "arm64-build-final": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-arm64",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282838.5328782,
+      "end": 1794282851.9007077,
+      "duration": 13.367830038070679
+    },
+    "arm64-build-reviewed": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-arm64",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794283207.3585846,
+      "end": 1794283239.5576787,
+      "duration": 32.19909429550171
+    },
+    "arm64-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-arm64",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282625.0364304,
+      "end": 1794282691.132548,
+      "duration": 66.09611797332764
+    },
+    "arm64-configure": {
+      "argv": [
+        "cmake",
+        "-S",
+        "device",
+        "-B",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-arm64",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DKM3_SANITIZER=none",
+        "-DKM3_BUILD_TESTS=ON",
+        "-DKM3_ENABLE_PROTO=ON",
+        "-DKM3_DRV_MODEL=pmp4010",
+        "-DCMAKE_TOOLCHAIN_FILE=/home/zakiu/km3/device/cmake/aarch64-linux-gnu.cmake"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282451.0903115,
+      "end": 1794282454.2054715,
+      "duration": 3.1151602268218994
+    },
+    "arm64-elf": {
+      "argv": [
+        "file",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-arm64/km3-core",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-arm64/km3-rt-controller",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-arm64/km3-clear-estop-latch"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794283301.0235724,
+      "end": 1794283301.0363505,
+      "duration": 0.012778043746948242
+    },
+    "asan-build-2": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-asan",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282768.8341734,
+      "end": 1794282782.4204943,
+      "duration": 13.586321592330933
+    },
+    "asan-build-coherent": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-asan",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794283035.8854175,
+      "end": 1794283048.988281,
+      "duration": 13.102863788604736
+    },
+    "asan-build-final": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-asan",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282838.5375624,
+      "end": 1794282853.8368192,
+      "duration": 15.299257040023804
+    },
+    "asan-build-reviewed": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-asan",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794283207.3523417,
+      "end": 1794283261.5313294,
+      "duration": 54.178987979888916
+    },
+    "asan-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-asan",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282625.0390732,
+      "end": 1794282712.0467012,
+      "duration": 87.00762844085693
+    },
+    "asan-configure": {
+      "argv": [
+        "cmake",
+        "-S",
+        "device",
+        "-B",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-asan",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DKM3_SANITIZER=address",
+        "-DKM3_BUILD_TESTS=ON",
+        "-DKM3_ENABLE_PROTO=ON",
+        "-DKM3_DRV_MODEL=pmp4010"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282451.093842,
+      "end": 1794282453.1387086,
+      "duration": 2.0448668003082275
+    },
+    "asan-ctest-final": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-asan",
+        "--output-on-failure",
+        "-V"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1"
+      },
+      "rc": 8,
+      "start": 1794282897.1793008,
+      "end": 1794282965.4057057,
+      "duration": 68.22640490531921
+    },
+    "asan-ctest-reviewed": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-asan",
+        "--output-on-failure",
+        "-V"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1"
+      },
+      "rc": 0,
+      "start": 1794283299.8614662,
+      "end": 1794283370.101043,
+      "duration": 70.23957681655884
+    },
+    "coherent-bridge-host": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-host",
+        "--output-on-failure",
+        "-V",
+        "-R",
+        "^rt_pipeline_bridge$"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794283207.2684908,
+      "end": 1794283207.2794864,
+      "duration": 0.010995864868164062
+    },
+    "host-build-2": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-host",
+        "-j",
+        "8"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282355.9080417,
+      "end": 1794282387.4578736,
+      "duration": 31.549831867218018
+    },
+    "host-build-3": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-host",
+        "-j",
+        "8"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 2,
+      "start": 1794282405.0157359,
+      "end": 1794282407.417919,
+      "duration": 2.4021832942962646
+    },
+    "host-build-4": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-host",
+        "-j",
+        "8"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282542.2144058,
+      "end": 1794282565.124137,
+      "duration": 22.909731149673462
+    },
+    "host-build-5": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-host",
+        "-j",
+        "6"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282698.0484009,
+      "end": 1794282724.9884534,
+      "duration": 26.94005274772644
+    },
+    "host-build-coherent": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-host",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794283035.8820539,
+      "end": 1794283045.0784914,
+      "duration": 9.19643759727478
+    },
+    "host-build-final": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-host",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282838.5340228,
+      "end": 1794282847.654708,
+      "duration": 9.120686292648315
+    },
+    "host-build-reviewed": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-host",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794283207.3573525,
+      "end": 1794283232.0715485,
+      "duration": 24.71419620513916
+    },
+    "host-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-host",
+        "-j",
+        "8"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282108.255549,
+      "end": 1794282137.975404,
+      "duration": 29.719855070114136
+    },
+    "host-configure": {
+      "argv": [
+        "cmake",
+        "-S",
+        "device",
+        "-B",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-host",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DKM3_SANITIZER=none",
+        "-DKM3_BUILD_TESTS=ON",
+        "-DKM3_ENABLE_PROTO=ON",
+        "-DKM3_DRV_MODEL=pmp4010"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282088.0184147,
+      "end": 1794282090.4320495,
+      "duration": 2.413635015487671
+    },
+    "host-ctest-2": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-host",
+        "--output-on-failure",
+        "-V"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282757.6833382,
+      "end": 1794282808.8662295,
+      "duration": 51.18289136886597
+    },
+    "host-ctest-final": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-host",
+        "--output-on-failure",
+        "-V"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282897.1718469,
+      "end": 1794282949.3133216,
+      "duration": 52.14147472381592
+    },
+    "host-ctest-reviewed": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-host",
+        "--output-on-failure",
+        "-V"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794283299.8620265,
+      "end": 1794283352.0512729,
+      "duration": 52.18924641609192
+    },
+    "host-ctest": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-host",
+        "--output-on-failure",
+        "-V"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 8,
+      "start": 1794282570.5042305,
+      "end": 1794282623.6421127,
+      "duration": 53.137882232666016
+    },
+    "host-targeted": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-host",
+        "--output-on-failure",
+        "-V",
+        "-R",
+        "core_security|estop_latch|rt_pipeline"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282420.4812198,
+      "end": 1794282441.6882255,
+      "duration": 21.207006216049194
+    },
+    "reviewed-core-host": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-host",
+        "--output-on-failure",
+        "-V",
+        "-R",
+        "^core_admission$"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794283277.0140836,
+      "end": 1794283293.2958126,
+      "duration": 16.281729459762573
+    },
+    "source-diff-check": {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "common",
+        "device",
+        "docs/架构设计/通信协议规范.md",
+        "docs/架构设计/设备端程序架构.md"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794283249.2585232,
+      "end": 1794283249.266593,
+      "duration": 0.008069753646850586
+    },
+    "tsan-build-2": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-tsan",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282768.8338625,
+      "end": 1794282815.0551758,
+      "duration": 46.22131395339966
+    },
+    "tsan-build-coherent": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-tsan",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794283035.885715,
+      "end": 1794283048.09967,
+      "duration": 12.213955402374268
+    },
+    "tsan-build-final": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-tsan",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282838.537572,
+      "end": 1794282853.7272933,
+      "duration": 15.189721584320068
+    },
+    "tsan-build-reviewed": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-tsan",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794283207.3606908,
+      "end": 1794283248.5980537,
+      "duration": 41.23736310005188
+    },
+    "tsan-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-tsan",
+        "-j",
+        "4"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282625.0363567,
+      "end": 1794282701.9879115,
+      "duration": 76.95155501365662
+    },
+    "tsan-configure": {
+      "argv": [
+        "cmake",
+        "-S",
+        "device",
+        "-B",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-tsan",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DKM3_SANITIZER=thread",
+        "-DKM3_BUILD_TESTS=ON",
+        "-DKM3_ENABLE_PROTO=ON",
+        "-DKM3_DRV_MODEL=pmp4010",
+        "-DCMAKE_BUILD_RPATH=/tmp/km3-m2-libzmq-4.3.4-tsan-r-build/lib"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {},
+      "rc": 0,
+      "start": 1794282451.092137,
+      "end": 1794282453.1488101,
+      "duration": 2.056673765182495
+    },
+    "tsan-ctest-final": {
+      "argv": [
+        "setarch",
+        "x86_64",
+        "-R",
+        "ctest",
+        "--test-dir",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-tsan",
+        "--output-on-failure",
+        "-V"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {
+        "LD_LIBRARY_PATH": "/tmp/km3-m2-libzmq-4.3.4-tsan-r-build/lib"
+      },
+      "rc": 0,
+      "start": 1794282897.1787267,
+      "end": 1794282971.6814034,
+      "duration": 74.50267696380615
+    },
+    "tsan-ctest-reviewed": {
+      "argv": [
+        "setarch",
+        "x86_64",
+        "-R",
+        "ctest",
+        "--test-dir",
+        "/home/zakiu/km3-artifacts/M8/clear-device/build-tsan",
+        "--output-on-failure",
+        "-V"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "env_overrides": {
+        "LD_LIBRARY_PATH": "/tmp/km3-m2-libzmq-4.3.4-tsan-r-build/lib"
+      },
+      "rc": 0,
+      "start": 1794283299.8635,
+      "end": 1794283374.7589223,
+      "duration": 74.89542245864868
+    }
+  },
+  "all_original_assertions_retained": true,
+  "source_identity_unchanged": true
+}

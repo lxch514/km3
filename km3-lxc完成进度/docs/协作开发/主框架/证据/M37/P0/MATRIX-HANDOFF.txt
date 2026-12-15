@@ -1,0 +1,19 @@
+M37 P0 matrix handoff — worktree /home/zakiu/km3-worktrees/ts5009-lift
+Original baseline source: adb099a; af09459a adds task book. Original results are 04–11*.txt; gate results 12–15*.txt. TSan profile adjustment uses the same source with P1 docs subsequently committed; 21-freeze.txt records git diff against adb099a for device/common/tools.
+
+Host:
+cmake -S device -B build-host -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=none
+cmake --build build-host -j8
+ctest --test-dir build-host --output-on-failure
+
+ARM64 (cross-build only; do not execute):
+cmake -S device -B build-arm64 -DCMAKE_TOOLCHAIN_FILE=/home/zakiu/km3-worktrees/ts5009-lift/device/cmake/aarch64-linux-gnu.cmake -DCMAKE_BUILD_TYPE=Release -DKM3_SANITIZER=none
+cmake --build build-arm64 -j8
+
+TSan: retain existing cache/profile and dependency copy. Configuration command used:
+PKG_CONFIG_PATH=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib/pkgconfig cmake -S device -B build-tsan -U '*ZMQ*' -U '*ZeroMQ*' -U '*zmq*' -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=thread -DCMAKE_EXE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12 -DCMAKE_SHARED_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12 -DCMAKE_MODULE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/12 -DCMAKE_BUILD_RPATH=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib
+PKG_CONFIG_PATH=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib/pkgconfig cmake --build build-tsan -j8
+setarch "$(uname -m)" -R ctest --test-dir build-tsan --output-on-failure
+Do not change optimization or sanitizer flags, suppress warnings, or skip tests. Reconfiguration caused recompilation of lift_p3g_fixture.cpp. Sentry compared flags.make before and after: the original -isystem /usr/include/mit-krb5, /usr/include/pgm-5.3 and /usr/include/libxml2 vanished as ZeroMQ_INCLUDE_DIRS changed from those directories to empty; PUBLIC dependencies propagate the include flags to the fixture, and flags.make is an object prerequisite.
+Cache keys: CMAKE_BUILD_TYPE=Debug; KM3_SANITIZER=thread; CMAKE_EXE_LINKER_FLAGS, CMAKE_SHARED_LINKER_FLAGS, CMAKE_MODULE_LINKER_FLAGS each -L/usr/lib/gcc/x86_64-linux-gnu/12; CMAKE_BUILD_RPATH=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib; pkgcfg_lib_ZeroMQ_zmq=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib/libzmq.so.
+Copied instrumented libzmq.so.5.2.4 SHA256 0a0284eee1c49874da296349e03184b959c56d3aef771c8c2a7d14a6c939b5b5; /usr/lib/x86_64-linux-gnu/libtsan.so.2.0.0 SHA256 799ef930fae2168efc20041c9b2f9ac9e730101fe35fdcecbd2da622d3a0d16f. Original receipts, readelf and nm checks in 16-dependency-verification.txt, per-direct-test-ELF readelf/ldd in 20-elf-audit.txt (73 ELF; script-launched binaries are not necessarily covered). Repeat readelf -d <ELF> and ldd <ELF>, check no libtsan.so.0 and any libzmq.so.5 resolves to the copied prefix; nm -D <copied libzmq.so.5.2.4> | grep -E '__tsan_(read|write|atomic)'; sha256sum copied library and runtime. 21-freeze.txt contains 100-test list and driver hashes; 22-tsan-fixed-ctest.txt contains final raw output and rc when complete.

@@ -1,0 +1,78 @@
+Internal ctest changing into directory: /home/zakiu/km3-worktrees/ts5009-lift/build-host
+UpdateCTestConfiguration  from :/home/zakiu/km3-worktrees/ts5009-lift/build-host/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/zakiu/km3-worktrees/ts5009-lift/build-host/DartConfiguration.tcl
+Test project /home/zakiu/km3-worktrees/ts5009-lift/build-host
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 73
+    Start 73: ts5009_36b_controller
+
+73: Test command: /home/zakiu/km3-worktrees/ts5009-lift/build-host/drivers/ts5009_36b/tests/test_ts5009_36b_controller
+73: Test timeout computed to be: 10000000
+73: running 44 test(s)
+73:   controller_is_unique_owner_and_typed_config_is_validated ok
+73:   controller_full_readback_preserves_raw_and_computes_units_in_cpp ok
+73:   controller_parameter_silent_peers_full_refresh_and_actions_never_request_parameters ok
+73:   controller_default_and_evidence_gates_never_trust_same_id ok
+73:   controller_invalid_frames_echoes_and_wrong_commands_cannot_change_state ok
+73:   controller_timeout_latches_unknown_and_late_reply_is_never_reused ok
+73:   controller_reentrancy_is_rejected_without_nested_transactions ok
+73:   controller_known_unsafe_or_missing_preflight_has_zero_total_tx ok
+73:   controller_new_preflight_deterioration_has_zero_motion_tx ok
+73:   controller_jog_sends_new_safety_reads_then_a4_and_blocks_overlapping_nodes ok
+73:   controller_active_node_owns_refresh_until_stop_is_observed ok
+73:   controller_limits_reject_overflow_speed_soft_bounds_and_session_budget ok
+73:   controller_a4_timeout_sends_one_independent_stop_and_keeps_budget_and_unknown_motion ok
+73:   controller_a4_reply_danger_and_send_failure_stop_without_budget_refund ok
+73:   controller_readonly_full_read_timeouts_still_isolate_without_stop_or_retry ok
+73:   controller_receive_exceptions_after_a4_stop_and_preserve_original_failure ok
+73:   controller_readonly_receive_exception_isolates_without_stop_or_motion ok
+73:   controller_run_uncertain_send_or_readback_always_attempts_stop_and_isolates ok
+73:   controller_active_refresh_danger_or_timeout_immediately_stops_and_preserves_failure ok
+73:   controller_brake_release_requires_write_ack_then_independent_matching_read ok
+73:   controller_run_uses_independent_status_read_and_never_forbidden_commands ok
+73:   controller_profiles_are_per_node_and_never_union_known_states ok
+73:   controller_profile_evidence_and_identical_read_transport_proof_are_strict ok
+73:   controller_explicit_run_and_active_monitor_use_selected_profile ok
+73:   controller_zero_encoder_requires_explicit_transport_proven_read_opt_in ok
+73:   controller_identical_opt_in_never_bypasses_id_layout_range_or_control_checks ok
+73:   controller_brake_ack_contract_requires_separate_evidence_and_transport ok
+73:   controller_brake_uncertainty_isolates_and_cannot_authorize_motion_or_retry ok
+73:   controller_arrival_tolerance_requires_two_fresh_stable_post_command_cycles ok
+73:   controller_expired_stable_candidate_cannot_confirm_with_only_one_fresh_cycle ok
+73:   controller_stop_requires_two_cycles_with_speed_and_position_tolerances ok
+73:   controller_practical_transient_and_instant_boundary_cover_ack_and_status2 ok
+73:   controller_sustained_overspeed_exact_duration_and_recovery_boundary ok
+73:   controller_sustained_timer_is_new_sample_only_and_recovery_resets_it ok
+73:   controller_stop_stale_gap_and_new_jog_reset_sustained_observation ok
+73:   controller_stationary_and_adjacent_position_boundaries_and_strict_zero ok
+73:   controller_prior_speed_sample_must_remain_fresh_at_second_cycle_end ok
+73:   controller_invalid_speed_sample_clock_clears_sustain_but_keeps_instant_protection ok
+73:   controller_stop_discards_pre_stop_arrival_candidate ok
+73:   controller_output_units_golden_payloads_preserve_ratio_direction_and_fractions ok
+73:   controller_output_validation_is_zero_frame_and_rejects_inexact_or_invalid_units ok
+73:   controller_absolute_uses_same_fresh_position_for_delta_and_budget ok
+73:   controller_absolute_fresh_delta_rechecks_single_budget_soft_and_safety_gates ok
+73:   controller_absolute_negative_direction_and_stability_keep_final_error_gate ok
+73: 
+73: 3933 check(s), 0 failure(s)
+1/2 Test #73: ts5009_36b_controller ............   Passed    0.01 sec
+test 87
+    Start 87: ts5009_bench_abi
+
+87: Test command: /home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/ts5009_bench/test_ts5009_bench
+87: Test timeout computed to be: 10000000
+87: TS5009 C ABI assertions=745
+2/2 Test #87: ts5009_bench_abi .................   Passed    0.18 sec
+
+The following tests passed:
+	ts5009_36b_controller
+	ts5009_bench_abi
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.19 sec

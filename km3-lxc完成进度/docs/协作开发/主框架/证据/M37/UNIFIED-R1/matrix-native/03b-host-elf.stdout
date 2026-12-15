@@ -1,0 +1,50 @@
+[
+  {
+    "entry_path": "build-host/tools/lift_bench/libkm3_lift_bench.so",
+    "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/libkm3_lift_bench.so.2.0.0",
+    "relative_to_build": "tools/lift_bench/libkm3_lift_bench.so.2.0.0",
+    "sha256": "d0addf62fefb9c568f4fd376a16f9f7d76dd8e7d4d8906f5350b6414c22b6f55",
+    "machine": "Advanced Micro Devices X86-64",
+    "needed": [
+      "libpmp4010_velocity.so.1",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "rpath": [
+      "/home/zakiu/km3-worktrees/ts5009-lift/build-host:"
+    ]
+  },
+  {
+    "entry_path": "build-host/tools/lift_bench/libkm3_ts5009_bench.so",
+    "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+    "relative_to_build": "tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+    "sha256": "b748aa135608228bc913fabb11b06d3e09127859eaaa702c19826b531efe10c9",
+    "machine": "Advanced Micro Devices X86-64",
+    "needed": [
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ],
+    "rpath": []
+  },
+  {
+    "entry_path": "build-host/tools/lift_bench/km3-lift-can-helper",
+    "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench/km3-lift-can-helper",
+    "relative_to_build": "tools/lift_bench/km3-lift-can-helper",
+    "sha256": "e0a13188373362b561bec83046316cfdfdb7407450b5dfc998a8219e111e80aa",
+    "machine": "Advanced Micro Devices X86-64",
+    "needed": [
+      "libkm3_lift_bench.so.2",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "rpath": [
+      "$ORIGIN:/home/zakiu/km3-worktrees/ts5009-lift/build-host/tools/lift_bench:"
+    ]
+  }
+]

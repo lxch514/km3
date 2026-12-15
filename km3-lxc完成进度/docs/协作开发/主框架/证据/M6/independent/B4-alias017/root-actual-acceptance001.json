@@ -1,0 +1,51 @@
+{
+  "status": "ROOT_ACCEPTED_MISSING_TWO_NEGATIVES_ONLY",
+  "utc": "2026-11-09T01:02:34.981505+00:00",
+  "source_freeze_sha256": "3c567cbca1ee2734a15c59320f5c33ea79680677509bc19cb071a30fbfd084de",
+  "public_envelope_sha256": "6612d063026a72d98d2f227205d8cdeed16de9ac77db3092abd2bfb43dad8b70",
+  "public_verification_sha256": "bc3d6df1f135ad312dbf7f79cdbd5164b7765edc3b8104131f9d06f26bce93a9",
+  "raw_bridge_sha256": "306f1ebba12c49fbfcdb5e5e0dc0b7107a92068ec4f70f6738d8e1b31d3c0932",
+  "packet_sha256": "ce12aa1a1952c273499bf86f21701394e73d111725fcbf99fc1dadcc56bf22f1",
+  "receipt_sha256": "a1a8a5cdc0c6b764a4b2205c6a19b6c61d6c8f54ac07981819485631363c91ee",
+  "hot_path_sha256": "72fa8ecb2ade51d9178c3444fc92cb5c947aab067aa5a69230e6c020318827bd",
+  "command": {
+    "command_id": "01a1bdd1-dd7d-77ee-b281-8233af287942",
+    "command_seq": "9",
+    "ts": "2026-11-09T01:00:09.981Z",
+    "timeout_ms": 30000
+  },
+  "validation": {
+    "offline_validation": [
+      {
+        "name": "simulated-rewrite",
+        "expected_error": "EUNAUTHORIZED",
+        "delta": {
+          "driver_submit_count": 0,
+          "driver_dispatch_count": 0,
+          "stop_request_count": 0
+        }
+      },
+      {
+        "name": "naturally-expired",
+        "expected_error": "ECOMMAND_TIMEOUT",
+        "delta": {
+          "driver_submit_count": 0,
+          "driver_dispatch_count": 0,
+          "stop_request_count": 0
+        }
+      }
+    ],
+    "scope": "local device TCP input only; no B/C, physical fiber or actual VPS rewrite proof",
+    "counter_limit": "fixed two negatives only; all submit/dispatch/stop deltas0 with stable cross-case anchor; source/ELF binding required independently"
+  },
+  "remaining_before_ssh_us": 24565781,
+  "dual_P256": true,
+  "fresh_rows": 12,
+  "all_measured_counters": [
+    1,
+    1,
+    2
+  ],
+  "scope": "simulated localTCP rewrite and natural expiry; NOT actualVPSrewrite; no physicalfiberA",
+  "previous_partial_root_proof_sha256": "ffd54d1918c0cbeba0e9ed0bc9860b8defd8a0fd898fd8912bf33530c07c9ce4"
+}

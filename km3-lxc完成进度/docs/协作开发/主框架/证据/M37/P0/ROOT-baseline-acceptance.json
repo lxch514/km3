@@ -1,0 +1,78 @@
+{
+  "time": "2026-11-17T10:45:30+08:00",
+  "business_source_vs_adb099a_rc": 0,
+  "results": {
+    "06-host-ctest.txt": {
+      "tests": 100,
+      "passed": 100,
+      "rc": 0,
+      "sha256": "841bf934d26f2c04ecb4b367c98f5c67f55c66f8feee1de29cf0885996c5de74"
+    },
+    "09-tsan-ctest.txt": {
+      "tests": 100,
+      "passed": 63,
+      "rc": 8,
+      "sha256": "469f9f2d27abaaa08672af402ab31b61c82ab9d19c08317d8f476f721ff7e737"
+    },
+    "22-tsan-fixed-ctest.txt": {
+      "tests": 100,
+      "passed": 100,
+      "rc": 0,
+      "sha256": "6eef69c372dda0d0e8cfade79527e1b09cd528eb16de7a853f6bf8f94929b706"
+    },
+    "04-host-configure.txt": {
+      "rc": 0,
+      "sha256": "95393bf1f2e4cb2909157e87cb0686c276d737da0a76b562e78ba65edb618174"
+    },
+    "05-host-build.txt": {
+      "rc": 0,
+      "sha256": "b393bd2cfca960b55f9d6876fc356de0b33ad4034549a85f555c41d243d513c0"
+    },
+    "07-tsan-configure.txt": {
+      "rc": 0,
+      "sha256": "46e9a7fb21ac88ab47e0abc93de0c4c2c3e7ce5d1cda1d6caf1ad0ce2408410c"
+    },
+    "08-tsan-build.txt": {
+      "rc": 0,
+      "sha256": "cf548060048807d8a1d5be1b64870dc369d0b76f9417a5e1c62a95045664ea76"
+    },
+    "10-arm64-configure.txt": {
+      "rc": 0,
+      "sha256": "ca9e4ea41c427fa926057f88cf47a5c4571a65ef22178ace052346554dabadc6"
+    },
+    "11-arm64-build.txt": {
+      "rc": 0,
+      "sha256": "cec087f00bc84297463d38fa40941e97f817bac50578fdf6a34291ac2a397775"
+    },
+    "12-check-docs.txt": {
+      "rc": 0,
+      "sha256": "3318164db868b9c7cd8115bb0225c978dba6e69d381673840e66e2741430bb57"
+    },
+    "13-check-deps.txt": {
+      "rc": 0,
+      "sha256": "d7b7129b1fbbfab9d6b68f1acb84c9071a97d1c95d72ada9e2ea236226ba7553"
+    },
+    "14-check-drivers.txt": {
+      "rc": 0,
+      "sha256": "c92f950469ee5255efc3e2f75ae8813da75d389cfb2d837c46a4e32af40db075"
+    },
+    "15-check-manual-citations.txt": {
+      "rc": 0,
+      "sha256": "2179983009105e2d3e5087f10681391c0db6815ddc960ab1c95bfff9877e1ac7"
+    },
+    "18-reconfigure.txt": {
+      "rc": 0,
+      "sha256": "ec8df84253a93a34814b8d8da6eeec798c06755a0e4bb5f17861f8a773ab41c5"
+    },
+    "19-rebuild.txt": {
+      "rc": 0,
+      "sha256": "8304517cfac74ce05a0caaf159a4b335e46c756b32b7a6f5e2a494bc3eb5ae15"
+    },
+    "20-elf-audit.txt": {
+      "rc": 0,
+      "sha256": "92485d67831fe965db36ead779f0024c7c4500d4743ad47d668ed2994be15d24"
+    }
+  },
+  "parser_note": "First review regex expected only Failed/Timeout and counted99; corrected to retain every raw status, 100 unique IDs confirmed; original test data unchanged.",
+  "scope": "Root independently parsed all raw logs and source diff; ARM build only; original failures retained."
+}

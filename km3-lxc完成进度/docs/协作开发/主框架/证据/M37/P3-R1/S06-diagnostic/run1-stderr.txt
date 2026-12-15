@@ -1,0 +1,6 @@
+  FAIL /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src/test_lift_p3g_sdo.cpp:950  f.Wait([&] { const bool ready = AllReady(f); const bool result = ready && !Events(f, ScriptEventKind::Complete, node).empty(); s06diag::Record("initial-predicate",which,{pre,late,node,ready,result, f.Ready(1),f.Ready(2),f.Ready(3),f.Ready(4), static_cast<unsigned>(f.Latest(2).validity),static_cast<unsigned>(f.Latest(2).error),f.Latest(2).sample_seq}); return result; })
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=10
+  FAIL /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1524  !replies.empty()
+  FAIL /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-s06-diagnostic/src/test_lift_p3g_sdo.cpp:950  f.Wait([&] { const bool ready = AllReady(f); const bool result = ready && !Events(f, ScriptEventKind::Complete, node).empty(); s06diag::Record("initial-predicate",which,{pre,late,node,ready,result, f.Ready(1),f.Ready(2),f.Ready(3),f.Ready(4), static_cast<unsigned>(f.Latest(2).validity),static_cast<unsigned>(f.Latest(2).error),f.Latest(2).sample_seq}); return result; })
+shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=10
+  FAIL /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1524  !replies.empty()

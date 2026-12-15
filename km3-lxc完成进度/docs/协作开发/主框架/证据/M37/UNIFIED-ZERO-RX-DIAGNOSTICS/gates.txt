@@ -1,0 +1,33 @@
+M37 TS5009 0x19 receive diagnostics — 2026-11-18T18:00:14+08:00
+
+Host (rc=0):
+88: TS5009 C ABI assertions=2152
+100% tests passed, 0 tests failed out of 4
+
+TSan (rc=0):
+100% tests passed, 0 tests failed out of 2
+
+ARM build (rc=0):
+[ 50%] Linking CXX shared library ../libkm3_ts5009_bench.so
+[100%] Built target km3_ts5009_bench
+
+lift-python (rc=0):
+Ran 513 tests in 33.541s
+OK
+
+ts-python (rc=0):
+Ran 65 tests in 0.420s
+OK
+
+Board deployment and mock checks (rc=0):
+old installation and board protection rechecked []
+/data/km3/hwtools/lift-bench-3c57722b7875 3c57722b78757a1a6906e7c080f62e487210197f a185b2391dd84ab83aa2542d0e105bd4e43edfa13ef9bb12e49ab78826eb9f1f
+preflight 0
+guard 0
+can0 same full state: True
+can0 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+can1 same full state: True
+can1 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+ARM TS-only speed persistence sessions: 2
+ARM group mechanical zero PTY: 2 sessions; bounded raw 0x19 response audit verified
+spaced sections at [7, 14, 19, 22, 25] old running PID(s) before/after [] []

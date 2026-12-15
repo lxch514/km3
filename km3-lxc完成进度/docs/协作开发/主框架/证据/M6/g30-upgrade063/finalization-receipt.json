@@ -1,0 +1,70 @@
+{
+  "status": "LOCAL_FINALIZED_AWAITING_ROOT_DELTA_REVIEW_AND_FRESH_GO",
+  "source_manifest_sha256": "80a67e1245aa5ef1fa62c0379bb6d0fb2f25252ad18f770c08f3dd6149d675e5",
+  "semantic_sha256": "ec3ae1afa2b8bf5941c8349ad4850c265f039efee1d5a5c8c78dd1808f95bc12",
+  "source_inputs": 81,
+  "regular_files": 80,
+  "textual_symlinks": 1,
+  "exact_input_set": "old78 + StatusTrace.kt + StatusTraceTest.kt + DirectFrameSequenceTest.kt",
+  "source_root_handling": {
+    "actual_build_root": "/home/zakiu/km3",
+    "frozen_copy": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-upgrade063/frozen-source81",
+    "manifest_source_root_rewritten": false,
+    "frozen_and_current_verified": true,
+    "built_in_frozen_copy": false,
+    "reproducible_build_claim": false
+  },
+  "apk": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-upgrade063/artifacts/km3-console-trace056-v3-debug.apk",
+    "sha256": "1147abb7c82f06daeca77b6fd1a325599e24e3b18c9c80794a31a29d58280d61",
+    "bytes": 22673567,
+    "origin": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/app-status-trace056/integrated-v3-001/artifacts/km3-console-trace056-v3-debug.apk"
+  },
+  "ui_root_acceptance": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-upgrade063/root-ui-source-acceptance001.json",
+    "sha256": "1d76338eade9a11e8bd2f566ea5f30597f02618b3337bdb46f5f9e94f965d164"
+  },
+  "verification": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/home/zakiu/km3/tools/testing/g30-upgrade063",
+        "-p",
+        "test_upgrade.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-upgrade063/offline-finalization-tests.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/zakiu/km3/tools/testing/g30-upgrade063/upgrade.py",
+        "--check-complete"
+      ],
+      "exit_code": 0,
+      "log": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-upgrade063/check-complete-final.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/zakiu/km3/tools/testing/g30-upgrade063/upgrade.py"
+      ],
+      "exit_code": 0,
+      "log": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-upgrade063/dry-run-final.json"
+    }
+  ],
+  "offline_tests": 26,
+  "root_review_guard_local_result": "accepted proof exact hash/helper/manifest/scope matches",
+  "adb_calls": 0,
+  "ssh_calls": 0,
+  "network_calls": 0,
+  "install_calls": 0,
+  "marker_created": false,
+  "cleanup": "fixture directories automatically removed; bytecode removed; all frozen artifacts/source intentionally retained; root-created reviews preserved",
+  "latest_input_usage": "unknown; followup delegator conservative estimate49K; actual runtime model/effort unavailable"
+}

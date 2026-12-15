@@ -1,0 +1,7 @@
+common/tests/test_security.cpp: assertion call sites before=43 after=52 delta=9
+server/tests/test_auth.cpp: assertion call sites before=21 after=52 delta=31
+server/tests/test_storage_postgres.cpp: assertion call sites before=105 after=132 delta=27
+server/tests/test_application_postgres.cpp: assertion call sites before=125 after=162 delta=37
+server/tests/test_server_config.cpp: assertion call sites before=21 after=29 delta=8
+Original assertion call sites are retained. Authorized P1-2 expectation migrations: late success/failure does not replace a timeout; delayed emergency persistence terminal also remains failed after late RESULT. No signing/canonicalization or frozen wire-field changes.
+Whitespace/newline checks rc=0.

@@ -1,0 +1,69 @@
+{
+  "scope": "pure Python logic, file fixtures and readelf existing vendor/host files; no compile/native load/SSH/hardware",
+  "steps": [
+    {
+      "label": "unified-fixtures",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/testing/lift-bench-delivery/tests",
+        "-p",
+        "test_unified_delivery.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "start_utc": "2026-11-18T02:09:17.706741+00:00",
+      "end_utc": "2026-11-18T02:09:17.769016+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1dc7e73b97cdf758721c32cd31eab07adc4f01bd871e223ecc739d529c9fb02f"
+    },
+    {
+      "label": "legacy-pure-contracts",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import sys,unittest\nsys.path.insert(0,'tools/testing/lift-bench-delivery/tests')\nimport test_bundle_libusb as tests\nsuite=unittest.defaultTestLoader.loadTestsFromModule(tests)\ndef flatten(value):\n    for item in value:\n        if isinstance(item,unittest.TestSuite):yield from flatten(item)\n        else:yield item\nselected=unittest.TestSuite(t for t in flatten(suite) if 'test_real_elf' not in t.id())\nresult=unittest.TextTestRunner(verbosity=2).run(selected)\nraise SystemExit(not result.wasSuccessful())\n"
+      ],
+      "exit_code": 1,
+      "start_utc": "2026-11-18T02:09:17.769055+00:00",
+      "end_utc": "2026-11-18T02:09:17.822376+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "d8cce70bbce1d45d23f53a8dc337386f1995281f1e22f05d52c39e31dd58f861"
+    },
+    {
+      "label": "ts-delivery-fixtures",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/testing/ts5009-bench-delivery/tests",
+        "-p",
+        "test_delivery.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "start_utc": "2026-11-18T02:09:17.822402+00:00",
+      "end_utc": "2026-11-18T02:09:17.873174+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8ee7ebb323148baca596a70f9619aa6671988736919e3cc4e8a4847eda31d689"
+    },
+    {
+      "label": "syntax",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "py_compile"
+      ],
+      "exit_code": 2,
+      "start_utc": "2026-11-18T02:09:17.873197+00:00",
+      "end_utc": "2026-11-18T02:09:17.889896+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "9dbcc5d123b7dfee3570b1d235ab5ee72c7877a4be349faf7a2b455b48d9d06d"
+    }
+  ]
+}

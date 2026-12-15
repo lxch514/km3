@@ -1,0 +1,103 @@
+{
+  "version": "database-evidence/v1",
+  "object_ref": "database://km3-server-migrations/public/user_public_keys",
+  "engine": "postgresql",
+  "source_id": "km3-server-migrations",
+  "database": "km3_migration_schema",
+  "namespace": "public",
+  "name": "user_public_keys",
+  "kind": "base_table",
+  "columns": [
+    {
+      "ordinal": 1,
+      "name": "user_id",
+      "native_type": "bigint",
+      "canonical_type": "bigint",
+      "nullable": false
+    },
+    {
+      "ordinal": 2,
+      "name": "key_id",
+      "native_type": "character varying(64)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 3,
+      "name": "spki_der_base64",
+      "native_type": "text",
+      "canonical_type": "text",
+      "nullable": false
+    },
+    {
+      "ordinal": 4,
+      "name": "attestation",
+      "native_type": "jsonb",
+      "canonical_type": "jsonb",
+      "nullable": false,
+      "default_expression": "'[]'::jsonb"
+    },
+    {
+      "ordinal": 5,
+      "name": "trusted",
+      "native_type": "boolean",
+      "canonical_type": "boolean",
+      "nullable": false,
+      "default_expression": "false"
+    },
+    {
+      "ordinal": 6,
+      "name": "created_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false,
+      "default_expression": "now()"
+    }
+  ],
+  "primary_key": {
+    "name": "user_public_keys_pkey",
+    "columns": [
+      "user_id",
+      "key_id"
+    ]
+  },
+  "unique_constraints": [],
+  "foreign_keys": [
+    {
+      "name": "user_public_keys_user_id_fkey",
+      "columns": [
+        "user_id"
+      ],
+      "referenced_object": "database://km3-server-migrations/public/users",
+      "referenced_columns": [
+        "id"
+      ],
+      "update_action": "no action",
+      "delete_action": "cascade"
+    }
+  ],
+  "checks": [
+    {
+      "name": "user_public_keys_trusted_check",
+      "expression": "CHECK (trusted = false)"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "user_public_keys_pkey",
+      "unique": true,
+      "primary": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "user_id"
+        },
+        {
+          "position": 2,
+          "column": "key_id"
+        }
+      ]
+    }
+  ]
+}

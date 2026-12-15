@@ -1,0 +1,30 @@
+[
+  {
+    "argv": [
+      "cmake",
+      "-S",
+      "server",
+      "-B",
+      "/tmp/km3-m5-server-release",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DKM3_SANITIZER=none",
+      "-DKM3_BUILD_TESTS=OFF",
+      "-DKM3_PQXX_PREFIX=/tmp/km3-m3-pqxx-native/prefix"
+    ],
+    "rc": 0,
+    "stdout": "-- km3 patched libpqxx: /tmp/km3-m3-pqxx-native/prefix (f70224883cc8605e88a1a611ef67de68d69170168ceb99bfc6455ad764ca2f04)\n-- km3 host protoc: /usr/bin/protoc (3.12.4); target protobuf: 3.12.4\n-- km3 server configuration:\n--   build type : Release\n--   boost      : TRUE\n--   nlohmann   : 1\n--   pqxx       : TRUE\n--   spdlog     : 1\n--   openssl    : TRUE\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /tmp/km3-m5-server-release\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "cmake",
+      "--build",
+      "/tmp/km3-m5-server-release",
+      "--parallel",
+      "2"
+    ],
+    "rc": 0,
+    "stdout": "Consolidate compiler generated dependencies of target km3_common\n[ 10%] Built target km3_common\nConsolidate compiler generated dependencies of target km3_security\n[ 26%] Built target km3_security\nConsolidate compiler generated dependencies of target km3_server_lib\n[ 89%] Built target km3_server_lib\nConsolidate compiler generated dependencies of target km3-server\n[100%] Built target km3-server\n",
+    "stderr": ""
+  }
+]

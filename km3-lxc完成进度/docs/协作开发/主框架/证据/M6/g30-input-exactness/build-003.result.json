@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=2",
+    ":app:testDebugUnitTest",
+    ":app:assembleDebug",
+    ":app:assembleDebugAndroidTest",
+    ":app:lintDebug"
+  ],
+  "cwd": "/home/zakiu/km3/android",
+  "environment_overrides": {
+    "JAVA_HOME": "/usr/lib/jvm/java-17-openjdk-amd64",
+    "ANDROID_HOME": "/home/zakiu/Android/Sdk",
+    "ANDROID_SDK_ROOT": "/home/zakiu/Android/Sdk"
+  },
+  "started_utc": "2026-11-08T04:51:21.298395+00:00",
+  "adb_allowed": false,
+  "reason": "Input003: username Ascii→Uri hint only, exact EditableText.text assertion instead of AnnotatedString metadata; same complete public sentinels retained.",
+  "rc": 1,
+  "elapsed_seconds": 66.304,
+  "finished_utc": "2026-11-08T04:52:27.602743+00:00"
+}

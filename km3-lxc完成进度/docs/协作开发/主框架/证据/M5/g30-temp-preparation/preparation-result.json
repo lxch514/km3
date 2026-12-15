@@ -1,0 +1,124 @@
+{
+  "stage": "temporary-noattestation-local-preparation",
+  "artifacts": {
+    "main_built": {
+      "path": "/home/zakiu/km3/android/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "e2d1cf6f142ea4c82c9562c736e70df48e5f6da619ed0bd38e74cb8fe2e2b4d3",
+      "bytes": 22673508
+    },
+    "main_retained": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m4/app-debug.apk",
+      "sha256": "e2d1cf6f142ea4c82c9562c736e70df48e5f6da619ed0bd38e74cb8fe2e2b4d3",
+      "bytes": 22673508
+    },
+    "new_test_retained": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m5-g30-temp-noattest-001/app-debug-androidTest.apk",
+      "sha256": "464be4afd849a1ee3e67179437d0b2dfff7249dfa13bc92883c99fe22b1f8a60",
+      "bytes": 1041116
+    },
+    "original_probe": {
+      "path": "/home/zakiu/km3/android/app/src/androidTest/java/com/km3/console/acceptance/HardwareKeystoreProbeTest.kt",
+      "sha256": "7fdf63379fb9e4c280dffc8e6bd2752f5f37afc3eb78cec1b2666b73d7c281e5",
+      "bytes": 7568
+    },
+    "original_ui": {
+      "path": "/home/zakiu/km3/android/app/src/androidTest/java/com/km3/console/ui/ConsoleNavigationTest.kt",
+      "sha256": "212aabdef6e35f051d9e301c6746e304fdb890f1d7daf6145c2c47e1117d0c5d",
+      "bytes": 7304
+    },
+    "new_probe": {
+      "path": "/home/zakiu/km3/android/app/src/androidTest/java/com/km3/console/acceptance/TemporaryP256NoAttestationProbeTest.kt",
+      "sha256": "214062fe5ef9e65d6d29be6c9687b00d551fb057210f58158a2643097900c658",
+      "bytes": 7818
+    },
+    "driver": {
+      "path": "/home/zakiu/km3/tools/testing/g30_acceptance.py",
+      "sha256": "30c70e1e4413fd23faaefec3ef5cf06fb922017e94775687231014e9bd62bf55",
+      "bytes": 25441
+    },
+    "original_failure_public": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-live-001/keystore-public.json",
+      "sha256": "d9a60f114b87a559b62e44bd737e91ab51b3827916ade6ab1521cc999d2c1523",
+      "bytes": 418
+    },
+    "original_failure_state": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-live-001/state.json",
+      "sha256": "e8e2390744f83a1dafcb1b94d3f3f6fc4ddb6fdc7816abfa449b852aba419f2e",
+      "bytes": 976
+    }
+  },
+  "unchanged_assertions": {
+    "main_built": true,
+    "main_retained": true,
+    "original_probe": true,
+    "original_ui": true
+  },
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64",
+        "./gradlew",
+        "--no-daemon",
+        "--console=plain",
+        "--max-workers=2",
+        ":app:assembleDebugAndroidTest"
+      ],
+      "cwd": "/home/zakiu/km3/android",
+      "rc": 1,
+      "log": "gradle-001.log",
+      "failure": "Android JSONObject(Map) raw-map generic mismatch, fixed with explicit publicFields builder"
+    },
+    {
+      "argv": [
+        "env",
+        "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64",
+        "./gradlew",
+        "--no-daemon",
+        "--console=plain",
+        "--max-workers=2",
+        ":app:assembleDebugAndroidTest"
+      ],
+      "cwd": "/home/zakiu/km3/android",
+      "rc": 0,
+      "log": "gradle-002.log",
+      "warnings": "Two unnecessary non-null assertions on local Throwable; no build error"
+    },
+    {
+      "argv": [
+        "python3",
+        "docs/协作开发/主框架/证据/M5/g30-temp-preparation/verify_temp_driver_locally.py"
+      ],
+      "cwd": "/home/zakiu/km3",
+      "rc": 0,
+      "tests": 17,
+      "failures": 0,
+      "log": "local-driver-checks.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/testing/g30_acceptance.py"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "tools/testing/g30_acceptance.py",
+        "android/app/src/androidTest/java/com/km3/console/acceptance/TemporaryP256NoAttestationProbeTest.kt",
+        "docs/协作开发/主框架/证据/M5/g30-temp-preparation"
+      ],
+      "rc": 0
+    }
+  ],
+  "new_adb_commands_executed": 0,
+  "temporary_instrumentation_tests_executed": 0,
+  "fulfills_original_attestation_requirement": false,
+  "cleanup": "Local mocked-test temporary directories removed; new readonly test APK and evidence retained. No device action in this preparation stage. Await root review."
+}

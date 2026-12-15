@@ -1,0 +1,85 @@
+{
+  "status": "server independently accepted; all remote actions halted by root after G30 mandatory #8",
+  "environment": "test",
+  "release": "m5-20261106",
+  "binary_sha256": "9d55e3371078c8f4d8448423ea3101c4b8ed7ad037a50426c1b26595ec64fb5a",
+  "certificate_sha256": "cb14963a2fe3ed4813a4c962c62262c28c88461b0152f1d51d3ca276f6120853",
+  "certificate_san": [
+    "api.km3.robot.klnzz.com"
+  ],
+  "tool_tests": 29,
+  "phases": {
+    "provision-apply": {
+      "rc": 1,
+      "started": "2026-11-06T07:44:32.005111+00:00",
+      "finished": "2026-11-06T07:44:51.822812+00:00",
+      "memory_min_kB": 1353368,
+      "log_sha256": "0fdf82f03ebc627f0b17686e83a6847183951666daf60287e06d21396cc46f05"
+    },
+    "provision-apply-retry1": {
+      "rc": 0,
+      "started": "2026-11-06T07:48:58.676671+00:00",
+      "finished": "2026-11-06T07:49:32.413917+00:00",
+      "memory_min_kB": 1292196,
+      "log_sha256": "23d50349112453ac57f06c33c9cc7d0c4d65238869ef199f43325a9a84d622c4"
+    },
+    "deploy-apply": {
+      "rc": 0,
+      "started": "2026-11-06T07:49:53.421624+00:00",
+      "finished": "2026-11-06T07:49:59.595872+00:00",
+      "memory_min_kB": 1443300,
+      "log_sha256": "2f0fc2a6a9f391cca738abbdb362fc869d484234a5526aff26611a205de6e94f"
+    },
+    "ingress-http-apply": {
+      "rc": 0,
+      "started": "2026-11-06T07:51:39.947538+00:00",
+      "finished": "2026-11-06T07:51:40.739868+00:00",
+      "memory_min_kB": 1439460,
+      "log_sha256": "250e1c63d63d277b3f7afdbdcb16c8b03984fa560eeed0fcebc369424af028fb"
+    },
+    "acme-issue-apply": {
+      "rc": 1,
+      "started": "2026-11-06T07:52:39.505053+00:00",
+      "finished": "2026-11-06T07:52:40.220642+00:00",
+      "memory_min_kB": 1454444,
+      "log_sha256": "816d07ab50ea80b0b518d4874dfaf21223fb06323f889176f683281d15b73f7f"
+    },
+    "acme-issue-apply-retry1": {
+      "rc": 0,
+      "started": "2026-11-06T07:56:44.307818+00:00",
+      "finished": "2026-11-06T07:57:03.378776+00:00",
+      "memory_min_kB": 1401604,
+      "log_sha256": "a868fdd758dcdd651d9e555daa55a77830758caa0e8628a7fb090224b2c850e3"
+    },
+    "ingress-https-apply": {
+      "rc": 0,
+      "started": "2026-11-06T07:57:03.933300+00:00",
+      "finished": "2026-11-06T07:57:04.993079+00:00",
+      "memory_min_kB": 1431444,
+      "log_sha256": "35612660e1e2febf142523e0a750ea7a46c7426087b7c057899d8b9ad326dfb0"
+    }
+  },
+  "remaining": [
+    "user decision on G30 attestation mandatory #8",
+    "renewal code root review and future controlled install after resume",
+    "full three-path acceptance",
+    "production DB destructive restore drill not performed"
+  ],
+  "cleanup": {
+    "http01_own_probe": "removed",
+    "own_acme_containers": "none remain",
+    "remote_backup_stages": "retained for rollback/audit",
+    "local_build_and_offline_bundle": "retained pending root acceptance",
+    "private_local_contact_copies": "0600 retained until root private checkpoint; original authorized-inputs unchanged"
+  },
+  "users_at_initial_delivery": 0,
+  "devices_at_initial_delivery": 0,
+  "admin_current": "zakiu active/superadmin; user interactive creation, verified by root",
+  "device_c_current": {
+    "device_id": "km3-test-17362708709642891524",
+    "status": "online",
+    "public_sha256": "4eac1e72e6ff3ef972491ba89cbe35745867b05a42a69269278ada5a785dccc4",
+    "authenticated_at": "2026-11-06T16:10:52.668693+08:00"
+  },
+  "api_renewal_timer": "local code/6 tests/unit syntax/dry-run ready; NOT installed or enabled"
+}

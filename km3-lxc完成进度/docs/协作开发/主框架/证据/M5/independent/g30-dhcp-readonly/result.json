@@ -1,0 +1,25 @@
+{
+  "root_independent_local_verification": true,
+  "pcap_sha256": "d11347c92c7c4b1d860fa21a6cc9122fa0779939ec7054947cac258fa2af6daa",
+  "pcap_bytes": 24,
+  "packet_count": 0,
+  "capture_elapsed_seconds": 28.3533,
+  "expected_timeout_rc": 124,
+  "unchanged_counter_and_file_checks": [
+    "rx_packets",
+    "tx_packets",
+    "rx_bytes",
+    "tx_bytes",
+    "rx_errors",
+    "tx_errors",
+    "rx_dropped",
+    "tx_dropped",
+    "/etc/km3/dnsmasq-direct.conf",
+    "/etc/systemd/system/km3-dhcp.service",
+    "/data/km3-dhcp/dnsmasq.leases"
+  ],
+  "G30_no_IPv4_RX0_both_samples": true,
+  "new_device_operations": 0,
+  "root_cause": "unknown; no DHCP observed in finite idle window does not distinguish client inactivity/backoff vs physical path",
+  "M5_ethernet_acceptance": false
+}

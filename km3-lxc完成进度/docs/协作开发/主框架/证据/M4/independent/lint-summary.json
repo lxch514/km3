@@ -1,0 +1,27 @@
+[
+  {
+    "id": "ObsoleteLintCustomCheck",
+    "severity": "Warning",
+    "message": "Library lint checks reference invalid APIs; these checks **will be skipped**!\n\nLint found an issue registry (`androidx.compose.runtime.lint.RuntimeIssueRegistry`)\nwhich contains some references to invalid API:\norg.jetbrains.kotlin.analysis.api.session.KtAnalysisSessionProvider: org.jetbrains.kotlin.analysis.api.lifetime.KtLifetimeTokenFactory getTokenFactory()\n(Referenced from androidx/compose/runtime/lint/AutoboxingStateCreationDetector.class)\n\nTherefore, this lint check library is **not** included\nin analysis. This affects the following lint checks:\n`AutoboxingStateValueProperty`\n`AutoboxingStateCreation`\n`CoroutineCreationDuringComposition`\n`FlowOperatorInvokedInComposition`\n`ComposableLambdaParameterNaming`\n`ComposableLambdaParameterPosition`\n`ComposableNaming`\n`StateFlowValueCalledInComposition`\n`CompositionLocalNaming`\n`MutableCollectionMutableState`\n`ProduceStateDoesNotAssignValue`\n`RememberReturnType`\n`OpaqueUnitKey`\n`UnrememberedMutableState`\n\nTo use this lint check, upgrade to a more recent version\nof the library."
+  },
+  {
+    "id": "UnusedAttribute",
+    "severity": "Warning",
+    "message": "Attribute `dataExtractionRules` is only used in API level 31 and higher (current min is 26)"
+  },
+  {
+    "id": "DataExtractionRules",
+    "severity": "Warning",
+    "message": "The attribute `android:dataExtractionRules` only applies for Android 12 and higher; since `minSdkVersion` is API 26 you should also set `android:fullBackupContent`"
+  },
+  {
+    "id": "KaptUsageInsteadOfKsp",
+    "severity": "Warning",
+    "message": "This library supports using KSP instead of kapt, which greatly improves performance. Learn more: https://developer.android.com/studio/build/migrate-to-ksp"
+  },
+  {
+    "id": "MissingApplicationIcon",
+    "severity": "Warning",
+    "message": "Should explicitly set `android:icon`, there is no default"
+  }
+]

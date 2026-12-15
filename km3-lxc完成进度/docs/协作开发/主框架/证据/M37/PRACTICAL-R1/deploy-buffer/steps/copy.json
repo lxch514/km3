@@ -1,0 +1,14 @@
+{
+  "command": [
+    "scp",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "build-ts5009-bench/practical-buffer-r1-matrix/package/ts5009-bench-1aa68eb7b2ff.tar.gz",
+    "root@192.168.0.246:/data/km3/hwtools/.ts5009-upload-7a833760e9864f429877ee201f0c534b.tar.gz"
+  ],
+  "exit_code": 0
+}

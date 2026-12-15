@@ -1,0 +1,124 @@
+{
+  "version": "database-evidence/v1",
+  "object_ref": "database://km3-server-migrations/public/runtime_configs",
+  "engine": "postgresql",
+  "source_id": "km3-server-migrations",
+  "database": "km3_migration_schema",
+  "namespace": "public",
+  "name": "runtime_configs",
+  "kind": "base_table",
+  "columns": [
+    {
+      "ordinal": 1,
+      "name": "id",
+      "native_type": "bigint",
+      "canonical_type": "bigint",
+      "nullable": false,
+      "default_expression": "nextval('runtime_configs_id_seq'::regclass)",
+      "serial": true
+    },
+    {
+      "ordinal": 2,
+      "name": "device_id",
+      "native_type": "character varying(50)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 3,
+      "name": "config_key",
+      "native_type": "character varying(100)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 4,
+      "name": "config_value",
+      "native_type": "jsonb",
+      "canonical_type": "jsonb",
+      "nullable": false
+    },
+    {
+      "ordinal": 5,
+      "name": "version",
+      "native_type": "integer",
+      "canonical_type": "integer",
+      "nullable": false,
+      "default_expression": "1"
+    },
+    {
+      "ordinal": 6,
+      "name": "updated_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false,
+      "default_expression": "now()"
+    },
+    {
+      "ordinal": 7,
+      "name": "updated_by",
+      "native_type": "bigint",
+      "canonical_type": "bigint",
+      "nullable": true
+    }
+  ],
+  "primary_key": {
+    "name": "runtime_configs_pkey",
+    "columns": [
+      "id"
+    ]
+  },
+  "unique_constraints": [
+    {
+      "name": "runtime_configs_device_id_config_key_key",
+      "columns": [
+        "device_id",
+        "config_key"
+      ]
+    }
+  ],
+  "foreign_keys": [
+    {
+      "name": "runtime_configs_updated_by_fkey",
+      "columns": [
+        "updated_by"
+      ],
+      "referenced_object": "database://km3-server-migrations/public/users",
+      "referenced_columns": [
+        "id"
+      ],
+      "update_action": "no action",
+      "delete_action": "no action"
+    }
+  ],
+  "checks": [],
+  "indexes": [
+    {
+      "name": "runtime_configs_device_id_config_key_key",
+      "unique": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "device_id"
+        },
+        {
+          "position": 2,
+          "column": "config_key"
+        }
+      ]
+    },
+    {
+      "name": "runtime_configs_pkey",
+      "unique": true,
+      "primary": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "id"
+        }
+      ]
+    }
+  ]
+}

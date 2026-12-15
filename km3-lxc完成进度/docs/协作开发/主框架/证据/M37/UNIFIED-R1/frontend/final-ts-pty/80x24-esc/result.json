@@ -1,0 +1,52 @@
+{
+  "scenario": "esc",
+  "exit_code": 0,
+  "terminal_restored": true,
+  "ts_exit": {
+    "bus_close_error": 0,
+    "nodes": [
+      {
+        "arrival_tolerance_raw": 100,
+        "brake_restored": true,
+        "brake_write_needed": false,
+        "final_motor_state": "0x00",
+        "final_position_raw": 100000,
+        "initial_brake": "释放",
+        "initial_motor_state": "0x00",
+        "initial_position_raw": 100000,
+        "motor_state_restored": true,
+        "node_id": 1,
+        "observation_error": 0,
+        "physical_stop_observed": true,
+        "position_restored": true,
+        "stability_observation": "容差内稳定",
+        "stationary_speed_dps": 20,
+        "stop_error": 0,
+        "stop_sent": true
+      },
+      {
+        "arrival_tolerance_raw": 100,
+        "brake_restored": true,
+        "brake_write_needed": false,
+        "final_motor_state": "0x00",
+        "final_position_raw": 100000,
+        "initial_brake": "释放",
+        "initial_motor_state": "0x00",
+        "initial_position_raw": 100000,
+        "motor_state_restored": true,
+        "node_id": 3,
+        "observation_error": 0,
+        "physical_stop_observed": true,
+        "position_restored": true,
+        "stability_observation": "容差内稳定",
+        "stationary_speed_dps": 20,
+        "stop_error": 0,
+        "stop_sent": true
+      }
+    ],
+    "notice": "发送不代表物理停止；恢复结果按各字段报告",
+    "readonly_zero_control_writes": false,
+    "result": 0
+  },
+  "raw_bytes": 5856
+}

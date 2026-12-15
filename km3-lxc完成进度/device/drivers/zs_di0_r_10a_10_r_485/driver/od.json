@@ -1,0 +1,81 @@
+{
+  "model": "ZS-DI0-R-10A-10-R-485",
+  "protocol": "modbus_rtu",
+  "device": {
+    "provenance": {
+      "status": "unverified",
+      "cite": null,
+      "note": "No original manufacturer manual with page references available; od.json is provenance ledger, not CANopen OD."
+    }
+  },
+  "entries": [
+    {
+      "key": "output_coils",
+      "index": null,
+      "type": "table",
+      "access": "rw",
+      "unit": null,
+      "scale": null,
+      "status": "unverified",
+      "cite": null,
+      "note": "FC01/05 Y1..Y10 addresses0..9; project-derived only; see protocol fact table",
+      "protocol_address": "0x0000"
+    },
+    {
+      "key": "input_discretes",
+      "index": null,
+      "type": "table",
+      "access": "ro",
+      "unit": null,
+      "scale": null,
+      "status": "unverified",
+      "cite": null,
+      "note": "FC02 X1..X10 addresses0..9; project-derived only; see protocol fact table",
+      "protocol_address": "0x0000"
+    },
+    {
+      "key": "single_coil_on",
+      "index": null,
+      "type": "table",
+      "access": "ro",
+      "unit": null,
+      "scale": null,
+      "status": "unverified",
+      "cite": null,
+      "note": "FC05 ON word65280, OFF0; project-derived only; see protocol fact table"
+    },
+    {
+      "key": "serial_format",
+      "index": null,
+      "type": "table",
+      "access": "ro",
+      "unit": null,
+      "scale": null,
+      "status": "unverified",
+      "cite": null,
+      "note": "8N1; baud/address are field parameters; project-derived only; see protocol fact table"
+    },
+    {
+      "key": "output_channels",
+      "index": null,
+      "type": "table",
+      "access": "ro",
+      "unit": null,
+      "scale": null,
+      "status": "unverified",
+      "cite": null,
+      "note": "10 channels, LSB first; project-derived only; see protocol fact table"
+    },
+    {
+      "key": "input_channels",
+      "index": null,
+      "type": "table",
+      "access": "ro",
+      "unit": null,
+      "scale": null,
+      "status": "unverified",
+      "cite": null,
+      "note": "10 channels, LSB first; project-derived only; see protocol fact table"
+    }
+  ]
+}

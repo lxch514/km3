@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "cmake",
+    "-S",
+    "device",
+    "-B",
+    "build-arm64",
+    "-DCMAKE_TOOLCHAIN_FILE=/tmp/km3-clean-20261110T010916Z/device/cmake/aarch64-linux-gnu.cmake",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DKM3_SANITIZER=none",
+    "-DKM3_BUILD_TESTS=ON",
+    "-DKM3_ENABLE_PROTO=ON",
+    "-DKM3_DRV_MODEL=pmp4010"
+  ],
+  "cwd": "/tmp/km3-clean-20261110T010916Z",
+  "env_overrides": {},
+  "rc": 0,
+  "start": 1794273240.860216,
+  "end": 1794273244.2267923,
+  "duration": 3.3665764331817627
+}

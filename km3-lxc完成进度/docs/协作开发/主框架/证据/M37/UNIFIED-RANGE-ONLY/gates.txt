@@ -1,0 +1,45 @@
+Host ctest -R ^ts5009_ # rc=0
+71: 1052 check(s), 0 failure(s)
+72: 76 check(s), 0 failure(s)
+73: 4208 check(s), 0 failure(s)
+88: TS5009 C ABI assertions=1569
+100% tests passed, 0 tests failed out of 4
+
+TSan ctest controller/ABI (setarch -R) # rc=0
+73: 4208 check(s), 0 failure(s)
+88: TS5009 C ABI assertions=1569
+100% tests passed, 0 tests failed out of 2
+
+$ cmake --build build-arm64 -j8 --target km3_ts5009_bench # rc=0
+[ 50%] Linking CXX shared library ../libkm3_ts5009_bench.so
+[100%] Built target km3_ts5009_bench
+
+ui-focused # unittest exit 0
+Ran 62 tests in 0.523s
+OK
+
+lift-python # unittest exit 0
+Ran 471 tests in 33.158s
+OK
+
+ts-python # unittest exit 0
+Ran 61 tests in 0.393s
+OK
+
+lift-delivery # unittest exit 0
+Ran 43 tests in 0.656s
+OK
+
+Package and state-preserving migration # rc=0
+a8e9827f7f6d5c4b327f9ed2d679d0a9b8780f8bde0894ea9eafe3e82136dd19  build-ts5009-bench/unified-range-only/migration-plan.json
+be3242eb316982082f01cec44800c5bcb923e05d360ca4b91628a6e03fe145a6  build-ts5009-bench/unified-range-only/lift-bench-55e2fc3afd41.tar.gz
+
+Board preflight, guard and mock # rc=0
+preflight 0
+guard 0
+can0 same full state: True
+can0 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+can1 same full state: False
+can1 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+ARM TS-only range edit/restart mock sessions: 2 long-motion receipts: 2
+spaced sections at [7, 14, 19, 22, 25] old running PID(s) before/after ['8370'] ['8370']

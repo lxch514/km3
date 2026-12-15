@@ -1,0 +1,25 @@
+2026-11-18T03:09:14.513190+00:00
+    PID    PPID STAT     ELAPSED     TIME %CPU %MEM   RSS WCHAN                    COMMAND
+3184795 2979625 Ss         29:07 00:00:00  0.0  0.0 10952 do_wait                  python3
+3184809 3184795 S          29:07 00:00:00  0.0  0.0 12728 do_select                cmake
+3184810 3184809 S          29:07 00:00:00  0.0  0.0  2600 do_wait                  gmake
+3184814 3184810 S          29:07 00:00:00  0.0  0.0  3272 do_wait                  gmake
+3186242 3184814 S          28:54 00:00:00  0.0  0.0  2884 do_wait                  gmake
+3186259 3186242 S          28:54 00:00:00  0.0  0.0  2372 do_wait                  aarch64-linux-g
+3186261 3186259 R          28:54 00:28:53 99.9 25.6 8365432 -                      cc1plus
+3186263 3186259 S          28:54 00:00:01  0.0  1.0 330836 pipe_read               as
+               total        used        free      shared  buff/cache   available
+内存：       31Gi        25Gi       3.4Gi        75Mi       1.8Gi       4.4Gi
+交换：       33Gi       1.2Gi        32Gi
+some avg10=0.00 avg60=0.00 avg300=0.00 total=14361753
+full avg10=0.00 avg60=0.00 avg300=0.00 total=14090070
+
+rchar: 17575547
+wchar: 15545544
+syscr: 1167
+syscw: 3843
+read_bytes: 17575547
+write_bytes: 21704
+cancelled_write_bytes: 0
+
+object bytes 0

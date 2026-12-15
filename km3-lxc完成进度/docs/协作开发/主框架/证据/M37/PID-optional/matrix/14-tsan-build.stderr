@@ -1,0 +1,14 @@
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp: In member function ‘virtual km3::Status {anonymous}::MockCan::Send(const km3::CanFrame&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:75:31: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+   75 |             reply.data[1] = m.temperature;
+      |                             ~~^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:88:31: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+   88 |             reply.data[1] = m.temperature;
+      |                             ~~^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:110:65: warning: conversion from ‘std::size_t’ {aka ‘long unsigned int’} to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  110 |             for (std::size_t i = 2; i < 8; ++i) reply.data[i] = i;
+      |                                                                 ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp: In function ‘void controller_profiles_are_per_node_and_never_union_known_states_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:823:62: warning: conversion from ‘int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  823 |         for (std::uint8_t raw : {0x00, 0x10, 0x20, 0x30, 0x40}) {
+      |                                                              ^

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "setarch",
+    "x86_64",
+    "-R",
+    "ctest",
+    "--test-dir",
+    "build-tsan",
+    "--output-on-failure"
+  ],
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "start": "2026-11-18T02:34:24.648756+00:00",
+  "end": "2026-11-18T02:39:27.151297+00:00",
+  "rc": 0,
+  "stdout": "10f-tsan-full-quiet.stdout",
+  "stderr": "10f-tsan-full-quiet.stderr",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

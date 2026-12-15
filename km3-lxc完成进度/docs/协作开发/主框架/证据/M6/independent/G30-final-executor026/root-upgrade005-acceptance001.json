@@ -1,0 +1,73 @@
+{
+  "schema": "km3-root-actual-upgrade005-acceptance-v1",
+  "accepted": true,
+  "reviewed_utc": "2026-11-09T02:31:17.519431+00:00",
+  "actual_rc": 0,
+  "installed_main": {
+    "path": "/data/app/~~xiElB830lsb4RF_AuIrxqQ==/com.km3.console-H1v5e_Eudg9mPch6M7gMHg==/base.apk",
+    "sha256": "2d3560d2bf731a68e374672aa0eaa0199b8e1e76df823860aea0a461c5142bc0"
+  },
+  "unchanged_test": {
+    "path": "/data/app/~~s31pn3wqxWCU0W22UKGHiQ==/com.km3.console.test-OU9SEHA5lnN3o7B9SU3mKA==/base.apk",
+    "sha256": "844c38e047f468a8e84e0f7cd4ef91089e32283d7a98e9f962e563a13db252e4"
+  },
+  "before_pid": 22806,
+  "after_pid": 22709,
+  "commands": 77,
+  "all_command_rc0": true,
+  "new_main_installs": 1,
+  "formal_starts": 1,
+  "test_installs": 0,
+  "rollback_installs": 0,
+  "before_after_public": {
+    "before_public": {
+      "exact_device": true,
+      "path_b": true,
+      "fresh_0_to_2": true,
+      "settings_match": [
+        "settings-connect-timeout",
+        "settings-heartbeat",
+        "settings-heartbeat-timeout",
+        "settings-host",
+        "settings-port",
+        "settings-server",
+        "settings-stale",
+        "settings-timeout"
+      ],
+      "command_timeout_ms": 15000,
+      "existing_public_key_matches": true,
+      "password_absent": true
+    },
+    "after_public": {
+      "exact_device": true,
+      "path_b": true,
+      "fresh_0_to_2": true,
+      "settings_match": [
+        "settings-connect-timeout",
+        "settings-heartbeat",
+        "settings-heartbeat-timeout",
+        "settings-host",
+        "settings-port",
+        "settings-server",
+        "settings-stale",
+        "settings-timeout"
+      ],
+      "command_timeout_ms": 15000,
+      "existing_public_key_matches": true,
+      "password_absent": true
+    }
+  },
+  "uid_policy_semantics": "UID10140 and original policy stat/SHA matched by frozen source guards before/after; raw identity/private-store outputs intentionally memory-only",
+  "formal_key_id": "0221f9798d83445e8e26f71c112641d6fc1ff35f14c04872866eade5084a76e9",
+  "source78_integrated": true,
+  "raw_ui_dumpsys_saved": false,
+  "key_self_verified_current_ui_fact": "NOT_SEPARATELY_OBSERVED_BY005_RECEIPT; do not invent proof field",
+  "final_estop004": "CLOSED_PENDING_FRESH_POSTUPGRADE_ROOT_PROOF",
+  "evidence_sha256": {
+    "receipt": "4b86de992c8dfa8558c3131b5ff7323241eedff95f3c3edf931773f90f2da2a8",
+    "command": "b02ae49d61140014692e5e9dd388d7c49008ddef7d2a70d9160a1ef32dd5693b",
+    "gate": "5585d1db344868ef6d6ef91b67282e89ef868774dffc7f63088eb70f868606f8",
+    "runner": "871d64406a7286cfe5c7c3dd01f641e2a0f68b54d172ac852c7a6fd3cad88f5c",
+    "plan": "b65d5405c96e3446714a0f8f93464e3bc2e5d9fc6b3255d01928b5b63cc81357"
+  }
+}

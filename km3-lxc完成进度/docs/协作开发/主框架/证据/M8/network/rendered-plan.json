@@ -1,0 +1,8 @@
+{
+  "profile_uuid": "30ce1dfc-bc64-5a2d-9ee8-cd877d7c30fb",
+  "files": {
+    "/etc/NetworkManager/system-connections/km3-backup-uplink.nmconnection": "[connection]\nid=km3-backup-uplink\nuuid=30ce1dfc-bc64-5a2d-9ee8-cd877d7c30fb\ntype=ethernet\ninterface-name=usb0\nautoconnect=true\nautoconnect-priority=100\n\n[ethernet]\n\n[ipv4]\nmethod=auto\nroute-metric=700\ndns-priority=200\nignore-auto-dns=false\nnever-default=false\ndhcp-timeout=45\n\n[ipv6]\nmethod=disabled\n",
+    "/etc/udev/rules.d/99-km3-backup-uplink.rules": "ACTION==\"add|change|move\", SUBSYSTEM==\"net\", KERNEL==\"usb0\", ENV{ID_NET_DRIVER}==\"cdc_ether\", ENV{ID_PATH}==\"platform-xhci-hcd.4.auto-usb-0:1.3:1.0\", ENV{ID_USB_INTERFACE_NUM}==\"00\", ATTRS{idVendor}==\"2c7c\", ATTRS{idProduct}==\"6005\", ENV{ID_MM_CANDIDATE}:=\"0\", ENV{ID_MM_PORT_IGNORE}:=\"1\"\n"
+  },
+  "rollback_runtime_policy": "stop only target backup connection; no backup IPv4/default route; restore exact two generated files; preserve main/direct/AT/security; target may remain an NM-disconnected object with a new ifindex"
+}

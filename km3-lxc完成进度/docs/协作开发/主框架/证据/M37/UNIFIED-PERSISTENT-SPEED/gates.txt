@@ -1,0 +1,20 @@
+lift-python # unittest exit 0
+Ran 478 tests in 33.205s
+OK
+ts-python # unittest exit 0
+Ran 63 tests in 0.424s
+OK
+
+Package (four unchanged ARM ELF hashes) and state-preserving migration # rc=0
+83b974012e5f0cfd54acbc842cc0bdb47dee8f4857713d22ccca8ce00c8dfdfd  build-ts5009-bench/unified-persistent-speed/migration-plan.json
+129fa0c08829cf0073a3ed4d086baf4167d498be37eca87d464595831c10c517  build-ts5009-bench/unified-persistent-speed/lift-bench-5c477baecda7.tar.gz
+
+Board preflight, guard and mock # rc=0
+preflight 0
+guard 0
+can0 same full state: True
+can0 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+can1 same full state: False
+can1 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+ARM TS-only speed persistence sessions: 2
+spaced sections at [7, 14, 19, 22, 25] old running PID(s) before/after ['9556'] ['9556']

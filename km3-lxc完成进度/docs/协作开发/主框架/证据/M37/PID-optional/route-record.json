@@ -1,0 +1,68 @@
+{
+  "time": "2026-11-17T13:39:28+08:00",
+  "usage_source": "runtime tools do not expose last_token_usage.input_tokens",
+  "actual_input_tokens": null,
+  "actual_models_and_efforts": "unknown; spawn requests alone do not establish resolved route",
+  "routes": [
+    {
+      "task": "pid_optional_analysis",
+      "requested": "sentry/gpt-6.1-terra/medium",
+      "fork_turns": "none",
+      "input_estimate_upper": 15000,
+      "source": "bounded packet and selected source files",
+      "authorization": "read only; no enforced read-only sandbox claimed"
+    },
+    {
+      "task": "pid_optional_driver",
+      "requested": "worker/gpt-6.1-sol/high",
+      "fork_turns": "none",
+      "input_estimate_upper": 35000,
+      "source": "bounded packet and selected source files"
+    },
+    {
+      "task": "pid_optional_field_tools",
+      "requested": "light_worker/gpt-6.1-terra/high",
+      "fork_turns": "none",
+      "input_estimate_upper": 25000,
+      "source": "bounded packet and four source files"
+    },
+    {
+      "task": "pid_native_acceptance_plan",
+      "requested": "light_worker/gpt-6.1-terra/high",
+      "fork_turns": "none",
+      "input_estimate_upper": 25000,
+      "source": "packet and specified acceptance files, no hardware permission"
+    },
+    {
+      "task": "pid_final_matrix",
+      "requested": "light_worker/gpt-6.1-terra/high",
+      "fork_turns": "none",
+      "input_estimate_upper": 30000,
+      "source": "packet, verified freeze and matrix handoff, no hardware permission"
+    },
+    {
+      "task": "parameters_final_validation",
+      "requested": "light_worker/gpt-6.1-terra/high",
+      "fork_turns": "none",
+      "actual_model_effort_input_tokens": "unknown; no runtime usage metadata returned",
+      "input_estimate_upper": 30000,
+      "source": "fresh packet and bounded verified handoff, not measured",
+      "responsibility": "local final affected-target matrix and ARM package; no hardware"
+    }
+  ],
+  "followup_estimates": {
+    "pid_optional_driver": {
+      "actual_input_tokens": null,
+      "estimate_upper": 150000
+    },
+    "pid_optional_field_tools": {
+      "actual_input_tokens": null,
+      "estimate_upper": 70000
+    },
+    "pid_native_acceptance_plan": {
+      "actual_input_tokens": null,
+      "estimate_upper": 90000
+    },
+    "basis": "bounded prior tasks and followup packet estimates; not runtime measurements"
+  }
+}

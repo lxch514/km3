@@ -1,0 +1,216 @@
+FILE device/src/lift/binding.cpp
+39: ErrorCode MailboxBinding::Failure() const noexcept {
+40:     auto e = static_cast<ErrorCode>(module_->failure.load());
+41:     if (e != ErrorCode::Ok) return e;
+42:     e = static_cast<ErrorCode>(channel_failure_.load());
+43:     if (e != ErrorCode::Ok) return e;
+44:     return module_->closing.load() ? ErrorCode::EDeviceOffline : ErrorCode::Ok;
+45: }
+46: void MailboxBinding::Fence(ErrorCode e) noexcept {
+47:     int expected = static_cast<int>(ErrorCode::Ok);
+48:     (void)channel_failure_.compare_exchange_strong(expected, static_cast<int>(e));
+49: }
+228: void MailboxBinding::OwnerHealth(const AxisHealth& input) noexcept {
+229:     AxisHealth h = input;
+230:     const bool invalid = h.validity != driver::Validity::Valid || h.error != ErrorCode::Ok || !h.ready;
+231:     h.invalidation_epoch = owner_health_.invalidation_epoch;
+232:     h.recovery_sample_floor = owner_health_.recovery_sample_floor;
+233:     if (invalid && !owner_invalid_) {
+234:         if (++h.invalidation_epoch == 0) Fence(ErrorCode::EDeviceError);
+235:     }
+236:     if (invalid) h.recovery_sample_floor = std::max(h.recovery_sample_floor,
+237:         std::max(input.sample_seq, owner_health_.sample_seq));
+238:     if (!invalid && owner_invalid_ && input.sample_seq <= h.recovery_sample_floor) {
+239:         h.ready = false;
+240:         h.validity = driver::Validity::Stale;
+241:         h.error = ErrorCode::ECommandTimeout;
+242:     }
+243:     owner_invalid_ = h.validity != driver::Validity::Valid || h.error != ErrorCode::Ok || !h.ready;
+244:     owner_health_ = h;
+245:     const auto status = static_cast<std::uint64_t>(h.validity) |
+246:         (std::uint64_t{h.ready} << 8) | (std::uint64_t{h.has_manufacturer_error} << 9) |
+247:         (std::uint64_t{static_cast<std::uint32_t>(h.error)} << 32);
+248:     health_sequence_.fetch_add(1);
+249:     health_status_.store(status);
+250:     health_raw_.store(h.has_manufacturer_error ? h.manufacturer_error : 0);
+251:     health_epoch_.store(h.invalidation_epoch);
+252:     health_floor_.store(h.recovery_sample_floor);
+253:     health_sample_.store(h.sample_seq);
+254:     health_sample_time_.store(h.sample_mono_us);
+255:     health_sequence_.fetch_add(1);
+256: }
+257: bool MailboxBinding::ReadHealth(AxisHealth& h) const noexcept {
+258:     const auto first = health_sequence_.load();
+259:     if (first & 1) return false;
+260:     const auto status = health_status_.load();
+261:     h.validity = static_cast<driver::Validity>(status & 0xff);
+262:     h.ready = (status & (1u << 8)) != 0;
+263:     h.has_manufacturer_error = (status & (1u << 9)) != 0;
+264:     h.error = static_cast<ErrorCode>(status >> 32);
+265:     h.manufacturer_error = static_cast<std::uint32_t>(health_raw_.load());
+266:     h.invalidation_epoch = health_epoch_.load();
+267:     h.recovery_sample_floor = health_floor_.load();
+268:     h.sample_seq = health_sample_.load();
+269:     h.sample_mono_us = health_sample_time_.load();
+270:     return first == health_sequence_.load();
+271: }
+286:     return s;
+287: }
+288: Status MailboxBinding::ReadSnapshot(driver::InstanceId id, driver::DriverSnapshot& out) const {
+289:     if (id != config_.instance) return Status(ErrorCode::ENotFound);
+290:     SnapshotEnvelope envelope;
+291:     for (unsigned i = 0; i < 4 && snapshots_.Pop(envelope); ++i) {
+292:         cache_ = envelope.snapshot;
+293:         cache_epoch_ = envelope.epoch;
+294:     }
+295:     out = cache_;
+296:     // The owner envelope cannot relax this instance's independent age policy.
+297:     out.max_age_ms = std::min(out.max_age_ms, config_.max_age_ms);
+298:     AxisHealth h;
+299:     const bool consistent = ReadHealth(h);
+300:     const auto failure = Failure();
+301:     if (failure != ErrorCode::Ok || !consistent) {
+302:         out.validity = out.sample_seq ? driver::Validity::Fault : driver::Validity::Missing;
+303:         out.error = failure == ErrorCode::Ok ? ErrorCode::EDeviceBusy : failure;
+304:     } else if (h.validity != driver::Validity::Valid || h.error != ErrorCode::Ok || !h.ready) {
+305:         out.validity = !out.sample_seq ? driver::Validity::Missing :
+306:             h.validity == driver::Validity::Valid ? driver::Validity::Stale : h.validity;
+307:         out.error = h.error == ErrorCode::Ok ? ErrorCode::EDeviceOffline : h.error;
+308:         out.has_manufacturer_error = h.has_manufacturer_error;
+309:         out.manufacturer_error = h.has_manufacturer_error ? h.manufacturer_error : 0;
+310:     } else if (cache_epoch_ != h.invalidation_epoch ||
+311:                (h.invalidation_epoch && out.sample_seq <= h.recovery_sample_floor) ||
+312:                !driver::IsSnapshotFresh(out, MonotonicUs())) {
+313:         out.validity = out.sample_seq ? driver::Validity::Stale : driver::Validity::Missing;
+314:         out.error = out.sample_seq ? ErrorCode::ECommandTimeout : ErrorCode::EDeviceOffline;
+315:     }
+316:     // A failure/close appearing during copy has precedence over healthy data.
+317:     const auto last_failure = Failure();
+318:     if (last_failure != ErrorCode::Ok) {
+319:         out.validity = out.sample_seq ? driver::Validity::Fault : driver::Validity::Missing;
+320:         out.error = last_failure;
+321:     } else if (stop_pending_.load() && out.validity == driver::Validity::Valid) {
+322:         out.validity = driver::Validity::Stale;
+323:         out.error = ErrorCode::ECommandRejected;
+324:     }
+325:     return Status::Ok();
+326: }
+327: void MailboxBinding::OwnerRevoke() noexcept { owner_epoch_.fetch_add(1); }
+FILE device/src/lift/owner.cpp
+209:     void Fence(ErrorCode e) {
+210:         if (!fenced.exchange(true)) {
+211:             channel_error = ErrorOr(e);
+212:             for (auto& a : axes) {
+213:                 a->binding->OwnerRevoke(); a->tombstone = physical == 0;
+214:                 AxisHealth health;
+215:                 health.validity = a->snapshot.sample_seq ? Validity::Fault : Validity::Missing;
+216:                 health.error = channel_error; health.sample_seq = a->snapshot.sample_seq;
+217:                 health.sample_mono_us = a->snapshot.sample_mono_us;
+218:                 health.has_manufacturer_error = a->snapshot.has_manufacturer_error;
+219:                 health.manufacturer_error = a->snapshot.manufacturer_error;
+220:                 a->binding->OwnerHealth(health); // immediate even with snapshot ring full
+221:             }
+222:         }
+223:         ready.store(false);
+224:     }
+225:     bool Ordinary(Axis& a, std::uint64_t now) const {
+226:         return !fenced.load() && !a.tombstone && a.has_authority &&
+227:             a.binding->Configuration().on_position && a.config.stop_policy_approved &&
+275:     Result<CanFrame> ReceivePhysical(int timeout) {
+276:         // Module IPC is nonblocking. MultiNodeBus supplies its original bounded
+277:         // SDO wait. No transport deadline, original lease or timestamp is renewed.
+278:         const auto deadline = MonotonicUs() + std::uint64_t(std::max(timeout, 0)) * 1000;
+279:         do {
+280:             if (!TransportAvailable()) return Result<CanFrame>::Err(ErrorCode::EDeviceOffline);
+281:             auto f = transport.Receive(PairedSlot(physical));
+282:             SharedFailure();
+283:             if (f) {
+284:                 const auto now = MonotonicUs();
+285:                 if (physical == 1 && f.value().id >= 0x580 && f.value().id <= 0x5ff) {
+286:                     const auto id = f.value().id & 0x7f;
+287:                     if (a_rx_count[id] == 16) { Fence(ErrorCode::EDeviceBusy); return Result<CanFrame>::Err(ErrorCode::EDeviceBusy); }
+288:                     a_rx_times[id][(a_rx_head[id] + a_rx_count[id]++) % 16] = now;
+289:                 } else if (physical == 0 && f.value().id >= 1 && f.value().id <= 6) {
+290:                     const auto id = f.value().id - 1;
+291:                     if (b_rx_count[id] == 32) { Fence(ErrorCode::EDeviceBusy); return Result<CanFrame>::Err(ErrorCode::EDeviceBusy); }
+292:                     b_rx_times[id][(b_rx_head[id] + b_rx_count[id]++) % 32] = now;
+293:                 }
+294:                 return f;
+295:             }
+296:             if (f.code() != ErrorCode::ECommandTimeout || !timeout || MonotonicUs() >= deadline) return f;
+297:             std::this_thread::yield();
+298:         } while (true);
+FILE device/tests/lift_p3g_fixture.cpp
+1739: bool Fixture::Wait(const std::function<bool()>& predicate,std::uint64_t duration) {
+1740:     const auto until=std::min(case_deadline,MonotonicUs()+duration);
+1741:     while(!predicate()&&MonotonicUs()<until) Poll(1);
+1742:     impl_->Drain();return predicate();
+1743: }
+1744: bool Fixture::WaitSignals(const std::function<bool()>& predicate, std::uint64_t deadline) {
+1745:     const auto until = std::min(case_deadline, deadline);
+1746:     for (;;) {
+1747:         impl_->Drain(true);
+1748:         if (predicate()) return true;
+1749:         if (MonotonicUs() >= until) return false;
+1750:         std::this_thread::sleep_for(std::chrono::milliseconds(1));
+1751:     }
+1752: }
+1753: bool Fixture::Ready(unsigned id) const { return id<impl_->latest.size() && impl_->latest[id].validity==driver::Validity::Valid && impl_->latest[id].sample_seq>0; }
+1754: bool Fixture::NetworkReady(const std::string& target) const {
+1755:     for(auto it=impl_->network.rbegin();it!=impl_->network.rend();++it) if(it->has_status()) {
+FILE device/tests/test_lift_p3g_sdo.cpp
+937: void ReadWriteFault(unsigned which, bool pre, bool late, const std::string& helper,
+938:                     const std::string& evidence) {
+939:     const unsigned node = which == 5 || which == 8 ? 2 : which == 6 || which == 9 ? 3 : 4;
+940:     const unsigned index = which == 5 ? 0x6041 : which == 6 ? 0x6064 :
+941:                            which == 7 ? 0x603f : which == 10 ? 0x6040 : 0x607a;
+942:     auto options = Four();
+943:     if (which == 7) options.nodes[node - 1].history = 0x2312;
+944:     Fixture f("S" + std::to_string(which) + (pre ? "-pre" : "-action") +
+945:                   (late ? "-late" : "-drop"), helper, evidence, options);
+946:     // Ready snapshots do not imply that the independent Complete copy is drained.
+947:     // Keep the original wait budget and require both before the initial assertions.
+948:     KM3_REQUIRE(f.Wait([&] {
+949:         return AllReady(f) && !Events(f, ScriptEventKind::Complete, node).empty();
+950:     }));
+951:     const auto initial = f.Latest(node);
+FILE device/src/hal/lys_can_device.cpp
+70: // Walk every component using openat/O_NOFOLLOW, never follow a symlink. Ancestors
+71: // may be readable but not writable by others, except root-owned sticky /tmp.
+72: int OpenOwnershipDirectory(const std::string& path) {
+73:     if (path.size() < 2 || path.size() > 4095 || path.front() != '/' || path.back() == '/' ||
+74:         path.find('\0') != std::string::npos)
+75:         return -1;
+76:     OwnedFd current(::open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+77:     if (current.Get() < 0)
+78:         return -1;
+79:     std::size_t start = 1;
+80:     while (start < path.size()) {
+81:         const auto end = path.find('/', start);
+82:         const auto component = path.substr(start, end == std::string::npos ? end : end - start);
+83:         if (component.empty() || component == "." || component == "..")
+84:             return -1;
+85:         OwnedFd next(::openat(current.Get(), component.c_str(),
+86:                               O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
+87:         struct stat info {};
+88:         if (next.Get() < 0 || ::fstat(next.Get(), &info) != 0 || !S_ISDIR(info.st_mode))
+89:             return -1;
+90:         const bool last = end == std::string::npos;
+91:         if (last) {
+92:             if (info.st_uid != ::geteuid() || (info.st_mode & 0777) != 0700)
+93:                 return -1;
+94:         } else if ((info.st_mode & 0022) != 0 && !(info.st_uid == 0 && (info.st_mode & S_ISVTX)))
+95:             return -1;
+96:         current = std::move(next);
+97:         if (last)
+98:             break;
+99:         start = end + 1;
+100:     }
+101:     return current.Release();
+672:         (a.capability_source == LysCapabilitySource::SdkBoardInfo && !sdk_.board_info))
+673:         return Status(ErrorCode::EDeviceOffline);
+674:     OwnedFd directory(
+675:         a.ownership_directory.empty() ? -1 : OpenOwnershipDirectory(a.ownership_directory));
+676:     if ((!a.ownership_directory.empty() && directory.Get() < 0) ||
+677:         (sdk_.requires_ownership && directory.Get() < 0))
+678:         return Status(ErrorCode::EInvalidConfig);

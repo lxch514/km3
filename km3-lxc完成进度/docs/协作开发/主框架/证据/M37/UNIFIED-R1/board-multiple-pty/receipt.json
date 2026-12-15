@@ -1,0 +1,18 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "root@192.168.0.246",
+    "sh -c 'set -eu\ncd /data/km3/hwtools/lift-bench-ee6120c2bbd7\nexport PYTHONDONTWRITEBYTECODE=1\nexport LD_LIBRARY_PATH=\"$PWD\"\npython3 tools/lift_bench/tests/verify_unified_pty.py --library \"$PWD/libkm3_lift_bench.so\" --ts5009-library \"$PWD/libkm3_ts5009_bench.so\" --mock-discovery multiple --output /data/km3/lift-bench-verification/unified-ee6120c2bbd7-root-multiple-pty\n'"
+  ],
+  "remote_evidence": "/data/km3/lift-bench-verification/unified-ee6120c2bbd7-root-multiple-pty",
+  "exit_code": 0,
+  "start_utc": "2026-11-18T03:19:12.857265+00:00",
+  "end_utc": "2026-11-18T03:19:32.142000+00:00",
+  "scope": "unified packaged ARM DSOs PTY mock multiple candidates; no real USB/CAN"
+}

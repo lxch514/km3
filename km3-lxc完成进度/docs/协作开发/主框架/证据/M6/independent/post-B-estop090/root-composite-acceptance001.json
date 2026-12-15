@@ -1,0 +1,94 @@
+{
+  "schema": "km3-root-final-B-estop090-composite-v1",
+  "root_accepted": true,
+  "accepted": true,
+  "measured_epoch": 1794210965.796354,
+  "scope": "FORMAL_G30_B_SINGLE_ESTOP_TWO_SOFTWARE_MOCKS",
+  "command_id": "01a1bf46-9472-7773-8ab9-9fc813d1e6fa",
+  "ui_ack_result_confirmed_feedback_eok": true,
+  "server_one_attempt_raw_device_ack_and_result": true,
+  "counter_comparison": {
+    "before_last": {
+      "boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "2",
+      "driver_submit_count": "2",
+      "message_ts_us": "1794210288318900",
+      "observed_mono_us": "110381240547",
+      "observed_wall_us": "1794210288319099",
+      "received_mono_us": "110381240404",
+      "sample_mono_us": "110381240404",
+      "sample_seq": "69864",
+      "sequence": "69864",
+      "stop_request_count": "4"
+    },
+    "after_first": {
+      "boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+      "device_id": "km3-test-17362708709642891524",
+      "driver_dispatch_count": "2",
+      "driver_submit_count": "2",
+      "message_ts_us": "1794210963714294",
+      "observed_mono_us": "111056636030",
+      "observed_wall_us": "1794210963714582",
+      "received_mono_us": "111056635810",
+      "sample_mono_us": "111056635810",
+      "sample_seq": "71212",
+      "sequence": "71212",
+      "stop_request_count": "6"
+    },
+    "delta": {
+      "driver_submit_count": 0,
+      "driver_dispatch_count": 0,
+      "stop_request_count": 2
+    },
+    "nominal_expected": {
+      "driver_submit_count": 0,
+      "driver_dispatch_count": 0,
+      "stop_request_count": 2
+    },
+    "nominal_match": true,
+    "units": "RT epoch cumulative requests/dispatches; before-last to after-first passive sample",
+    "extra_stops": "Any delta other than nominal fails this isolated acceptance; watchdog is a source possibility, not an attribution."
+  },
+  "can_tx_zero": true,
+  "raw_bcm_zero": true,
+  "runtime_unchanged": true,
+  "pending_commands": 0,
+  "original071_status": "STOPPED_AFTER_SINGLE_TAP; permanentstop and failures preserved; independent readonly continuation088/089/090 accepted",
+  "no_retry_or_latch_reset": true,
+  "no_physical_actuator_proof": true,
+  "receipts": {
+    "issued071": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop071/B-issued.json",
+      "sha256": "cb9848ec8da87857823d5f7402386f71fd614247d5b793307b4ab7898be3e8dc"
+    },
+    "stop071": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/final-estop071/ALL-DEVICEOPS-STOP.json",
+      "sha256": "395c6b3fbdd82020a3347ab2745850afbea48205b634806108053c8058be8c84"
+    },
+    "ui088": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-estop-observe088/actual-receipt.json",
+      "sha256": "319a1079db719fc72a7bd5af3a47360fac0c344683b312a2a3a865719593259b"
+    },
+    "ui089": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-estop-metadata089/actual-receipt.json",
+      "sha256": "ef4c4e286b56be98a32b107299872b300deefd34989d41a69b558b459f9516c6"
+    },
+    "before087": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/final-estop-B087/actual001/measured-board.json",
+      "sha256": "3223ca2cb6827db26b51334966db7c7bcacf2a7bcacbc57e1b1b53d4c0aff8e5"
+    },
+    "after090": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/post-B-estop090/actual001/measured-board.json",
+      "sha256": "1e94df7fd5d98221bd3ccfd1f57f30d37843b275335c16cebe68f7cee8426ce4"
+    },
+    "vps090": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/post-B-estop090/actual001/measured-vps.json",
+      "sha256": "27c4c504622a0b4b092c1b815312740b02593c1bb1bb39d28fb0fe731d7466ad"
+    },
+    "sql090": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/post-B-estop090/actual001/measured-correlation.json",
+      "sha256": "f060eddb043a83515570012301c92228e37fc37952218688b5dbc955752d25ee"
+    }
+  }
+}

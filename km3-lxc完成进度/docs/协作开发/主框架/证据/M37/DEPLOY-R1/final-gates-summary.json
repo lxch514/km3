@@ -1,0 +1,39 @@
+{
+  "date": {
+    "command": "date --iso-8601=seconds",
+    "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+    "rc": 0,
+    "stdout": "2026-11-17T14:30:31+08:00\n",
+    "stderr": ""
+  },
+  "gates": [
+    {
+      "command": "bash tools/check-docs.sh",
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "rc": 0,
+      "stdout": "  markdown 引用：检查 184 处（其中 5 处含占位符、110 处来自 docs/硬件手册/ 下的文档，两者均豁免存在性）\n  仓库内路径引用：检查 304 处（其中 2 处位于 docs/硬件手册/ 内，按未投喂资料豁免）\n  CAN 写法歧义：检查 210 个文件，命中 0 处\n  tools 索引：磁盘 28 个脚本，表内 28 个，未列 0 个\n  systemd 单元：检查 4 个，问题 0 处\n  目录树：检查 90 项（单向：文档提到 -> 磁盘存在）\n结果：文档与仓库一致\n",
+      "stderr": ""
+    },
+    {
+      "command": "bash tools/check-deps.sh",
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "rc": 0,
+      "stdout": "  LYS SDK exact four-file SHA256 allowlist OK\n  install-deps.sh 提供 27 个包\n  CMake 共需要 16 个依赖\n\n    Boost            OK  (libboost-all-dev)\n    OpenSSL          OK  (libssl-dev)\n    PkgConfig        OK  (pkg-config)\n    PostgreSQL       OK  (libpq-dev)\n    Python3          OK  (python3)\n    SQLite3          OK  (libsqlite3-dev)\n    Threads          OK  (build-essential)\n    fmt              OK  (libfmt-dev)\n    libcrypto        OK  (libssl-dev)\n    libpq            OK  (libpq-dev)\n    libsodium        OK  (libsodium-dev)\n    libssl           OK  (libssl-dev)\n    libzmq           OK  (libzmq3-dev)\n    nlohmann_json    OK  (nlohmann-json3-dev)\n    protobuf         OK  (libprotobuf-dev)\n    spdlog           OK  (libspdlog-dev)\n\n结果：install-deps.sh 覆盖全部 CMake 依赖\n",
+      "stderr": ""
+    },
+    {
+      "command": "bash tools/check-drivers.sh",
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "rc": 0,
+      "stdout": "==> 驱动解耦检查（device/drivers/，14 个驱动）\n  (d) 五件套：检查 14 个驱动\n  (a) 链接白名单：检查 14 个驱动的 CMakeLists，白名单 = km3_core km3_hal km3_canopen km3_driver_api\n  (b) 驱动互引：检查 14 个驱动之间的两两引用\n  (c) 反向完整性：检查 14 个驱动是否都能从 device/CMakeLists.txt 到达\n  (e) 物理标识：扫描 device/drivers 全树（含 _template）\n\n结果：14 个驱动，五条断言全部通过\n",
+      "stderr": ""
+    },
+    {
+      "command": "bash tools/check-manual-citations.sh",
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "rc": 0,
+      "stdout": "==> 手册溯源检查\n  p65max_s: 无 driver/od.json，跳过（尚未填对象字典）\n  ts5009_36b: 无 driver/od.json，跳过（尚未填对象字典）\n  (1)(2) od.json：14 个驱动、127 个条目、111 条已核对引用\n  (3) 源码索引字面量：检查 74 处，全部同行带引用\n  hydraulic_reference: 尚无手册目录 docs/硬件手册/<型号>/（手册未到时是正常状态）\n  jc102_rs485: 尚无手册目录 docs/硬件手册/<型号>/（手册未到时是正常状态）\n  ks114_v100: 尚无手册目录 docs/硬件手册/<型号>/（手册未到时是正常状态）\n  mock_c6_probe: 尚无手册目录 docs/硬件手册/<型号>/（手册未到时是正常状态）\n  mock_climber: 尚无手册目录 docs/硬件手册/<型号>/（手册未到时是正常状态）\n  mock_thruster: 尚无手册目录 docs/硬件手册/<型号>/（手册未到时是正常状态）\n  nvvv_rs485: 尚无手册目录 docs/硬件手册/<型号>/（手册未到时是正常状态）\n  sht30_rs485: 尚无手册目录 docs/硬件手册/<型号>/（手册未到时是正常状态）\n  ts5009_36b: 尚无手册目录 docs/硬件手册/<型号>/（手册未到时是正常状态）\n  wtgahrs02a_reference: 尚无手册目录 docs/硬件手册/<型号>/（手册未到时是正常状态）\n  zs_di0_r_10a_10_r_485: 尚无手册目录 docs/硬件手册/<型号>/（手册未到时是正常状态）\n\n结果：14 个驱动的溯源检查全部通过\n",
+      "stderr": ""
+    }
+  ]
+}

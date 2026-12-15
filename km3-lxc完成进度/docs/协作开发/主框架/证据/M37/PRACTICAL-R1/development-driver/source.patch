@@ -1,0 +1,1212 @@
+diff --git a/device/drivers/ts5009_36b/CONTRACT.md b/device/drivers/ts5009_36b/CONTRACT.md
+index fbd095b..6aa7d4e 100644
+--- a/device/drivers/ts5009_36b/CONTRACT.md
++++ b/device/drivers/ts5009_36b/CONTRACT.md
+@@ -37,8 +37,8 @@ MotorStateProfile 默认 Pdf00Enabled10Disabled（JSON `pdf_00_10`）：仅 00 
+ | Refresh(Full) | Safety 后再读 90、94，采集完整运行状态，不读参数 |
+ | Snapshot | 返回最后观察；过期项 valid=false；原始值与时间保留；无 IO |
+ | SubmitJog | 两阶段安全闸后仅发 A4；请求 raw 是电机轴增量，不再乘 direction |
+-| Run | 安全复读、零速、抱闸释放、已知运行态后发 88，再用不同命令 9A 观察开启状态 |
+-| SetBrake | 显式单回复契约下零速及安全复读；单独消费8C00/01写ACK，再独立8C10读回目标状态才恢复可信 |
++| Run | 安全复读、速度在stationary_speed_dps容差内、抱闸释放、已知运行态后发 88，再用不同命令 9A 观察开启状态 |
++| SetBrake | 显式单回复契约下速度在stationary_speed_dps容差内及安全复读；单独消费8C00/01写ACK，再独立8C10读回目标状态才恢复可信 |
+ | RequestStop | 单发一帧 81，隔离后仍可调用；不读前置状态、不等回显、不自动重试 |
+ 
+ ActionResult.sent 仅表示 HAL Send 返回成功，不表示电气送达、物理 ACK 或动作完成。
+@@ -98,7 +98,7 @@ last-good raw 和时间保留。若未观察到停止，motion_active 仍保留
+ ## 运动硬闸与异常停止
+ 
+ SubmitJog 先检查已有完整且新鲜的四项观察。缺失、未知/刹住抱闸、未知运行态、关闭态、
+-任意非零 error（含未定义位）、不安全温度、非零速度、过期观察直接拒绝，total TX=0。
++任意非零 error（含未定义位）、不安全温度、速度绝对值超`stationary_speed_dps`、过期观察直接拒绝，total TX=0。
+ 已有安全观察后仍强制重新读 Safety；新读恶化时 motion TX=0，不能用缓存放行。
+ Run 允许所选组的已知关闭态（默认10/替代20），但拒绝未知态；不开启 0x80 来恢复关闭，因为它会清圈。
+ 一旦尝试发送 88，发送失败、9A 复读超时/异常或危险状态都立即 best-effort 81 并隔离，
+@@ -109,18 +109,31 @@ Run 允许所选组的已知关闭态（默认10/替代20），但拒绝未知
+ 预算在尝试发送 A4 前预留，发送失败/超时不退。拒绝 INT64 溢出、超出 A4 int32 目标、
+ 软限位及 A4 uint16 限速溢出。速度≤配置值、≤72000 dps 且≤65535；不允许隐式窄化。
+ 9C 速度反馈为 int16，不能仅凭该字段验证高于 32767 dps 的正负全范围；发送字段上限
+-不等于反馈可验证范围。本轮 J 操作仅用 3600/18000 dps。
++不等于反馈可验证范围。本轮 J 操作仅用 3600/18000 dps。18000dps指令的默认200%
++瞬时阈值为36000dps，超出int16绝对值可观测上界32768，因此此档不能由该字段触发
++默认瞬时阈值；字段饱和或回绕行为未知，不宣称全程峰值或全速度范围保护覆盖。
+ 
+ 全会话一次只动一台；任一节点 motion_active 时新点动均拒绝，其他节点 Refresh 返回
+ EDeviceBusy 且零 TX，只允许刷新 active 节点，其余节点用 Snapshot。同节点后续运动也要先
+-观察零速。A4回复不解除active；必须有命令后两个新鲜完整Safety周期，两次速度均0、
+-位置完全相同且前一候选仍在时效内。自然到位还须目标误差不超`arrival_tolerance_raw`
+-（默认100raw，0为严格模式，上限3600raw）；RequestStop后同样需要两次稳定零速位置观察。
+-容差不允许测得位置漂移，也不将A4应答或命令前缓存视为到位。任一周期仍在运动、过期或
++观察容差内稳定。A4回复不解除active；必须有命令后两个新鲜完整Safety周期，
++两次速度绝对值均≤`stationary_speed_dps`（默认20dps，范围0..100，0为严格零速），
++相邻位置差≤`arrival_tolerance_raw`（默认100raw，范围0..3600，0为严格位置）。
++自然到位时两次位置各自的目标误差也必须在此容差内；第二周期结束的同一时刻复核
++前一候选的9C和92均未过期，两次新鲜时间分别严格推进且完整Safety顺序合理。
++RequestStop后不要求原目标，但仍须两次同样的速度/位置稳定观察；这证明容差内稳定，
++不宣称机械绝对静止。A4应答和命令前缓存均不是到位观察。任一周期超容差、过期或
+ 不安全就不解除active。界面同步调用期间不能抢占，不能把软件停止键当作硬实时急停。
+ 
+ 温度≥80℃、相对本会话首个安全观察温差绝对值>10℃、任意非零错误、运动中运行态
+-不再开启、抱闸未知/刹住、实测速度绝对值>指令×1.05、超时或传输失败均触发中止。
++不再开启、抱闸未知/刹住、超时或传输失败均触发中止。
++速度另按可配置软件策略判定：`overspeed_instant_percent`默认200（101..400），
++反馈绝对值严格超过指令×该百分比时立即中止；`overspeed_sustained_percent`默认120
++（100..瞬时百分比），连续新鲜反馈严格超过此值达`overspeed_sustain_ms`默认200ms
++（1..5000）才中止，回落到边界或以下立即清计时。仅接收新Status2（9C或A4 ACK）
++推进计时；Hazard、Snapshot和旧9A缓存不启动/延长它。新Jog、Stop、稳定结束、隔离
++均清计时，反馈过期的间隔不证明连续超速。接收时间为0或相对上一速度样本回退时清空
++持续计时且该样本不启动计时；瞬时速度保护独立于该异常时间仍生效。这些默认值不是厂家认证范围；3938/3600
++短瞬态允许继续观察。
+ 已发 A4 后，在 SubmitJog 回复处理或后续 Refresh 检测到这些条件，C++ 立即
+ best-effort 独立发送一次 81 并隔离；不等待 Python/UI。last_error/abort_reason 保留原异常，
+ abort_stop_sent/abort_stop_error 单独报告停止发送结果，停止失败不能覆盖原异常。
+diff --git a/device/drivers/ts5009_36b/README.md b/device/drivers/ts5009_36b/README.md
+index d99fb19..0328d8e 100644
+--- a/device/drivers/ts5009_36b/README.md
++++ b/device/drivers/ts5009_36b/README.md
+@@ -44,8 +44,16 @@ ratio=36 时，3600 raw = 电机轴 36° / 输出轴 1°；18000 raw = 180° / 5
+ 
+ 每次点动 |delta|≤18000 raw，每节点预算可收紧，全 Controller 会话累计≤4608000 raw。
+ 速度硬上限 72000 dps，但 A4 两字节字段额外要求≤65535；先校验 uint32 入参再编码。
++18000dps指令的默认200%瞬时阈值36000dps超过int16反馈可观测绝对值上界32768，
++无法靠该字段触发此档默认瞬时阈值；字段饱和/回绕行为未知，不宣称全程峰值或全速保护覆盖。
+ 每次运动前强制重新读取安全四项；缓存只用于先验拒绝。发帧失败也不退预算。
+ 
++反馈采用配置容差：速度绝对值≤`stationary_speed_dps`（默认20dps）且两个新鲜完整
++Safety周期位置差≤`arrival_tolerance_raw`（默认100raw）；自然到位还要求两次目标误差
++均在位置容差内。0值可选严格诊断；确认表示“容差内稳定”。超速默认瞬时严格>200%
++立即停止，连续新鲜Status2严格>120%达200ms停止；回落清计时。四项可配置范围和
++缓存/ACK规则见契约。默认是软件策略，不是厂家认证，也不扩大行程或发送范围。
++
+ ## 验证
+ 
+ 上层提供 header-only km3_driver_api，包含 device/include 与 common/include，设置
+diff --git a/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp b/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp
+index faa180e..a8466cc 100644
+--- a/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp
++++ b/device/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp
+@@ -122,6 +122,10 @@ Status Controller::Validate() const noexcept {
+             !std::isfinite(36000.0 * c.reduction_ratio) ||
+             !std::isfinite(36028797018963968.0 / c.reduction_ratio) || c.jog_max_raw == 0 ||
+             c.jog_max_raw > kJogLimit || c.arrival_tolerance_raw > 3600 ||
++            c.stationary_speed_dps > 100 || c.overspeed_instant_percent < 101 ||
++            c.overspeed_instant_percent > 400 || c.overspeed_sustained_percent < 100 ||
++            c.overspeed_sustained_percent > c.overspeed_instant_percent ||
++            c.overspeed_sustain_ms < 1 || c.overspeed_sustain_ms > 5000 ||
+             c.cumulative_max_raw == 0 || c.cumulative_max_raw > kSessionBudget ||
+             c.jog_speed_dps == 0 || c.jog_speed_dps > kSpeedLimit || c.jog_speed_dps > 65535 ||
+             c.reply_timeout.count() <= 0 || c.reply_timeout.count() > 60000 ||
+@@ -256,6 +260,10 @@ bool Controller::ResponseValid(const CanFrame& f, const OfflineFrame& request,
+ 
+ void Controller::Isolate(NodeState& node, ErrorCode error, AbortReason reason) noexcept {
+     auto& s = node.snapshot;
++    node.overspeed_started_us.reset();
++    node.overspeed_detected = false;
++    node.settled_position.reset();
++    node.settled_sample_us = node.settled_status2_us = 0;
+     s.isolated = true;
+     s.last_error = error;
+     s.abort_reason = reason;
+@@ -275,13 +283,15 @@ Status Controller::SendStop(NodeState& node) noexcept {
+     frame.id = kRequestBase + node.snapshot.node_id;
+     frame.dlc = 8;
+     frame.data[0] = 0x81;  // docs/硬件手册/TS5009-36B/协议/电机CAN协议说明-V2.35-摘录.md#p8
++    node.overspeed_started_us.reset();
++    node.overspeed_detected = false;
++    // Never join a pre-STOP arrival candidate to a post-STOP confirmation.
++    // Keep this stop/exception path free of clock callbacks.
++    node.settled_position.reset();
++    node.settled_sample_us = node.settled_status2_us = 0;
+     const auto status = bus_.Send(frame);
+-    if (status) {
++    if (status)
+         node.stop_requested = true;
+-        // Reset suffices: only subsequent completed Safety cycles can create
+-        // new candidates. Keep this stop/exception path free of clock callbacks.
+-        node.settled_position.reset();
+-    }
+     return status;
+ }
+ void Controller::AbortMotion(NodeState& node, ErrorCode error, AbortReason reason) noexcept {
+@@ -411,7 +421,10 @@ Status Controller::Accept(NodeState& node, const CanFrame& response, ReadKind ki
+     default:
+         return Status(ErrorCode::EInvalidRequest);
+     }
+-    *sample = {!(kind == ReadKind::Brake && s.brake_tainted), clock_(), response};
++    const auto received_us = clock_();
++    if (kind == ReadKind::Status2)
++        ObserveSpeed(node, received_us);
++    *sample = {!(kind == ReadKind::Brake && s.brake_tainted), received_us, response};
+     UpdateUnits(node);
+     return Status::Ok();
+ }
+@@ -425,6 +438,44 @@ Status Controller::ReadOne(NodeState& node, ReadKind kind) {
+     return Accept(node, response.value(), kind);
+ }
+ 
++void Controller::ObserveSpeed(NodeState& node, std::uint64_t received_us) {
++    const auto& s = node.snapshot;
++    const auto& c = Config(s.node_id);
++    if (!s.motion_active) {
++        node.overspeed_started_us.reset();
++        node.overspeed_detected = false;
++        return;
++    }
++    const auto& previous = s.status2_sample;
++    const bool invalid_time = received_us == 0 || received_us < previous.received_mono_us;
++    if (invalid_time)
++        node.overspeed_started_us.reset();
++    const auto measured = std::abs(int(s.status2.speed_dps)) * 100LL;
++    const auto commanded = std::int64_t(node.motion_speed_dps);
++    // Strict > preserves the configured boundary. An ACK is a speed sample,
++    // but never an arrival observation (only complete Safety cycles can settle).
++    if (measured > commanded * c.overspeed_instant_percent) {
++        node.overspeed_detected = true;
++        return;
++    }
++    // Bad timestamps cannot start/extend a continuous interval. The data above
++    // still triggers instantaneous protection independently of timestamp health.
++    if (invalid_time)
++        return;
++    if (measured <= commanded * c.overspeed_sustained_percent) {
++        node.overspeed_started_us.reset();
++        return;
++    }
++    const auto age_us = std::uint64_t(c.max_preflight_age.count()) * 1000;
++    // A gap containing stale/missing feedback cannot prove continuous overspeed.
++    if (!node.overspeed_started_us || !previous.valid || previous.received_mono_us == 0 ||
++        received_us - previous.received_mono_us > age_us)
++        node.overspeed_started_us = received_us;
++    if (received_us >= *node.overspeed_started_us &&
++        received_us - *node.overspeed_started_us >= std::uint64_t(c.overspeed_sustain_ms) * 1000)
++        node.overspeed_detected = true;
++}
++
+ AbortReason Controller::Hazard(const NodeState& node) const {
+     const auto& s = node.snapshot;
+     if (!KnownMotorState(s.motor_state_profile, s.status1.motor_state) ||
+@@ -438,8 +489,7 @@ AbortReason Controller::Hazard(const NodeState& node) const {
+     if (node.baseline_temperature &&
+         std::abs(temperature - *node.baseline_temperature) > kTemperatureDeltaLimit)
+         return AbortReason::TemperatureJump;
+-    if (s.motion_active &&
+-        std::abs(int(s.status2.speed_dps)) * 100LL > std::int64_t(node.motion_speed_dps) * 105LL)
++    if (s.motion_active && node.overspeed_detected)
+         return AbortReason::Overspeed;
+     if (s.motion_active && (s.brake != BrakeState::Released || !s.brake_sample.valid))
+         return AbortReason::UnknownState;
+@@ -455,7 +505,8 @@ Status Controller::ObservedSafety(const NodeState& node, bool need_running, bool
+     if (!Fresh(s.status1_sample, now, age) || !Fresh(s.status2_sample, now, age) ||
+         !Fresh(s.multi_angle_sample, now, age) ||
+         (need_brake && (!Fresh(s.brake_sample, now, age) || s.brake != BrakeState::Released)) ||
+-        Hazard(node) != AbortReason::None || s.status2.speed_dps != 0 ||
++        Hazard(node) != AbortReason::None ||
++        std::abs(int(s.status2.speed_dps)) > int(Config(s.node_id).stationary_speed_dps) ||
+         (need_running && !EnabledMotorState(s.motor_state_profile, s.status1.motor_state)))
+         return Status(ErrorCode::ECommandRejected);
+     return Status::Ok();
+@@ -490,8 +541,7 @@ Status Controller::RefreshInternal(NodeState& node, RefreshKind kind) {
+                      std::abs(int(s.status2.temperature_c) - *node.baseline_temperature) >
+                          kTemperatureDeltaLimit)
+                 reason = AbortReason::TemperatureJump;
+-            else if (s.motion_active && std::abs(int(s.status2.speed_dps)) * 100LL >
+-                                            std::int64_t(node.motion_speed_dps) * 105LL)
++            else if (s.motion_active && node.overspeed_detected)
+                 reason = AbortReason::Overspeed;
+         } else if (read == ReadKind::Brake && s.motion_active && s.brake != BrakeState::Released) {
+             reason = AbortReason::UnknownState;
+@@ -514,26 +564,45 @@ Status Controller::RefreshInternal(NodeState& node, RefreshKind kind) {
+                 ? std::uint64_t(s.multi_angle_raw) - std::uint64_t(s.motion_target_raw)
+                 : std::uint64_t(s.motion_target_raw) - std::uint64_t(s.multi_angle_raw);
+         // A4's status ACK and pre-command cache are never arrival observations.
+-        // Two distinct completed post-command Safety cycles must agree exactly
+-        // on position and both report zero speed. Tolerance only bounds distance
+-        // to the target; it never permits measured drift during stable confirmation.
++        // Two distinct completed post-command Safety cycles must each meet the
++        // speed/target tolerances and agree within the position tolerance. This
++        // observes stability within tolerance, not absolute mechanical stillness.
+         const bool candidate =
+-            Fresh(s.status2_sample, now, age) && Fresh(s.multi_angle_sample, now, age) &&
++            Fresh(s.status1_sample, now, age) && Fresh(s.status2_sample, now, age) &&
++            Fresh(s.brake_sample, now, age) && Fresh(s.multi_angle_sample, now, age) &&
++            s.status1_sample.received_mono_us <= s.status2_sample.received_mono_us &&
++            s.status2_sample.received_mono_us <= s.brake_sample.received_mono_us &&
++            s.brake_sample.received_mono_us <= s.multi_angle_sample.received_mono_us &&
+             s.status2_sample.received_mono_us > node.motion_started_us &&
+             s.multi_angle_sample.received_mono_us > node.motion_started_us &&
+-            s.status2.speed_dps == 0 &&
++            std::abs(int(s.status2.speed_dps)) <= int(Config(s.node_id).stationary_speed_dps) &&
+             (node.stop_requested || distance <= Config(s.node_id).arrival_tolerance_raw);
+-        if (candidate && node.settled_position && *node.settled_position == s.multi_angle_raw &&
++        const auto drift = node.settled_position
++                               ? (s.multi_angle_raw >= *node.settled_position
++                                      ? std::uint64_t(s.multi_angle_raw) - std::uint64_t(*node.settled_position)
++                                      : std::uint64_t(*node.settled_position) - std::uint64_t(s.multi_angle_raw))
++                               : 0;
++        if (candidate && node.settled_position && drift <= Config(s.node_id).arrival_tolerance_raw &&
++            node.settled_status2_us != 0 && node.settled_sample_us != 0 &&
++            node.settled_status2_us <= node.settled_sample_us &&
++            now >= node.settled_status2_us && now - node.settled_status2_us <= age &&
+             now >= node.settled_sample_us && now - node.settled_sample_us <= age &&
+-            s.status2_sample.received_mono_us > node.settled_sample_us) {
++            s.status2_sample.received_mono_us > node.settled_status2_us &&
++            s.multi_angle_sample.received_mono_us > node.settled_sample_us &&
++            s.status1_sample.received_mono_us >= node.settled_sample_us) {
+             s.motion_active = false;
++            node.overspeed_started_us.reset();
++            node.overspeed_detected = false;
+             node.stop_requested = false;
+             node.settled_position.reset();
++            node.settled_sample_us = node.settled_status2_us = 0;
+         } else if (candidate) {
+             node.settled_position = s.multi_angle_raw;
+             node.settled_sample_us = s.multi_angle_sample.received_mono_us;
++            node.settled_status2_us = s.status2_sample.received_mono_us;
+         } else {
+             node.settled_position.reset();
++            node.settled_sample_us = node.settled_status2_us = 0;
+         }
+     }
+     if (kind == RefreshKind::Full) {
+@@ -653,8 +722,11 @@ Result<ActionResult> Controller::SubmitJog(std::uint8_t id, std::int64_t delta,
+     s.motion_active = true;
+     s.motion_target_raw = target;
+     node->motion_speed_dps = speed;
++    node->overspeed_started_us.reset();
++    node->overspeed_detected = false;
+     node->stop_requested = false;
+     node->settled_position.reset();
++    node->settled_sample_us = node->settled_status2_us = 0;
+     node->motion_started_us = clock_();
+     auto response = Transact(*node, request.value());
+     if (!response)
+diff --git a/device/drivers/ts5009_36b/driver/ts5009_36b_controller.hpp b/device/drivers/ts5009_36b/driver/ts5009_36b_controller.hpp
+index d2ba1c8..4f23f75 100644
+--- a/device/drivers/ts5009_36b/driver/ts5009_36b_controller.hpp
++++ b/device/drivers/ts5009_36b/driver/ts5009_36b_controller.hpp
+@@ -57,6 +57,12 @@ struct NodeConfig {
+     std::string brake_ack_evidence;
+     // Motor-shaft raw units. Zero is strict; never exceed the task's 3600 bound.
+     std::uint32_t arrival_tolerance_raw = 100;
++    // Software feedback policy, not manufacturer-certified operating limits.
++    // Zero stationary speed selects strict zero-speed diagnostics.
++    std::uint32_t stationary_speed_dps = 20;
++    std::uint32_t overspeed_instant_percent = 200;
++    std::uint32_t overspeed_sustained_percent = 120;
++    std::uint32_t overspeed_sustain_ms = 200;
+     std::uint32_t jog_max_raw = 18000;
+     std::uint32_t cumulative_max_raw = 4608000;
+     std::uint32_t jog_speed_dps = 3600;
+@@ -160,9 +166,12 @@ private:
+         std::optional<int> baseline_temperature;
+         std::uint32_t motion_speed_dps = 0;
+         // Candidate from a completed post-command Safety cycle. A second fresh
+-        // cycle must report zero speed and the exact same position to settle.
++        // cycle must stay within configured speed/position tolerances to settle.
+         std::optional<std::int64_t> settled_position;
+-        std::uint64_t motion_started_us = 0, settled_sample_us = 0;
++        std::uint64_t motion_started_us = 0, settled_sample_us = 0, settled_status2_us = 0;
++        // Advanced only by Accept(Status2), including A4 ACK, never cached reads.
++        std::optional<std::uint64_t> overspeed_started_us;
++        bool overspeed_detected = false;
+     };
+ 
+     NodeState* Find(std::uint8_t node_id) noexcept;
+@@ -177,6 +186,7 @@ private:
+                        const NodeConfig& config) const;
+     Status ObservedSafety(const NodeState& node, bool need_running, bool need_brake) const;
+     AbortReason Hazard(const NodeState& node) const;
++    void ObserveSpeed(NodeState& node, std::uint64_t received_us);
+     bool AnyMotionActive() const noexcept;
+     void UpdateUnits(NodeState& node);
+     void Isolate(NodeState& node, ErrorCode error, AbortReason reason) noexcept;
+diff --git a/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp b/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp
+index ec51f6e..f1fb17e 100644
+--- a/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp
++++ b/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp
+@@ -11,7 +11,11 @@ using namespace km3;
+ namespace ts = km3::drivers::ts5009_36b;
+ namespace {
+ thread_local std::uint64_t now_us = 1000000;
++thread_local unsigned clock_override_countdown = 0;
++thread_local std::uint64_t clock_override_value = 0;
+ std::uint64_t Clock() noexcept {
++    if (clock_override_countdown && --clock_override_countdown == 0)
++        return clock_override_value;
+     return now_us;
+ }
+ ts::NodeConfig Config(std::uint8_t id = 1) {
+@@ -167,7 +171,7 @@ KM3_TEST(controller_is_unique_owner_and_typed_config_is_validated) {
+     static_assert(!std::is_copy_constructible_v<ts::Controller>);
+     static_assert(!std::is_move_constructible_v<ts::Controller>);
+     MockCan bus;
+-    for (int bad = 0; bad < 19; ++bad) {
++    for (int bad = 0; bad < 28; ++bad) {
+         auto config = Config();
+         if (bad == 0)
+             config.node_id = 0;
+@@ -209,6 +213,15 @@ KM3_TEST(controller_is_unique_owner_and_typed_config_is_validated) {
+             config.reply_timeout = std::chrono::milliseconds::max();
+         if (bad == 18)
+             config.arrival_tolerance_raw = 3601;
++        if (bad == 19) config.stationary_speed_dps = 101;
++        if (bad == 20) config.overspeed_instant_percent = 100;
++        if (bad == 21) config.overspeed_instant_percent = 401;
++        if (bad == 22) config.overspeed_sustained_percent = 99;
++        if (bad == 23) config.overspeed_sustained_percent = 201;
++        if (bad == 24) config.overspeed_sustain_ms = 0;
++        if (bad == 25) config.overspeed_sustain_ms = 5001;
++        if (bad == 26) config.overspeed_instant_percent = 0;
++        if (bad == 27) config.stationary_speed_dps = UINT32_MAX;
+         ts::Controller controller(bus, {{config}}, Clock);
+         KM3_CHECK_EQ(controller.Validate().code(), ErrorCode::EInvalidConfig);
+         KM3_CHECK(!controller.Refresh(1));
+@@ -447,7 +460,7 @@ KM3_TEST(controller_known_unsafe_or_missing_preflight_has_zero_total_tx) {
+             if (unsafe == 4)
+                 bus.motors[0].temperature = 80;
+             if (unsafe == 5)
+-                bus.motors[0].speed = 1;
++                bus.motors[0].speed = 21;
+             if (unsafe == 7)
+                 bus.motors[0].state = 0x10;
+             Ready(c);
+@@ -475,7 +488,7 @@ KM3_TEST(controller_new_preflight_deterioration_has_zero_motion_tx) {
+         if (unsafe == 3)
+             bus.motors[0].temperature = 80;
+         if (unsafe == 4)
+-            bus.motors[0].speed = 1;
++            bus.motors[0].speed = 21;
+         if (unsafe == 5)
+             bus.motors[0].temperature = 31;
+         KM3_CHECK(!c.SubmitJog(1, 3600, 500));
+@@ -644,7 +657,7 @@ KM3_TEST(controller_a4_reply_danger_and_send_failure_stop_without_budget_refund)
+             if (fault == 1)
+                 bus.motors[0].temperature = 31;
+             if (fault == 2)
+-                bus.motors[0].speed = 526;
++                bus.motors[0].speed = 1001;
+         };
+         if (fault == 3)
+             bus.fail_command = 0xA4;
+@@ -792,7 +805,7 @@ KM3_TEST(controller_active_refresh_danger_or_timeout_immediately_stops_and_prese
+         if (fault == 2)
+             bus.motors[0].temperature = 31;
+         if (fault == 3)
+-            bus.motors[0].speed = 526;
++            bus.motors[0].speed = 1001;
+         if (fault == 4)
+             bus.motors[0].brake = 0;
+         if (fault == 5)
+@@ -1184,7 +1197,7 @@ KM3_TEST(controller_arrival_tolerance_requires_two_fresh_stable_post_command_cyc
+         Ready(c);
+         KM3_CHECK(Snapshot(c).motion_active);  // Outside tolerance even if stopped.
+         bus.motors[0].angle = target + tolerance;
+-        bus.motors[0].speed = 1;
++        bus.motors[0].speed = 21;
+         Ready(c);
+         Ready(c);
+         KM3_CHECK(Snapshot(c).motion_active);  // Position alone is insufficient.
+@@ -1192,9 +1205,9 @@ KM3_TEST(controller_arrival_tolerance_requires_two_fresh_stable_post_command_cyc
+         Ready(c);
+         KM3_CHECK(Snapshot(c).motion_active);
+         if (tolerance) {
+-            bus.motors[0].angle -= 1;
++            bus.motors[0].angle = target - 1;
+             Ready(c);
+-            KM3_CHECK(Snapshot(c).motion_active);  // Zero speed but measured drift.
++            KM3_CHECK(Snapshot(c).motion_active);  // Adjacent drift tolerance + 1.
+         }
+         Ready(c);
+         KM3_CHECK(!Snapshot(c).motion_active);
+@@ -1218,7 +1231,7 @@ KM3_TEST(controller_expired_stable_candidate_cannot_confirm_with_only_one_fresh_
+     KM3_CHECK(!Snapshot(c).motion_active);
+ }
+ 
+-KM3_TEST(controller_stop_requires_stable_position_and_zero_speed_twice) {
++KM3_TEST(controller_stop_requires_two_cycles_with_speed_and_position_tolerances) {
+     MockCan bus;
+     ts::Controller c(bus, {{Config()}}, Clock);
+     Ready(c);
+@@ -1226,10 +1239,10 @@ KM3_TEST(controller_stop_requires_stable_position_and_zero_speed_twice) {
+     KM3_REQUIRE(c.RequestStop(1).ok());
+     Ready(c);
+     KM3_CHECK(Snapshot(c).motion_active);
+-    ++bus.motors[0].angle;
++    bus.motors[0].angle += 101;
+     Ready(c);
+     KM3_CHECK(Snapshot(c).motion_active);
+-    bus.motors[0].speed = 1;
++    bus.motors[0].speed = 21;
+     Ready(c);
+     KM3_CHECK(Snapshot(c).motion_active);
+     bus.motors[0].speed = 0;
+@@ -1240,4 +1253,228 @@ KM3_TEST(controller_stop_requires_stable_position_and_zero_speed_twice) {
+     KM3_REQUIRE(c.SubmitJog(1, -1, 100).ok());
+ }
+ 
++
++KM3_TEST(controller_practical_transient_and_instant_boundary_cover_ack_and_status2) {
++    for (bool ack : {false, true}) {
++        for (int speed : {3938, 7200, 7201, -7201}) {
++            MockCan bus;
++            ts::Controller c(bus, {{Config()}}, Clock);
++            Ready(c);
++            bus.on_send = [&](const CanFrame& frame) {
++                if (ack && frame.data[0] == 0xA4) bus.motors[0].speed = speed;
++            };
++            const auto jog = c.SubmitJog(1, 3600, 3600);
++            bool ok = jog.ok();
++            if (!ack) {
++                KM3_REQUIRE(ok);
++                bus.motors[0].speed = speed;
++                ok = c.Refresh(1, ts::RefreshKind::Safety).ok();
++            }
++            KM3_CHECK_EQ(ok, std::abs(speed) <= 7200);
++            KM3_CHECK_EQ(bus.Count(0x81), std::abs(speed) > 7200 ? 1U : 0U);
++            KM3_CHECK_EQ(Snapshot(c).abort_reason,
++                         std::abs(speed) > 7200 ? ts::AbortReason::Overspeed : ts::AbortReason::None);
++        }
++    }
++}
++
++KM3_TEST(controller_sustained_overspeed_exact_duration_and_recovery_boundary) {
++    for (bool ack : {false, true}) {
++        for (int high : {4320, 4321}) {
++            MockCan bus;
++            ts::Controller c(bus, {{Config()}}, Clock);
++            Ready(c);
++            bus.on_send = [&](const CanFrame& frame) {
++                if (ack && frame.data[0] == 0xA4) bus.motors[0].speed = high;
++            };
++            KM3_REQUIRE(c.SubmitJog(1, 3600, 3600).ok());
++            bus.motors[0].speed = high;
++            if (!ack) Ready(c);
++            const auto start = Snapshot(c).status2_sample.received_mono_us;
++            auto sample_at = [&](std::uint64_t time) {
++                bus.on_send = [=](const CanFrame& frame) {
++                    if (frame.data[0] == 0x9C) now_us = time - 100;
++                };
++                return c.Refresh(1, ts::RefreshKind::Safety);
++            };
++            KM3_CHECK(sample_at(start + 199000).ok());
++            KM3_CHECK_EQ(bus.Count(0x81), 0U);
++            KM3_CHECK_EQ(sample_at(start + 200000).ok(), high == 4320);
++            KM3_CHECK_EQ(bus.Count(0x81), high == 4321 ? 1U : 0U);
++        }
++    }
++}
++
++KM3_TEST(controller_sustained_timer_is_new_sample_only_and_recovery_resets_it) {
++    MockCan bus;
++    ts::Controller c(bus, {{Config()}}, Clock);
++    Ready(c);
++    KM3_REQUIRE(c.SubmitJog(1, 3600, 3600).ok());
++    bus.motors[0].speed = 4321;
++    Ready(c);
++    now_us += 250000;
++    for (int i = 0; i < 20; ++i) {
++        const auto cached = Snapshot(c);
++        KM3_CHECK(!cached.isolated && cached.abort_reason == ts::AbortReason::None);
++    }
++    bus.motors[0].speed = 4320;  // Equality clears the prior sustained interval.
++    bus.on_send = [&](const CanFrame& frame) {
++        if (frame.data[0] == 0x9A) KM3_CHECK_EQ(bus.Count(0x81), 0U);
++    };
++    Ready(c);  // Fresh 9A with cached high 9C cannot advance the timer.
++    bus.motors[0].speed = 4321;
++    Ready(c);
++    now_us += 150000;
++    Ready(c);
++    KM3_CHECK_EQ(bus.Count(0x81), 0U);
++    now_us += 50000;
++    KM3_CHECK(!c.Refresh(1, ts::RefreshKind::Safety));
++    KM3_CHECK_EQ(bus.Count(0x81), 1U);
++}
++
++KM3_TEST(controller_stop_stale_gap_and_new_jog_reset_sustained_observation) {
++    MockCan bus;
++    ts::Controller c(bus, {{Config()}}, Clock);
++    Ready(c);
++    KM3_REQUIRE(c.SubmitJog(1, 3600, 3600).ok());
++    bus.motors[0].speed = 4321;
++    Ready(c);
++    KM3_REQUIRE(c.RequestStop(1).ok());
++    now_us += 250000;
++    bus.motors[0].speed = 4321;
++    Ready(c);  // Stop discarded the old interval even though motion is unconfirmed.
++    KM3_CHECK_EQ(bus.Count(0x81), 1U);
++    now_us += 1000001;
++    Ready(c);  // A stale gap starts a new continuous-observation interval.
++    KM3_CHECK_EQ(bus.Count(0x81), 1U);
++    bus.motors[0].speed = 20;
++    Ready(c);
++    bus.motors[0].angle += 100;
++    Ready(c);
++    KM3_CHECK(!Snapshot(c).motion_active);
++    now_us += 250000;
++    KM3_REQUIRE(c.SubmitJog(1, 3600, 3600).ok());
++    bus.motors[0].speed = 4321;
++    Ready(c);
++    KM3_CHECK_EQ(bus.Count(0x81), 1U);
++}
++
++KM3_TEST(controller_stationary_and_adjacent_position_boundaries_and_strict_zero) {
++    for (unsigned stationary : {0U, 20U}) {
++        for (unsigned tolerance : {0U, 100U}) {
++            MockCan bus;
++            auto node = Config();
++            node.stationary_speed_dps = stationary;
++            node.arrival_tolerance_raw = tolerance;
++            ts::Controller c(bus, {{node}}, Clock);
++            bus.motors[0].speed = -int(stationary);
++            Ready(c);
++            KM3_REQUIRE(c.SubmitJog(1, 3600, 3600).ok());  // Preflight inclusive.
++            const auto target = Snapshot(c).motion_target_raw;
++            bus.motors[0].angle = target + tolerance;
++            bus.motors[0].speed = stationary + 1;
++            Ready(c);
++            Ready(c);
++            KM3_CHECK(Snapshot(c).motion_active);
++            bus.motors[0].speed = -int(stationary);
++            Ready(c);
++            bus.motors[0].angle = target;
++            Ready(c);  // Both target errors and adjacent drift exactly at limit.
++            KM3_CHECK(!Snapshot(c).motion_active);
++            bus.motors[0].speed = stationary + 1;
++            Ready(c);
++            const auto before = bus.sent.size();
++            KM3_CHECK(!c.SubmitJog(1, 1, 100));
++            KM3_CHECK_EQ(bus.sent.size(), before);
++        }
++    }
++}
++
++
++KM3_TEST(controller_prior_speed_sample_must_remain_fresh_at_second_cycle_end) {
++    MockCan bus;
++    auto node = Config();
++    node.max_preflight_age = std::chrono::milliseconds(1);
++    bus.complete_immediately = true;
++    ts::Controller c(bus, {{node}}, Clock);
++    Ready(c);
++    KM3_REQUIRE(c.SubmitJog(1, 3600, 3600).ok());
++    Ready(c);
++    const auto first = Snapshot(c);
++    bool delayed = false;
++    bus.on_send = [&](const CanFrame& frame) {
++        if (!delayed && frame.data[0] == 0x9A) {
++            now_us += 600;  // First 9C expires; first 92 and new cycle stay fresh.
++            delayed = true;
++        }
++    };
++    Ready(c);
++    const auto second = Snapshot(c);
++    KM3_CHECK(now_us - first.status2_sample.received_mono_us > 1000);
++    KM3_CHECK(now_us - first.multi_angle_sample.received_mono_us <= 1000);
++    KM3_CHECK(second.status2_sample.valid && second.multi_angle_sample.valid);
++    KM3_CHECK(second.motion_active);
++    Ready(c);
++    KM3_CHECK(!Snapshot(c).motion_active);
++}
++
++KM3_TEST(controller_invalid_speed_sample_clock_clears_sustain_but_keeps_instant_protection) {
++    for (bool zero : {false, true}) {
++        for (bool instant : {false, true}) {
++            now_us = 1000000;
++            MockCan bus;
++            auto node = Config();
++            node.max_preflight_age = std::chrono::milliseconds(60000);
++            ts::Controller c(bus, {{node}}, Clock);
++            Ready(c);
++            KM3_REQUIRE(c.SubmitJog(1, 3600, 3600).ok());
++            bus.motors[0].speed = 4321;
++            Ready(c);
++            const auto previous_us = Snapshot(c).status2_sample.received_mono_us;
++            bus.before_receive = [&] {
++                if (bus.sent.back().data[0] == 0x9C) {
++                    // Transact checks its receive time first; only Accept's
++                    // subsequent clock call receives the injected anomaly.
++                    clock_override_countdown = 2;
++                    clock_override_value = zero ? 0 : previous_us - 1000;
++                }
++            };
++            bus.motors[0].speed = instant ? 7201 : 4321;
++            const auto anomaly = c.Refresh(1, ts::RefreshKind::Safety);
++            KM3_CHECK_EQ(anomaly.ok(), !instant);
++            KM3_CHECK_EQ(bus.Count(0x81), instant ? 1U : 0U);
++            bus.before_receive = {};
++            if (instant) {
++                KM3_CHECK_EQ(Snapshot(c).abort_reason, ts::AbortReason::Overspeed);
++                continue;
++            }
++            now_us += 250000;
++            Ready(c);  // First normal sample starts anew; bad time cannot count.
++            KM3_CHECK_EQ(bus.Count(0x81), 0U);
++            now_us += 199000;
++            Ready(c);
++            KM3_CHECK_EQ(bus.Count(0x81), 0U);
++            now_us += 1000;
++            KM3_CHECK(!c.Refresh(1, ts::RefreshKind::Safety));
++            KM3_CHECK_EQ(bus.Count(0x81), 1U);
++        }
++    }
++}
++
++
++KM3_TEST(controller_stop_discards_pre_stop_arrival_candidate) {
++    MockCan bus;
++    bus.complete_immediately = true;
++    ts::Controller c(bus, {{Config()}}, Clock);
++    Ready(c);
++    KM3_REQUIRE(c.SubmitJog(1, 3600, 3600).ok());
++    Ready(c);
++    KM3_CHECK(Snapshot(c).motion_active);
++    KM3_REQUIRE(c.RequestStop(1).ok());
++    Ready(c);
++    KM3_CHECK(Snapshot(c).motion_active);  // First post-STOP cycle cannot settle.
++    Ready(c);
++    KM3_CHECK(!Snapshot(c).motion_active);
++}
++
+ KM3_TEST_MAIN()
+diff --git a/device/tools/ts5009_bench/README.md b/device/tools/ts5009_bench/README.md
+index 975efb0..f1bb46e 100644
+--- a/device/tools/ts5009_bench/README.md
++++ b/device/tools/ts5009_bench/README.md
+@@ -6,7 +6,7 @@ Python 只调用该 ABI。配置、协议编解码、事务、安全状态、单
+ 
+ 正常只读会话退出不发送停止、抱闸或运行命令。显式交互会话退出首先对所有配置节点
+ 尝试 `0x81`，然后独立读状态/速度，必要时尝试恢复最初可信抱闸状态。发送成功仅指
+-HAL 接纳。退出优先观察活动节点，连续两次新的 Safety 周期确认速度为零且位置相同，
++HAL 接纳。退出优先观察活动节点，连续两次新的 Safety 周期确认速度与位置差在配置容差内，
+ 再按下述契约恢复抱闸；任一 Safety 周期失败/返回故障即中止后续周期、其它节点普通读与
+ 抱闸写，只保留停止与非零结果。非活动节点的既有 Safety 契约可在发现故障后完成该周期
+ 4读以保留完整故障快照，不宣称首个9A故障后零读。
+@@ -56,10 +56,22 @@ MockPeer 的传输声明只证明模拟。普通同形只读 opt-in 不允许 `A
+ 实际产生写 ACK 与后续读回复，不能当作真实现场证据。
+ 
+ 到位容差 `arrival_tolerance_raw` 为电机轴 raw，默认100，范围0..3600；0为严格目标值。
+-它只用于目标误差与退出姿态比较，不放宽运动预算或软限。`motion_active` 只有在命令后
+-连续两次独立的完整 Safety 周期均报告速度0、两次位置完全相同且目标误差在容差内才清除；
+-前一次候选也必须在 `max_preflight_age_ms` 内。停止后的确认不要求到达原目标，仍要求
+-两次位置相同和速度0。一次0速度、A4 ACK、旧缓存、位置仍变化均不能释放活动节点。
++它用于两次目标误差、相邻位置差与退出姿态比较，不放宽运动预算或软限。
++`stationary_speed_dps`默认20，范围0..100，0为严格零速。`motion_active`只有在命令后
++连续两次独立完整Safety周期速度绝对值均≤该值、相邻位置差≤位置容差且各自目标误差
++在容差内才清除；前候选须在`max_preflight_age_ms`内。Stop后不要求原目标，但仍需
++两次同样的容差内稳定观察。A4 ACK和旧缓存不能作为到位观察。退出报告兼容字段
++`physical_stop_observed`表示此容差内稳定，新增`stability_observation`明确呈现该语义，
++不宣称绝对静止。
++
++`overspeed_instant_percent`默认200（101..400），速度绝对值严格超过指令的此百分比
++即停止；`overspeed_sustained_percent`默认120（100..瞬时值），连续新鲜速度严格超过
++该值达`overspeed_sustain_ms`默认200ms（1..5000）才停止；回落清计时。仅新9C或A4
++ACK推进，缓存查询和旧9A不推进；新动作/Stop/稳定结束/隔离清计时。四项有效默认值
++均在节点行和`configuration`中可见，均为软件默认而非厂家认证范围。第二周期结束时同一时刻复核两周期新鲜度和顺序，
++前一次有效快照不能在等待后当作仍新鲜。18000dps的默认200%瞬时阈值36000dps超出
++int16反馈绝对值上界32768，该档无法由该字段触发此瞬时阈值；饱和/回绕行为未知，
++不宣称全程峰值或全速保护覆盖。
+ 
+ 本台架交互会话（含mock）`reply_timeout_ms` 限制1..200，201及以上拒绝创建；只读
+ 保留1..5000。Safety仍4读，Full仍6读，30/33/37不读。每笔200ms时Safety的Receive
+diff --git a/device/tools/ts5009_bench/tests/test_bench.cpp b/device/tools/ts5009_bench/tests/test_bench.cpp
+index 7e2eff7..94fe996 100644
+--- a/device/tools/ts5009_bench/tests/test_bench.cpp
++++ b/device/tools/ts5009_bench/tests/test_bench.cpp
+@@ -7,6 +7,7 @@
+ #include <thread>
+ #include <vector>
+ extern "C" void km3_ts5009_bench_test_failure(int);
++extern "C" void km3_ts5009_bench_test_clock(std::uint64_t);
+ extern "C" unsigned km3_ts5009_bench_test_sent(unsigned);
+ extern "C" void km3_ts5009_bench_test_peer_fault(unsigned, int);
+ using Json = nlohmann::json;
+@@ -68,6 +69,19 @@ int main() {
+         CHECK(km3_ts5009_bench_create(text, 1, 1, &invalid) != 0);
+         CHECK(invalid == nullptr);
+     }
++    for (const auto& entry : std::vector<std::pair<std::string, std::vector<Json>>>{
++             {"stationary_speed_dps", {-1, 101, true, "20", 20.5, nullptr}},
++             {"overspeed_instant_percent", {100, 401, true, "200", 200.5, nullptr}},
++             {"overspeed_sustained_percent", {99, 201, true, "120", 120.5, nullptr}},
++             {"overspeed_sustain_ms", {0, 5001, true, "200", 200.5, nullptr}}}) {
++        for (const auto& value : entry.second) {
++            auto config = Json::parse(Config());
++            config["nodes"][0][entry.first] = value;
++            void* handle = reinterpret_cast<void*>(1);
++            CHECK(km3_ts5009_bench_create(config.dump().c_str(), 1, 1, &handle) != 0);
++            CHECK(handle == nullptr);
++        }
++    }
+     // Interaction is bounded at this ABI boundary; readonly retains 1..5000ms.
+     for (bool readonly_mode : {false, true}) {
+         for (unsigned timeout : {200u, 201u, 5000u}) {
+@@ -94,6 +108,12 @@ int main() {
+     CHECK(profile_rows[0]["allow_identical_read_responses"] == false);
+     CHECK(profile_rows[0]["arrival_tolerance_raw"] == 100);
+     CHECK(profile_rows[0]["configuration"]["arrival_tolerance_raw"] == 100);
++    for (const auto& entry : std::vector<std::pair<std::string, unsigned>>{
++             {"stationary_speed_dps", 20}, {"overspeed_instant_percent", 200},
++             {"overspeed_sustained_percent", 120}, {"overspeed_sustain_ms", 200}}) {
++        CHECK(profile_rows[0][entry.first] == entry.second);
++        CHECK(profile_rows[0]["configuration"][entry.first] == entry.second);
++    }
+     CHECK(profile_rows[0]["brake_ack_contract_verified"] == true);
+     CHECK(profile_rows[0]["brake_ack_evidence"].get<std::string>().find("MockPeer only") !=
+           std::string::npos);
+@@ -107,6 +127,17 @@ int main() {
+     CHECK(profile_rows[1]["rx_origin_policy"] == "MockPeer无发送回显（仅模拟）");
+     CHECK(profile_rows[1]["field_verified"]["motor_state_profile"] == false);
+     CHECK(km3_ts5009_bench_destroy(profiles) == 0);
++    // Parse valid nondefaults and show effective configuration through the ABI.
++    void* configured = nullptr;
++    CHECK(km3_ts5009_bench_create(
++        R"({"nodes":[{"node_id":1,"stationary_speed_dps":0,"overspeed_instant_percent":400,"overspeed_sustained_percent":400,"overspeed_sustain_ms":5000}]})",
++        1, 1, &configured) == 0);
++    const auto configured_row = Snapshot(configured)["nodes"][0];
++    CHECK(configured_row["configuration"]["stationary_speed_dps"] == 0);
++    CHECK(configured_row["configuration"]["overspeed_instant_percent"] == 400);
++    CHECK(configured_row["configuration"]["overspeed_sustained_percent"] == 400);
++    CHECK(configured_row["configuration"]["overspeed_sustain_ms"] == 5000);
++    CHECK(km3_ts5009_bench_destroy(configured) == 0);
+     auto* readonly = Create();
+     // The Controller test supplies parameter-silent peers. This C ABI peer still
+     // supports parameters: audit that startup/Full refresh never requests it on either node.
+@@ -241,6 +272,40 @@ int main() {
+     CHECK(km3_ts5009_bench_close(unknown_origin) != 0);
+     CHECK(Snapshot(unknown_origin)["exit"]["nodes"][0]["position_restored"] == false);
+     CHECK(km3_ts5009_bench_destroy(unknown_origin) != 0);
++    // Test-only peer reports 20 dps and alternating 100 raw positions. The
++    // accepted Close is stability within tolerance, not absolute stillness.
++    for (int mode : {5, 6, 7, 8}) {
++        auto config = Json::parse(Config());
++        config["nodes"] = Json::array({config["nodes"][0]});
++        if (mode == 8) config["nodes"][0]["arrival_tolerance_raw"] = 0;
++        void* close_tolerance = nullptr;
++        CHECK(km3_ts5009_bench_create(config.dump().c_str(), 1, 0, &close_tolerance) == 0);
++        CHECK(km3_ts5009_bench_refresh(close_tolerance, 1, 1) == 0);
++        km3_ts5009_bench_test_peer_fault(1, mode);
++        CHECK((km3_ts5009_bench_close(close_tolerance) == 0) == (mode == 5));
++        const auto report = Snapshot(close_tolerance)["exit"]["nodes"][0];
++        CHECK(report["physical_stop_observed"] == (mode == 5));
++        CHECK(report["stability_observation"] == (mode == 5 ? "容差内稳定" : "未确认容差内稳定"));
++        CHECK(report["stationary_speed_dps"] == 20);
++        (void)km3_ts5009_bench_destroy(close_tolerance);
++        km3_ts5009_bench_test_peer_fault(1, 0);
++    }
++    // First 9C expires during the second cycle while first 92 and both new
++    // samples remain fresh. Idle Close must reject this stale confirmation.
++    km3_ts5009_bench_test_clock(1000000);
++    void* stale_close = nullptr;
++    CHECK(km3_ts5009_bench_create(
++        R"({"nodes":[{"node_id":1,"max_preflight_age_ms":1}]})", 1, 0, &stale_close) == 0);
++    CHECK(km3_ts5009_bench_refresh(stale_close, 1, 0) == 0);
++    km3_ts5009_bench_test_peer_fault(1, 9);
++    CHECK(km3_ts5009_bench_close(stale_close) != 0);
++    const auto stale_state = Snapshot(stale_close);
++    CHECK(stale_state["exit"]["nodes"][0]["physical_stop_observed"] == false);
++    CHECK(stale_state["nodes"][0]["samples"]["0x9C"]["valid"] == true);
++    CHECK(stale_state["nodes"][0]["samples"]["0x92"]["valid"] == true);
++    CHECK(km3_ts5009_bench_destroy(stale_close) != 0);
++    km3_ts5009_bench_test_peer_fault(1, 0);
++    km3_ts5009_bench_test_clock(0);
+     // After the first timeout during Close, no later ordinary queries or brake
+     // writes are allowed, even on the other configured node. Stops came first.
+     auto* lost_close = Create(false);
+diff --git a/device/tools/ts5009_bench/ts5009_bench.cpp b/device/tools/ts5009_bench/ts5009_bench.cpp
+index 244b885..4981e0a 100644
+--- a/device/tools/ts5009_bench/ts5009_bench.cpp
++++ b/device/tools/ts5009_bench/ts5009_bench.cpp
+@@ -30,6 +30,8 @@ thread_local std::string last_error;
+ int test_failure_phase = 0;
+ std::array<unsigned, 256> test_sent{};
+ std::array<int, 32> test_peer_faults{};
++std::array<unsigned, 32> test_safety_cycles{};
++std::uint64_t test_clock_us = 0;
+ void TestFailure(int phase) {
+     if (test_failure_phase == phase) {
+         test_failure_phase = 0;
+@@ -39,6 +41,12 @@ void TestFailure(int phase) {
+ #else
+ void TestFailure(int) {}
+ #endif
++std::uint64_t BenchMicros() noexcept {
++#ifdef KM3_TS5009_BENCH_TESTING
++    if (test_clock_us) return test_clock_us;
++#endif
++    return MonotonicUs();
++}
+ constexpr int kInvalid = 1001, kInternal = 1000, kRejected = 2005;
+ std::string Hex(std::uint64_t value, unsigned width = 2) {
+     std::ostringstream out;
+@@ -148,6 +156,10 @@ Parsed Parse(const char* text, bool mock, bool readonly) {
+                    "allow_identical_read_responses",
+                    "rx_origin_evidence",
+                    "arrival_tolerance_raw",
++                   "stationary_speed_dps",
++                   "overspeed_instant_percent",
++                   "overspeed_sustained_percent",
++                   "overspeed_sustain_ms",
+                    "brake_ack_contract_verified",
+                    "brake_ack_evidence"});
+         NodeConfig node;
+@@ -176,6 +188,8 @@ Parsed Parse(const char* text, bool mock, bool readonly) {
+                  {"node_id", "role", "side", "reduction_ratio", "direction", "jog_max_raw",
+                   "cumulative_max_raw", "jog_speed_dps", "soft_min_raw", "soft_max_raw",
+                   "motor_state_profile", "allow_identical_read_responses", "arrival_tolerance_raw",
++                  "stationary_speed_dps", "overspeed_instant_percent",
++                  "overspeed_sustained_percent", "overspeed_sustain_ms",
+                   "brake_ack_contract_verified"});
+             for (auto it = row.at("field_verified").begin(); it != row.at("field_verified").end();
+                  ++it)
+@@ -223,6 +237,15 @@ Parsed Parse(const char* text, bool mock, bool readonly) {
+                 "抱闸写ACK契约必须先核准应答ID");
+         node.arrival_tolerance_raw =
+             static_cast<std::uint32_t>(Integer(row, "arrival_tolerance_raw", 100, 0, 3600));
++        node.stationary_speed_dps =
++            static_cast<std::uint32_t>(Integer(row, "stationary_speed_dps", 20, 0, 100));
++        node.overspeed_instant_percent =
++            static_cast<std::uint32_t>(Integer(row, "overspeed_instant_percent", 200, 101, 400));
++        node.overspeed_sustained_percent =
++            static_cast<std::uint32_t>(Integer(row, "overspeed_sustained_percent", 120, 100,
++                                               node.overspeed_instant_percent));
++        node.overspeed_sustain_ms =
++            static_cast<std::uint32_t>(Integer(row, "overspeed_sustain_ms", 200, 1, 5000));
+         node.jog_max_raw = Integer(row, "jog_max_raw", 18000, 1, KM3_TS5009_JOG_MAX_RAW);
+         node.cumulative_max_raw =
+             Integer(row, "cumulative_max_raw", 4608000, 1, KM3_TS5009_TOTAL_MAX_RAW);
+@@ -290,6 +313,9 @@ public:
+             const auto command = request.data[0];
+ #ifdef KM3_TS5009_BENCH_TESTING
+             ++test_sent[command];
++            if (test_clock_us && test_peer_faults[index] == 9 && command == 0x9A &&
++                ++test_safety_cycles[index] == 2)
++                test_clock_us += 600;
+             if (test_peer_faults[index] == 4 && command == 0x81)
+                 return Status(ErrorCode::EDeviceOffline);
+             if ((test_peer_faults[index] == 1 && command == 0x9A) ||
+@@ -324,6 +350,13 @@ public:
+                                        : (running_[index] ? 0x30 : 0x20);
+             } else if (command == 0x9C || command == 0xA4) {
+                 response.data[1] = 25;
++#ifdef KM3_TS5009_BENCH_TESTING
++                if (test_peer_faults[index] >= 5 && test_peer_faults[index] <= 8) {
++                    const int mode = test_peer_faults[index];
++                    const int speed = mode == 6 ? 21 : 20;
++                    response.data[4] = static_cast<std::uint8_t>(speed);
++                }
++#endif
+                 if (command == 0xA4) {
+                     std::uint32_t value = 0;
+                     for (unsigned i = 0; i < 4; ++i)
+@@ -331,6 +364,14 @@ public:
+                     position_[index] = static_cast<std::int32_t>(value);
+                 }
+             } else if (command == 0x92) {
++#ifdef KM3_TS5009_BENCH_TESTING
++                if (test_peer_faults[index] >= 5 && test_peer_faults[index] <= 8) {
++                    const auto delta = test_peer_faults[index] == 7 ? 101 :
++                                       test_peer_faults[index] == 8 ? 1 : 100;
++                    position_[index] += jitter_[index] ? -delta : delta;
++                    jitter_[index] = !jitter_[index];
++                }
++#endif
+                 const auto value = static_cast<std::uint64_t>(position_[index]);
+                 for (unsigned i = 0; i < 7; ++i) response.data[1 + i] = value >> (i * 8);
+             } else if (command == 0x94) {
+@@ -356,6 +397,9 @@ public:
+         }
+     }
+     Result<CanFrame> Receive(int) override {
++#ifdef KM3_TS5009_BENCH_TESTING
++        if (test_clock_us) test_clock_us += 100;
++#endif
+         if (queue_.empty())
+             return Result<CanFrame>::Err(ErrorCode::ECommandTimeout);
+         auto value = queue_.front();
+@@ -378,6 +422,9 @@ private:
+         a.fill(true);
+         return a;
+     }();
++#ifdef KM3_TS5009_BENCH_TESTING
++    std::array<bool, 32> jitter_{};
++#endif
+     std::array<MotorStateProfile, 32> profiles_{};
+     std::array<int, 32> brake_{};
+     std::deque<CanFrame> queue_;
+@@ -501,7 +548,7 @@ public:
+         parsed_.driver.rx_origin_policy = RxOriginPolicy::NoLocalTxReception;
+         bus_ = std::make_unique<TraceCan>(*real_bus_);
+         trace_ = static_cast<TraceCan*>(bus_.get());
+-        controller_ = std::make_unique<Controller>(*bus_, parsed_.driver);
++        controller_ = std::make_unique<Controller>(*bus_, parsed_.driver, BenchMicros);
+         Require(controller_->Validate().ok(), "驱动配置验证失败");
+         if (!parsed_.log_dir.empty()) {
+             std::filesystem::create_directories(parsed_.log_dir);
+@@ -709,6 +756,13 @@ public:
+                 config.brake_ack_contract_verified;
+             row["configuration"]["brake_ack_evidence"] = config.brake_ack_evidence;
+             row["configuration"]["arrival_tolerance_raw"] = config.arrival_tolerance_raw;
++            row["stationary_speed_dps"] = config.stationary_speed_dps;
++            row["overspeed_instant_percent"] = config.overspeed_instant_percent;
++            row["overspeed_sustained_percent"] = config.overspeed_sustained_percent;
++            row["overspeed_sustain_ms"] = config.overspeed_sustain_ms;
++            for (const char* key : {"stationary_speed_dps", "overspeed_instant_percent",
++                                    "overspeed_sustained_percent", "overspeed_sustain_ms"})
++                row["configuration"][key] = row[key];
+             row["configuration_notice"] = "配置值，未现场核实的项不得当作实测";
+             rows.push_back(row);
+         }
+@@ -893,11 +947,34 @@ public:
+             }
+             const auto& a = first.value();
+             const auto& b = second.value();
++            // Revalidate both cycles at one common time after the second cycle.
++            // A snapshot's valid bit alone was only true at that snapshot's return.
++            const auto now = BenchMicros();  // Production: MonotonicUs().
++            const auto age_us = std::uint64_t(Node(id)->max_preflight_age.count()) * 1000;
++            const auto fresh = [=](const Sample& sample) {
++                return sample.valid && sample.received_mono_us != 0 &&
++                       now >= sample.received_mono_us && now - sample.received_mono_us <= age_us;
++            };
++            const auto complete = [&](const NodeSnapshot& cycle) {
++                return fresh(cycle.status1_sample) && fresh(cycle.status2_sample) &&
++                       fresh(cycle.brake_sample) && fresh(cycle.multi_angle_sample) &&
++                       cycle.status1_sample.received_mono_us <= cycle.status2_sample.received_mono_us &&
++                       cycle.status2_sample.received_mono_us <= cycle.brake_sample.received_mono_us &&
++                       cycle.brake_sample.received_mono_us <= cycle.multi_angle_sample.received_mono_us;
++            };
+             stable_stop[id - 1] =
+-                a.status2_sample.valid && b.status2_sample.valid && a.multi_angle_sample.valid &&
+-                b.multi_angle_sample.valid && b.status1_sample.valid && b.motor_state_known &&
+-                b.status1.error == 0 && a.status2.speed_dps == 0 && b.status2.speed_dps == 0 &&
+-                a.multi_angle_raw == b.multi_angle_raw && !b.motion_active && !b.isolated;
++                complete(a) && complete(b) &&
++                b.status1_sample.received_mono_us >= a.multi_angle_sample.received_mono_us &&
++                b.status2_sample.received_mono_us > a.status2_sample.received_mono_us &&
++                b.multi_angle_sample.received_mono_us > a.multi_angle_sample.received_mono_us &&
++                b.motor_state_known &&
++                b.status1.error == 0 &&
++                std::abs(int(a.status2.speed_dps)) <= int(Node(id)->stationary_speed_dps) &&
++                std::abs(int(b.status2.speed_dps)) <= int(Node(id)->stationary_speed_dps) &&
++                (a.multi_angle_raw >= b.multi_angle_raw
++                     ? std::uint64_t(a.multi_angle_raw) - std::uint64_t(b.multi_angle_raw)
++                     : std::uint64_t(b.multi_angle_raw) - std::uint64_t(a.multi_angle_raw)) <=
++                    Node(id)->arrival_tolerance_raw && !b.motion_active && !b.isolated;
+             if (!stable_stop[id - 1]) {
+                 close_control_aborted = true;
+                 if (!close_result_)
+@@ -910,6 +987,8 @@ public:
+             for (const auto& node : parsed_.driver.nodes) {
+                 Json report = {{"node_id", node.node_id},
+                                {"physical_stop_observed", false},
++                               {"stability_observation", "未确认容差内稳定"},
++                               {"stationary_speed_dps", node.stationary_speed_dps},
+                                {"brake_restored", false},
+                                {"position_restored", false},
+                                {"arrival_tolerance_raw", node.arrival_tolerance_raw},
+@@ -935,9 +1014,10 @@ public:
+                 }
+                 if (!report["position_restored"].get<bool>() && !close_result_)
+                     close_result_ = kRejected;
+-                if (stable_stop[index])
++                if (stable_stop[index]) {
+                     report["physical_stop_observed"] = true;
+-                else if (!close_result_)
++                    report["stability_observation"] = "容差内稳定";
++                } else if (!close_result_)
+                     close_result_ = observation_errors[index] ? observation_errors[index]
+                                                               : int(ErrorCode::EDeviceError);
+                 if (initial != initial_.end() && initial->second.brake != BrakeState::Unknown) {
+@@ -1206,6 +1286,10 @@ extern "C" void km3_ts5009_bench_test_failure(int phase) {
+ }
+ extern "C" void km3_ts5009_bench_test_peer_fault(unsigned node, int mode) {
+     test_peer_faults.at(node - 1) = mode;
++    test_safety_cycles.at(node - 1) = 0;
++}
++extern "C" void km3_ts5009_bench_test_clock(std::uint64_t value) {
++    test_clock_us = value;
+ }
+ extern "C" unsigned km3_ts5009_bench_test_sent(unsigned command) {
+     return test_sent.at(command);
+diff --git a/tools/testing/ts5009-bench-delivery/remote_install.py b/tools/testing/ts5009-bench-delivery/remote_install.py
+index 2910a03..6bf4f2c 100644
+--- a/tools/testing/ts5009-bench-delivery/remote_install.py
++++ b/tools/testing/ts5009-bench-delivery/remote_install.py
+@@ -57,6 +57,16 @@ def generated_config(template, evidence):
+         tolerance = node.get("arrival_tolerance_raw", 100)
+         if type(tolerance) is not int or not 0 <= tolerance <= 3600:
+             raise ValueError("到位容差必须为0..3600的整数")
++        feedback = {key: node.get(key, default) for key, default in (
++            ("stationary_speed_dps", 20), ("overspeed_instant_percent", 200),
++            ("overspeed_sustained_percent", 120), ("overspeed_sustain_ms", 200))}
++        for key, low, high in (("stationary_speed_dps", 0, 100),
++                               ("overspeed_instant_percent", 101, 400),
++                               ("overspeed_sustained_percent", 100, feedback["overspeed_instant_percent"]),
++                               ("overspeed_sustain_ms", 1, 5000)):
++            if type(feedback[key]) is not int or type(high) is not int or not low <= feedback[key] <= high:
++                raise ValueError("反馈容差配置无效: " + key)
++        node.update(feedback)
+         if profile not in ("pdf_00_10", "firmware_20_30"):
+             raise ValueError("运行态配置无效")
+         if not isinstance(state_evidence, str) or (state_evidence and not nonempty(state_evidence)):
+diff --git a/tools/testing/ts5009-bench-delivery/tests/test_delivery.py b/tools/testing/ts5009-bench-delivery/tests/test_delivery.py
+index 1c8e617..dca7e72 100644
+--- a/tools/testing/ts5009-bench-delivery/tests/test_delivery.py
++++ b/tools/testing/ts5009-bench-delivery/tests/test_delivery.py
+@@ -146,6 +146,31 @@ class DeliveryTests(unittest.TestCase):
+         with self.assertRaises(ValueError):
+             remote_install.generated_config(self.config_template(),evidence)
+ 
++    def test_feedback_policy_template_validation(self):
++        defaults = dict(stationary_speed_dps=20, overspeed_instant_percent=200,
++                        overspeed_sustained_percent=120, overspeed_sustain_ms=200)
++        result = remote_install.generated_config(self.config_template(), self.config_evidence())
++        for key, value in defaults.items():
++            self.assertEqual(result["nodes"][0][key], value)
++        for key, values in {
++            "stationary_speed_dps": (0, 20, 100),
++            "overspeed_instant_percent": (120, 200, 400),
++            "overspeed_sustained_percent": (100, 120, 200),
++            "overspeed_sustain_ms": (1, 200, 5000),
++        }.items():
++            for value in values:
++                template = self.config_template(); template["nodes"][0][key] = value
++                with self.subTest(key=key, value=value):
++                    self.assertEqual(remote_install.generated_config(template, self.config_evidence())["nodes"][0][key], value)
++        for key, values in {
++            "stationary_speed_dps": (-1, 101), "overspeed_instant_percent": (100, 401),
++            "overspeed_sustained_percent": (99, 201), "overspeed_sustain_ms": (0, 5001),
++        }.items():
++            for value in (*values, True, False, 1.0, "20", None):
++                template = self.config_template(); template["nodes"][0][key] = value
++                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
++                    remote_install.generated_config(template, self.config_evidence())
++
+     def test_generated_config_unknown_keys_nodes_and_bad_global_proof_rejected(self):
+         patches=({"unknown":True},{"nodes":{"143":{}}},{"nodes":{"2":{}}},
+                  {"nodes":{"3":{"unknown":True}}},{"nodes":[]},{"nodes":{"3":[]}},
+diff --git a/tools/ts5009_bench/README.md b/tools/ts5009_bench/README.md
+index 42f3291..c00cd33 100644
+--- a/tools/ts5009_bench/README.md
++++ b/tools/ts5009_bench/README.md
+@@ -49,9 +49,13 @@ C++ mock只注入模拟契约。获准操作后，C++单独消费写ACK，再发
+ ROM写、广播均无入口。
+ 
+ 到位容差 `arrival_tolerance_raw` 默认100，配置允许0（严格到位）至3600raw，由C++判断。
+-到位须命令后连续两个新的安全采集周期都满足速度0、两次位置相同且与目标差在容差内；
+-停止确认同样需要连续两次速度0、位置相同，但不要求到达原目标。UI“活动”包括等待停止确认，
+-不能用一次速度0或动作发送成功判断已停止。
++到位须命令后连续两个新的完整安全采集周期速度绝对值≤`stationary_speed_dps`（默认20，
++范围0..100，0严格），相邻位置差及各自目标误差均在位置容差内；停止确认不要求原目标。
++这表示“容差内稳定”，不宣称绝对静止；一次速度样本或动作ACK不能确认。
++C++超速软件默认：瞬时严格>指令200%停止，连续新鲜速度严格>120%达200ms停止，
++回落清计时。可配置`overspeed_instant_percent`（101..400）、`overspeed_sustained_percent`
++（100..瞬时值）、`overspeed_sustain_ms`（1..5000），不是厂家认证范围。
++配置快照展示有效默认；Python采用C++判定。
+ 
+ 人工操作顺序：
+ 
+diff --git a/tools/ts5009_bench/app.py b/tools/ts5009_bench/app.py
+index a07a5d6..cde5a40 100644
+--- a/tools/ts5009_bench/app.py
++++ b/tools/ts5009_bench/app.py
+@@ -397,6 +397,10 @@ class BenchApp(TuiApp):
+                 "jog_speed_dps":"点动速度dps", "soft_min_raw":"软件下限raw", "soft_max_raw":"软件上限raw",
+                 "reply_timeout_ms":"应答超时ms", "max_preflight_age_ms":"安全快照有效ms",
+                 "arrival_tolerance_raw":"到位容差raw",
++                "stationary_speed_dps":"稳定速度容差dps",
++                "overspeed_instant_percent":"瞬时速度阈值%",
++                "overspeed_sustained_percent":"持续速度阈值%",
++                "overspeed_sustain_ms":"持续偏差时限ms",
+                 "brake_ack_contract_verified":"抱闸ACK单响应契约已核实",
+                 "brake_ack_evidence":"抱闸ACK契约证据",
+                 "response_policy":"应答ID策略", "response_evidence":"应答证据",
+diff --git a/tools/ts5009_bench/config.example.json b/tools/ts5009_bench/config.example.json
+index 9c6caf1..306a55e 100644
+--- a/tools/ts5009_bench/config.example.json
++++ b/tools/ts5009_bench/config.example.json
+@@ -24,6 +24,10 @@
+       "allow_identical_read_responses": false,
+       "rx_origin_evidence": "",
+       "arrival_tolerance_raw": 100,
++      "stationary_speed_dps": 20,
++      "overspeed_instant_percent": 200,
++      "overspeed_sustained_percent": 120,
++      "overspeed_sustain_ms": 200,
+       "brake_ack_contract_verified": false,
+       "brake_ack_evidence": ""
+     },
+@@ -48,6 +52,10 @@
+       "allow_identical_read_responses": false,
+       "rx_origin_evidence": "",
+       "arrival_tolerance_raw": 100,
++      "stationary_speed_dps": 20,
++      "overspeed_instant_percent": 200,
++      "overspeed_sustained_percent": 120,
++      "overspeed_sustain_ms": 200,
+       "brake_ack_contract_verified": false,
+       "brake_ack_evidence": ""
+     }
+diff --git a/tools/ts5009_bench/tests/test_native.py b/tools/ts5009_bench/tests/test_native.py
+index 08428d2..93f4745 100644
+--- a/tools/ts5009_bench/tests/test_native.py
++++ b/tools/ts5009_bench/tests/test_native.py
+@@ -42,6 +42,30 @@ class NativeTests(unittest.TestCase):
+         finally:
+             backend.close()
+ 
++    def test_native_feedback_configuration_roundtrip_and_validation(self):
++        defaults = dict(stationary_speed_dps=20, overspeed_instant_percent=200,
++                        overspeed_sustained_percent=120, overspeed_sustain_ms=200)
++        configured = dict(stationary_speed_dps=0, overspeed_instant_percent=101,
++                          overspeed_sustained_percent=100, overspeed_sustain_ms=1)
++        config = copy.deepcopy(read_config())
++        config["nodes"][1].update(configured)
++        backend = self.backend(config=config)
++        try:
++            first, second = backend.snapshot()["nodes"]
++            for row, expected in ((first, defaults), (second, configured)):
++                for key, value in expected.items():
++                    self.assertEqual(row[key], value)
++                    self.assertEqual(row["configuration"][key], value)
++        finally:
++            backend.close()
++        for key, value in (("stationary_speed_dps", 101),
++                           ("overspeed_instant_percent", 100),
++                           ("overspeed_sustained_percent", 201),
++                           ("overspeed_sustain_ms", 0)):
++            config = copy.deepcopy(read_config()); config["nodes"][0][key] = value
++            with self.subTest(key=key), self.assertRaises(BenchError):
++                self.backend(config=config)
++
+     def test_per_node_profile_and_native_labels(self):
+         config=copy.deepcopy(read_config())
+         node=config["nodes"][1]
+diff --git a/tools/ts5009_bench/tests/test_ui.py b/tools/ts5009_bench/tests/test_ui.py
+index 232ebb0..564164b 100644
+--- a/tools/ts5009_bench/tests/test_ui.py
++++ b/tools/ts5009_bench/tests/test_ui.py
+@@ -439,6 +439,22 @@ class UiTests(unittest.TestCase):
+             self.assertTrue(FakeBackend.instances[-1].closed)
+             self.assertEqual({sig:signal.getsignal(sig) for sig in previous},previous)
+ 
++    def test_feedback_policy_configuration_pages_use_actual_template(self):
++        snapshot = preview(read_config())
++        for index in (0, 1):
++            app = BenchApp(snapshot=snapshot, rows=20, cols=60)
++            app.rows, app.cols = 20, 60
++            if index:
++                app.on_key("down", 0)
++            app.on_key("c", ord("c"))
++            text = ""
++            for _ in range(6):
++                text += "\n".join(app.build().to_lines())
++                app.on_key("pgdn", 0)
++            for expected in ("稳定速度容差dps:20", "瞬时速度阈值%:200",
++                             "持续速度阈值%:120", "持续偏差时限ms:200"):
++                self.assertIn(expected, text)
++
+     def test_config_pages(self):
+         app=BenchApp(snapshot=state(),rows=20,cols=60)
+         app.rows,app.cols=20,60

@@ -1,0 +1,136 @@
+# ---- user-maintained layer: never tracked, never touched by agents ----
+/harness/
+
+# ---- fixed third-party snapshots: restore with tools/fetch_third_party.py ----
+/third_party/skydroid/rcsdk-demo/
+/third_party/skydroid/fpv-player-demo/
+/third_party/skydroid/g11/
+/third_party/skydroid/SkydroidDemo/
+
+# ---- build output ----
+build/
+build-*/
+out/
+cmake-build-*/
+*.o
+*.a
+*.so
+*.so.*
+*.d
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+Testing/
+
+# ---- generated protocol code ----
+device/proto/generated/
+*.pb.cc
+*.pb.h
+
+# ---- runtime data / secrets ----
+device/config/local/
+*.pem
+*.key
+*.crt
+!device/config/certs/.gitkeep
+data/
+!/android/app/src/main/java/com/km3/console/data/
+!/android/app/src/test/java/com/km3/console/data/
+logs/
+*.log
+
+# ---- editors / tooling ----
+.vscode/
+.idea/
+*.swp
+.cache/
+.clangd/
+.gradle/
+local.properties
+
+# ---- android ----
+android/.gradle/
+android/build/
+android/app/build/
+android/.cxx/
+android/captures/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# ---- web admin ----
+node_modules/
+admin-web/dist/
+admin-web/.vite/
+*.tsbuildinfo
+admin-web/playwright-report/
+admin-web/test-results/
+
+# ---- python helpers ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---- main-framework evidence: keep receipts and SHA manifests, archive binaries externally ----
+/docs/协作开发/主框架/证据/**/*.apk
+/docs/协作开发/主框架/证据/**/*.tar
+/docs/协作开发/主框架/证据/**/*.tar.gz
+/docs/协作开发/主框架/证据/**/*.elf
+/docs/协作开发/主框架/证据/**/*.bin
+/docs/协作开发/主框架/证据/**/*.so
+/docs/协作开发/主框架/证据/**/*.so.*
+/docs/协作开发/主框架/证据/**/*.a
+# Git ignores names, not ELF magic; guard extensionless artifacts explicitly.
+/docs/协作开发/主框架/证据/M6/server-source-repro-001/final-rebuilt-km3-server
+/docs/协作开发/主框架/证据/M6/server-source-repro-001/original-km3-server
+/docs/协作开发/主框架/证据/M6/server-source-repro-001/rebuilt-km3-server
+
+# User-approved, exact LYS AArch64 SDK snapshot; no other binary exceptions.
+!/device/vendor/lys-sdk/lib/liblyscan.so
+!/device/vendor/lys-sdk/lib/liblyscan.a
+!/device/vendor/lys-sdk/lib/libusb-1.0.a
+
+# AOCI agent host integration (machine-bound; do not commit)
+.codex/config.toml
+.codex/config.toml.backup.*
+
+# Build artifacts
+build/
+build-debug/
+build-release/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+*.o
+*.obj
+
+# Runtime logs
+logs/
+log/
+*.log
+*.log.*
+
+# Cache and temporary files
+__pycache__/
+.pytest_cache/
+.cache/
+*.pyc
+*.tmp
+*.swp
+
+# Local environment
+.env
+.env.local
+
+# System files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+var/

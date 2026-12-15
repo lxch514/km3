@@ -1,0 +1,55 @@
+{
+  "machine": "x86_64",
+  "path": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/unified-startup-picker/lift-bench-1493fffcba2f/run.sh",
+  "hardware_shim": true,
+  "cases": [
+    {
+      "case": "cancel",
+      "rc": 0,
+      "steps": [],
+      "terminal_restored": true
+    },
+    {
+      "case": "ts-only-without-usb",
+      "rc": 0,
+      "steps": [
+        "-m lift_bench --config /home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/unified-startup-picker/lift-bench-1493fffcba2f/config.json --models ts5009"
+      ],
+      "terminal_restored": true
+    },
+    {
+      "case": "two-models",
+      "rc": 0,
+      "steps": [
+        "-m lift_bench.usb_preflight --resolve",
+        "-m lift_bench --config /home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/unified-startup-picker/lift-bench-1493fffcba2f/config.json --models b,ts5009"
+      ],
+      "terminal_restored": true
+    },
+    {
+      "case": "all-models",
+      "rc": 0,
+      "steps": [
+        "-m lift_bench.usb_preflight --resolve",
+        "-m lift_bench --config /home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/unified-startup-picker/lift-bench-1493fffcba2f/config.json --models a,b,ts5009"
+      ],
+      "terminal_restored": true
+    },
+    {
+      "case": "a-only-without-usb",
+      "rc": 1,
+      "steps": [
+        "-m lift_bench.usb_preflight --resolve"
+      ],
+      "terminal_restored": true
+    },
+    {
+      "case": "explicit-cli-bypass",
+      "rc": 0,
+      "steps": [
+        "-m lift_bench --config /home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/unified-startup-picker/lift-bench-1493fffcba2f/config.json --models ts5009"
+      ],
+      "terminal_restored": true
+    }
+  ]
+}

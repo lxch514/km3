@@ -1,0 +1,7 @@
+# B4 rewrite012 — CLOSED local source
+
+012 binds preparation010 and its dynamic measured-body gesture geometry. Consumer `orchestrator.py`, `public_input.py` and `remote_runtime.py` retain the original003→011 algorithms with exact stage/schema/module aliases only. `lineage.py` composes the frozen prior proof. The outer local operator additionally requires `geometry.gesture_algorithm == MEASURED_BODY_QUARTER_INSETS_V1` before invoking the shared010 capture. Its source30 include preparation8 and unchanged source77/native sources. Historical successful007, release rt-report-time-baseline-008-20261108 and timestamp-fixed RT ELFcd8d63581e65a4f5f2c30ea4e050b75d81b76ec3b86837387e95311d46edaf32 remain pinned.
+
+A future root-gated run needs a new formal sign-only envelope and its own once authorization; one database0→0.0 rewrite, core-only one cycle, EUNAUTHORIZED and all six IPC zero deltas remain mandatory. No provider/B5 helper, trust, production source, source77, APK or device state is changed. No actual gates/hosts/root provenance/markers or historical remote outputs are copied.
+
+See ../B4-live-prep-010/README.md and OPERATOR.md for dynamic geometry, completion provenance,315 local tests/26 commands and8/30 freeze. `edge-dependency-lineage.json` explicitly discloses changed geometry/completion code and inherited fixture reconciliations; `algorithm-lineage.json` proves alias-only original server algorithms. Local development failures remain recorded. This directory is source/evidence only and issues no authorization.

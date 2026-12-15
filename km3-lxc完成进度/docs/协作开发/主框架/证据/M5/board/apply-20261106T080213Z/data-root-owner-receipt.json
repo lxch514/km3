@@ -1,0 +1,125 @@
+{
+  "exit_code": 0,
+  "action": "chown root:root /data (single inode only; mode unchanged)",
+  "before": {
+    "data": {
+      "uid": 999,
+      "gid": 999,
+      "mode": 493,
+      "dev": 66305,
+      "inode": 7340033,
+      "symlink": false
+    },
+    "children": {
+      "/data/logs": {
+        "uid": 999,
+        "gid": 999,
+        "mode": 493,
+        "dev": 66305,
+        "inode": 7340034,
+        "symlink": false
+      },
+      "/data/ota": {
+        "uid": 999,
+        "gid": 999,
+        "mode": 493,
+        "dev": 66305,
+        "inode": 7340036,
+        "symlink": false
+      },
+      "/data/recordings": {
+        "uid": 999,
+        "gid": 999,
+        "mode": 493,
+        "dev": 66305,
+        "inode": 7340035,
+        "symlink": false
+      },
+      "/data/km3-maintenance": {
+        "uid": 0,
+        "gid": 0,
+        "mode": 448,
+        "dev": 66305,
+        "inode": 7340037,
+        "symlink": false
+      }
+    },
+    "mount": {
+      "argv": [
+        "findmnt",
+        "-J",
+        "-M",
+        "/data"
+      ],
+      "rc": 0,
+      "stdout": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/data\",\n         \"source\": \"/dev/nvme0n1p1[/km3-data]\",\n         \"fstype\": \"ext4\",\n         \"options\": \"rw,relatime\"\n      }\n   ]\n}\n",
+      "stderr": ""
+    },
+    "can_tx": {
+      "can0": 0,
+      "can1": 0
+    }
+  },
+  "after": {
+    "data": {
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "dev": 66305,
+      "inode": 7340033,
+      "symlink": false
+    },
+    "children": {
+      "/data/logs": {
+        "uid": 999,
+        "gid": 999,
+        "mode": 493,
+        "dev": 66305,
+        "inode": 7340034,
+        "symlink": false
+      },
+      "/data/ota": {
+        "uid": 999,
+        "gid": 999,
+        "mode": 493,
+        "dev": 66305,
+        "inode": 7340036,
+        "symlink": false
+      },
+      "/data/recordings": {
+        "uid": 999,
+        "gid": 999,
+        "mode": 493,
+        "dev": 66305,
+        "inode": 7340035,
+        "symlink": false
+      },
+      "/data/km3-maintenance": {
+        "uid": 0,
+        "gid": 0,
+        "mode": 448,
+        "dev": 66305,
+        "inode": 7340037,
+        "symlink": false
+      }
+    },
+    "mount": {
+      "argv": [
+        "findmnt",
+        "-J",
+        "-M",
+        "/data"
+      ],
+      "rc": 0,
+      "stdout": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/data\",\n         \"source\": \"/dev/nvme0n1p1[/km3-data]\",\n         \"fstype\": \"ext4\",\n         \"options\": \"rw,relatime\"\n      }\n   ]\n}\n",
+      "stderr": ""
+    },
+    "can_tx": {
+      "can0": 0,
+      "can1": 0
+    }
+  },
+  "remote_receipt": "/root/km3-m5-data-root-20261106T080533Z/receipt.json",
+  "rollback": "chown 999:999 /data (single inode only; mode remains0755)",
+  "source_helper_unchanged": true
+}

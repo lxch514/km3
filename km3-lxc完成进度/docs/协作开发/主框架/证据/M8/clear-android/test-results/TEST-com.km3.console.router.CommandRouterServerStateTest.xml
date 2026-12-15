@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.km3.console.router.CommandRouterServerStateTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-10T03:49:42" hostname="klnserver" time="0.03">
+  <properties/>
+  <testcase name="disconnectKeepsUnknownThroughLatePlaceholderAndAckThenLateConfirmedResolvesWithoutRetry" classname="com.km3.console.router.CommandRouterServerStateTest" time="0.004"/>
+  <testcase name="nonterminalPlaceholderDoesNotBypassFifteenSecondTimeoutOrResolveLateAck" classname="com.km3.console.router.CommandRouterServerStateTest" time="0.002"/>
+  <testcase name="terminalInvalidCompletionBasisRemainsUnknownUntilValidConfirmation" classname="com.km3.console.router.CommandRouterServerStateTest" time="0.001"/>
+  <testcase name="terminalFailedExecutionAndRejectedStatusesRemainTerminal" classname="com.km3.console.router.CommandRouterServerStateTest" time="0.006"/>
+  <testcase name="unrecognizedServerStatusCannotPromoteEmbeddedResult" classname="com.km3.console.router.CommandRouterServerStateTest" time="0.001"/>
+  <testcase name="trueTerminalUnknownRetainsRawResultAndCanLaterResolve" classname="com.km3.console.router.CommandRouterServerStateTest" time="0.002"/>
+  <testcase name="everyNonterminalStatusIgnoresBothUnknownAndConfirmedEmbeddedResults" classname="com.km3.console.router.CommandRouterServerStateTest" time="0.008"/>
+  <testcase name="wrongLinkCannotSupplyAckOrResultForRelayCommand" classname="com.km3.console.router.CommandRouterServerStateTest" time="0.001"/>
+  <testcase name="emergencyPendingPlaceholderThenAckedThenCompletedPreservesAckAndSendsExactlyOnce" classname="com.km3.console.router.CommandRouterServerStateTest" time="0.002"/>
+  <testcase name="completedBeforeLatePendingAckedAndDuplicateResultsCannotRegressAcrossEitherLink" classname="com.km3.console.router.CommandRouterServerStateTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

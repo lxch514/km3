@@ -1,0 +1,82 @@
+{
+  "scope": "pure Python logic, file fixtures and readelf existing vendor/host files; no compile/native load/SSH/hardware",
+  "steps": [
+    {
+      "label": "unified-fixtures",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/testing/lift-bench-delivery/tests",
+        "-p",
+        "test_unified_delivery.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "start_utc": "2026-11-18T02:09:28.621245+00:00",
+      "end_utc": "2026-11-18T02:09:28.684409+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "976ce2faec56a80d6b2db6a1f5245c08baa8544a2bb0cc06366e2bcb7b649816"
+    },
+    {
+      "label": "legacy-pure-contracts",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import sys,unittest\nsys.path.insert(0,'tools/testing/lift-bench-delivery/tests')\nimport test_bundle_libusb as tests\nsuite=unittest.defaultTestLoader.loadTestsFromModule(tests)\ndef flatten(value):\n    for item in value:\n        if isinstance(item,unittest.TestSuite):yield from flatten(item)\n        else:yield item\nselected=unittest.TestSuite(t for t in flatten(suite) if 'test_real_elf' not in t.id())\nresult=unittest.TextTestRunner(verbosity=2).run(selected)\nraise SystemExit(not result.wasSuccessful())\n"
+      ],
+      "exit_code": 1,
+      "start_utc": "2026-11-18T02:09:28.684456+00:00",
+      "end_utc": "2026-11-18T02:09:28.802006+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "fc5a081d3cfb321f5a3517bd2bf056418abf1bc31ee9bbd9505714f61d9728e1"
+    },
+    {
+      "label": "ts-delivery-fixtures",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/testing/ts5009-bench-delivery/tests",
+        "-p",
+        "test_delivery.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "start_utc": "2026-11-18T02:09:28.802034+00:00",
+      "end_utc": "2026-11-18T02:09:28.875297+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "eaf0195068e14971a4af000e781fcb62c203d6edb4c029a2d368fefe6b978146"
+    },
+    {
+      "label": "syntax",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "py_compile",
+        "tools/testing/lift-bench-delivery/deploy_reviewed.py",
+        "tools/testing/lift-bench-delivery/load_only.py",
+        "tools/testing/lift-bench-delivery/migration.py",
+        "tools/testing/lift-bench-delivery/package_release.py",
+        "tools/testing/lift-bench-delivery/remote_install.py",
+        "tools/testing/lift-bench-delivery/verify_remote.py",
+        "tools/testing/ts5009-bench-delivery/deploy_reviewed.py",
+        "tools/testing/ts5009-bench-delivery/field_probe.py",
+        "tools/testing/ts5009-bench-delivery/package_release.py",
+        "tools/testing/ts5009-bench-delivery/remote_install.py",
+        "tools/testing/ts5009-bench-delivery/remote_probe.py",
+        "tools/testing/ts5009-bench-delivery/ts5009_contract.py",
+        "tools/testing/ts5009-bench-delivery/verify_remote.py"
+      ],
+      "exit_code": 0,
+      "start_utc": "2026-11-18T02:09:28.875323+00:00",
+      "end_utc": "2026-11-18T02:09:28.901804+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

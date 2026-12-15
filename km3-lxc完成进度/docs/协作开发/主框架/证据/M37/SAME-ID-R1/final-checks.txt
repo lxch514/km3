@@ -1,0 +1,53 @@
+$ git branch --show-current
+feat/ts5009-lift-drivers
+
+rc=0
+
+$ git rev-parse HEAD
+e3bb07a0b25498f14bf68ca6858bc71536d85e50
+
+rc=0
+
+$ git diff --exit-code 79e0ef972bc76680faaaf8a2346e501dadc9b641 -- device common tools
+
+rc=0
+
+$ git diff --exit-code HEAD -- 'docs/架构设计'
+
+rc=0
+
+$ cmp -- '/home/zakiu/km3/docs/协作开发/主框架/M37-TS5009抬降驱动任务书-2026-11-17.md' 'docs/协作开发/主框架/M37-TS5009抬降驱动任务书-2026-11-17.md'
+
+rc=0
+
+$ bash tools/check-docs.sh
+  markdown 引用：检查 184 处（其中 5 处含占位符、110 处来自 docs/硬件手册/ 下的文档，两者均豁免存在性）
+  仓库内路径引用：检查 304 处（其中 2 处位于 docs/硬件手册/ 内，按未投喂资料豁免）
+  CAN 写法歧义：检查 210 个文件，命中 0 处
+  tools 索引：磁盘 28 个脚本，表内 28 个，未列 0 个
+  systemd 单元：检查 4 个，问题 0 处
+  目录树：检查 90 项（单向：文档提到 -> 磁盘存在）
+结果：文档与仓库一致
+
+rc=0
+
+Final authored-document update checks at 2026-11-17T15:37:17+08:00
+$ git diff --check -- 'docs/协作开发/主框架/M37-板上部署实测-2026-11-17.md' 'docs/协作开发/主框架/M37-进度台账.md' 'docs/协作开发/主框架/M37-待用户裁决清单.md' 'docs/协作开发/主框架/M37-PID暂缓续作验收-2026-11-17.md' 'docs/协作开发/主框架/M37-最终报告-2026-11-17.md' 'docs/硬件手册/TS5009-36B/README.md' 'docs/硬件手册/TS5009-36B/现场验收-2026-11-17.md'
+
+rc=0
+
+$ git diff --exit-code 79e0ef972bc76680faaaf8a2346e501dadc9b641 -- device common tools
+
+rc=0
+
+$ bash tools/check-docs.sh
+  markdown 引用：检查 184 处（其中 5 处含占位符、110 处来自 docs/硬件手册/ 下的文档，两者均豁免存在性）
+  仓库内路径引用：检查 304 处（其中 2 处位于 docs/硬件手册/ 内，按未投喂资料豁免）
+  CAN 写法歧义：检查 210 个文件，命中 0 处
+  tools 索引：磁盘 28 个脚本，表内 28 个，未列 0 个
+  systemd 单元：检查 4 个，问题 0 处
+  目录树：检查 90 项（单向：文档提到 -> 磁盘存在）
+结果：文档与仓库一致
+
+rc=0
+

@@ -1,0 +1,5 @@
+# 本轮S06首次失败边界
+
+TSan完整102/103 rc8，唯一断言OTHER_NODE_REAL_GOAL_CONFIRMED_AFTER_FAULT失败。late子场景对node3的6064位置读取注入延迟，随后node4正控返回EDEVICE_OFFLINE ACK、ticket=0且无终态；同轮drop子场景node4成功feedback_reached。binding第1008行node4为Fault/EDeviceBusy，1013恢复Valid/EOK，与拒绝时间接近，但未证明是直接判定依据。
+
+Root独立核失败测试及helper与旧103/103成功运行SHA完全相同，依赖亦同。未改L7P/fixture；这证明二进制未变，不证明根因或该测试没有真实缺陷。首次失败不删除、不归因TS5009或TSan数据竞争。一次未改二进制完整复核另存，不能用通过抹掉本次失败。完整原件位于INDEX列出的忽略构建目录，小文件逐字复制、binding只存带原始行号的窗口及完整SHA。

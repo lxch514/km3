@@ -1,0 +1,11 @@
+--- /home/zakiu/km3-artifacts/M7/p1-fixture-before/verify_server_framework.py	2026-11-09 19:10:43.935273375 +0800
++++ tools/testing/verify_server_framework.py	2026-11-09 22:11:55.950507890 +0800
+@@ -232,6 +232,8 @@
+         self.check(ready == 200, "real DB writable readiness")
+         self.check(self.http("POST", "/api/v1/auth/login", {"username": "fixture_admin", "password": "invalid"})[0] == 401,
+                    "bad login rejected")
++        # P1 applies a one-second backoff to the same username after a failed login.
++        time.sleep(1.1)
+         code, result = self.http("POST", "/api/v1/auth/login", {"username": "fixture_admin", "password": password})
+         self.check(code == 200, "Argon2id administrator login")
+         token = unwrap(result)["token"]

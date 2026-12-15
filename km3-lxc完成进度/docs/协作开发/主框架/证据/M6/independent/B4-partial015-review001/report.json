@@ -1,0 +1,81 @@
+{
+  "bridge_error": "ValueError: TTL exhausted before connect; no retry/resign",
+  "completed_cases": [
+    {
+      "delta": {
+        "driver_dispatch_count": 1,
+        "driver_submit_count": 1,
+        "stop_request_count": 2
+      },
+      "expected_error": "",
+      "name": "valid-zero"
+    },
+    {
+      "delta": {
+        "driver_dispatch_count": 0,
+        "driver_submit_count": 0,
+        "stop_request_count": 0
+      },
+      "expected_error": "ECOMMAND_REJECTED",
+      "name": "exact-replay"
+    },
+    {
+      "delta": {
+        "driver_dispatch_count": 0,
+        "driver_submit_count": 0,
+        "stop_request_count": 0
+      },
+      "expected_error": "EUNAUTHORIZED",
+      "name": "tampered-der"
+    }
+  ],
+  "input_sha256": {
+    "B4-live-prep-015/board_bridge.py": "42a9d82f22184dfb412c4dc9553c695b3761843bae5a7205ba2a49b91c314460",
+    "B4-live-prep-015/local_operator.py": "de73e250fee8841c4ab313808ee79deb74368a4b65c80d1045640ffc598eee73",
+    "B4-live-prep-015/operator-execute-once-001-ui/commands.json": "32e3a04cf5ccb9ad0df24252ba83f08727827bd06f093931d7b594f2bd70a787",
+    "B4-live-prep-015/operator-execute-once-001-ui/hot-path.json": "ed681bcb793ea09d389a2e7521a8870807cd3b68ffba9518757a3c3aaf756516",
+    "B4-live-prep-015/operator-execute-once-001-ui/packet.json": "23088b4195d4b22423bc334ac8822e9aea5b20aaf1425ed692049ac474925929",
+    "B4-live-prep-015/operator-execute-once-001-ui/public-envelope.json": "f007b01cbc5385e724ccffbd2ee884a88f118704ff04f1c5e99eeab985404a08",
+    "B4-live-prep-015/operator-execute-once-001-ui/public-spki.der": "0221f9798d83445e8e26f71c112641d6fc1ff35f14c04872866eade5084a76e9",
+    "B4-live-prep-015/operator-execute-once-001-ui/public-verification.json": "47b181012361584f22cea2f7bc7a80426dd167df4982a46d35ffd61017db7096",
+    "B4-live-prep-015/operator-execute-once-001-ui/receipt.json": "28f5dc5aea54bc6904c1785116665c4d05e8ba98071a22abd305ac88cf5cfb62",
+    "B4-live-prep-015/operator-execute-once-001-ui/ssh.stderr.raw": "567b34a6e026fee63b3d44cf49f2e42ce5f373db7ccb49714f82eb7a73d0c196",
+    "B4-live-prep-015/operator-execute-once-001-ui/ssh.stdout.raw": "b67ecfe988490289da3a09dee374b2ca4b1ab980f4ce4753067e112d766fad84",
+    "B4-live-prep-015/operator-execute-once-001/board.stderr.raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "B4-live-prep-015/operator-execute-once-001/board.stdout.raw": "fac8096f2b64a7a368c1c34cc324cbe89c5f804f8509b7bd28dc9c438369b109",
+    "B4-live-prep-015/operator-execute-once-001/operator-result.json": "59201518ca6b9d986ff95cf4d2ba498400dd69a9a21ab779585813467e491c7f",
+    "B4-live-prep-015/operator-execute-once-001/vps.stderr.raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "B4-live-prep-015/operator-execute-once-001/vps.stdout.raw": "80e33a9bc2d8967949b170b6a032ad68e76251810abc85b53b7a73b4328ed027",
+    "B4-live-prep-015/orchestrator.py": "d5d165bcb58fb99132dc7395e4b6b6ca76a6672d61d6ec628c0510a501484942",
+    "B4-live-prep-015/plan.json": "4302ca4aa3f74fa012654a29352ef2f7e94327b4aad1272fad1040113a7a3448",
+    "B4-live-prep-015/preflight_probe.py": "1d488daa28dffd4419f1b87d3a670f83156a2f4c3efc10fd99209bdb8cd8f975",
+    "B4-live-prep-015/public_protocol.py": "862809fb428b2f5c111c9e071023261f60e5ccf2babcd7789b935e65785c0207",
+    "B4-live-prep-015/public_ui.py": "747602b2fe2857c1bc966d53b07619979a74596d7f491475ca40f6554e3a40fe",
+    "B4-live-prep-015/runner.py": "ebe97b6ea83c53a8e6c871c0f4530a00eba4b1a323fb7b00e7e589be58ef4931",
+    "B4-live-prep-015/source-freeze.json": "91d07316c299cd6f3826a42330c1cdece5080be55f570f85a592b599166387fe",
+    "independent/B4-current015018-executor011/executor015-command001.json": "84d23490fda5d7828232a350348341890917395531353c4f9c3851b754f16c77"
+  },
+  "limits": [
+    "NOT full B4",
+    "NOT actual server rewrite",
+    "NOT new native acceptance",
+    "pending/final CAN and unit state UNMEASURED",
+    "source and ELF live binding requires separate evidence"
+  ],
+  "observer_rows": 21,
+  "observer_sequence_first_last": [
+    "16555",
+    "16597"
+  ],
+  "observer_windows": 7,
+  "raw_executor_rc": 1,
+  "remaining_before_ssh_us": 24491841,
+  "signatures": {
+    "cryptography_p256": true,
+    "five_packet_cases_exact_derived": true,
+    "stdlib_p256": true
+  },
+  "source_freeze_matched": true,
+  "status": "PARTIAL_ACCEPTED_3_OF_5",
+  "timing_cause": "Each before/after observation collects three fresh samples; seventh before-fourth window completed before guard. Captured bridge stopped at minimum 3.5s TTL guard before fourth connect; no fourth or fifth case record/send."
+}

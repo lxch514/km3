@@ -1,0 +1,108 @@
+Internal ctest changing into directory: /home/zakiu/km3-worktrees/ts5009-lift/build-tsan
+UpdateCTestConfiguration  from :/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/DartConfiguration.tcl
+Test project /home/zakiu/km3-worktrees/ts5009-lift/build-tsan
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 16
+    Start 16: lift_p3g_estop_after_admit
+
+16: Test command: /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/test_lift_p3g_p65 "--case" "E02" "--helper" "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/km3-lift-p3g-test-helper" "--evidence" "/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/Testing/p3g/E02"
+16: Test timeout computed to be: 30
+16: evidence run directory=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/Testing/p3g/E02/E02-3175652-2593436130567
+16: running 1 test case=E02 skips=0 pid=3175652
+16: shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=1
+16: shutdown retained undelivered IPC: normal=0 stops=0 replies=0 safety=1
+16: rt_reply_wrap_hits=175 rt_reply_overflow=0
+16: guarded=4458 forbidden=0 module_overflow=0
+16: admit_wrap_hits=2 admit_observer_overflow=0
+16: 1 case, 3198 checks, 0 failures, 0 skips
+1/2 Test #16: lift_p3g_estop_after_admit .......   Passed    5.31 sec
+test 76
+    Start 76: lift_runtime
+
+76: Test command: /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/src/lift/test_lift_runtime
+76: Test timeout computed to be: 30
+76: running 31 test(s)
+76:   mailbox_missing_and_exact_instance_are_validated ok
+76:   mailbox_busy_reserved_before_release_and_no_post_push_write ok
+76:   mailbox_stop_copy_ack_repeat_upgrade_payload_immutable ok
+76:   mailbox_seal_waits_admitted_producer_before_final_drain ok
+76:   mailbox_snapshot_full_fault_overlay_and_post_fault_recovery ok
+76:   mailbox_original_deadline_stop_and_module_failure_revoke_authorization ok
+76:   mailbox_rejected_admission_preserves_terminal_detail ok
+76:   mailbox_detail_retains_complete_utf8_prefix    ok
+76: A paired_slot0 classic id=601 bytes=237a600000000000
+76: A paired_slot0 classic id=601 bytes=2b40600006000000
+76: A paired_slot0 classic id=601 bytes=2b40600007000000
+76: A paired_slot0 classic id=601 bytes=2b4060000f000000
+76: A paired_slot0 classic id=601 bytes=2b86600000000000
+76: A paired_slot0 classic id=601 bytes=2382600000000000
+76: A paired_slot0 classic id=601 bytes=2381600088130000
+76: A paired_slot0 classic id=601 bytes=238360004c1d0000
+76: A paired_slot0 classic id=601 bytes=2384600010270000
+76: A paired_slot0 classic id=601 bytes=2b4060000f000000
+76: A paired_slot0 classic id=601 bytes=237a60003cf6ffff
+76: A paired_slot0 classic id=601 bytes=2b4060001f000000
+76: A paired_slot0 classic id=601 bytes=2b4060000f000000
+76:   owner_A_native_parameters_feedback_and_paired_facade ok
+76:   owner_A_stop_mid_SDO_rechecks_original_epoch_before_physical_download ok
+76:   owner_A_expiry_at_final_physical_gate_never_counts_outer_attempt ok
+76:   owner_A_bad_current_calibration_and_disabled_policy_zero_actions ok
+76: B paired_slot1 FD/BRS=1 bytes=0100fffffffffffffffffffcfffffffffffffffffffcfffffffffffffffffffcfffffffffffffffffffc00800080000000000080008000800000000000800000
+76: B paired_slot1 FD/BRS=1 bytes=02000080008089015c0f00800080008089015c0f00800080008089015c0f00800080008089015c0f008000800080000000000080008000800000000000800000
+76: B paired_slot1 FD/BRS=1 bytes=03000080008089015c0f00800080008089015c0f00800080008089015c0f00800080008089015c0f008000800080000000000080008000800000000000800000
+76: B paired_slot1 FD/BRS=1 bytes=04002e80008089015c0f00802e80008089015c0f00802e80008089015c0f00802e80008089015c0f008000800080000000000080008000800000000000800000
+76: B paired_slot1 FD/BRS=1 bytes=05002e80008089015c0f00802e80008089015c0f00802e80008089015c0f00802e80008089015c0f008000800080000000000080008000800000000000800000
+76:   owner_B_independent_staged_native_FC_common_HOLD_and_stable_arrival ok
+76:   owner_B_missing_fourth_expiry_and_Stop_zero_FC ok
+76:   owner_B_post_queue_final_gate_tombstone_never_revives_old_FC ok
+76:   owner_B_failed_common_Send_same_Unknown_all_candidates ok
+76:   owner_B_strict_instance_age_and_reader_envelope_cannot_relax_it ok
+76:   owner_final_drain_retains_all_successful_tickets_and_no_implicit_FD_EF ok
+76: decorated Host after Start filters=0 receives=0
+76: decorated Host after 4 Tick filters=0 receives=0
+76: decorated Host after 52 more Tick filters=0 receives=0
+76:   owner_B_real_Host_one_command_per_Tick_with_counted_test_decoration ok
+76:   owner_close_seals_paused_successful_producer_before_real_final_drain ok
+76:   owner_channel_protocol_fault_is_local_shared_transport_failure_is_global ok
+76: four-entry blocked_us=5056996 calls=8377420 worst_us=88 alloc=0 release=0 forbidden=0
+76:   owner_four_entries_no_alloc_release_or_wait_while_transport_blocked_over5s ok
+76:   owner_A_native_outer_Stop_Attempted_is_not_final_physical_attempt ok
+76:   owner_B_every_Stop_source_persistent_authorized_HOLD_zero_FD_EF ok
+76:   owner_B_real_independent_thread_progresses_without_any_Host_Tick ok
+76: post-Send lease sample=2593449800612 gate=2593449801424 send=2593449801680 return=2593449807935 boundary=2593449804366 original_deadline=2593449804366 sends=64->65
+76:   owner_B_Send_success_crosses_original_deadline_is_Unknown ok
+76: post-Send strict-age sample=2593450606583 gate=2593450628817 send=2593450629141 return=2593450635327 boundary=2593450610238 original_deadline=2593451610238 sends=64->65
+76:   owner_B_Send_success_crosses_strict_instance_age_is_Unknown ok
+76: target second=0 stop=0 barrier_mask=0 target=0.000000 canceled_mask=0 target=0.000000 previous=0.000000 sends=3->3
+76: target second=0 stop=1 barrier_mask=0 target=0.000000 canceled_mask=0 target=0.000000 previous=0.000000 sends=3->3
+76: target second=1 stop=0 barrier_mask=2048 target=1.005435 canceled_mask=2048 target=1.005435 previous=1.005435 sends=50->50
+76: target second=1 stop=1 barrier_mask=2048 target=1.005435 canceled_mask=2048 target=1.005435 previous=1.005435 sends=50->50
+76:   owner_B_unadmitted_target_hidden_at_common_gate_and_after_cancel ok
+76:   owner_B_admitted_target_survives_Unknown_without_new_measurement ok
+76: startup fake fault=0 policy=0 epoch=0 status=00a7 reads=1/1/1 seq=1->2 time=2593452358990->2593452369877
+76: startup fake fault=0 policy=0 epoch=1 status=00a7 reads=1/1/1 seq=2->3 time=2593452369877->2593452380806
+76: startup fake fault=0 policy=1 epoch=0 status=0087 reads=1/1/1 seq=2->3 time=2593452385118->2593452395913
+76: startup fake fault=0 policy=1 epoch=1 status=0087 reads=1/1/1 seq=3->4 time=2593452395913->2593452406704
+76: startup fake fault=1 policy=0 epoch=0 status=0008 reads=1/1/1 seq=1->2 time=2593452410316->2593452421175
+76: startup fake fault=1 policy=0 epoch=1 status=0008 reads=1/1/1 seq=2->3 time=2593452421175->2593452432061
+76: startup fake fault=1 policy=1 epoch=0 status=0008 reads=1/1/1 seq=1->2 time=2593452435635->2593452446514
+76: startup fake fault=1 policy=1 epoch=1 status=0008 reads=1/1/1 seq=2->3 time=2593452446514->2593452457410
+76:   owner_A_startup_alarm_remains_observable_without_repeated_control ok
+76:   owner_A_failed_initial_read_remains_sealed     ok
+76: 
+76: 1114 check(s), 0 failure(s)
+2/2 Test #76: lift_runtime .....................   Passed   11.07 sec
+
+The following tests passed:
+	lift_p3g_estop_after_admit
+	lift_runtime
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =  16.38 sec

@@ -1,0 +1,46 @@
+{
+  "utc": "2026-11-08T12:23:45.625977+00:00",
+  "command_id": "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93",
+  "query_rc": 0,
+  "openssl_argv": [
+    "openssl",
+    "dgst",
+    "-sha256",
+    "-keyform",
+    "DER",
+    "-verify",
+    "docs/协作开发/主框架/证据/M6/g30-trust-preparation/g30-public-spki.der",
+    "-signature",
+    "docs/协作开发/主框架/证据/M6/independent/formal-bc-positive-003/actual-g30-signature.der",
+    "docs/协作开发/主框架/证据/M6/independent/formal-bc-positive-003/actual-g30-canonical.bin"
+  ],
+  "openssl_rc": 0,
+  "signature": "Verified OK",
+  "jcs_scope": "Exact nine-field payload has ASCII strings and integers only; sorted compact JSON equals RFC8785 for these values",
+  "key_id": "0221f9798d83445e8e26f71c112641d6fc1ff35f14c04872866eade5084a76e9",
+  "canonical_sha256": "f5559825502a8e32b1855f03b7932f84c60c0e8fdce87f03d0672d395388c3a5",
+  "single_device_attempt_accepted": true,
+  "ack_at": "2026-11-08T20:06:33.479913+08:00",
+  "result_at": "2026-11-08T20:06:33.498697+08:00",
+  "result": {
+    "data": {
+      "target_id": "thruster.left",
+      "execution_state": "confirmed",
+      "completion_basis": "feedback_reached"
+    },
+    "message": "",
+    "success": true,
+    "command_id": "01a1bb0d-9a9f-72a4-b72c-6ce15fe3bd93",
+    "error_code": "EOK"
+  },
+  "pending_count": 0,
+  "evidence_sources": [
+    "command-result001.command.json",
+    "command-result001.stdout"
+  ],
+  "source_anchor_ack": [
+    "server/src/application.cpp:250",
+    "server/src/storage.cpp:384"
+  ],
+  "scope": "Read-only server correlation and independent verification of actual G30 public signature, not a new command"
+}

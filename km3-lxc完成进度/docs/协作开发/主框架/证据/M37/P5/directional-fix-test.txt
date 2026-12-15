@@ -1,0 +1,27 @@
+date_utc: 2026-11-17T03:31:48.150983+00:00
+command: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/testing/ts5009-bench-delivery/tests -p test_delivery.py -v
+exit_code: 0
+stdout:
+
+stderr:
+test_configuration_comparison_excludes_counters (test_delivery.DeliveryTests) ... ok
+test_declared_exports_required (test_delivery.DeliveryTests) ... ok
+test_directional_frames_keep_identical_tx_and_rx_distinct (test_delivery.DeliveryTests) ... ok
+test_directional_frames_reject_unknown_and_nonclassic_format (test_delivery.DeliveryTests) ... ok
+test_exact_paths_and_hostkey (test_delivery.DeliveryTests) ... ok
+test_fake_ssh_timeout_keeps_partial_receipt (test_delivery.DeliveryTests) ... ok
+test_interrupt_and_restoration_signal_guard (test_delivery.DeliveryTests) ... ok
+test_inventory_dead_capture_stops_before_send (test_delivery.DeliveryTests) ... ok
+test_inventory_requires_matching_rx_and_preserves_raw (test_delivery.DeliveryTests) ... ok
+test_nonread_frames_hard_rejected (test_delivery.DeliveryTests) ... ok
+test_nonrequest_response_and_rx_evidence (test_delivery.DeliveryTests) ... ok
+test_probe_failed_sends_follow_evidence_and_restore (test_delivery.DeliveryTests) ... ok
+test_probe_plan_is_pure (test_delivery.DeliveryTests) ... ok
+test_receive_tables_do_not_claim_ownership (test_delivery.DeliveryTests) ... ok
+test_tar_path_rejections (test_delivery.DeliveryTests) ... ok
+test_wrong_archive_source_rejected (test_delivery.DeliveryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.010s
+
+OK

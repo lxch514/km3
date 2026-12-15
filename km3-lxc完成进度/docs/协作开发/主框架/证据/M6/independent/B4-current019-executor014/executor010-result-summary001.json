@@ -1,0 +1,98 @@
+{
+  "commands.json": {
+    "bytes": 61484,
+    "entries": 176,
+    "event_kinds": {
+      "None": 4,
+      "adb": 115,
+      "content-scroll": 16,
+      "debug-group-feasible-interval": 1,
+      "debug-search-capture": 18,
+      "debug-search-capture-attempt": 18,
+      "known-public-navigation-diagnostic": 1,
+      "observed-debug-entry-witness": 1,
+      "semantic-tap": 1,
+      "strict-debug-entry-branch": 1
+    },
+    "sha256": "f63fd280148d5b226f582e386076ee20e4771b4eec732d0baa5a5a87d31c01e9"
+  },
+  "completion-provenance.json": {
+    "bytes": 1651,
+    "facts": {
+      "counts": {
+        "about": 0,
+        "debug_tap": 0,
+        "ime_back": 0,
+        "navigation_back": 1,
+        "save": 0,
+        "scrolls": 16,
+        "send": 0,
+        "settings_nav": 1,
+        "sign": 0,
+        "timeout_edit": 0,
+        "zero_edit": 0
+      },
+      "final_ready_without_prior": true,
+      "fresh_all_eight_scan": true,
+      "old_measurement_reused_or_restamped": false,
+      "settings_measured_utc": "2026-11-09T01:15:36.755975Z"
+    },
+    "sha256": "4d7e12f0c72bcd01926bc351fb824f552fb04dd2dc4f7f09fbd722fb7f823217"
+  },
+  "executor_command_sha256": "0e9fcb9336f66d746a4f66676367da08f8bd9096ab9e18424f36bf204c73e8a0",
+  "receipt.json": {
+    "bytes": 17111,
+    "facts": {
+      "adb_calls": 115,
+      "error_code": null,
+      "error_type": null,
+      "foreign_sensitive_ui_seen": null,
+      "initial_old_public_presence": "NONE",
+      "navigation_back_count": 1,
+      "password_seen": false,
+      "phase": "COMPLETE",
+      "raw_xml_unknown_values_or_hashes_persisted": false,
+      "settings_entry_old_public_presence": "NONE",
+      "status": "READY_ZERO_PUBLIC_ONLY_NOT_SIGNED"
+    },
+    "sha256": "5d7d487f29a0ae8c31452aec59728df52c769c84e50eb7766697c0bba5c39398"
+  },
+  "settings-receipt.json": {
+    "before_after_field_count": [
+      8,
+      8
+    ],
+    "bytes": 631,
+    "measurement_age_seconds_at_report": 104.584568,
+    "receipt_utc": "2026-11-09T01:15:36.755975Z",
+    "sha256": "5a3c8461cdf529bc096571495ccf5905b77bbe9efe19c384e5fdac31269c49d9",
+    "timeout_ms": "30000"
+  },
+  "sign-geometry.json": {
+    "bytes": 809,
+    "facts": {
+      "command": "thruster.set_output",
+      "export_scroll_bounds": [
+        0,
+        488,
+        1920,
+        1092
+      ],
+      "gesture_algorithm": "MEASURED_BODY_QUARTER_INSETS_V1",
+      "sign_bounds": [
+        36,
+        973,
+        303,
+        1081
+      ],
+      "target_id": "thruster.left",
+      "value_bounds": [
+        36,
+        802,
+        1884,
+        946
+      ]
+    },
+    "sha256": "a2e10a2a03d8aa9ae3b895b40bc2f741afef7c9d52f91756923da1e6386cde37"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "status": "LOCAL REVIEW + VPS READ ONLY COMPLETE; APPLY NOT AUTHORIZED",
+  "previous_manifest_sha256": "f0067d12e057b6b8e6b0107a92a936ad6ab23a701c66314f8d6722faf71c1ad7",
+  "source_manifest_sha256": "5c5bb11705dbcd8343e1fd7bbdcddc44213044b8d799037faea6c89c367c8f08",
+  "shared_libraries_unchanged": true,
+  "old_snapshot_matches_previous_review_exactly": true,
+  "minimum_mem_available_kB": 1451668,
+  "readonly_acceptance": {
+    "readonly_acceptance": "complete",
+    "core_before": {
+      "km3-server.service": "MainPID=939795\nNRestarts=0\nExecMainStartTimestampMonotonic=18141593266790\nActiveState=active\nSubState=running\n",
+      "postgresql@16-main.service": "MainPID=939258\nNRestarts=0\nExecMainStartTimestampMonotonic=18141567858365\nActiveState=active\nSubState=running\n"
+    },
+    "core_after": {
+      "km3-server.service": "MainPID=939795\nNRestarts=0\nExecMainStartTimestampMonotonic=18141593266790\nActiveState=active\nSubState=running\n",
+      "postgresql@16-main.service": "MainPID=939258\nNRestarts=0\nExecMainStartTimestampMonotonic=18141567858365\nActiveState=active\nSubState=running\n"
+    },
+    "ingress": {
+      "main_sha256": "bf0d7f9cff4555ff399629ea77c5a68c43744e56c2cf919fb6fd9b468e239ea3",
+      "main_inode": 394925,
+      "api_fragment_sha256": "64d83a350bb5ec8876a847f53baf074df2f255ba52baa4ab92135cdd8ad4ed1c"
+    },
+    "old_sites_containers_services_unchanged": true
+  },
+  "public_tls13": [
+    {
+      "status": 200,
+      "ssl_verify_result": 0,
+      "remote_ip": "47.102.210.95"
+    },
+    {
+      "status": 200,
+      "ssl_verify_result": 0,
+      "remote_ip": "47.102.210.95"
+    },
+    {
+      "status": 200,
+      "ssl_verify_result": 0,
+      "remote_ip": "47.102.210.95"
+    }
+  ],
+  "new_install_paths_absent": true,
+  "old_dashboard_units": {
+    "km3-driver-dashboard-renew.timer": "6a33cb578d70398e5c20cde0821086ee04b27bb571455848650a99fe50bbb21f",
+    "km3-driver-dashboard-renew.service": "748285a12fcd70035b6a01bfce6e641827e0928676e3234ca2da9ce09f04c89a"
+  },
+  "remote_writes": false,
+  "CA_requests": false,
+  "nginx_reloads": false,
+  "public_tls13_proxy_samples": [
+    {
+      "status": 200,
+      "ssl_verify_result": 0,
+      "remote_ip": "192.168.0.35"
+    },
+    {
+      "status": 200,
+      "ssl_verify_result": 0,
+      "remote_ip": "192.168.0.35"
+    },
+    {
+      "status": 200,
+      "ssl_verify_result": 0,
+      "remote_ip": "192.168.0.35"
+    }
+  ]
+}

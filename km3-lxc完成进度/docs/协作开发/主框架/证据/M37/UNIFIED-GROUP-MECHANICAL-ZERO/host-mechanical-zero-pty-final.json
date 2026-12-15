@@ -1,0 +1,74 @@
+{
+  "sessions": [
+    {
+      "rejection": "TS5009 ID4 已设置物理软件范围；本次机械零未写入，可用 z 设会话零",
+      "rom_writes": [],
+      "mock_only": true,
+      "case": "ranged-node-rejects-all",
+      "steps": [
+        "three native mock responders",
+        "group opened",
+        "no group members",
+        "ID1 selected",
+        "cursor ID3",
+        "cursor ID4",
+        "ID1 and ID4 selected, ID3 excluded",
+        "range prevents group zero"
+      ],
+      "exit_code": 0,
+      "terminal_restored": true
+    },
+    {
+      "receipt": {
+        "action": "group_mechanical_zero",
+        "action_seq": 2,
+        "confirmation": 1,
+        "error": 0,
+        "members": [
+          {
+            "encoder_offset": 4660,
+            "error": 0,
+            "node_id": 1,
+            "pending_repower": true,
+            "reply_confirmed": true,
+            "sent": true,
+            "write_attempted": true
+          },
+          {
+            "encoder_offset": 4660,
+            "error": 0,
+            "node_id": 4,
+            "pending_repower": true,
+            "reply_confirmed": true,
+            "sent": true,
+            "write_attempted": true
+          }
+        ],
+        "node_mask": 9,
+        "source": "用户界面输入"
+      },
+      "rom_writes": [
+        321,
+        324
+      ],
+      "mock_only": true,
+      "case": "dedicated-unranged-selected",
+      "steps": [
+        "three native mock responders",
+        "group opened",
+        "no group members",
+        "ID1 selected",
+        "cursor ID3",
+        "cursor ID4",
+        "ID1 and ID4 selected, ID3 excluded",
+        "selected group has applied brakes",
+        "group zero requires Enter and freezes ID1/4",
+        "Esc cancels without writes",
+        "group zero confirmation reopened",
+        "one group receipt"
+      ],
+      "exit_code": 1,
+      "terminal_restored": true
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "machine": "aarch64",
+  "path": "/data/km3/hwtools/lift-bench/run.sh",
+  "hardware_shim": true,
+  "cases": [
+    {
+      "case": "cancel",
+      "rc": 0,
+      "steps": [],
+      "terminal_restored": true
+    },
+    {
+      "case": "ts-only-without-usb",
+      "rc": 0,
+      "steps": [
+        "-m lift_bench --config /data/km3/hwtools/lift-bench/config.json --models ts5009"
+      ],
+      "terminal_restored": true
+    },
+    {
+      "case": "two-models",
+      "rc": 0,
+      "steps": [
+        "-m lift_bench.usb_preflight --resolve",
+        "-m lift_bench --config /data/km3/hwtools/lift-bench/config.json --models b,ts5009"
+      ],
+      "terminal_restored": true
+    },
+    {
+      "case": "all-models",
+      "rc": 0,
+      "steps": [
+        "-m lift_bench.usb_preflight --resolve",
+        "-m lift_bench --config /data/km3/hwtools/lift-bench/config.json --models a,b,ts5009"
+      ],
+      "terminal_restored": true
+    },
+    {
+      "case": "a-only-without-usb",
+      "rc": 1,
+      "steps": [
+        "-m lift_bench.usb_preflight --resolve"
+      ],
+      "terminal_restored": true
+    },
+    {
+      "case": "explicit-cli-bypass",
+      "rc": 0,
+      "steps": [
+        "-m lift_bench --config /data/km3/hwtools/lift-bench/config.json --models ts5009"
+      ],
+      "terminal_restored": true
+    }
+  ]
+}

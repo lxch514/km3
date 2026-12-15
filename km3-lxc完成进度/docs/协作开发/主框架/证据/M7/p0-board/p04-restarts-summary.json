@@ -1,0 +1,106 @@
+[
+  {
+    "restart": "first",
+    "old_pid": "15515",
+    "new_pid": "15722",
+    "old_boot": "2201b922-fa4a-41db-93b8-ecb018f7d1e0",
+    "new_boot": "5c571e6d-c03e-4f8a-bd35-623f3951bb8d",
+    "latch_sha256": "35f0cd57013d1b339e58d022c1c629930640ad4f282762f01a72fb61f0943f91",
+    "reasons": [
+      "missing_or_invalid_state",
+      "signed_estop",
+      "shutdown",
+      "persistent_latch"
+    ],
+    "sample_rows": [
+      {
+        "device_id": "km3-test-17362708709642891524",
+        "mode": "estop",
+        "boot_id": "5c571e6d-c03e-4f8a-bd35-623f3951bb8d",
+        "sequence": 4,
+        "sample_seq": 4,
+        "sample_mono_us": 127989673063,
+        "received_mono_us": 127989673063,
+        "driver_submit_count": 0,
+        "driver_dispatch_count": 0,
+        "stop_request_count": 2
+      },
+      {
+        "device_id": "km3-test-17362708709642891524",
+        "mode": "estop",
+        "boot_id": "5c571e6d-c03e-4f8a-bd35-623f3951bb8d",
+        "sequence": 6,
+        "sample_seq": 6,
+        "sample_mono_us": 127990673270,
+        "received_mono_us": 127990673270,
+        "driver_submit_count": 0,
+        "driver_dispatch_count": 0,
+        "stop_request_count": 2
+      },
+      {
+        "device_id": "km3-test-17362708709642891524",
+        "mode": "estop",
+        "boot_id": "5c571e6d-c03e-4f8a-bd35-623f3951bb8d",
+        "sequence": 8,
+        "sample_seq": 8,
+        "sample_mono_us": 127991674460,
+        "received_mono_us": 127991674460,
+        "driver_submit_count": 0,
+        "driver_dispatch_count": 0,
+        "stop_request_count": 2
+      }
+    ]
+  },
+  {
+    "restart": "second",
+    "old_pid": "15722",
+    "new_pid": "15779",
+    "old_boot": "5c571e6d-c03e-4f8a-bd35-623f3951bb8d",
+    "new_boot": "b67f6112-e750-4bb9-b4a7-568fbb2f7986",
+    "latch_sha256": "be440baec85d959e65b47a43e6128dd5d5a4910fa257e0d6a898bf9adf3e9f3e",
+    "reasons": [
+      "missing_or_invalid_state",
+      "signed_estop",
+      "shutdown",
+      "persistent_latch"
+    ],
+    "sample_rows": [
+      {
+        "device_id": "km3-test-17362708709642891524",
+        "mode": "estop",
+        "boot_id": "b67f6112-e750-4bb9-b4a7-568fbb2f7986",
+        "sequence": 4,
+        "sample_seq": 4,
+        "sample_mono_us": 127993280203,
+        "received_mono_us": 127993280203,
+        "driver_submit_count": 0,
+        "driver_dispatch_count": 0,
+        "stop_request_count": 2
+      },
+      {
+        "device_id": "km3-test-17362708709642891524",
+        "mode": "estop",
+        "boot_id": "b67f6112-e750-4bb9-b4a7-568fbb2f7986",
+        "sequence": 6,
+        "sample_seq": 6,
+        "sample_mono_us": 127994281253,
+        "received_mono_us": 127994281253,
+        "driver_submit_count": 0,
+        "driver_dispatch_count": 0,
+        "stop_request_count": 2
+      },
+      {
+        "device_id": "km3-test-17362708709642891524",
+        "mode": "estop",
+        "boot_id": "b67f6112-e750-4bb9-b4a7-568fbb2f7986",
+        "sequence": 8,
+        "sample_seq": 8,
+        "sample_mono_us": 127995282184,
+        "received_mono_us": 127995282184,
+        "driver_submit_count": 0,
+        "driver_dispatch_count": 0,
+        "stop_request_count": 2
+      }
+    ]
+  }
+]

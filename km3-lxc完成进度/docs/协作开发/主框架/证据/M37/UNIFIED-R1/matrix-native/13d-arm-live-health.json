@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "-c",
+    "import pathlib,subprocess,datetime; print(datetime.datetime.now(datetime.timezone.utc).isoformat(),flush=True); subprocess.run([\"ps\",\"-p\",\"3184795,3184809,3184810,3184814,3186242,3186259,3186261,3186263\",\"-o\",\"pid,ppid,stat,etime,time,pcpu,pmem,rss,wchan:24,comm\"],check=True); subprocess.run([\"free\",\"-h\"],check=True); print(pathlib.Path(\"/proc/pressure/memory\").read_text()); print(pathlib.Path(\"/proc/3186261/io\").read_text()); p=pathlib.Path(\"build-arm64/CMakeFiles/km3_lift_p3g_fixture.dir/tests/lift_p3g_fixture.cpp.o\"); print(\"object bytes\",p.stat().st_size)"
+  ],
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "start": "2026-11-18T03:09:14.497318+00:00",
+  "end": "2026-11-18T03:09:14.524662+00:00",
+  "rc": 0,
+  "stdout": "13d-arm-live-health.stdout",
+  "stderr": "13d-arm-live-health.stderr",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

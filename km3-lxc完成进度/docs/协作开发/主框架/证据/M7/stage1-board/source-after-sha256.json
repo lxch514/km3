@@ -1,0 +1,21 @@
+{
+  "before_full_hash_snapshot": "unavailable; source was read before edits but no independent file snapshot retained",
+  "after_sha256": {
+    "tools/provision_board_remote.py": "7e2054481ad54c414e0aceff61e0fe7bf084096a53ed8b0e1845d8abf6488898",
+    "tools/provision_board.py": "0bfb18b6f78be40e730d6040931d263eb7cd3b436158bcbe938d364bd4bfe4b0",
+    "tools/tests/test_board_provision.py": "f9918285cb636ccf5ebf9036df144b9ffc9ecf04917a0c1205a99d68cfc5b824"
+  },
+  "test_argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/tests",
+    "-p",
+    "test_board_provision.py",
+    "-v"
+  ],
+  "test_rc": 0,
+  "test_total": 16
+}

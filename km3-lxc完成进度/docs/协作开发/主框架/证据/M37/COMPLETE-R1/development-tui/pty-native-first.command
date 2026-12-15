@@ -1,0 +1,1 @@
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=tools python3 tools/ts5009_bench/tests/verify_pty.py --library "$PWD/build-host/tools/ts5009_bench/libkm3_ts5009_bench.so" --output "$PWD/build-ts5009-bench/complete-r1-tui/pty-native-first"

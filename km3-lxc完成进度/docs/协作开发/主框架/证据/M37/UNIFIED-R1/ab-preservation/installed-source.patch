@@ -1,0 +1,1920 @@
+diff --git a/device/drivers/p65max_s/CONTRACT.md b/device/drivers/p65max_s/CONTRACT.md
+index 22dfb56..83b5465 100644
+--- a/device/drivers/p65max_s/CONTRACT.md
++++ b/device/drivers/p65max_s/CONTRACT.md
+@@ -177,6 +177,21 @@ owner 既有健康失能中性许可的 Idle。后者允许反馈自然过期后
+ 新值；同时检查实测扭矩、新配置的保持预测扭矩及既有在途/捕获/准备状态。
+ Kp/Kd 的上界仍来自协议 500/5，主机扭矩约束不等于硬件实时限幅。
+ 
++2026-11-16 手动台架调试例外：`tools/lift_bench/run.sh --debug` 自动进入多机界面，
++通过独立 B debug policy ABI1 在创建会话时冻结策略。仅该显式入口将 B 的
++`software_position_limits_enabled`、`host_torque_limit_enabled` 设为 false；旧工厂和
++生产默认均为 true，A 不受影响。关闭软件角度范围检查仍保留软件零点/方向转换后的
++协议位置编码范围与有限数校验。关闭主机扭矩预算同时作用于目标预测、反馈、调参、
++保持、到位、静止/失能观察和共同帧携带中的扭矩子条件；各流程的其他状态、故障、
++新鲜度、速度、因果、在途、取消和关闭条件继续执行。原扭矩配置保留且须合法，
++但本调试会话不据此限幅或拒绝。策略不写入持久设置，退出后不继承。
++
++调试 `k` 仅输入 Kp、Kd，组选逐台保留各自扭矩配置，仍按原生终态确认或报告未知，
++不自动重发。新值用于后续控制帧，已准入帧保持原字节。界面逐台显示请求角度、反馈
++与反馈减请求的误差；仅本次执行已发目标且当前反馈严格匹配时给出数值，不把旧票据、
++MSGID0、过期或失败观测当作本次有效精度。量化目标可在诊断查看；这些是编码器反馈
++误差，不代表独立量具测得的机械精度。本入口不自动遍历参数或新增精度记录。
++
+ 同组停止时，已取得本 owner FD 失能中性许可、无故障/不确定/特殊在途且处于
+ Idle 的成员，反馈自然过期后不会仅因一次无帧 Stop 而撤销该既有许可。
+ 此 Stop 仍返回拒绝/未知，不延长 fresh、不确认失能；没有原许可的成员不能取得
+@@ -207,3 +222,46 @@ and raw Byte9; torque is not current and angular velocity is not m/s. Stop has
+ no mechanical predicate and remains Unknown/Unconfirmed. Local native/facade
+ fake RX tests and an explicitly decorated old Host are not complete production
+ Host/helper/pipeline or hardware acceptance; P3f/P3g remain pending.
++
++### 显式台架调试的主机步进模式
++
++普通配置、生产默认、旧工厂与每次新会话仍为 `NativePosition`。只有上述两个调试
++策略均显式关闭的 Controller 才允许 owner 通过 `SetMotionMode` 选择 `HostStep`；
++不改持久配置。两种方式均保持 Vcmd=0 与当前有效 Kp/Kd，不重新使能、设零或 Anchor。
++切换只改未来新目标的推进方式，保持原先已准入 HOLD 参考值，不产生帧。
++
++HostStep 恢复最早版本的固定周期预算：从**上次已准入参考**向量化最终目标推进，
++每周期增加 `min(max_step, speed*period)` 余量，余量最多为 max_step；量化结果若
++超过余量则退一格，只扣除实际推进距离。延迟不补步；不每周期从反馈重起。
++Prepare 的 setpoint、余量和控制阶段均在未 Admit 的 Cancel 时回滚；Admit 后 HAL
++失败是 Unknown，不回滚成未发，也不重发。共同帧 Carry 仅重复该轴上次已准入参考，
++不会消耗余量或推进参考。调试关闭的扭矩预算不在步进中恢复。
++`State.final_reference_tx_us`在本次最终参考第一次不可撤回准入时记录；后续重复
++最终HOLD不刷新，HAL失败仍保留该时间与Unknown，不冒充成功。新目标、Stop、
++Anchor、软件零点或特殊命令撤销旧时间。台架独立BMotionMode ABI1为104字节，
++通过同一owner缓存发布该时间；原NativePositionState104与Diagnostics120不变。
++调试精度只接受晚于本次最终参考时间的普通严格匹配反馈，中间小步ACK不能给数值；
++这不要求先达到最终容差，也不将参考发送或反馈误差称为机械到位证明。
++
++步进速度和最大每帧步幅为独立会话参数，默认 0.1 rad/s 与 0.001 rad，
++速度仍不得超过现有 `Config.max_speed_rad_s`（默认0.1 rad/s，约5.72958度/s）；
++零、负、非有限数以及转换为 rad/s 后下溢为零均拒绝。步幅至少为12.5/32767 rad，
++最多12.5 rad；不静默抬高小步幅。旧 Review.speed 兼容槽不解释为这两个参数。
++
++参考耗时与有限观察预算按量化最坏推进估计。设正/负最大和最小格为
++`q_max=12.5/32767`、`q_min=12.5/32768` rad，周期为P，回复期限为R，
++`d=min(max_step, speed*P)`，D为最终量化目标与已准入参考的距离：
++
++- 若 `floor(d/q_max)>=1`，周期数上界为 `ceil(D/(floor(d/q_max)*q_min))+2`。
++- 否则，周期数上界为 `ceil(D/q_min)*ceil(q_max/d)+2`，保留亚量化格余量。
++- Review.estimated_seconds 是此周期数乘P的**参考推进时间**，不是物理到位ETA。
++  固定每帧0.001rad的预算只能推进两个协议格，不能直接按距离/设速估算。
++- 总观察预算为周期数乘 `max(P,R)`，再加原来的 native_arrival_timeout_us 反馈余量。
++  总预算超过3600秒或计算非有限即拒绝目标（rejection_reason=4）；不入运动。
++  Driver与multi owner使用同一ArrivalBudgetUs，合法慢ACK也有预算；无限Carry、
++  接收背压或调度延迟不保证完成，到绝对期限仍保持原超时/Unknown与不自动重试语义。
++
++参考到终点后仍须发送最终目标，并收到本次严格匹配的新鲜健康最终反馈；多机完成
++还须满足目标容差及既有稳定窗。新增 reference_sent/reference_complete 只表示主机
++参考事实；旧 native_target_sent 仍只在**最终目标**准入后成立，native_arrival_observed
++不使用中间参考的匹配作为最终到位。误差仍以最终请求为基准，未新增精度采样或报表。
+diff --git a/device/drivers/p65max_s/driver/p65max_s_driver.cpp b/device/drivers/p65max_s/driver/p65max_s_driver.cpp
+index fe73330..336db72 100644
+--- a/device/drivers/p65max_s/driver/p65max_s_driver.cpp
++++ b/device/drivers/p65max_s/driver/p65max_s_driver.cpp
+@@ -23,6 +23,8 @@ bool PositiveControlGains(double kp, double kd) {
+     return (bytes[6] || bytes[7]) && (bytes[8] || bytes[9]);
+ }
+ Controller::Controller(ICanDevice& can, Config config) : can_(can), config_(config) {
++    active_speed_rad_s_ = config_.max_speed_rad_s;
++    host_max_step_rad_ = config_.max_step_rad;
+     const auto& l = config_.lift;
+     configured_ =
+         can_.Capabilities().supports_fd && config_.joint_id >= 1 && config_.joint_id <= 6 &&
+@@ -37,8 +39,8 @@ Controller::Controller(ICanDevice& can, Config config) : can_(can), config_(conf
+         config_.max_step_rad >= kPositionMaxRad / 32767 &&
+         config_.max_step_rad <= kPositionMaxRad && Positive(config_.torque_limit_nm) &&
+         config_.torque_limit_nm <= kTorqueMaxNm &&
+-        Between(config_.feedforward_nm, -config_.torque_limit_nm, config_.torque_limit_nm) &&
+-        config_.native_arrival_timeout_us >= 1000000 &&
++        Between(config_.feedforward_nm, -kTorqueMaxNm, kTorqueMaxNm) &&
++        TorqueAllowed(config_.feedforward_nm) && config_.native_arrival_timeout_us >= 1000000 &&
+         config_.native_arrival_timeout_us <= 600000000 && config_.period_us >= 1000 &&
+         config_.period_us <= 1000000 && config_.reply_timeout_us >= config_.period_us &&
+         config_.reply_timeout_us <= 1000000 &&
+@@ -74,6 +76,14 @@ double Controller::ToMotor(double deg) const {
+ double Controller::FromMotor(double rad) const {
+     return RadToDeg(rad - zero_rad_) * config_.lift.direction;
+ }
++bool Controller::TorqueAllowed(double torque) const {
++    return TorqueAllowed(torque, config_.torque_limit_nm);
++}
++bool Controller::TorqueAllowed(double torque, double limit) const {
++    // Debug skips only the host budget comparison, never numeric validity.
++    return std::isfinite(torque) &&
++           (!config_.host_torque_limit_enabled || std::abs(torque) <= limit);
++}
+ double Controller::PredictedTorque(double position) const {
+     const auto frame =
+         Encode(config_.joint_id, 1, {position, 0, config_.kp, config_.kd, config_.feedforward_nm})
+@@ -90,6 +100,9 @@ double Controller::PredictedTorque(double position) const {
+ }
+ void Controller::Anchor() {
+     goal_rad_ = setpoint_rad_ = state_.feedback.position_rad;
++    ramp_budget_rad_ = 0;
++    state_.reference_sent = state_.reference_complete = false;
++    state_.final_reference_tx_us = 0;
+     state_.native_target_sent = state_.native_arrival_observed = false;
+     state_.native_arrival_deadline_us = 0;
+     mode_ = Mode::Hold;
+@@ -105,6 +118,7 @@ Status Controller::QueueSpecial(Special special, std::uint64_t now) {
+         return Status(ErrorCode::EDeviceBusy);
+     special_ = special;
+     special_queued_ = true;
++    state_.final_reference_tx_us = 0;
+     return Status::Ok();
+ }
+ Status Controller::Enable(std::uint64_t now) {
+@@ -113,7 +127,7 @@ Status Controller::Enable(std::uint64_t now) {
+     if (!Fresh(now) || state_.feedback.FaultBits())
+         return Status(ErrorCode::ECommandRejected);
+     if (!FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-        std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm)
++        !TorqueAllowed(state_.feedback.torque_nm))
+         return Status(ErrorCode::ECommandRejected);
+     auto status = QueueSpecial(Special::Enable, now);
+     if (status) {
+@@ -152,7 +166,7 @@ Status Controller::RecoverFault(std::uint64_t now, bool reviewed, bool confirmed
+         return Status(ErrorCode::EDeviceBusy);
+     if (Fresh(now) &&
+         (state_.feedback.temperature_c >= 85 || std::abs(state_.feedback.velocity_rad_s) > 0.01 ||
+-         std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm))
++         !TorqueAllowed(state_.feedback.torque_nm)))
+         return Status(ErrorCode::ECommandRejected);
+     const auto status = QueueSpecial(Special::Enable, now);
+     if (status) {
+@@ -185,8 +199,7 @@ bool Controller::ZeroCapture() const {
+ }
+ bool Controller::ZeroSafe(const Feedback& feedback) const {
+     return !feedback.Enabled() && (feedback.FaultBits() == 0U) &&
+-           std::abs(feedback.velocity_rad_s) <= 0.01 &&
+-           std::abs(feedback.torque_nm) <= config_.torque_limit_nm;
++           std::abs(feedback.velocity_rad_s) <= 0.01 && TorqueAllowed(feedback.torque_nm);
+ }
+ void Controller::FinishZero(driver::Phase phase, ErrorCode error) {
+     auto& op = state_.zero_operation;
+@@ -282,24 +295,48 @@ Result<Review> Controller::ReviewTargetDeg(double goal, std::uint64_t now) {
+     state_.native_rejection_reason = 0;
+     if (!configured_)
+         return Result<Review>::Err(ErrorCode::EInvalidConfig);
+-    if (!Between(goal, config_.lift.deg.range_min, config_.lift.deg.range_max) ||
++    if ((config_.software_position_limits_enabled &&
++         !Between(goal, config_.lift.deg.range_min, config_.lift.deg.range_max)) ||
+         !Between(ToMotor(goal), -kPositionMaxRad, kPositionMaxRad))
+         return Result<Review>::Err(ErrorCode::EInvalidRequest);
+     if (!Ready(now) || state_.safety_latched || (mode_ != Mode::Hold && mode_ != Mode::Move) ||
+         special_queued_)
+         return Result<Review>::Err(ErrorCode::ECommandRejected);
+     if (!FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-        std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm)
++        !TorqueAllowed(state_.feedback.torque_nm))
+         return Result<Review>::Err(ErrorCode::ECommandRejected);
+     const double final = QuantizePositionRad(ToMotor(goal)).value();
+     state_.quantized_final_deg = FromMotor(final);
+     state_.final_predicted_nm = PredictedTorque(final);
+-    if (std::abs(state_.final_predicted_nm) > config_.torque_limit_nm) {
++    if (!TorqueAllowed(state_.final_predicted_nm)) {
+         state_.native_rejection_reason = 1;
+         return Result<Review>::Err(ErrorCode::ECommandRejected);
+     }
+-    // Native position has no velocity profile; an arrival ETA is unavailable.
+-    return Result<Review>::Ok({goal, final, 0, zero_rad_});
++    // This is reference travel time only, never physical arrival time. Fractional
++    // credit is bounded by max_step and late ticks earn just one period.
++    double reference_seconds = 0;
++    if (motion_mode_ == MotionMode::HostStep) {
++        const double step = std::min(host_max_step_rad_,
++                                    active_speed_rad_s_ * config_.period_us / 1000000.0);
++        const double q_max = kPositionMaxRad / 32767, q_min = kPositionMaxRad / 32768;
++        const double quanta_per_tick = std::floor(step / q_max);
++        const double distance = std::abs(final - setpoint_rad_);
++        // Credit saturates at max_step BEFORE the next quantization. Distance /
++        // nominal speed can therefore UNDERESTIMATE travel (e.g. .001 rad per
++        // frame admits only two wire quanta). Bound the actual historical ramp:
++        // integer quanta per tick, or one quantum per ceil(q_max/step) ticks.
++        const double ticks = quanta_per_tick >= 1
++            ? std::ceil(distance / (quanta_per_tick * q_min)) + 2
++            : std::ceil(distance / q_min) * std::ceil(q_max / step) + 2;
++        reference_seconds = ticks * config_.period_us / 1000000.0;
++        if (!std::isfinite(reference_seconds) ||
++            reference_seconds * std::max(config_.period_us, config_.reply_timeout_us) /
++                config_.period_us + config_.native_arrival_timeout_us / 1000000.0 > 3600) {
++            state_.native_rejection_reason = 4;  // exceeds finite session budget
++            return Result<Review>::Err(ErrorCode::EInvalidRequest);
++        }
++    }
++    return Result<Review>::Ok({goal, final, reference_seconds, zero_rad_});
+ }
+ Status Controller::SetSpeedDegS(double, std::uint64_t) {
+     // Legacy source/ABI compatibility only. Vcmd is a damping target, never a limit.
+@@ -312,7 +349,10 @@ Status Controller::SetTargetDeg(double goal, std::uint64_t now) {
+     goal_rad_ = QuantizePositionRad(review.value().motor_rad).value();
+     mode_ = Mode::Move;
+     state_.native_target_sent = state_.native_arrival_observed = false;
+-    state_.native_arrival_deadline_us = now + config_.native_arrival_timeout_us;
++    state_.reference_sent = state_.reference_complete = false;
++    state_.final_reference_tx_us = 0;
++    ramp_budget_rad_ = 0;
++    state_.native_arrival_deadline_us = now + ArrivalBudgetUs(review.value());
+     ResetStability();
+     state_.phase = driver::Phase::Accepted;
+     state_.error = ErrorCode::Ok;
+@@ -332,6 +372,7 @@ Status Controller::Stop(std::uint64_t now) {
+             return Status(ErrorCode::EDeviceBusy);
+         (void)CancelPrepared(prepared_.token);
+     }
++    state_.final_reference_tx_us = 0;
+     // Cancels all unsent special/motion work. An already sent command remains in-flight;
+     // the next HOLD waits at most its reply deadline. FD is never used for Stop.
+     special_queued_ = false;
+@@ -381,6 +422,7 @@ Status Controller::SetSoftwareZero(std::uint64_t now) {
+         std::abs(state_.feedback.velocity_rad_s) > 0.01 || mode_ == Mode::Move)
+         return Status(ErrorCode::ECommandRejected);
+     zero_rad_ = state_.feedback.position_rad;
++    state_.final_reference_tx_us = 0;
+     return Status::Ok();
+ }
+ Status Controller::MechanicalZero(std::uint64_t now, bool reviewed, bool confirmed) {
+@@ -461,8 +503,7 @@ Status Controller::ValidatePrepared(std::uint64_t token, std::uint64_t now) cons
+         feedback_frame.data[3] = prepared_.frame.data[offset + 1];
+         const double final = Decode(config_.joint_id, feedback_frame).value().position_rad;
+         if (!Ready(now) || !FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-            std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm ||
+-            std::abs(PredictedTorque(final)) > config_.torque_limit_nm ||
++            !TorqueAllowed(state_.feedback.torque_nm) || !TorqueAllowed(PredictedTorque(final)) ||
+             (mode_ == Mode::Move && now >= state_.native_arrival_deadline_us))
+             return Status(ErrorCode::ECommandRejected);
+     }
+@@ -475,6 +516,9 @@ Status Controller::AdmitPrepared(std::uint64_t token, std::uint64_t now) {
+     const auto kind = prepared_kind_;
+     now_us_ = prepared_us_ = now;
+     prepared_admitted_ = true;
++    if (kind == Pending::Control && mode_ == Mode::Move &&
++        !state_.final_reference_tx_us && std::abs(setpoint_rad_ - goal_rad_) < 1e-12)
++        state_.final_reference_tx_us = now;
+     // This is the wire admission boundary, after Tick's cancellation checks.
+     // A failed HAL call may already have delivered FD/FC. An unsent queue item
+     // cancelled by Stop never reaches this point and cannot wash an old barrier.
+@@ -529,8 +573,12 @@ Status Controller::CompletePrepared(std::uint64_t token, Status status) {
+     if (kind == Pending::Control) {
+         // Admission is irreversible even if the HAL later reports uncertainty.
+         // Cancellation of an unadmitted proposal never commits these values.
+-        if (mode_ == Mode::Move)
+-            state_.native_target_sent = true;
++        if (mode_ == Mode::Move) {
++            state_.reference_sent = true;
++            state_.reference_complete = std::abs(setpoint_rad_ - goal_rad_) < 1e-12;
++            // Frozen ABI field still means FINAL target actually admitted.
++            state_.native_target_sent = state_.reference_complete;
++        }
+         state_.trajectory_torque_limited = prepared_torque_limited_;
+         state_.requested_predicted_nm = prepared_requested_predicted_nm_;
+         state_.applied_predicted_nm = prepared_applied_predicted_nm_;
+@@ -613,6 +661,7 @@ Status Controller::CancelPrepared(std::uint64_t token) {
+         special_queued_ = true;
+     else if (prepared_restore_target_ && !state_.safety_latched) {
+         setpoint_rad_ = prepared_old_setpoint_;
++        ramp_budget_rad_ = prepared_old_budget_;
+         mode_ = prepared_old_mode_;
+     }
+     prepared_ = {};
+@@ -640,7 +689,7 @@ Status Controller::SetTuning(double kp, double kd, double torque_limit, std::uin
+     // Preserve the existing positive HOLD-gain contract and the manufacturer
+     // encoding bounds. This changes neither a hardware register nor the target.
+     if (!PositiveControlGains(kp, kd) || !Positive(torque_limit) || torque_limit > kTorqueMaxNm ||
+-        std::abs(config_.feedforward_nm) > torque_limit)
++        !TorqueAllowed(config_.feedforward_nm, torque_limit))
+         return Status(ErrorCode::EInvalidRequest);
+     const auto observed = Snapshot(now);
+     // Existing healthy own-FD Idle authority already permits only neutral bytes,
+@@ -655,18 +704,57 @@ Status Controller::SetTuning(double kp, double kd, double torque_limit, std::uin
+         (pending_ != Pending::None && pending_ != Pending::Control) ||
+         (mode_ != Mode::Idle && mode_ != Mode::Hold) ||
+         !FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-        std::abs(state_.feedback.torque_nm) > torque_limit)
++        !TorqueAllowed(state_.feedback.torque_nm, torque_limit))
+         return Status(ErrorCode::ECommandRejected);
+     const auto previous = config_;
+     config_.kp = kp;
+     config_.kd = kd;
+     config_.torque_limit_nm = torque_limit;
+-    if (mode_ == Mode::Hold && std::abs(PredictedTorque(setpoint_rad_)) > torque_limit) {
++    if (mode_ == Mode::Hold && !TorqueAllowed(PredictedTorque(setpoint_rad_), torque_limit)) {
+         config_ = previous;
+         return Status(ErrorCode::ECommandRejected);
+     }
+     return Status::Ok();
+ }
++std::uint64_t Controller::ArrivalBudgetUs(const Review& review) const {
++    return config_.native_arrival_timeout_us +
++           static_cast<std::uint64_t>(std::ceil(review.estimated_seconds * 1000000 *
++               std::max(config_.period_us, config_.reply_timeout_us) / config_.period_us));
++}
++bool Controller::MotionModeHoldOnly() const {
++    return !prepared_.token && !special_queued_ && capture_ == Capture::None &&
++           !state_.recovery_active && (mode_ == Mode::Idle || mode_ == Mode::Hold) &&
++           (pending_ == Pending::None || pending_ == Pending::Control);
++}
++Status Controller::ValidateMotionMode(MotionMode mode, double speed, double step,
++                                      std::uint64_t now) const {
++    if (config_.software_position_limits_enabled || config_.host_torque_limit_enabled)
++        return Status(ErrorCode::ECommandRejected);
++    if ((mode != MotionMode::NativePosition && mode != MotionMode::HostStep) ||
++        !Positive(DegToRad(speed)) || DegToRad(speed) > config_.max_speed_rad_s || !Positive(step) ||
++        DegToRad(step) < kPositionMaxRad / 32767 || DegToRad(step) > kPositionMaxRad)
++        return Status(ErrorCode::EInvalidRequest);
++    // Unlike gain edits, mode changes never cross an outstanding normal frame.
++    // The owner drains and cancels unsent HOLD proposals before this boundary.
++    const auto observed = Snapshot(now);
++    if (!configured_ || !observed.fresh || observed.fault || state_.safety_latched ||
++        state_.error != ErrorCode::Ok || prepared_.token || pending_ != Pending::None ||
++        special_queued_ || capture_ != Capture::None || state_.recovery_active ||
++        (mode_ != Mode::Idle && mode_ != Mode::Hold) ||
++        (observed.enabled && !observed.stationary_observed))
++        return Status(ErrorCode::ECommandRejected);
++    return Status::Ok();
++}
++Status Controller::SetMotionMode(MotionMode mode, double speed, double step, std::uint64_t now) {
++    const auto status = ValidateMotionMode(mode, speed, step, now);
++    if (!status)
++        return status;
++    motion_mode_ = mode;
++    active_speed_rad_s_ = DegToRad(speed);
++    host_max_step_rad_ = DegToRad(step);
++    ramp_budget_rad_ = 0;
++    return Status::Ok();
++}
+ void Controller::RetireSpecial(driver::Phase phase) {
+     state_.special_phase = phase;
+     if (pending_ == Pending::CaptureDisable)
+@@ -690,9 +778,8 @@ void Controller::ResetStability() {
+ void Controller::ObserveStability(const Feedback& feedback, std::uint64_t now, bool normal_match,
+                                   bool disable_observation) {
+     const bool healthy = !feedback.FaultBits() && NearZero(feedback.velocity_rad_s) &&
+-                         std::abs(feedback.torque_nm) <= config_.torque_limit_nm &&
+-                         !state_.safety_latched && state_.error == ErrorCode::Ok &&
+-                         mode_ != Mode::Move;
++                         TorqueAllowed(feedback.torque_nm) && !state_.safety_latched &&
++                         state_.error == ErrorCode::Ok && mode_ != Mode::Move;
+     if (!healthy ||
+         (state_.stable_last_us && (now < state_.stable_last_us ||
+                                    now - state_.stable_last_us > config_.feedback_max_age_us)) ||
+@@ -722,7 +809,7 @@ void Controller::ObserveStability(const Feedback& feedback, std::uint64_t now, b
+ void Controller::Observe(const Feedback& feedback, std::uint64_t now) {
+     const bool healthy_disabled = !feedback.Enabled() && !feedback.FaultBits() &&
+                                   FeedbackSpeedAllowed(feedback.velocity_rad_s) &&
+-                                  std::abs(feedback.torque_nm) <= config_.torque_limit_nm;
++                                  TorqueAllowed(feedback.torque_nm);
+     // Even a nonmatching frame can revoke neutral carry; it cannot establish it.
+     if (!healthy_disabled)
+         disabled_carry_authorized_ = false;
+@@ -747,8 +834,7 @@ void Controller::Observe(const Feedback& feedback, std::uint64_t now) {
+     const bool disable_observation =
+         pending_ == Pending::Disable && current_window && (matches || special_observation);
+     if (mode_ == Mode::Move && state_.native_target_sent && normal_match && !feedback.FaultBits() &&
+-        NearZero(feedback.velocity_rad_s) &&
+-        std::abs(feedback.torque_nm) <= config_.torque_limit_nm &&
++        NearZero(feedback.velocity_rad_s) && TorqueAllowed(feedback.torque_nm) &&
+         std::abs(FromMotor(feedback.position_rad) - FromMotor(goal_rad_)) <=
+             config_.lift.deg.tolerance) {
+         mode_ = Mode::Hold;
+@@ -770,8 +856,7 @@ void Controller::Observe(const Feedback& feedback, std::uint64_t now) {
+     }
+     if (state_.recovery_active && pending_ == Pending::Control &&
+         (feedback.FaultBits() || !feedback.Enabled() || feedback.temperature_c >= 85 ||
+-         std::abs(feedback.velocity_rad_s) > 0.01 ||
+-         std::abs(feedback.torque_nm) > config_.torque_limit_nm)) {
++         std::abs(feedback.velocity_rad_s) > 0.01 || !TorqueAllowed(feedback.torque_nm))) {
+         // A new dangerous MID0 observation before the first HOLD match is
+         // terminal too. A later healthy reply cannot wash it into reset success.
+         pending_ = Pending::None;
+@@ -791,7 +876,7 @@ void Controller::Observe(const Feedback& feedback, std::uint64_t now) {
+             feedback.FaultBits() || !FeedbackSpeedAllowed(feedback.velocity_rad_s) ||
+             (state_.recovery_active &&
+              (feedback.temperature_c >= 85 || std::abs(feedback.velocity_rad_s) > 0.01)) ||
+-            std::abs(feedback.torque_nm) > config_.torque_limit_nm ||
++            !TorqueAllowed(feedback.torque_nm) ||
+             (pending_ == Pending::Enable ? !feedback.Enabled() : feedback.Enabled()) ||
+             (ZeroCapture() && !ZeroSafe(feedback)) ||
+             (tracked_zero && std::abs(feedback.position_rad) > kPositionMaxRad / 32767);
+@@ -810,8 +895,7 @@ void Controller::Observe(const Feedback& feedback, std::uint64_t now) {
+              (ZeroSafe(feedback) && std::abs(feedback.position_rad) <= kPositionMaxRad / 32767));
+         state_.phase = expected ? driver::Phase::Confirmed : driver::Phase::Failed;
+         if (kind == Pending::Control && expected && feedback.Enabled() &&
+-            FeedbackSpeedAllowed(feedback.velocity_rad_s) &&
+-            std::abs(feedback.torque_nm) <= config_.torque_limit_nm) {
++            FeedbackSpeedAllowed(feedback.velocity_rad_s) && TorqueAllowed(feedback.torque_nm)) {
+             ++state_.matched_reply_count;
+             state_.matched_reply_mono_us = now;
+             FinishRecovery(driver::Phase::Confirmed);
+@@ -932,7 +1016,7 @@ Status Controller::TickImpl(std::uint64_t now) {
+         if (!state_.recovery_active && kind == Pending::Enable &&
+             config_.special_reply_policy == SpecialReplyPolicy::Strict && Ready(now) &&
+             FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) &&
+-            std::abs(state_.feedback.torque_nm) <= config_.torque_limit_nm)
++            TorqueAllowed(state_.feedback.torque_nm))
+             Anchor();  // Preserve the explicitly selected legacy strict/MID0 behavior.
+         else {
+             if (kind == Pending::Enable)
+@@ -990,7 +1074,7 @@ Status Controller::TickImpl(std::uint64_t now) {
+                                                     : state_.feedback.Enabled()) ||
+                  state_.feedback.FaultBits() ||
+                  !FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-                 std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm ||
++                 !TorqueAllowed(state_.feedback.torque_nm) ||
+                  (ZeroCapture() && !ZeroSafe(state_.feedback)))) {
+                 return FailCapture(ErrorCode::ECommandRejected);
+             }
+@@ -1033,7 +1117,7 @@ Status Controller::TickImpl(std::uint64_t now) {
+         state_.sample_seq > capture_sample_seq_) {
+         if (!Fresh(now) || state_.feedback.Enabled() || state_.feedback.FaultBits() ||
+             !FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-            std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm ||
++            !TorqueAllowed(state_.feedback.torque_nm) ||
+             (ZeroCapture() && !ZeroSafe(state_.feedback))) {
+             return FailCapture(ErrorCode::ECommandRejected);
+         }
+@@ -1070,7 +1154,7 @@ Status Controller::TickImpl(std::uint64_t now) {
+             ((!state_.recovery_active && (!Fresh(now) || state_.feedback.FaultBits())) ||
+              (Fresh(now) && ((state_.recovery_active && state_.feedback.temperature_c >= 85) ||
+                              !FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-                             std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm)) ||
++                             !TorqueAllowed(state_.feedback.torque_nm))) ||
+              (capture_ == Capture::QueuedEnable && state_.feedback.Enabled()) ||
+              (special_ == Special::MechanicalZero &&
+               (state_.feedback.Enabled() || std::abs(state_.feedback.velocity_rad_s) > 0.01)))) {
+@@ -1109,7 +1193,7 @@ Status Controller::TickImpl(std::uint64_t now) {
+     if (last_tx_us_ && now - last_tx_us_ < config_.period_us)
+         return Status::Ok();
+     const bool excessive = !FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-                           std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm;
++                           !TorqueAllowed(state_.feedback.torque_nm);
+     if (excessive) {
+         state_.native_rejection_reason = 2;
+         Anchor();
+@@ -1117,15 +1201,26 @@ Status Controller::TickImpl(std::uint64_t now) {
+         state_.error = ErrorCode::ECommandRejected;
+     }
+     prepared_old_setpoint_ = setpoint_rad_;
++    prepared_old_budget_ = ramp_budget_rad_;
+     prepared_old_mode_ = mode_;
+     prepared_restore_target_ = true;
+-    const double next = mode_ == Mode::Move ? goal_rad_ : setpoint_rad_;
++    double next = mode_ == Mode::Move ? goal_rad_ : setpoint_rad_;
++    if (mode_ == Mode::Move && motion_mode_ == MotionMode::HostStep) {
++        const double step = std::min(host_max_step_rad_,
++                                    active_speed_rad_s_ * config_.period_us / 1000000.0);
++        ramp_budget_rad_ = std::min(host_max_step_rad_, ramp_budget_rad_ + step);
++        const double direction = goal_rad_ >= setpoint_rad_ ? 1 : -1;
++        next = QuantizePositionRad(setpoint_rad_ +
++                std::clamp(goal_rad_ - setpoint_rad_, -ramp_budget_rad_, ramp_budget_rad_)).value();
++        if (std::abs(next - setpoint_rad_) > ramp_budget_rad_ + 1e-12)
++            next = QuantizePositionRad(next - direction * kPositionMaxRad / 32767).value();
++    }
+     prepared_torque_limited_ = false;
+     prepared_requested_predicted_nm_ = prepared_applied_predicted_nm_ = PredictedTorque(next);
+     const double candidate_predicted = PredictedTorque(next);
+-    if (!state_.native_rejection_reason)
++    if (!state_.native_rejection_reason && motion_mode_ == MotionMode::NativePosition)
+         state_.final_predicted_nm = candidate_predicted;
+-    if (std::abs(candidate_predicted) > config_.torque_limit_nm) {
++    if (!TorqueAllowed(candidate_predicted)) {
+         state_.final_predicted_nm = candidate_predicted;
+         // Reject the final wire target. Never advance a partial goal or alter gains.
+         state_.native_rejection_reason = 1;
+@@ -1136,7 +1231,7 @@ Status Controller::TickImpl(std::uint64_t now) {
+     }
+     const double hold_predicted =
+         -config_.kd * state_.feedback.velocity_rad_s + config_.feedforward_nm;
+-    if (std::abs(hold_predicted) > config_.torque_limit_nm) {
++    if (!TorqueAllowed(hold_predicted)) {
+         // Even current-position HOLD would exceed the configured predicted torque
+         // budget. Do not silently clip gains or send a disabling FD on a loaded axis.
+         mode_ = Mode::Suspended;
+@@ -1151,6 +1246,7 @@ Status Controller::TickImpl(std::uint64_t now) {
+         return Status(frame.code());
+     if (CaptureCancelled())
+         return Stop(now);
++    ramp_budget_rad_ = std::max(0.0, ramp_budget_rad_ - std::abs(next - setpoint_rad_));
+     setpoint_rad_ = next;
+     return SendFrame(frame.value(), Pending::Control, now);
+ }
+@@ -1164,17 +1260,17 @@ CarryPermit Controller::CarryAuthorization(std::uint64_t now) const {
+         (pending_ == Pending::Control &&
+          (now < pending_since_us_ || now - pending_since_us_ >= config_.reply_timeout_us)) ||
+         !FeedbackSpeedAllowed(state_.feedback.velocity_rad_s) ||
+-        std::abs(state_.feedback.torque_nm) > config_.torque_limit_nm)
++        !TorqueAllowed(state_.feedback.torque_nm))
+         return permit;
+     Command command;
+     if (state_.feedback.Enabled()) {
+         if (!Fresh(now) ||
+-            (mode_ != Mode::Hold && !(mode_ == Mode::Move && state_.native_target_sent)) ||
++            (mode_ != Mode::Hold && !(mode_ == Mode::Move && state_.reference_sent)) ||
+             disable_admitted_)
+             return permit;
+         command = {setpoint_rad_, 0, config_.kp, config_.kd, config_.feedforward_nm};
+         const double predicted = PredictedTorque(setpoint_rad_);
+-        if (std::abs(predicted) > config_.torque_limit_nm)
++        if (!TorqueAllowed(predicted))
+             return permit;
+     } else if (mode_ != Mode::Idle || pending_ != Pending::None || !disabled_carry_authorized_) {
+         return permit;
+@@ -1192,6 +1288,7 @@ State Controller::Snapshot(std::uint64_t now) const {
+     // Retain historical counts and admitted predictions after a failure, but
+     // never present a suspended/ended trajectory as currently torque-limited.
+     out.trajectory_torque_limited = state_.trajectory_torque_limited && mode_ == Mode::Move;
++    out.motion_mode = motion_mode_;
+     out.disable_admitted = disable_admitted_;
+     out.feedback_speed_guard_enabled = config_.feedback_speed_guard_enabled;
+     out.enable_capture_active = capture_ != Capture::None && !ZeroCapture();
+diff --git a/device/drivers/p65max_s/driver/p65max_s_driver.hpp b/device/drivers/p65max_s/driver/p65max_s_driver.hpp
+index 22467c0..efe769d 100644
+--- a/device/drivers/p65max_s/driver/p65max_s_driver.hpp
++++ b/device/drivers/p65max_s/driver/p65max_s_driver.hpp
+@@ -7,6 +7,7 @@ namespace km3::drivers::p65max_s {
+ // Controller HOLD requires both actual encoded gains to remain positive. The
+ // protocol itself still allows zero for explicit neutral slots.
+ bool PositiveControlGains(double kp, double kd);
++enum class MotionMode { NativePosition = 0, HostStep = 1 };
+ enum class SpecialReplyPolicy { Strict, StateObservation };
+ enum class ObservationSource { None, ZeroMsgid, MatchedReply, SpecialReply };
+ enum class SpecialCommand { None, Enable, Disable, CaptureDisable, MechanicalZero };
+@@ -46,6 +47,11 @@ struct Config {
+     double max_speed_rad_s = 0.10;
+     double max_step_rad = 0.001;
+     double torque_limit_nm = 2.1;
++    // Startup-frozen host policy. Defaults retain all production constraints.
++    // Only the explicit manual bench debug factory disables these guards; wire
++    // encoding, fault, freshness, cancellation and carry ownership remain active.
++    bool software_position_limits_enabled = true;
++    bool host_torque_limit_enabled = true;
+     double feedforward_nm = 0;
+     // Explicit host observation upper bound, not a physical arrival estimate.
+     std::uint64_t native_arrival_timeout_us = 30000000;
+@@ -71,6 +77,11 @@ struct State {
+     bool trajectory_active = false;  // native target pending physical arrival
+     double requested_target_deg = 0, quantized_final_deg = 0, final_predicted_nm = 0;
+     bool native_target_sent = false, native_arrival_observed = false;
++    bool reference_sent = false, reference_complete = false;
++    // First irreversible admission of this intent's final reference. Not an ACK
++    // or arrival claim; retained across repeated final HOLD and HAL uncertainty.
++    std::uint64_t final_reference_tx_us = 0;
++    MotionMode motion_mode = MotionMode::NativePosition;
+     std::uint32_t native_rejection_reason = 0;
+     std::uint64_t native_arrival_deadline_us = 0;
+     // Latest admitted normal candidate, not measured torque or an arrival claim.
+@@ -194,6 +205,17 @@ public:
+     // Owner-only host configuration. No IO, target change or recovery. A pending
+     // normal HOLD retains its admitted bytes; only future control uses new gains.
+     Status SetTuning(double kp, double kd, double torque_limit_nm, std::uint64_t now_us);
++    // Owner-only, no IO or anchoring. Validate every group member before applying
++    // any member. Only an explicit debug policy may change these session values.
++    Status ValidateMotionMode(MotionMode mode, double speed_deg_s, double max_step_deg,
++                              std::uint64_t now_us) const;
++    Status SetMotionMode(MotionMode mode, double speed_deg_s, double max_step_deg,
++                         std::uint64_t now_us);
++    bool MotionModeHoldOnly() const;
++    MotionMode CurrentMotionMode() const { return motion_mode_; }
++    double StepSpeedDegS() const { return RadToDeg(active_speed_rad_s_); }
++    double MaxStepDeg() const { return RadToDeg(host_max_step_rad_); }
++    std::uint64_t ArrivalBudgetUs(const Review& review) const;
+     State Snapshot(std::uint64_t now_us) const;
+     // The owner re-reads at the common aggregate admission time. This never
+     // admits a command, changes phase, extends freshness, or acknowledges carry RX.
+@@ -222,6 +244,8 @@ private:
+     bool Ready(std::uint64_t now_us) const;
+     bool FeedbackSpeedAllowed(double velocity_rad_s) const;
+     double PredictedTorque(double position_rad) const;
++    bool TorqueAllowed(double torque_nm) const;
++    bool TorqueAllowed(double torque_nm, double limit_nm) const;
+     void Anchor();
+     Status QueueSpecial(Special special, std::uint64_t now_us);
+     Status SendFrame(CanFrame frame, Pending kind, std::uint64_t now_us);
+@@ -266,6 +290,9 @@ private:
+     double zero_rad_ = 0;
+     double setpoint_rad_ = 0;
+     double goal_rad_ = 0;
++    MotionMode motion_mode_ = MotionMode::NativePosition;
++    double active_speed_rad_s_ = 0.1, host_max_step_rad_ = 0.001;
++    double ramp_budget_rad_ = 0, prepared_old_budget_ = 0;
+     double stable_position_rad_ = 0;
+     PreparedTransmission prepared_{};
+     Pending prepared_kind_ = Pending::None;
+diff --git a/device/drivers/p65max_s/tests/test_driver.cpp b/device/drivers/p65max_s/tests/test_driver.cpp
+index 59c23e6..3bc6d9b 100644
+--- a/device/drivers/p65max_s/tests/test_driver.cpp
++++ b/device/drivers/p65max_s/tests/test_driver.cpp
+@@ -2285,6 +2285,312 @@ KM3_TEST(manual_recovery_new_danger_before_first_hold_match_cannot_be_washed_by_
+         KM3_CHECK_EQ(bus.sent.size(), 2u);
+     }
+ }
++KM3_TEST(bench_debug_bypasses_only_software_range_and_host_torque_budget) {
++    for (bool debug : {false, true}) {
++        FakeCan bus;
++        auto options = NoFeedbackSpeedGuardOptions();
++        options.kp = 500;
++        options.lift.deg.range_min = -1;
++        options.lift.deg.range_max = 1;
++        options.software_position_limits_enabled = !debug;
++        options.host_torque_limit_enabled = !debug;
++        Controller c(bus, options);
++        Ready(bus, c);
++        KM3_CHECK_EQ(c.Configuration().torque_limit_nm, 2.1);
++        KM3_CHECK(!c.SetTargetDeg(std::numeric_limits<double>::quiet_NaN(), 11000));
++        KM3_CHECK(!c.SetTargetDeg(std::numeric_limits<double>::infinity(), 11000));
++        KM3_CHECK(!c.SetTargetDeg(720, 11000));
++        const auto before = bus.sent.size();
++        if (!debug) {
++            KM3_CHECK(!c.SetTargetDeg(200, 11000));
++            // Inside software range, but encoded demand exceeds host torque.
++            KM3_CHECK(!c.SetTargetDeg(.5, 11000));
++            KM3_CHECK_EQ(bus.sent.size(), before);
++            continue;
++        }
++        KM3_REQUIRE(c.SetTargetDeg(200, 11000));
++        KM3_CHECK(c.Snapshot(11000).final_predicted_nm > kTorqueMaxNm);
++        Ack(bus, c, 21000);
++        auto expected = Encode(3, 1, {DegToRad(200), 0, 500, options.kd, 0}).value();
++        KM3_REQUIRE(bus.sent.size() > before);
++        KM3_CHECK(std::equal(expected.data.begin() + 22, expected.data.begin() + 32,
++                             bus.sent.back().data.begin() + 22));
++        // Actual decoded torque also exceeds the old cached budget. Debug
++        // preserves numeric validity and the remaining carry/expiry guards.
++        bus.rx.push_back(Reply(Id(bus.sent.back()), 0, 1, 0, 70));
++        KM3_REQUIRE(c.Tick(31000));
++        KM3_CHECK(c.Snapshot(31000).feedback.torque_nm > 69);
++        KM3_CHECK(c.CarryAuthorization(31000).allowed);
++        KM3_CHECK(!c.CarryAuthorization(500000).allowed);
++        KM3_REQUIRE(c.Stop(31000));
++        KM3_CHECK(!c.Snapshot(31000).trajectory_active);
++        bus.rx.push_back(Reply(Id(bus.sent.back()), 0, 5, 0, 70));
++        const auto sent = bus.sent.size();
++        (void)c.Tick(41000);
++        KM3_CHECK_EQ(bus.sent.size(), sent);
++        KM3_CHECK(!c.CarryAuthorization(41000).allowed);
++        KM3_CHECK(!c.ReviewTargetDeg(200, 41000));
++    }
++}
++KM3_TEST(bench_debug_guards_are_independent_and_defaults_stay_enabled) {
++    KM3_CHECK(Config{}.software_position_limits_enabled);
++    KM3_CHECK(Config{}.host_torque_limit_enabled);
++    for (bool range_only : {false, true}) {
++        FakeCan bus;
++        auto options = NoFeedbackSpeedGuardOptions();
++        options.kp = 500;
++        options.lift.deg = {true, -1, 1, .1};
++        options.software_position_limits_enabled = !range_only;
++        options.host_torque_limit_enabled = range_only;
++        Controller c(bus, options);
++        Ready(bus, c);
++        KM3_CHECK(!c.SetTargetDeg(200, 11000));
++    }
++}
++KM3_TEST(bench_debug_tuning_preserves_gains_validity_and_changes_future_wire_bytes) {
++    FakeCan bus;
++    auto options = NoFeedbackSpeedGuardOptions();
++    options.software_position_limits_enabled = false;
++    options.host_torque_limit_enabled = false;
++    Controller c(bus, options);
++    Ready(bus, c);
++    for (unsigned i = 2; i <= 50; ++i) Ack(bus, c, 1000 + i * 10000);
++    const auto now = 501000ULL;
++    KM3_REQUIRE(c.Snapshot(now).stationary_observed);
++    const auto admitted = bus.sent.back();
++    const auto count = bus.sent.size();
++    KM3_CHECK(!c.SetTuning(0, 1, 2.1, now));
++    KM3_CHECK(!c.SetTuning(1e-6, 1, 2.1, now));
++    KM3_CHECK(!c.SetTuning(1, 1e-6, 2.1, now));
++    KM3_CHECK(!c.SetTuning(501, 1, 2.1, now));
++    KM3_REQUIRE(c.SetTuning(450, .3, 2.1, now));
++    KM3_CHECK_EQ(bus.sent.size(), count);  // Host edit itself emits nothing.
++    KM3_CHECK(bus.sent.back().data == admitted.data);
++    KM3_REQUIRE(c.SetTargetDeg(200, now));
++    Ack(bus, c, now + 10000);
++    const auto expected = Encode(3, 1, {DegToRad(200), 0, 450, .3, 0}).value();
++    KM3_CHECK(std::equal(expected.data.begin() + 22, expected.data.begin() + 32,
++                         bus.sent.back().data.begin() + 22));
++    KM3_CHECK(c.Snapshot(now + 10000).final_predicted_nm > kTorqueMaxNm);
++}
++namespace {
++Config StepDebugOptions() {
++    auto options = NoFeedbackSpeedGuardOptions();
++    options.software_position_limits_enabled = false;
++    options.host_torque_limit_enabled = false;
++    options.lift.deg.tolerance = 0.001;
++    return options;
++}
++std::uint64_t StableStepBoundary(FakeCan& bus, Controller& c) {
++    Ready(bus, c);
++    for (unsigned i = 2; i <= 50; ++i)
++        Ack(bus, c, 1000 + i * 10000);
++    // Drain the last normal ACK without sending another HOLD.
++    bus.rx.push_back(Reply(Id(bus.sent.back()), 0, 1));
++    PreparedTransmission proposal;
++    KM3_CHECK(c.PrepareTick(501001, 200, &proposal));
++    KM3_CHECK(!proposal.token);
++    KM3_CHECK(c.Snapshot(501001).stationary_observed);
++    return 501001;
++}
++void CheckStepSlot(const CanFrame& frame, std::uint8_t low, std::uint8_t high = 0x80) {
++    // Independent vendor wire literals: no Encode/Decode-derived expectation.
++    const std::array<std::uint8_t, 10> expected =
++        {low, high, 0x00, 0x80, 0x89, 0x01, 0x33, 0x33, 0x00, 0x80};
++    KM3_CHECK(std::equal(expected.begin(), expected.end(), frame.data.begin() + 22));
++}
++}
++KM3_TEST(debug_step_exact_three_frames_cancel_delay_and_native_default) {
++    FakeCan bus;
++    Controller c(bus, StepDebugOptions());
++    const auto start = StableStepBoundary(bus, c);
++    const auto held = c.Snapshot(start).target_deg;
++    const auto sent = bus.sent.size();
++    KM3_REQUIRE(c.SetMotionMode(MotionMode::HostStep, RadToDeg(.1), RadToDeg(.001), start));
++    KM3_CHECK_EQ(bus.sent.size(), sent);
++    KM3_CHECK_EQ(c.Snapshot(start).target_deg, held);
++    KM3_REQUIRE(c.SetTargetDeg(RadToDeg(.01), start));
++    PreparedTransmission cancelled;
++    KM3_REQUIRE(c.PrepareTick(start + 10000, 201, &cancelled));
++    KM3_REQUIRE(cancelled.token);
++    CheckStepSlot(cancelled.frame, 2);
++    KM3_REQUIRE(c.CancelPrepared(cancelled.token));
++    KM3_CHECK_EQ(c.Snapshot(start + 10000).target_deg, held);
++    KM3_REQUIRE(c.Tick(start + 20000));
++    CheckStepSlot(bus.sent.back(), 2);
++    Ack(bus, c, start + 30000);
++    CheckStepSlot(bus.sent.back(), 4);
++    // A delayed turn never earns extra travel credit.
++    bus.rx.push_back(Reply(Id(bus.sent.back()), 0, 1));
++    KM3_REQUIRE(c.Tick(start + 55000));
++    CheckStepSlot(bus.sent.back(), 6);
++    const auto observed = c.Snapshot(start + 55000);
++    KM3_CHECK_EQ(observed.position_deg, 0);
++    KM3_CHECK(observed.reference_sent);
++    KM3_CHECK(!observed.reference_complete);
++    KM3_CHECK(!observed.native_target_sent);
++    KM3_CHECK(!observed.native_arrival_observed);
++    KM3_CHECK(observed.trajectory_active);
++    KM3_CHECK(!c.SetMotionMode(MotionMode::NativePosition, RadToDeg(.1), RadToDeg(.001), start + 55000));
++    FakeCan native_bus;
++    Controller native(native_bus, StepDebugOptions());
++    const auto native_start = StableStepBoundary(native_bus, native);
++    KM3_REQUIRE(native.SetTargetDeg(RadToDeg(.01), native_start));
++    KM3_REQUIRE(native.Tick(native_start + 10000));
++    CheckStepSlot(native_bus.sent.back(), 0x1a);
++}
++KM3_TEST(debug_step_speed_budget_preserves_existing_speed_range_and_ack_bound) {
++    FakeCan bus;
++    auto options = StepDebugOptions();
++    Controller c(bus, options);
++    const auto start = StableStepBoundary(bus, c);
++    KM3_CHECK(!c.SetMotionMode(MotionMode::HostStep, std::numeric_limits<double>::denorm_min(),
++                              RadToDeg(.001), start));
++    KM3_CHECK(!c.SetMotionMode(MotionMode::HostStep, RadToDeg(.10001), RadToDeg(.001), start));
++    KM3_REQUIRE(c.SetMotionMode(MotionMode::HostStep, RadToDeg(.1), RadToDeg(.001), start));
++    auto review = c.ReviewTargetDeg(RadToDeg(.1), start);
++    KM3_REQUIRE(review);
++    // .001rad tick cap advances only two wire quanta, less than nominal .1rad/s.
++    KM3_CHECK(review.value().estimated_seconds > 1.2);
++    KM3_CHECK(c.ArrivalBudgetUs(review.value()) >= options.native_arrival_timeout_us +
++        static_cast<std::uint64_t>(review.value().estimated_seconds * 3e6));
++}
++KM3_TEST(debug_step_negative_and_subquantum_credit_cancel) {
++    FakeCan bus;
++    Controller c(bus, StepDebugOptions());
++    auto now = StableStepBoundary(bus, c);
++    KM3_REQUIRE(c.SetMotionMode(MotionMode::HostStep, RadToDeg(.1), RadToDeg(.001), now));
++    KM3_REQUIRE(c.SetTargetDeg(RadToDeg(-.01), now));
++    KM3_REQUIRE(c.Tick(now + 10000));
++    CheckStepSlot(bus.sent.back(), 0xfe, 0x7f);
++    Ack(bus, c, now + 20000);
++    CheckStepSlot(bus.sent.back(), 0xfc, 0x7f);
++    FakeCan slow_bus;
++    Controller slow(slow_bus, StepDebugOptions());
++    now = StableStepBoundary(slow_bus, slow);
++    KM3_REQUIRE(slow.SetMotionMode(MotionMode::HostStep, RadToDeg(.00001), RadToDeg(.001), now));
++    KM3_REQUIRE(slow.SetTargetDeg(RadToDeg(kPositionMaxRad / 32767), now));
++    for (unsigned i = 1; i <= 3840; ++i) {
++        if (i > 1)
++            slow_bus.rx.push_back(Reply(Id(slow_bus.sent.back()), 0, 1));
++        KM3_REQUIRE(slow.Tick(now + i * 10000));
++        if (i <= 3814)
++            CheckStepSlot(slow_bus.sent.back(), 0);
++    }
++    CheckStepSlot(slow_bus.sent.back(), 1);
++    auto end = slow.Snapshot(now + 38400000);
++    KM3_CHECK(end.reference_complete);
++    KM3_CHECK(end.native_target_sent);
++    KM3_CHECK(!end.native_arrival_observed);
++    KM3_CHECK(end.trajectory_active); // reference done is not physical arrival
++}
++KM3_TEST(debug_step_finite_maximum_budget_rejects_too_slow_without_motion) {
++    FakeCan bus;
++    Controller c(bus, StepDebugOptions());
++    const auto now = StableStepBoundary(bus, c);
++    KM3_REQUIRE(c.SetMotionMode(MotionMode::HostStep, RadToDeg(1e-9), RadToDeg(.001), now));
++    const auto before = bus.sent.size();
++    KM3_CHECK(!c.SetTargetDeg(1, now));
++    KM3_CHECK_EQ(c.Snapshot(now).native_rejection_reason, 4u);
++    KM3_CHECK_EQ(bus.sent.size(), before);
++    KM3_CHECK(!c.Snapshot(now).trajectory_active);
++}
++KM3_TEST(debug_step_final_reference_time_excludes_intermediate_ack_and_survives_final_hold) {
++    FakeCan bus;
++    Controller c(bus, StepDebugOptions());
++    const auto start = StableStepBoundary(bus, c);
++    KM3_REQUIRE(c.SetMotionMode(MotionMode::HostStep, RadToDeg(.1), RadToDeg(.001), start));
++    KM3_REQUIRE(c.SetTargetDeg(RadToDeg(.002), start));
++    KM3_REQUIRE(c.Tick(start + 10000));
++    Ack(bus, c, start + 20000);
++    KM3_CHECK_EQ(c.Snapshot(start + 20000).final_reference_tx_us, 0u);
++    bus.rx.push_back(Reply(Id(bus.sent.back()), 0, 1));
++    PreparedTransmission final;
++    KM3_REQUIRE(c.PrepareTick(start + 30000, 221, &final));
++    KM3_REQUIRE(final.token);
++    CheckStepSlot(final.frame, 5);
++    KM3_CHECK_EQ(c.Snapshot(start + 30000).final_reference_tx_us, 0u);
++    KM3_REQUIRE(c.AdmitPrepared(final.token, start + 31000));
++    KM3_CHECK_EQ(c.Snapshot(start + 31000).final_reference_tx_us, start + 31000);
++    KM3_REQUIRE(bus.Send(final.frame));
++    KM3_REQUIRE(c.CompletePrepared(final.token, Status::Ok()));
++    auto state = c.Snapshot(start + 31000);
++    KM3_CHECK(state.native_target_sent && state.reference_complete);
++    KM3_CHECK_EQ(state.matched_reply_mono_us, start + 30000);
++    KM3_CHECK(state.matched_reply_mono_us < state.final_reference_tx_us);
++    KM3_CHECK(!state.native_arrival_observed);
++    // The first final ACK remains useful even outside the arrival tolerance.
++    Ack(bus, c, start + 32000);
++    state = c.Snapshot(start + 32000);
++    KM3_CHECK(state.matched_reply_mono_us > state.final_reference_tx_us);
++    KM3_CHECK(!state.native_arrival_observed);
++    KM3_REQUIRE(c.Tick(start + 41000));
++    KM3_CHECK_EQ(c.Snapshot(start + 41000).final_reference_tx_us, start + 31000);
++    Ack(bus, c, start + 42000, QuantizePositionRad(.002).value());
++    state = c.Snapshot(start + 42000);
++    KM3_CHECK(state.native_arrival_observed);
++    KM3_REQUIRE(c.Tick(start + 51000));
++    KM3_CHECK_EQ(c.Snapshot(start + 51000).final_reference_tx_us, start + 31000);
++    KM3_REQUIRE(c.SetTargetDeg(RadToDeg(.003), start + 51000));
++    state = c.Snapshot(start + 51000);
++    KM3_CHECK_EQ(state.final_reference_tx_us, 0u);
++    KM3_CHECK(!state.native_target_sent && !state.reference_complete);
++    KM3_REQUIRE(c.Stop(start + 51000));
++    KM3_CHECK_EQ(c.Snapshot(start + 51000).final_reference_tx_us, 0u);
++}
++KM3_TEST(debug_step_final_reference_cancel_and_hal_unknown_never_claim_success) {
++    for (const bool fail : {false, true}) {
++        FakeCan bus;
++        Controller c(bus, StepDebugOptions());
++        const auto start = StableStepBoundary(bus, c);
++        KM3_REQUIRE(c.SetMotionMode(MotionMode::HostStep, RadToDeg(.1), RadToDeg(.001), start));
++        KM3_REQUIRE(c.SetTargetDeg(RadToDeg(kPositionMaxRad / 32767), start));
++        PreparedTransmission final;
++        KM3_REQUIRE(c.PrepareTick(start + 10000, 222, &final));
++        KM3_REQUIRE(final.token);
++        if (!fail) {
++            KM3_REQUIRE(c.CancelPrepared(final.token));
++            const auto state = c.Snapshot(start + 10000);
++            KM3_CHECK_EQ(state.final_reference_tx_us, 0u);
++            KM3_CHECK(!state.reference_complete && !state.native_target_sent);
++            continue;
++        }
++        KM3_REQUIRE(c.AdmitPrepared(final.token, start + 11000));
++        KM3_CHECK(!c.CompletePrepared(final.token, Status(ErrorCode::EDeviceError)));
++        auto state = c.Snapshot(start + 11000);
++        KM3_CHECK_EQ(state.final_reference_tx_us, start + 11000);
++        KM3_CHECK(state.phase == driver::Phase::Unknown);
++        KM3_CHECK(state.error == ErrorCode::EDeviceError);
++        KM3_CHECK(!state.native_arrival_observed);
++        bus.rx.push_back(Reply(222, kPositionMaxRad / 32767, 1));
++        (void)c.Tick(start + 12000);
++        state = c.Snapshot(start + 12000);
++        KM3_CHECK(state.phase == driver::Phase::Unknown);
++        KM3_CHECK(state.error == ErrorCode::EDeviceError);
++        KM3_CHECK(!state.native_arrival_observed);
++    }
++}
++KM3_TEST(debug_native_final_reference_time_invalidated_by_stop_zero_and_special) {
++    for (const unsigned action : {0u, 1u, 2u}) {
++        FakeCan bus;
++        Controller c(bus, StepDebugOptions());
++        const auto start = StableStepBoundary(bus, c);
++        KM3_REQUIRE(c.SetTargetDeg(0, start));
++        KM3_REQUIRE(c.Tick(start + 10000));
++        KM3_CHECK_EQ(c.Snapshot(start + 10000).final_reference_tx_us, start + 10000);
++        bus.rx.push_back(Reply(Id(bus.sent.back()), 0, 1));
++        PreparedTransmission none;
++        KM3_REQUIRE(c.PrepareTick(start + 11000, 223, &none));
++        KM3_REQUIRE(!none.token);
++        if (action == 0)
++            KM3_REQUIRE(c.Stop(start + 11000));
++        else if (action == 1)
++            KM3_REQUIRE(c.SetSoftwareZero(start + 11000));
++        else
++            KM3_REQUIRE(c.Disable(start + 11000, true, true));
++        KM3_CHECK_EQ(c.Snapshot(start + 11000).final_reference_tx_us, 0u);
++    }
++}
+ int main() {
+     return km3test::RunAll();
+ }
+diff --git a/device/tools/lift_bench/b_motion_mode_c.h b/device/tools/lift_bench/b_motion_mode_c.h
+new file mode 100644
+index 0000000..c2912da
+--- /dev/null
++++ b/device/tools/lift_bench/b_motion_mode_c.h
+@@ -0,0 +1,41 @@
++#pragma once
++#include "multi_bench_c.h"
++#ifdef __cplusplus
++extern "C" {
++#endif
++/* Additive debug-only session ABI. No persistence, no frozen POD changes.
++ * Set queues one atomic owner operation; poll every requested member until its
++ * completion advances. Failure/Unknown is terminal and never auto-retried.
++ * mode: 0 native final position, 1 earliest fixed-period host stepping.
++ * Speed and per-frame step are joint degrees, NOT the legacy review.speed slot.
++ * Reference time is not physical arrival time. Vcmd remains zero in both modes. */
++#define KM3_LIFT_B_MOTION_MODE_ABI 1u
++typedef struct {
++    uint32_t id, mode;
++    double speed_deg_s, max_step_deg;
++} Km3LiftBMotionModeMember;
++typedef struct {
++    uint32_t size, abi_version, count, reserved;
++    Km3LiftBMotionModeMember members[6];
++} Km3LiftBMotionModeRequest;
++typedef struct {
++    uint32_t size, abi_version, mode, pending;
++    int32_t result;
++    uint32_t reserved;
++    uint64_t generation, completion;
++    double speed_deg_s, max_step_deg, reference_deg, final_goal_deg;
++    uint32_t reference_sent, reference_complete, arrival_observed, reserved2;
++    uint64_t arrival_deadline_us;
++    /* First final-reference admission for the current target, not an ACK.
++     * Zero when invalidated; repeated final HOLD never refreshes this time. */
++    uint64_t final_reference_tx_us;
++} Km3LiftBMotionModeState;
++uint32_t km3_lift_b_motion_mode_abi_version(void);
++int km3_lift_multi_set_b_motion_mode(void*, const Km3LiftBMotionModeRequest*);
++int km3_lift_multi_b_motion_mode(void*, uint32_t id, Km3LiftBMotionModeState*);
++#ifdef __cplusplus
++}
++static_assert(sizeof(Km3LiftBMotionModeMember) == 24, "B motion member ABI1");
++static_assert(sizeof(Km3LiftBMotionModeRequest) == 160, "B motion request ABI1");
++static_assert(sizeof(Km3LiftBMotionModeState) == 104, "B motion state ABI1");
++#endif
+diff --git a/device/tools/lift_bench/debug_policy_c.h b/device/tools/lift_bench/debug_policy_c.h
+new file mode 100644
+index 0000000..9ed5af4
+--- /dev/null
++++ b/device/tools/lift_bench/debug_policy_c.h
+@@ -0,0 +1,25 @@
++#pragma once
++#include "multi_bench_c.h"
++#ifdef __cplusplus
++extern "C" {
++#endif
++/* Independent additive ABI: no frozen Config, Snapshot or multi POD changes.
++ * Only explicit manual bench sessions opt in. No runtime setter or persistence. */
++#define KM3_LIFT_B_DEBUG_POLICY_ABI 1u
++typedef struct {
++    uint32_t size, abi_version, b_debug, reserved;
++} Km3LiftBDebugPolicy;
++typedef struct {
++    uint32_t size, abi_version, software_position_limits_enabled, host_torque_limit_enabled;
++} Km3LiftBDebugPolicyState;
++uint32_t km3_lift_b_debug_policy_abi_version(void);
++void* km3_lift_multi_create_with_b_debug_policy(const Km3LiftMultiConfig* config,
++                                                uint32_t arrival_timeout_ms, void* discovery,
++                                                const Km3LiftMultiInitialOptions* initial,
++                                                const Km3LiftBDebugPolicy* policy);
++int km3_lift_multi_b_debug_policy(void* session, Km3LiftBDebugPolicyState* state);
++#ifdef __cplusplus
++}
++static_assert(sizeof(Km3LiftBDebugPolicy) == 16, "B debug policy ABI1");
++static_assert(sizeof(Km3LiftBDebugPolicyState) == 16, "B debug state ABI1");
++#endif
+diff --git a/device/tools/lift_bench/multi_runtime.cpp b/device/tools/lift_bench/multi_runtime.cpp
+index 29e09d9..90ac5b2 100644
+--- a/device/tools/lift_bench/multi_runtime.cpp
++++ b/device/tools/lift_bench/multi_runtime.cpp
+@@ -233,6 +233,8 @@ struct Command {
+     LinearSpeedUnit linear_speed_unit = LinearSpeedUnit::MotorRpm;
+     Km3LiftNodeIdRequest node_id{};
+     Km3LiftP65Tuning tuning{};
++    Km3LiftBMotionModeRequest motion_mode{};
++    std::uint64_t mode_queued_us = 0;
+ };
+ struct Member {
+     unsigned id = 0;
+@@ -293,9 +295,9 @@ public:
+     MultiRuntime(const Km3LiftMultiConfig& config, SharedIsolatedChannels injected = {},
+                  std::shared_ptr<MultiRuntimeTestHooks> hooks = {}, bool offline_test = false,
+                  uint32_t arrival_timeout_ms = 30000,
+-                 const Km3LiftMultiInitialOptions* initial = nullptr)
++                 const Km3LiftMultiInitialOptions* initial = nullptr, bool b_debug = false)
+         : config_(config), target_key_(LiftTargetKey(config.transport)), hooks_(std::move(hooks)),
+-          offline_test_(offline_test && config.transport.mock) {
++          offline_test_(offline_test && config.transport.mock), b_debug_(b_debug) {
+         for (unsigned model = 0; model < 2; ++model) {
+             auto& g = groups_[model];
+             g.model = model;
+@@ -408,6 +410,8 @@ public:
+                     m->parameters.profile.source = row != nullptr;
+                 } else {
+                     p65::Config c;
++                    c.software_position_limits_enabled = !b_debug_;
++                    c.host_torque_limit_enabled = !b_debug_;
+                     c.native_arrival_timeout_us = uint64_t(arrival_timeout_ms) * 1000;
+                     c.joint_id = m->id;
+                     c.lift.present = c.lift.deg.present = true;
+@@ -422,6 +426,8 @@ public:
+                     c.torque_limit_nm =
+                         row ? row->torque_limit_nm : config.transport.torque_limit_nm;
+                     m->rotary = std::make_unique<p65::Controller>(*m->endpoint, c);
++                    PublishNativePosition(m->parameters, *m->rotary,
++                                          m->rotary->Snapshot(MonotonicUs()));
+                     m->tuning.size = sizeof(m->tuning);
+                     m->tuning.abi_version = KM3_LIFT_P65_TUNING_ABI;
+                     m->tuning.kp = c.kp;
+@@ -446,6 +452,14 @@ public:
+         }
+     }
+     ~MultiRuntime() { Shutdown(); }
++    int DebugPolicy(Km3LiftBDebugPolicyState* state) const {
++        if (!state || state->size != sizeof(*state) ||
++            state->abi_version != KM3_LIFT_B_DEBUG_POLICY_ABI)
++            return kInvalid;
++        state->software_position_limits_enabled = !b_debug_;
++        state->host_torque_limit_enabled = !b_debug_;
++        return 0;
++    }
+     int Request(unsigned model, unsigned id, unsigned action, double value, double speed,
+                 unsigned confirmations) {
+         auto* m = Find(model, id);
+@@ -602,6 +616,59 @@ public:
+         m->cache.state.busy = 1;
+         return 0;
+     }
++    int SetMotionMode(const Km3LiftBMotionModeRequest* request) {
++        if (!request || request->size != sizeof(*request) ||
++            request->abi_version != KM3_LIFT_B_MOTION_MODE_ABI || request->reserved ||
++            !request->count || request->count > 6)
++            return kInvalid;
++        if (!b_debug_ || closed_ || closing_ || releasing_ || cleanup_requested_)
++            return kRejected;
++        unsigned mask = 0;
++        for (unsigned i = 0; i < request->count; ++i) {
++            const auto& r = request->members[i];
++            if (!Find(1, r.id) || r.mode > 1 || (mask & (1u << (r.id - 1))) ||
++                !Finite(r.speed_deg_s) || p65::DegToRad(r.speed_deg_s) <= 0 ||
++                p65::DegToRad(r.speed_deg_s) > config_.transport.max_speed_rad_s ||
++                !Finite(r.max_step_deg) ||
++                p65::DegToRad(r.max_step_deg) < p65::kPositionMaxRad / 32767 ||
++                p65::DegToRad(r.max_step_deg) > p65::kPositionMaxRad)
++                return kInvalid;
++            mask |= 1u << (r.id - 1);
++        }
++        auto& g = groups_[1];
++        std::lock_guard<std::mutex> lock(g.mutex);
++        if (const auto error = MutationErrorLocked(g))
++            return error;
++        // Acquire sets execute_active under this lock before it queues work.
++        // The owner-only acquisition flag distinguishes Monitor paths and may
++        // be cleared after completion; it is neither needed nor safe to read here.
++        if (g.next || g.processing || g.stop || g.cache.execute_active)
++            return kBusy;
++        for (const auto& m : g.members)
++            if (m->pending || m->stop || m->cache.state.busy ||
++                m->cache.motion.trajectory_active)
++                return kBusy;
++        // Revokes any old ready review. Queued/processing reviews were rejected
++        // above, and the common generation prevents delayed execution reuse.
++        InvalidateLocked(g);
++        Command c;
++        c.action = 103;
++        c.generation = g.generation;
++        c.motion_mode = *request;
++        c.mode_queued_us = MonotonicUs();
++        g.next = c;
++        for (unsigned i = 0; i < request->count; ++i) {
++            auto& m = *Find(1, request->members[i].id);
++            m.pending = true;
++            m.cache.state.busy = 1;
++            m.parameters.motion_mode.pending = 1;
++        }
++        return 0;
++    }
++    int MotionMode(unsigned id, Km3LiftBMotionModeState* out) {
++        return Parameter(1, id, out, &ParameterCache::motion_mode,
++                         KM3_LIFT_B_MOTION_MODE_ABI, false);
++    }
+     int Tuning(unsigned model, unsigned id, Km3LiftP65TuningState* out) {
+         auto* m = Find(model, id);
+         if (model != 1 || !m || !out || out->size != sizeof(*out) ||
+@@ -1167,6 +1234,8 @@ private:
+             m->cache.state.review_ready = 0;
+             m->parameters.review.ready = 0;
+         }
++        if (g.next && g.next->action == 103)
++            CompleteMotionModeLocked(g, *g.next, kRejected);
+         if (g.next && g.next->action >= 100)
+             g.next.reset();
+     }
+@@ -1195,6 +1264,8 @@ private:
+             if (m)
+                 CompleteActionLocked(*m, g.next->action, kRejected);
+         }
++        if (g.next && g.next->action == 103)
++            CompleteMotionModeLocked(g, *g.next, kRejected);
+         g.next.reset();
+         InvalidateLocked(g, true);
+     }
+@@ -1596,7 +1667,8 @@ private:
+             << ",\"resolved_target\":" << s.state.review_target
+             << ",\"review_motor_units\":" << s.state.review_motor_units
+             << ",\"review_speed\":" << s.state.review_speed << ",\"review_speed_unit\":\""
+-            << (g.model ? "not_applicable_native_position" : "mm/s")
++            << (g.model ? (parameters_logged.motion_mode.mode ? "host_step_deg/s" :
++                                 "not_applicable_native_position") : "mm/s")
+             << "\",\"review_input_speed\":" << s.state.review_input_speed
+             << ",\"review_input_speed_unit\":\"" << review_input_speed_unit
+             << "\",\"request_speed_unit\":\""
+@@ -1721,7 +1793,7 @@ private:
+                 if (review) {
+                     m.rotary_review = review.value();
+                     m.arrival_budget_ms = static_cast<uint32_t>(
+-                        m.rotary->Configuration().native_arrival_timeout_us / 1000);
++                        (m.rotary->ArrivalBudgetUs(review.value()) + 999) / 1000);
+                 } else
+                     result = Status(review.code());
+             }
+@@ -1749,7 +1821,7 @@ private:
+                     m.linear
+                         ? (c.linear_speed_unit == LinearSpeedUnit::MillimetersPerSecond ? "mm/s"
+                                                                                         : "rpm")
+-                        : "not_applicable_native_position";
++                        : "legacy_B_speed_ignored";
+             }
+             Command record = c;
+             record.id = m.id;
+@@ -2045,8 +2117,131 @@ private:
+         g.acquisition = true;
+         g.acquire_started_us = MonotonicUs();
+     }
++    void CompleteMotionModeLocked(Group& g, const Command& command, int result) {
++        for (unsigned i = 0; i < command.motion_mode.count; ++i) {
++            auto& m = *Find(1, command.motion_mode.members[i].id);
++            auto& out = m.parameters.motion_mode;
++            out.pending = 0;
++            out.result = result;
++            out.generation = g.generation;
++            ++out.completion;
++            m.pending = false;
++            m.cache.state.busy = 0;
++        }
++    }
++    // Called after ALL Prepare and before ANY admission. While a configuration
++    // waits, no fresh normal HOLD is sent: outstanding replies can drain. The
++    // bound is 150ms; Stop/quit still run on every owner iteration. A proposal is
++    // cancelled before changing modes, preserving setpoint and fractional credit.
++    bool ApplyMotionModeBoundary(Group& g,
++                                 std::array<p65::PreparedTransmission, 6>& prepared,
++                                 const std::array<Status, 6>& statuses) {
++        Command command;
++        Status status = Status::Ok();
++        bool waiting = false;
++        if (hooks_ && hooks_->before_b_motion_mode)
++            hooks_->before_b_motion_mode();
++        {
++            std::lock_guard<std::mutex> lock(g.mutex);
++            if (!g.next || g.next->action != 103)
++                return false;
++            command = *g.next;
++            for (std::size_t i = 0; i < g.members.size(); ++i) {
++                if (prepared[i].token)
++                    (void)g.members[i]->rotary->CancelPrepared(prepared[i].token);
++                if (!statuses[i] && statuses[i].code() != ErrorCode::EDeviceBusy)
++                    status = statuses[i];
++            }
++            const auto now = MonotonicUs();
++            if (g.stop || command.generation != g.generation || SharedFailure())
++                status = Rejected();
++            for (const auto& member : g.members) {
++                waiting |= member->rotary->Snapshot(now).pending_msgid != 0;
++                if (member->stop || !member->rotary->MotionModeHoldOnly())
++                    status = Rejected();
++            }
++            // Absolute queue deadline, including time without usable Pump RX.
++            if (now - command.mode_queued_us >= 150000)
++                status = Status(ErrorCode::ECommandTimeout);
++            if (waiting && status)
++                return true;
++            // Validate the complete frozen set before mutation, under the same
++            // admission lock that fences Stop/generation. SetMotionMode repeats
++            // those pure checks with the identical timestamp, so cannot partly
++            // fail after preflight. Neither function touches HAL or HOLD target.
++            if (status)
++                for (unsigned i = 0; i < command.motion_mode.count; ++i) {
++                    const auto& r = command.motion_mode.members[i];
++                    status = Find(1, r.id)->rotary->ValidateMotionMode(
++                        static_cast<p65::MotionMode>(r.mode), r.speed_deg_s, r.max_step_deg, now);
++                    if (!status)
++                        break;
++                }
++            if (status)
++                for (unsigned i = 0; i < command.motion_mode.count; ++i) {
++                    const auto& r = command.motion_mode.members[i];
++                    auto& m = *Find(1, r.id);
++                    (void)m.rotary->SetMotionMode(static_cast<p65::MotionMode>(r.mode),
++                                                 r.speed_deg_s, r.max_step_deg, now);
++                    PublishNativePosition(m.parameters, *m.rotary, m.rotary->Snapshot(now));
++                }
++            CompleteMotionModeLocked(g, command, Code(status));
++            g.next.reset();
++        }
++        // Existing per-member logs carry mode/reference/goal fields. No new
++        // sampling or precision report, and no file IO inside the cache lock.
++        for (unsigned i = 0; i < command.motion_mode.count; ++i) {
++            auto record = command;
++            record.id = command.motion_mode.members[i].id;
++            auto& m = *Find(1, record.id);
++            // A failed HOST edit is not a new motor alarm. Log its actual result
++            // separately from publishing the unchanged controller observation.
++            Publish(g, m, Status::Ok());
++            Km3LiftMultiMemberSnapshot snapshot;
++            {
++                std::lock_guard<std::mutex> lock(g.mutex);
++                snapshot = m.cache;
++            }
++            LogOperation(g, m, record, Code(status), snapshot);
++        }
++        return true;
++    }
+     void TickB(Group& g) {
+         auto pumped = g.joint_bus->Pump();
++        std::optional<Command> rejected_mode;
++        int mode_result = 0;
++        {
++            std::lock_guard<std::mutex> lock(g.mutex);
++            if (g.next && g.next->action == 103) {
++                const bool expired = MonotonicUs() - g.next->mode_queued_us >= 150000;
++                bool ordinary_hold_only = true;
++                for (const auto& m : g.members)
++                    ordinary_hold_only &= m->rotary->MotionModeHoldOnly() && !m->stop;
++                if (g.joint_bus->Failure() != ErrorCode::Ok)
++                    mode_result = kUnknown;
++                else if (expired)
++                    mode_result = static_cast<int>(ErrorCode::ECommandTimeout);
++                else if (!ordinary_hold_only || g.stop)
++                    mode_result = kRejected;
++                if (mode_result) {
++                    rejected_mode = *g.next;
++                    CompleteMotionModeLocked(g, *g.next, mode_result);
++                    g.next.reset();
++                }
++            }
++        }
++        if (rejected_mode)
++            for (unsigned i = 0; i < rejected_mode->motion_mode.count; ++i) {
++                auto record = *rejected_mode;
++                record.id = record.motion_mode.members[i].id;
++                auto& m = *Find(1, record.id);
++                Km3LiftMultiMemberSnapshot snapshot;
++                {
++                    std::lock_guard<std::mutex> lock(g.mutex);
++                    snapshot = m.cache;
++                }
++                LogOperation(g, m, record, mode_result, snapshot);
++            }
+         if (!pumped) {
+             if (g.joint_bus->Failure() != ErrorCode::Ok && !g.pump_failure_handled) {
+                 // A permanent demux failure cannot make further protocol progress.
+@@ -2060,6 +2255,8 @@ private:
+                         if (member)
+                             CompleteActionLocked(*member, g.next->action, kUnknown);
+                     }
++                    if (g.next && g.next->action == 103)
++                        CompleteMotionModeLocked(g, *g.next, kUnknown);
+                     g.next.reset();
+                     g.cache.working_set_invalid = g.slots->WorkingSetInvalid();
+                     g.cache.error = kUnknown;
+@@ -2109,6 +2306,11 @@ private:
+                 senders[count++] = &m;
+             }
+         }
++        if (ApplyMotionModeBoundary(g, prepared, statuses)) {
++            for (auto& m : g.members)
++                Publish(g, *m, Status::Ok());
++            return;
++        }
+         if (count) {
+             std::array<p65::CarryPermit, 6> carry{};
+             for (const auto& m : g.members) {
+@@ -2410,7 +2612,7 @@ private:
+                 Command c;
+                 {
+                     std::lock_guard<std::mutex> lock(g.mutex);
+-                    if (g.next && !g.stop) {
++                    if (g.next && !g.stop && g.next->action != 103) {
+                         // Specials cannot overwrite a native pending transaction.
+                         auto* m = Find(g.model, g.next->id);
+                         bool pending =
+@@ -2469,6 +2671,10 @@ private:
+                 std::lock_guard<std::mutex> lock(g.mutex);
+                 g.owner_exiting = g.owner_faulted = true;
+                 g.runtime_failure = kUnknown;
++                if (g.next && g.next->action == 103) {
++                    CompleteMotionModeLocked(g, *g.next, kUnknown);
++                    g.next.reset();
++                }
+             }
+             for (auto& m : g.members)
+                 if (m->rotary) {
+@@ -2526,6 +2732,8 @@ private:
+             }
+             g.processing = g.acquisition = false;
+             g.execution_started = false;
++            if (g.next && g.next->action == 103)
++                CompleteMotionModeLocked(g, *g.next, kUnknown);
+             g.next.reset();
+             g.stop = false;
+         }
+@@ -2569,6 +2777,7 @@ private:
+     std::set<std::uint64_t> used_tickets_;  // serialized mutator only
+     std::shared_ptr<MultiRuntimeTestHooks> hooks_;
+     bool offline_test_ = false;
++    const bool b_debug_;
+     std::atomic<bool> closing_{false}, closed_{false}, releasing_{false};
+     std::atomic<bool> resources_closed_{false}, released_unknown_{false}, cleanup_requested_{false};
+ };
+@@ -2577,12 +2786,13 @@ void* CreateMultiRuntimeForTestWithInitial(const Km3LiftMultiConfig& config,
+                                            SharedIsolatedChannels channels,
+                                            std::shared_ptr<MultiRuntimeTestHooks> hooks,
+                                            uint32_t arrival_timeout_ms,
+-                                           const Km3LiftMultiInitialOptions* initial) {
++                                           const Km3LiftMultiInitialOptions* initial,
++                                           bool b_debug) {
+     if (!Valid(&config) || !ValidInitial(&config, initial) || arrival_timeout_ms < 1000 ||
+         arrival_timeout_ms > 600000)
+         return nullptr;
+     return std::make_unique<MultiRuntime>(config, std::move(channels), std::move(hooks), true,
+-                                          arrival_timeout_ms, initial)
++                                          arrival_timeout_ms, initial, b_debug)
+         .release();
+ }
+ void* CreateMultiRuntimeForTest(const Km3LiftMultiConfig& config, SharedIsolatedChannels channels,
+@@ -2601,6 +2811,51 @@ bool DestroyMultiRuntimeForTest(void* handle) {
+ }  // namespace km3::lift_bench
+ 
+ extern "C" {
++uint32_t km3_lift_b_debug_policy_abi_version(void) {
++    return KM3_LIFT_B_DEBUG_POLICY_ABI;
++}
++int km3_lift_multi_b_debug_policy(void* session, Km3LiftBDebugPolicyState* state) {
++    return session ? static_cast<km3::lift_bench::MultiRuntime*>(session)->DebugPolicy(state)
++                   : 1001;
++}
++void* km3_lift_multi_create_with_b_debug_policy(const Km3LiftMultiConfig* c, uint32_t timeout_ms,
++                                                void* h, const Km3LiftMultiInitialOptions* initial,
++                                                const Km3LiftBDebugPolicy* policy) {
++    try {
++        if (!policy || policy->size != sizeof(*policy) ||
++            policy->abi_version != KM3_LIFT_B_DEBUG_POLICY_ABI || policy->b_debug > 1 ||
++            policy->reserved || !km3::lift_bench::Valid(c) ||
++            !km3::lift_bench::ValidInitial(c, initial) || timeout_ms < 1000 || timeout_ms > 600000)
++            return nullptr;
++        km3::lift_bench::SharedIsolatedChannels channels;
++        if (h) {
++            auto& discovery = *static_cast<km3::lift_bench::Discovery*>(h);
++            Km3LiftDiscoverySnapshot snapshot{};
++            snapshot.size = sizeof(snapshot);
++            snapshot.abi_version = KM3_LIFT_DISCOVERY_ABI;
++            if (discovery.Poll(&snapshot) || snapshot.error ||
++                snapshot.phase != KM3_LIFT_DISCOVERY_COMPLETE)
++                return nullptr;
++            uint32_t mask = 0;
++            for (const auto& joint : snapshot.joints)
++                if (joint.observed)
++                    mask |= 1u << (joint.joint_id - 1);
++            if (mask != c->powered_b_mask)
++                return nullptr;
++            for (unsigned i = 0; i < c->a_count; ++i)
++                if (snapshot.nodes[c->a[i].id - 1].state != KM3_LIFT_DISCOVERY_PROFILE402)
++                    return nullptr;
++            if (!discovery.TakeTransport(c->transport, &channels))
++                return nullptr;
++        }
++        return std::make_unique<km3::lift_bench::MultiRuntime>(*c, std::move(channels), nullptr,
++                                                               false, timeout_ms, initial,
++                                                               policy->b_debug != 0)
++            .release();
++    } catch (...) {
++        return nullptr;
++    }
++}
+ uint32_t km3_lift_multi_abi_version(void) {
+     return KM3_LIFT_MULTI_ABI;
+ }
+@@ -2755,6 +3010,13 @@ int km3_lift_multi_group_snapshot(void* session, uint32_t model,
+                                   Km3LiftMultiGroupSnapshot* snapshot) {
+     KM3_MULTI_CALL(GroupSnapshot(model, snapshot))
+ }
++uint32_t km3_lift_b_motion_mode_abi_version(void) { return KM3_LIFT_B_MOTION_MODE_ABI; }
++int km3_lift_multi_set_b_motion_mode(void* session, const Km3LiftBMotionModeRequest* request) {
++    KM3_MULTI_CALL(SetMotionMode(request))
++}
++int km3_lift_multi_b_motion_mode(void* session, uint32_t id, Km3LiftBMotionModeState* out) {
++    KM3_MULTI_CALL(MotionMode(id, out))
++}
+ int km3_lift_multi_set_p65_tuning(void* session, uint32_t model, uint32_t id,
+                                   const Km3LiftP65Tuning* tuning) {
+     KM3_MULTI_CALL(SetTuning(model, id, tuning))
+diff --git a/device/tools/lift_bench/multi_runtime.hpp b/device/tools/lift_bench/multi_runtime.hpp
+index bb7f2e3..d975e8c 100644
+--- a/device/tools/lift_bench/multi_runtime.hpp
++++ b/device/tools/lift_bench/multi_runtime.hpp
+@@ -1,4 +1,6 @@
+ #pragma once
++#include "debug_policy_c.h"
++#include "b_motion_mode_c.h"
+ #include "isolated_can.hpp"
+ #include "multi_bench_c.h"
+ #include <functional>
+@@ -11,6 +13,7 @@ struct MultiRuntimeTestHooks {
+     std::function<void(unsigned)> before_stop_clear;
+     std::function<void(unsigned, unsigned)> before_member_stop;
+     std::function<void(const CanFrame&)> before_b_admission;
++    std::function<void()> before_b_motion_mode;
+     std::function<void(unsigned, unsigned, unsigned)> after_action_publication;
+     // Offline owner barrier before Current()/Perform(), for cancellation proofs.
+     std::function<void(unsigned, unsigned, unsigned)> before_member_action;
+@@ -24,7 +27,8 @@ void* CreateMultiRuntimeForTestWithInitial(const Km3LiftMultiConfig& config,
+                                            SharedIsolatedChannels channels,
+                                            std::shared_ptr<MultiRuntimeTestHooks> hooks,
+                                            uint32_t arrival_timeout_ms,
+-                                           const Km3LiftMultiInitialOptions* initial);
++                                           const Km3LiftMultiInitialOptions* initial,
++                                           bool b_debug = false);
+ // For an intentionally unreleasable offline fault fixture only. Never accepts a
+ // production factory handle; no physical-state/resource-success claim is made.
+ bool DestroyMultiRuntimeForTest(void* handle);
+diff --git a/device/tools/lift_bench/multi_targets.cmake b/device/tools/lift_bench/multi_targets.cmake
+index 3e122e3..2f23dcb 100644
+--- a/device/tools/lift_bench/multi_targets.cmake
++++ b/device/tools/lift_bench/multi_targets.cmake
+@@ -23,3 +23,9 @@ foreach(_multi_test transport p65 runtime)
+     add_test(NAME lift_bench_multi_${_multi_test} COMMAND test_lift_multi_${_multi_test})
+   endif()
+ endforeach()
++
++# Same driver fixture runs against the standalone bench DSO, without hardware.
++add_executable(test_lift_p65_driver "${KM3_DEVICE_ROOT}/drivers/p65max_s/tests/test_driver.cpp")
++target_include_directories(test_lift_p65_driver PRIVATE "${KM3_DEVICE_ROOT}/tests")
++target_link_libraries(test_lift_p65_driver PRIVATE km3_lift_bench Threads::Threads)
++add_test(NAME lift_bench_p65_driver COMMAND test_lift_p65_driver)
+diff --git a/device/tools/lift_bench/parameter_cache.hpp b/device/tools/lift_bench/parameter_cache.hpp
+index 6a6ec9f..168b8f4 100644
+--- a/device/tools/lift_bench/parameter_cache.hpp
++++ b/device/tools/lift_bench/parameter_cache.hpp
+@@ -2,6 +2,7 @@
+ // Owner-only publication helpers. Public queries copy these PODs under the
+ // existing cache lock; they never consult a live controller or perform IO.
+ #include "lift_bench_c.h"
++#include "b_motion_mode_c.h"
+ #include "pmp4010_linear.hpp"
+ #include <cmath>
+ #include <ostream>
+@@ -13,6 +14,7 @@ struct ParameterCache {
+     Km3LiftNodeIdOperation node{};
+     Km3LiftTrajectoryLimitState limit{};
+     Km3LiftNativePositionState native{};
++    Km3LiftBMotionModeState motion_mode{};
+     bool quick_stop_diagnostics_valid = false;
+     std::uint32_t quick_stop_option_raw = 0, quick_stop_deceleration_units_s2 = 0;
+     bool zero_origin_confirmed = false, zero_final_readback_valid = false;
+@@ -20,6 +22,8 @@ struct ParameterCache {
+     std::int32_t zero_post_origin_counts = 0, zero_final_counts = 0;
+     double zero_final_error_mm = 0, zero_final_tolerance_mm = 0;
+     ParameterCache() {
++        motion_mode.size = sizeof(motion_mode);
++        motion_mode.abi_version = KM3_LIFT_B_MOTION_MODE_ABI;
+         profile.size = sizeof(profile);
+         profile.abi_version = KM3_LIFT_PROFILE_ABI;
+         review.size = sizeof(review);
+@@ -148,11 +152,34 @@ inline void PublishNativePosition(ParameterCache& c, const Controller& controlle
+     out.arrival_observed = s.native_arrival_observed;
+     out.rejection_reason = s.native_rejection_reason;
+     out.arrival_deadline_us = s.native_arrival_deadline_us;
++    auto& motion = c.motion_mode;
++    motion.mode = static_cast<unsigned>(controller.CurrentMotionMode());
++    motion.speed_deg_s = controller.StepSpeedDegS();
++    motion.max_step_deg = controller.MaxStepDeg();
++    motion.reference_deg = s.target_deg;
++    motion.final_goal_deg = s.goal_deg;
++    motion.reference_sent = s.reference_sent;
++    motion.reference_complete = s.reference_complete;
++    motion.arrival_observed = s.native_arrival_observed;
++    motion.arrival_deadline_us = s.native_arrival_deadline_us;
++    motion.final_reference_tx_us = s.final_reference_tx_us;
+ }
+ inline void LogParameterFields(std::ostream& out, const ParameterCache& c) {
+     if (c.native.applicable) {
+         const auto& p = c.native;
+-        out << ",\"control_mode\":\"native_position\",\"requested_target_deg\":"
++        const auto& m = c.motion_mode;
++        out << ",\"control_mode\":\"" << (m.mode ? "host_step" : "native_position")
++            << "\",\"motion_mode_generation\":" << m.generation
++            << ",\"motion_mode_result\":" << m.result
++            << ",\"motion_mode_completion\":" << m.completion
++            << ",\"motion_mode_pending\":" << m.pending
++            << ",\"step_speed_deg_s\":" << m.speed_deg_s
++            << ",\"max_step_deg\":" << m.max_step_deg
++            << ",\"reference_deg\":" << m.reference_deg
++            << ",\"reference_sent\":" << m.reference_sent
++            << ",\"reference_complete\":" << m.reference_complete
++            << ",\"final_reference_tx_us\":" << m.final_reference_tx_us
++            << ",\"requested_target_deg\":"
+             << p.requested_target_deg << ",\"quantized_final_deg\":" << p.quantized_final_deg
+             << ",\"Vcmd\":0"
+             << ",\"native_kp\":" << p.kp << ",\"native_kd\":" << p.kd
+diff --git a/device/tools/lift_bench/tests/test_multi_p65.cpp b/device/tools/lift_bench/tests/test_multi_p65.cpp
+index 66d2d77..a670fab 100644
+--- a/device/tools/lift_bench/tests/test_multi_p65.cpp
++++ b/device/tools/lift_bench/tests/test_multi_p65.cpp
+@@ -19,13 +19,15 @@ struct Rig {
+     std::array<std::unique_ptr<ICanDevice>, 6> endpoints;
+     std::array<std::unique_ptr<p65::Controller>, 6> axes;
+     std::uint64_t now = 1000000;
+-    explicit Rig(const std::array<std::uint64_t, 6>& timeouts = {}) {
++    explicit Rig(const std::array<std::uint64_t, 6>& timeouts = {}, bool debug = false) {
+         physical.Silent();
+         (void)physical.Open();
+         for (unsigned i = 0; i < 6; ++i) {
+             endpoints[i] = bus.Endpoint(i + 1);
+             p65::Config config;
+             config.joint_id = i + 1;
++            config.software_position_limits_enabled = !debug;
++            config.host_torque_limit_enabled = !debug;
+             if (timeouts[i])
+                 config.reply_timeout_us = timeouts[i];
+             config.lift.present = config.lift.deg.present = true;
+@@ -657,4 +659,49 @@ KM3_TEST(stale_stop_does_not_create_disabled_carry_or_restore_faulted_uncertain_
+     }
+ }
+ 
++KM3_TEST(host_step_carry_repeats_only_last_admitted_reference_without_advancing_credit) {
++    Rig rig({}, true);
++    KM3_REQUIRE(rig.Enable());
++    for (unsigned i = 0; i < 50; ++i) KM3_REQUIRE(rig.Cycle());
++    KM3_REQUIRE(rig.bus.Pump());
++    ++rig.now;
++    for (auto& axis : rig.axes) {
++        p65::PreparedTransmission tx;
++        KM3_REQUIRE(axis->PrepareTick(rig.now, rig.slots.NextMsgid(), &tx));
++        KM3_REQUIRE(!tx.token);
++    }
++    auto& step = *rig.axes[0];
++    KM3_REQUIRE(step.SetMotionMode(p65::MotionMode::HostStep, p65::RadToDeg(.1),
++                                  p65::RadToDeg(.001), rig.now));
++    KM3_REQUIRE(step.SetTargetDeg(p65::RadToDeg(.01), rig.now));
++    KM3_REQUIRE(rig.Cycle());
++    const auto admitted = step.Snapshot(rig.now);
++    KM3_CHECK_EQ(rig.physical.Sent().back().data[2], 2u);
++    KM3_REQUIRE(rig.bus.Pump());
++    // Drain step's ACK at a subperiod boundary, then prepare only axis2.
++    p65::PreparedTransmission tx;
++    KM3_REQUIRE(step.PrepareTick(rig.now + 1, rig.slots.NextMsgid(), &tx));
++    KM3_REQUIRE(!tx.token);
++    rig.now += 10000;
++    KM3_REQUIRE(rig.axes[1]->PrepareTick(rig.now, rig.slots.NextMsgid(), &tx));
++    KM3_REQUIRE(tx.token);
++    const MultiP65Candidate candidate{2, tx.token, tx.frame};
++    std::array<p65::CarryPermit, 6> permits;
++    for (unsigned i = 0; i < 6; ++i) permits[i] = rig.axes[i]->CarryAuthorization(rig.now);
++    auto batch = rig.slots.Build(&candidate, 1, permits);
++    KM3_REQUIRE(batch);
++    KM3_REQUIRE(rig.slots.ValidateCarry(batch.value(), permits));
++    const std::array<std::uint8_t, 10> expected =
++        {2, 0x80, 0, 0x80, 0x89, 1, 0x33, 0x33, 0, 0x80};
++    KM3_CHECK(std::equal(expected.begin(), expected.end(), batch.value().frame.data.begin() + 2));
++    KM3_REQUIRE(rig.axes[1]->AdmitPrepared(tx.token, rig.now));
++    const auto sent = rig.physical.Send(batch.value().frame);
++    KM3_REQUIRE(rig.axes[1]->CompletePrepared(tx.token, sent));
++    KM3_REQUIRE(rig.slots.Complete(batch.value(), sent));
++    KM3_CHECK_EQ(step.Snapshot(rig.now).target_deg, admitted.target_deg);
++    KM3_CHECK_EQ(step.Snapshot(rig.now).tx_count, admitted.tx_count);
++    KM3_CHECK(!step.Snapshot(rig.now).reference_complete);
++    KM3_REQUIRE(rig.Cycle());
++    KM3_CHECK_EQ(rig.physical.Sent().back().data[2], 4u);
++}
+ KM3_TEST_MAIN()
+diff --git a/device/tools/lift_bench/tests/test_multi_runtime.cpp b/device/tools/lift_bench/tests/test_multi_runtime.cpp
+index 614924b..138a787 100644
+--- a/device/tools/lift_bench/tests/test_multi_runtime.cpp
++++ b/device/tools/lift_bench/tests/test_multi_runtime.cpp
+@@ -1,5 +1,6 @@
+ #include "multi_mock_can.hpp"
+ #include "multi_runtime.hpp"
++#include "p65max_s_protocol.hpp"
+ #include "test_harness.hpp"
+ #include <atomic>
+ #include <cmath>
+@@ -377,7 +378,7 @@ struct Fixture {
+             std::shared_ptr<MultiRuntimeTestHooks> hooks = {},
+             const std::vector<uint8_t>& configured_b_ids = {},
+             const std::vector<uint8_t>& configured_a_ids = {}, uint32_t arrival_timeout_ms = 30000,
+-            const Km3LiftMultiInitialOptions* initial = nullptr) {
++            const Km3LiftMultiInitialOptions* initial = nullptr, bool b_debug = false) {
+         char path[] = "/tmp/km3-multi-runtime-XXXXXX";
+         directory = mkdtemp(path);
+         if (const char* evidence = std::getenv("KM3_LIFT_MULTI_RUNTIME_EVIDENCE")) {
+@@ -429,9 +430,10 @@ struct Fixture {
+                 b = bus.get();
+                 channels.channels[1] = std::move(bus);
+             }
+-            if (initial)
+-                handle = CreateMultiRuntimeForTestWithInitial(
+-                    config, std::move(channels), std::move(hooks), arrival_timeout_ms, initial);
++            if (initial || b_debug)
++                handle = CreateMultiRuntimeForTestWithInitial(config, std::move(channels),
++                                                              std::move(hooks), arrival_timeout_ms,
++                                                              initial, b_debug);
+             else
+                 handle = CreateMultiRuntimeForTest(config, std::move(channels), std::move(hooks),
+                                                    arrival_timeout_ms);
+@@ -2659,4 +2661,269 @@ KM3_TEST(a_fresh_warning_last2312_blocks_group_review_without_writes_or_automati
+     review.ticket = 3413;
+     KM3_REQUIRE(f.ReviewReady(review));
+ }
++KM3_TEST(b_debug_policy_is_explicit_frozen_and_old_factory_keeps_guards) {
++    KM3_CHECK_EQ(km3_lift_b_debug_policy_abi_version(), 1u);
++    for (bool debug : {false, true}) {
++        Fixture f(0, 2, true, {}, {}, {}, 30000, nullptr, debug);
++        KM3_REQUIRE(f.handle);
++        Km3LiftBDebugPolicyState state{sizeof(state), KM3_LIFT_B_DEBUG_POLICY_ABI, 99, 99};
++        KM3_CHECK_EQ(km3_lift_multi_b_debug_policy(f.handle, &state), 0);
++        KM3_CHECK_EQ(state.software_position_limits_enabled, !debug);
++        KM3_CHECK_EQ(state.host_torque_limit_enabled, !debug);
++        state.abi_version = 2;
++        KM3_CHECK_EQ(km3_lift_multi_b_debug_policy(f.handle, &state), 1001);
++        Km3LiftBDebugPolicy bad{sizeof(bad), KM3_LIFT_B_DEBUG_POLICY_ABI, 2, 0};
++        KM3_CHECK(
++            !km3_lift_multi_create_with_b_debug_policy(&f.config, 30000, nullptr, nullptr, &bad));
++        KM3_REQUIRE(f.Acquire());
++        for (unsigned i = 0; i < 2; ++i) {
++            const unsigned id = 6 - i;
++            Km3LiftP65Tuning tuning{sizeof(tuning), KM3_LIFT_P65_TUNING_ABI, 450. + i * 50,
++                                    .2 + i * .1, 2.1 + i};
++            KM3_REQUIRE(
++                Wait([&] { return km3_lift_multi_set_p65_tuning(f.handle, 1, id, &tuning) == 0; }));
++            KM3_REQUIRE(Wait([&] {
++                Km3LiftP65TuningState current{};
++                current.size = sizeof(current);
++                current.abi_version = KM3_LIFT_P65_TUNING_ABI;
++                return km3_lift_multi_p65_tuning(f.handle, 1, id, &current) == 0 &&
++                       current.completion && !current.pending && current.result == 0 &&
++                       current.kp == tuning.kp && current.torque_limit_nm == tuning.torque_limit_nm;
++            }));
++        }
++        KM3_REQUIRE(f.EnableAll(1));
++        const auto review = f.ReviewRequest(1, 100, 200);
++        if (!debug) {
++            KM3_REQUIRE(km3_lift_multi_review(f.handle, &review) == 0);
++            KM3_REQUIRE(Wait([&] { return GroupState(f.handle, 1).completed_ticket == 100; }));
++            KM3_CHECK(!GroupState(f.handle, 1).review_ready);
++            continue;
++        }
++        KM3_REQUIRE(f.ReviewReady(review));
++        KM3_REQUIRE(km3_lift_multi_execute(f.handle, 1, review.ticket) == 0);
++        KM3_REQUIRE(Wait([&] {
++            for (const auto& frame : f.b->Frames()) {
++                bool both_match = true;
++                for (unsigned i = 0; i < 2; ++i) {
++                    const auto id = 6 - i;
++                    const auto expected =
++                        drivers::p65max_s::Encode(
++                            id, 1,
++                            {drivers::p65max_s::DegToRad(200), 0, 450. + i * 50, .2 + i * .1, 0})
++                            .value();
++                    const auto offset = 2 + 10 * (id - 1);
++                    both_match = both_match && std::equal(expected.data.begin() + offset,
++                                                          expected.data.begin() + offset + 10,
++                                                          frame.data.begin() + offset);
++                }
++                if (both_match)
++                    return true;
++            }
++            return false;
++        }));
++        KM3_REQUIRE(Wait([&] {
++            return GroupState(f.handle, 1).completed_ticket == review.ticket &&
++                   !GroupState(f.handle, 1).execute_active;
++        }));
++        KM3_CHECK_EQ(GroupState(f.handle, 1).error, 0);
++    }
++}
++namespace {
++Km3LiftBMotionModeState MotionModeState(void* handle, unsigned id) {
++    Km3LiftBMotionModeState state{};
++    state.size = sizeof(state);
++    state.abi_version = KM3_LIFT_B_MOTION_MODE_ABI;
++    // Owner hooks also call this helper. The test harness counters are main-
++    // thread only; preserve query failure in the value checked by the caller.
++    if (const auto error = km3_lift_multi_b_motion_mode(handle, id, &state)) {
++        state.result = error;
++        state.mode = std::numeric_limits<unsigned>::max();
++    }
++    return state;
++}
++Km3LiftBMotionModeRequest ModeRequest(std::initializer_list<unsigned> ids, unsigned mode = 1) {
++    Km3LiftBMotionModeRequest request{};
++    request.size = sizeof(request);
++    request.abi_version = KM3_LIFT_B_MOTION_MODE_ABI;
++    for (const auto id : ids)
++        request.members[request.count++] = {id, mode, 4., .05};
++    return request;
++}
++bool MotionModesFinished(void* handle, const Km3LiftBMotionModeRequest& request,
++                         std::uint64_t completion) {
++    return Wait([&] {
++        for (unsigned i = 0; i < request.count; ++i) {
++            const auto state = MotionModeState(handle, request.members[i].id);
++            if (state.pending || state.completion <= completion)
++                return false;
++        }
++        return true;
++    });
++}
++bool StableB(Fixture& fixture) {
++    return Wait([&] {
++        for (unsigned i = 0; i < fixture.config.b_count; ++i)
++            if (!MemberState(fixture.handle, 1, fixture.config.b[i].id).motion.stationary_observed)
++                return false;
++        return true;
++    });
++}
++}
++KM3_TEST(b_motion_modes_frozen_abi_normal_rejected_and_group_atomic_validation) {
++    KM3_CHECK_EQ(sizeof(Km3LiftBMotionModeState), 104u);
++    KM3_CHECK_EQ(offsetof(Km3LiftBMotionModeState, final_reference_tx_us), 96u);
++    KM3_CHECK_EQ(sizeof(Km3LiftNativePositionState), 104u);
++    KM3_CHECK_EQ(sizeof(Km3LiftDiagnostics), 120u);
++    KM3_CHECK_EQ(km3_lift_b_motion_mode_abi_version(), 1u);
++    Fixture normal(0, 1, true);
++    auto one = ModeRequest({6});
++    KM3_CHECK_EQ(km3_lift_multi_set_b_motion_mode(normal.handle, &one), 2005);
++    Fixture f(0, 2, true, {}, {}, {}, 30000, nullptr, true);
++    KM3_REQUIRE(f.Acquire());
++    KM3_REQUIRE(f.EnableAll(1));
++    KM3_REQUIRE(StableB(f));
++    auto request = ModeRequest({6, 5});
++    request.members[1].speed_deg_s = std::numeric_limits<double>::denorm_min();
++    KM3_CHECK_EQ(km3_lift_multi_set_b_motion_mode(f.handle, &request), 1001);
++    request.members[1].speed_deg_s = 6.; // old configured .1rad/s remains the limit
++    KM3_CHECK_EQ(km3_lift_multi_set_b_motion_mode(f.handle, &request), 1001);
++    KM3_CHECK_EQ(MotionModeState(f.handle, 6).mode, 0u);
++    KM3_CHECK_EQ(MotionModeState(f.handle, 5).mode, 0u);
++    request = ModeRequest({6, 5});
++    KM3_REQUIRE(km3_lift_multi_set_b_motion_mode(f.handle, &request) == 0);
++    KM3_REQUIRE(MotionModesFinished(f.handle, request, 0));
++    const auto first = MotionModeState(f.handle, 6), second = MotionModeState(f.handle, 5);
++    KM3_CHECK_EQ(first.mode, 1u); KM3_CHECK_EQ(second.mode, 1u);
++    KM3_CHECK_EQ(first.generation, second.generation);
++    KM3_CHECK_EQ(first.result, 0); KM3_CHECK_EQ(second.result, 0);
++    one = ModeRequest({6}, 0);
++    KM3_REQUIRE(km3_lift_multi_set_b_motion_mode(f.handle, &one) == 0);
++    KM3_REQUIRE(MotionModesFinished(f.handle, one, first.completion));
++    KM3_CHECK_EQ(MotionModeState(f.handle, 6).mode, 0u);
++    KM3_CHECK_EQ(MotionModeState(f.handle, 5).mode, 1u);
++    auto zero = ModeRequest({});
++    KM3_CHECK_EQ(km3_lift_multi_set_b_motion_mode(f.handle, &zero), 1001);
++    auto invalid = ModeRequest({6, 6});
++    KM3_CHECK_EQ(km3_lift_multi_set_b_motion_mode(f.handle, &invalid), 1001);
++    invalid = ModeRequest({6}); invalid.reserved = 1;
++    KM3_CHECK_EQ(km3_lift_multi_set_b_motion_mode(f.handle, &invalid), 1001);
++}
++KM3_TEST(b_motion_mode_retracts_old_ticket_holds_reference_and_emits_no_mode_frame) {
++    std::atomic<bool> arm{false}, at_boundary{false};
++    std::atomic<std::size_t> frames_before{0};
++    Fixture* fixture = nullptr;
++    auto hooks = std::make_shared<MultiRuntimeTestHooks>();
++    hooks->before_b_motion_mode = [&] {
++        if (arm && fixture && MotionModeState(fixture->handle, 6).pending && arm.exchange(false)) {
++            frames_before = fixture->b->Frames().size();
++            at_boundary = true;
++        }
++    };
++    Fixture f(0, 2, true, hooks, {}, {}, 30000, nullptr, true);
++    fixture = &f;
++    KM3_REQUIRE(f.Acquire()); KM3_REQUIRE(f.EnableAll(1)); KM3_REQUIRE(StableB(f));
++    auto review = f.ReviewRequest(1, 901, 1.);
++    KM3_REQUIRE(f.ReviewReady(review));
++    auto request = ModeRequest({6, 5});
++    arm = true;
++    KM3_REQUIRE(km3_lift_multi_set_b_motion_mode(f.handle, &request) == 0);
++    KM3_REQUIRE(MotionModesFinished(f.handle, request, 0));
++    KM3_CHECK(at_boundary);
++    KM3_CHECK_EQ(km3_lift_multi_execute(f.handle, 1, 901), 2005);
++    KM3_CHECK_EQ(MotionModeState(f.handle, 6).reference_deg, 0.);
++    KM3_CHECK_EQ(MotionModeState(f.handle, 5).reference_deg, 0.);
++    // Every subsequent physical frame is still the previously admitted HOLD.
++    const auto frames = f.b->Frames();
++    for (std::size_t i = frames_before; i < frames.size(); ++i)
++        for (const auto id : {5u, 6u}) {
++            const auto offset = 2 + 10 * (id - 1);
++            KM3_CHECK_EQ(frames[i].data[offset], 0u);
++            KM3_CHECK_EQ(frames[i].data[offset + 1], 0x80u);
++            KM3_CHECK_EQ(frames[i].data[offset + 2], 0u);
++            KM3_CHECK_EQ(frames[i].data[offset + 3], 0x80u);
++        }
++    review.ticket = 902;
++    KM3_REQUIRE(f.ReviewReady(review));
++    KM3_REQUIRE(km3_lift_multi_execute(f.handle, 1, review.ticket) == 0);
++    KM3_CHECK_EQ(km3_lift_multi_set_b_motion_mode(f.handle, &request), 2002);
++    KM3_REQUIRE(Wait([&] { return GroupState(f.handle, 1).completed_ticket == 902; }));
++    KM3_CHECK_EQ(GroupState(f.handle, 1).error, 0);
++    for (const auto id : {5u, 6u}) {
++        const auto state = MotionModeState(f.handle, id);
++        KM3_CHECK(state.reference_complete); KM3_CHECK(state.arrival_observed);
++        const auto member = MemberState(f.handle, 1, id);
++        KM3_CHECK(state.final_reference_tx_us > member.first_start_tx_us);
++        KM3_CHECK(member.diagnostics.matched_reply_mono_us > state.final_reference_tx_us);
++        // Repeating the final normal HOLD must not move the comparison boundary.
++        const auto first_final = state.final_reference_tx_us;
++        KM3_REQUIRE(Wait([&] {
++            return MemberState(f.handle, 1, id).diagnostics.matched_reply_mono_us >
++                   member.diagnostics.matched_reply_mono_us;
++        }));
++        KM3_CHECK_EQ(MotionModeState(f.handle, id).final_reference_tx_us, first_final);
++    }
++}
++KM3_TEST(b_motion_mode_active_acquisition_rejected_by_locked_execute_state) {
++    Fixture f(0, 1, true, {}, {}, {}, 30000, nullptr, true);
++    f.force_test_cleanup = true;
++    f.b->drop_mask = uint64_t{1} << 6;
++    KM3_REQUIRE(km3_lift_multi_acquire_p65_disabled(f.handle, 919, 2) == 0);
++    const auto request = ModeRequest({6});
++    KM3_CHECK_EQ(km3_lift_multi_set_b_motion_mode(f.handle, &request), 2002);
++    KM3_REQUIRE(Wait([&] { return !GroupState(f.handle, 1).execute_active; }));
++    KM3_CHECK_EQ(MotionModeState(f.handle, 6).mode, 0u);
++}
++KM3_TEST(b_motion_mode_unselected_stop_and_expired_boundary_reject_all_and_log_actual_result) {
++    for (const bool expired : {false, true}) {
++        std::atomic<bool> arm{false};
++        Fixture* fixture = nullptr;
++        auto hooks = std::make_shared<MultiRuntimeTestHooks>();
++        hooks->before_b_motion_mode = [&] {
++            if (arm && fixture && MotionModeState(fixture->handle, 6).pending && arm.exchange(false)) {
++                if (expired)
++                    SleepUntilMonotonic(MonotonicUs() + 160000);
++                else
++                    KM3_CHECK_EQ(km3_lift_multi_request(fixture->handle, 1, 5, KM3_LIFT_STOP, 0, 0, 0), 0);
++            }
++        };
++        Fixture f(0, 2, true, hooks, {}, {}, 30000, nullptr, true);
++        fixture = &f;
++        KM3_REQUIRE(f.Acquire()); KM3_REQUIRE(f.EnableAll(1)); KM3_REQUIRE(StableB(f));
++        auto request = ModeRequest({6});
++        arm = true;
++        KM3_REQUIRE(km3_lift_multi_set_b_motion_mode(f.handle, &request) == 0);
++        KM3_REQUIRE(MotionModesFinished(f.handle, request, 0));
++        const auto state = MotionModeState(f.handle, 6);
++        KM3_CHECK(state.result != 0); KM3_CHECK_EQ(state.mode, 0u);
++        KM3_CHECK_EQ(MotionModeState(f.handle, 5).mode, 0u);
++        KM3_REQUIRE(Wait([&] {
++            std::ifstream log(f.directory + "/B/id-6/operations.jsonl");
++            const std::string contents((std::istreambuf_iterator<char>(log)), {});
++            return contents.find("\"action\":103") != std::string::npos &&
++                   contents.find("\"motion_mode_result\":" + std::to_string(state.result)) != std::string::npos;
++        }));
++    }
++}
++KM3_TEST(b_motion_mode_rejects_unselected_special_transaction_and_transport_unknown) {
++    for (const bool transport_failure : {false, true}) {
++        Fixture f(0, 2, true, {}, {}, {}, 30000, nullptr, true);
++        f.force_test_cleanup = true;
++        KM3_REQUIRE(f.Acquire()); KM3_REQUIRE(f.EnableAll(1)); KM3_REQUIRE(StableB(f));
++        if (!transport_failure) {
++            // Drop the sibling's explicitly requested FD observation. Its public
++            // queued action completes before the driver pending special does.
++            f.b->drop_mask = uint64_t{1} << 5;
++            KM3_REQUIRE(f.Action(1, 5, 3, 0, 0, 2));
++            KM3_REQUIRE(Wait([&] { return MemberState(f.handle, 1, 5).diagnostics.pending_msgid; }, 20000));
++        }
++        auto request = ModeRequest({6});
++        KM3_REQUIRE(km3_lift_multi_set_b_motion_mode(f.handle, &request) == 0);
++        if (transport_failure)
++            f.b->inject_unknown = true;
++        KM3_REQUIRE(MotionModesFinished(f.handle, request, 0));
++        const auto state = MotionModeState(f.handle, 6);
++        KM3_CHECK_EQ(state.mode, 0u);
++        KM3_CHECK_EQ(state.result, transport_failure ? 2004 : 2005);
++    }
++}
+ KM3_TEST_MAIN()

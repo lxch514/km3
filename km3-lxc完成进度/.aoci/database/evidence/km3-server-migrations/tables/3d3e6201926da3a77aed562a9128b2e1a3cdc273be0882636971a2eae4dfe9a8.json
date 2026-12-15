@@ -1,0 +1,64 @@
+{
+  "version": "database-evidence/v1",
+  "object_ref": "database://km3-server-migrations/public/schema_migrations",
+  "engine": "postgresql",
+  "source_id": "km3-server-migrations",
+  "database": "km3_migration_schema",
+  "namespace": "public",
+  "name": "schema_migrations",
+  "kind": "base_table",
+  "columns": [
+    {
+      "ordinal": 1,
+      "name": "version",
+      "native_type": "character varying(4)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 2,
+      "name": "filename",
+      "native_type": "text",
+      "canonical_type": "text",
+      "nullable": false
+    },
+    {
+      "ordinal": 3,
+      "name": "sha256",
+      "native_type": "character varying(64)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 4,
+      "name": "applied_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false,
+      "default_expression": "now()"
+    }
+  ],
+  "primary_key": {
+    "name": "schema_migrations_pkey",
+    "columns": [
+      "version"
+    ]
+  },
+  "unique_constraints": [],
+  "foreign_keys": [],
+  "checks": [],
+  "indexes": [
+    {
+      "name": "schema_migrations_pkey",
+      "unique": true,
+      "primary": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "version"
+        }
+      ]
+    }
+  ]
+}

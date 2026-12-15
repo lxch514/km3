@@ -1,0 +1,15 @@
+{
+  "command": [
+    "scp",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/m37-vendor-example-r1/mvd_motor",
+    "root@192.168.0.246:/data/km3/ts5009-lift/20261117T064647.042469Z-vendor-binary/mvd_motor"
+  ],
+  "exit_code": 0,
+  "stdin_sha256": null
+}

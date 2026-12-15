@@ -1,0 +1,135 @@
+{
+  "schema": "executor012-017-local-result-summary-v1",
+  "rc": 0,
+  "public": {
+    "command_id": "01a1bdd1-dd7d-77ee-b281-8233af287942",
+    "command_seq": "9",
+    "ts": "2026-11-09T01:00:09.981Z",
+    "envelope_sha256": "6612d063026a72d98d2f227205d8cdeed16de9ac77db3092abd2bfb43dad8b70",
+    "canonical_sha256": "704674d8baa36855cdd7b74af976a2776eec09ca9d208a78d70a9f1fdfb5c1bb",
+    "prior_sha256": "f007b01cbc5385e724ccffbd2ee884a88f118704ff04f1c5e99eeab985404a08",
+    "signature_both_validators": true,
+    "signed_timeout_ms": 30000,
+    "deadline_us": 1794186039981000
+  },
+  "hot_remaining_before_ssh_us": 24565781,
+  "cases": [
+    {
+      "name": "simulated-rewrite",
+      "delta": {
+        "driver_dispatch_count": 0,
+        "driver_submit_count": 0,
+        "stop_request_count": 0
+      },
+      "pre_send_wall_us": 1794186018388141,
+      "remaining_to_original_deadline_us": 21592859,
+      "received": [
+        {
+          "wire_hex": "00000076010101934996088102122439643266646263322d393366662d346465352d613963322d37356261343538326433333718e0f6a5e2d7f9970320930362350a2430316131626464312d646437642d373765652d623238312d3832333361663238373934321a0d45554e415554484f52495a4544",
+          "wire_sha256": "a6ddf48afad71aa03b37ef884d8344f872776b8f2f87234635666df399291021"
+        }
+      ]
+    },
+    {
+      "name": "naturally-expired",
+      "delta": {
+        "driver_dispatch_count": 0,
+        "driver_submit_count": 0,
+        "stop_request_count": 0
+      },
+      "pre_send_wall_us": 1794186042405074,
+      "remaining_to_original_deadline_us": -2424074,
+      "received": [
+        {
+          "wire_hex": "000000790101019135e0088102122431313937343864312d653132312d346134372d626461622d64383162346631633135643418a7e7dfedd7f9970320910362380a2430316131626464312d646437642d373765652d623238312d3832333361663238373934321a1045434f4d4d414e445f54494d454f5554",
+          "wire_sha256": "aae0c96109bafc88492399b1e6622ef7959ef76fc7181d6b5c5a68ff4c5ec9fc"
+        }
+      ]
+    }
+  ],
+  "offline_validation": {
+    "counter_limit": "fixed two negatives only; all submit/dispatch/stop deltas0 with stable cross-case anchor; source/ELF binding required independently",
+    "offline_validation": [
+      {
+        "delta": {
+          "driver_dispatch_count": 0,
+          "driver_submit_count": 0,
+          "stop_request_count": 0
+        },
+        "expected_error": "EUNAUTHORIZED",
+        "name": "simulated-rewrite"
+      },
+      {
+        "delta": {
+          "driver_dispatch_count": 0,
+          "driver_submit_count": 0,
+          "stop_request_count": 0
+        },
+        "expected_error": "ECOMMAND_TIMEOUT",
+        "name": "naturally-expired"
+      }
+    ],
+    "scope": "local device TCP input only; no B/C, physical fiber or actual VPS rewrite proof"
+  },
+  "observer_processes": 4,
+  "samples": 12,
+  "all12_counters": [
+    "1",
+    "1",
+    "2"
+  ],
+  "rt_epoch": "2d1a2731-38b2-4516-a7be-92267c45057c",
+  "counts": {
+    "preflight_ssh": 2,
+    "bridge_ssh": 1,
+    "sign_taps": 1,
+    "export_swipes": 1,
+    "adb_calls": 46
+  },
+  "old016_known_markers_rechecked_exact": true,
+  "files": {
+    "B4-live-prep-017/operator-execute-once-001-ui/public-envelope.json": {
+      "sha256": "6612d063026a72d98d2f227205d8cdeed16de9ac77db3092abd2bfb43dad8b70",
+      "bytes": 596
+    },
+    "B4-live-prep-017/operator-execute-once-001-ui/public-verification.json": {
+      "sha256": "bc3d6df1f135ad312dbf7f79cdbd5164b7765edc3b8104131f9d06f26bce93a9",
+      "bytes": 1841
+    },
+    "B4-live-prep-017/operator-execute-once-001-ui/hot-path.json": {
+      "sha256": "72fa8ecb2ade51d9178c3444fc92cb5c947aab067aa5a69230e6c020318827bd",
+      "bytes": 432
+    },
+    "B4-live-prep-017/operator-execute-once-001-ui/offline-validation.json": {
+      "sha256": "8727e51e2bfb88a4b2e2e1b121cceca5bc2cc99e9893e541b881ff2abd94c48e",
+      "bytes": 557
+    },
+    "B4-live-prep-017/operator-execute-once-001-ui/ssh.stdout.raw": {
+      "sha256": "306f1ebba12c49fbfcdb5e5e0dc0b7107a92068ec4f70f6738d8e1b31d3c0932",
+      "bytes": 16428
+    },
+    "B4-live-prep-017/operator-execute-once-001-ui/ssh.stderr.raw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "B4-live-prep-017/operator-execute-once-001-ui/ssh-command.json": {
+      "sha256": "6ab3e0f230c41127b52ff4011272c123de1b73c6c72df6615fc170cea33b4e3e",
+      "bytes": 216
+    },
+    "B4-live-prep-017/operator-execute-once-001-ui/receipt.json": {
+      "sha256": "a1a8a5cdc0c6b764a4b2205c6a19b6c61d6c8f54ac07981819485631363c91ee",
+      "bytes": 438
+    },
+    "B4-live-prep-017/operator-execute-once-001-ui/commands.json": {
+      "sha256": "628c110b14fc77ea420420ecc03e781c172f7df36bdb61ada35d5825ff6dec74",
+      "bytes": 10983
+    },
+    "B4-live-prep-017/operator-execute-once-001-ui/packet.json": {
+      "sha256": "ce12aa1a1952c273499bf86f21701394e73d111725fcbf99fc1dadcc56bf22f1",
+      "bytes": 5315
+    }
+  },
+  "native_vps_rewrite_proven": false,
+  "restoration": "15000 pending separate gate",
+  "cleanup": "Stopped after this actual experiment; no later external calls. Original and current markers/raw evidence retained."
+}

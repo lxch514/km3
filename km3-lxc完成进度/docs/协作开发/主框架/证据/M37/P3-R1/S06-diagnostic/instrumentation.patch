@@ -1,0 +1,127 @@
+--- original/device/src/lift/binding.cpp
++++ diagnostic/device/src/lift/binding.cpp
+@@ -1,3 +1,4 @@
++#include "diagnostic.hpp"
+ #include "binding.hpp"
+ #include "km3/clock.hpp"
+ #include <algorithm>
+@@ -44,6 +45,7 @@
+     return module_->closing.load() ? ErrorCode::EDeviceOffline : ErrorCode::Ok;
+ }
+ void MailboxBinding::Fence(ErrorCode e) noexcept {
++    s06diag::Record("binding-fence",config_.instance,{static_cast<unsigned>(e),static_cast<unsigned>(channel_failure_.load()),static_cast<unsigned>(module_->failure.load()),module_->closing.load()});
+     int expected = static_cast<int>(ErrorCode::Ok);
+     (void)channel_failure_.compare_exchange_strong(expected, static_cast<int>(e));
+ }
+@@ -253,10 +255,11 @@
+     health_sample_.store(h.sample_seq);
+     health_sample_time_.store(h.sample_mono_us);
+     health_sequence_.fetch_add(1);
++    s06diag::Record("owner-health",config_.instance,{health_sequence_.load(),static_cast<unsigned>(h.validity),static_cast<unsigned>(h.error),h.ready,h.sample_seq,h.sample_mono_us,h.invalidation_epoch,h.recovery_sample_floor,h.has_manufacturer_error,h.manufacturer_error});
+ }
+ bool MailboxBinding::ReadHealth(AxisHealth& h) const noexcept {
+     const auto first = health_sequence_.load();
+-    if (first & 1) return false;
++    if (first & 1) { s06diag::health={first,first,1}; s06diag::Record("health-odd",config_.instance,{first}); return false; }
+     const auto status = health_status_.load();
+     h.validity = static_cast<driver::Validity>(status & 0xff);
+     h.ready = (status & (1u << 8)) != 0;
+@@ -267,7 +270,10 @@
+     h.recovery_sample_floor = health_floor_.load();
+     h.sample_seq = health_sample_.load();
+     h.sample_mono_us = health_sample_time_.load();
+-    return first == health_sequence_.load();
++    const auto last = health_sequence_.load();
++    s06diag::health={first,last,first==last?0u:2u};
++    if(first!=last)s06diag::Record("health-mismatch",config_.instance,{first,last});
++    return first == last;
+ }
+ bool MailboxBinding::OwnerSnapshot(const driver::DriverSnapshot& s) noexcept {
+     if (s.instance_id != config_.instance || !driver::ValidateSnapshot(s) ||
+@@ -297,6 +303,7 @@
+     out.max_age_ms = std::min(out.max_age_ms, config_.max_age_ms);
+     AxisHealth h;
+     const bool consistent = ReadHealth(h);
++    const auto diagnostic_health = s06diag::health;
+     const auto failure = Failure();
+     if (failure != ErrorCode::Ok || !consistent) {
+         out.validity = out.sample_seq ? driver::Validity::Fault : driver::Validity::Missing;
+@@ -322,6 +329,7 @@
+         out.validity = driver::Validity::Stale;
+         out.error = ErrorCode::ECommandRejected;
+     }
++    s06diag::Record("snapshot",config_.instance,{consistent,static_cast<unsigned>(failure),static_cast<unsigned>(last_failure),static_cast<unsigned>(out.validity),static_cast<unsigned>(out.error),out.sample_seq,diagnostic_health.first,diagnostic_health.last,diagnostic_health.reason,static_cast<unsigned>(module_->failure.load()),static_cast<unsigned>(channel_failure_.load()),module_->closing.load()});
+     return Status::Ok();
+ }
+ void MailboxBinding::OwnerRevoke() noexcept { owner_epoch_.fetch_add(1); }
+--- original/device/src/lift/owner.cpp
++++ diagnostic/device/src/lift/owner.cpp
+@@ -1,3 +1,4 @@
++#include "diagnostic.hpp"
+ #include "owner.hpp"
+ #include "km3/clock.hpp"
+ #include "km3/lift/multi_bus.hpp"
+@@ -174,7 +175,7 @@
+     }
+     void SharedFailure() {
+         const auto e = transport.Failure();
+-        if (e != ErrorCode::Ok) signals.failure.store(static_cast<int>(e));
++        if (e != ErrorCode::Ok) { s06diag::Record("transport-failure",physical,{static_cast<unsigned>(e)}); signals.failure.store(static_cast<int>(e)); }
+     }
+     void Event(Axis& a, driver::CommandTicket t, Phase p, ErrorCode e,
+                const char* detail, CompletionBasis basis = CompletionBasis::Unconfirmed) {
+@@ -207,6 +208,7 @@
+         }
+     }
+     void Fence(ErrorCode e) {
++        s06diag::Record("owner-fence",physical,{static_cast<unsigned>(e),fenced.load(),static_cast<unsigned>(signals.failure.load()),signals.closing.load(),static_cast<unsigned>(transport.Failure()),pending_count});
+         if (!fenced.exchange(true)) {
+             channel_error = ErrorOr(e);
+             for (auto& a : axes) {
+@@ -284,11 +286,11 @@
+                 const auto now = MonotonicUs();
+                 if (physical == 1 && f.value().id >= 0x580 && f.value().id <= 0x5ff) {
+                     const auto id = f.value().id & 0x7f;
+-                    if (a_rx_count[id] == 16) { Fence(ErrorCode::EDeviceBusy); return Result<CanFrame>::Err(ErrorCode::EDeviceBusy); }
++                    if (a_rx_count[id] == 16) { s06diag::Record("a-rx-full",physical,{id,a_rx_count[id],a_rx_head[id],f.value().id}); Fence(ErrorCode::EDeviceBusy); return Result<CanFrame>::Err(ErrorCode::EDeviceBusy); }
+                     a_rx_times[id][(a_rx_head[id] + a_rx_count[id]++) % 16] = now;
+                 } else if (physical == 0 && f.value().id >= 1 && f.value().id <= 6) {
+                     const auto id = f.value().id - 1;
+-                    if (b_rx_count[id] == 32) { Fence(ErrorCode::EDeviceBusy); return Result<CanFrame>::Err(ErrorCode::EDeviceBusy); }
++                    if (b_rx_count[id] == 32) { s06diag::Record("b-rx-full",physical,{id,b_rx_count[id],b_rx_head[id],f.value().id}); Fence(ErrorCode::EDeviceBusy); return Result<CanFrame>::Err(ErrorCode::EDeviceBusy); }
+                     b_rx_times[id][(b_rx_head[id] + b_rx_count[id]++) % 32] = now;
+                 }
+                 return f;
+--- original/device/tests/test_lift_p3g_sdo.cpp
++++ diagnostic/device/tests/test_lift_p3g_sdo.cpp
+@@ -1,3 +1,4 @@
++#include "diagnostic.hpp"
+ #include "km3/clock.hpp"
+ #include "km3/security.hpp"
+ #include <openssl/sha.h>
+@@ -945,9 +946,16 @@
+                   (late ? "-late" : "-drop"), helper, evidence, options);
+     // Ready snapshots do not imply that the independent Complete copy is drained.
+     // Keep the original wait budget and require both before the initial assertions.
++    s06diag::Record("initial-wait-begin",which,{pre,late,node});
+     KM3_REQUIRE(f.Wait([&] {
+-        return AllReady(f) && !Events(f, ScriptEventKind::Complete, node).empty();
++        const bool ready = AllReady(f);
++        const bool result = ready && !Events(f, ScriptEventKind::Complete, node).empty();
++        s06diag::Record("initial-predicate",which,{pre,late,node,ready,result,
++            f.Ready(1),f.Ready(2),f.Ready(3),f.Ready(4),
++            static_cast<unsigned>(f.Latest(2).validity),static_cast<unsigned>(f.Latest(2).error),f.Latest(2).sample_seq});
++        return result;
+     }));
++    s06diag::Record("initial-wait-passed",which,{pre,late,node});
+     const auto initial = f.Latest(node);
+     if (which == 7) {
+         KM3_CHECK(initial.has_manufacturer_error && initial.manufacturer_error == 0x2312);
+@@ -1743,6 +1751,7 @@
+         KM3_CHECK(false);
+         std::fprintf(stderr, "fixture exception: %s\n", e.what());
+     }
++    s06diag::Dump();
+     ProbeSummary(run.string());
+     std::printf("1 case, %d checks, %d failures, 0 skips\n", km3test::CheckCount(),
+                 km3test::FailureCount());

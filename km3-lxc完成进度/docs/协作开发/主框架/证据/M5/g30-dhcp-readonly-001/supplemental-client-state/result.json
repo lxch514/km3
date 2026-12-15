@@ -1,0 +1,192 @@
+{
+  "status": "unknown: no safely scoped device-side current-state/timer observation obtained",
+  "reviewed_official_source_tag": "android-14.0.0_r1",
+  "source_identity_limit": "AOSP reference only; no claim this is vendor ROM exact source or behavior",
+  "official_source_findings": [
+    {
+      "file": "NetworkStackService.java",
+      "lines": [
+        425,
+        478
+      ],
+      "finding": "Only version is special-cased. Ordinary dump traverses every live IpClient, then other IpClient and validation logs. No interface filter in this dump method."
+    },
+    {
+      "file": "IpClient.java",
+      "lines": [
+        1202,
+        1273
+      ],
+      "finding": "confirm argument calls confirmConfiguration. Ordinary dump may call startReadPacketFilter for APF snapshots and prints provisioning/config/logs. No pure eth0-only current-state/timer selector."
+    },
+    {
+      "file": "IpClient.java",
+      "lines": [
+        1229,
+        1244
+      ],
+      "finding": "If ordinary dump were permitted, IpClient not yet started and current ProvisioningConfiguration=N/A could be relevant signals; these were NOT observed on G30."
+    }
+  ],
+  "device_commands": [],
+  "device_command_rc": "not executed",
+  "candidate_not_executed_argv": [
+    "/home/zakiu/Android/Sdk/platform-tools/adb",
+    "-s",
+    "192.168.0.199:1234",
+    "shell",
+    "dumpsys",
+    "-t",
+    "8",
+    "network_stack"
+  ],
+  "candidate_input_scope": "Would be whole NetworkStack across all clients, not eth0; would need in-memory filtering and possible APF-read snapshot callbacks for unrelated clients. No dump output was requested, read, saved or published.",
+  "reason_stopped": "No precisely scoped pure state read established. Parent task explicitly permits unknown/stop when no safely scoped observation exists.",
+  "state_conclusions": {
+    "IpClient_current_state": "unknown",
+    "DhcpClient_current_state": "unknown",
+    "DHCP_retry_timer": "unknown",
+    "on_demand_request_hypothesis": "unconfirmed"
+  },
+  "scope_preserved": "No new ADB/SSH, packet capture, network request, DHCP start/renew, App launch, reset/confirm, or config/service changes.",
+  "original_evidence_integrity": {
+    "passed": 31,
+    "total": 31,
+    "checks": [
+      {
+        "name": "board-after.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "board-before.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "board-dhcp-capture.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "board-dhcp-capture.pcap",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "board-identity-retry.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "board-identity.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "board_identity.py",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "board_identity_initial_failed.py",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "board_observe.py",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "capture-decoded.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "collect.py",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "command-index.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "decode_pcap.py",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "g30-after-addr.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "g30-after-ethernet.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "g30-after-ifconfig.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "g30-before-addr.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "g30-before-ethernet.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "g30-before-ifconfig.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "g30-identity-abi.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "g30-identity-api.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "g30-identity-build.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "g30-identity-manufacturer.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "g30-identity-model.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "g30-identity-state.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "g30-logcat.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "invariants.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "local-adb-listener-retry.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "local-adb-listener.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "verification-receipt.json",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "verify.py",
+        "sha256_unchanged": true
+      },
+      {
+        "name": "SHA256SUMS.json",
+        "sha256": "e87261d779b27e449a3863aa0a90cee495bb7388123897f100e0eec98b39616a",
+        "status": "existing manifest retained verbatim"
+      }
+    ]
+  },
+  "routing": {
+    "last_token_usage_input_tokens": "unknown",
+    "conservative_context_estimate": "below 80K, parent estimate, not actual runtime usage"
+  },
+  "created_utc": "2026-11-06T10:20:24.942606+00:00"
+}

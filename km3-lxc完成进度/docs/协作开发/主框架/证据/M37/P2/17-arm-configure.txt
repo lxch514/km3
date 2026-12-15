@@ -1,0 +1,16 @@
+command: cmake -S device -B build-arm64 -DCMAKE_TOOLCHAIN_FILE=/home/zakiu/km3-worktrees/ts5009-lift/device/cmake/aarch64-linux-gnu.cmake -DCMAKE_BUILD_TYPE=Release -DKM3_SANITIZER=none
+start: 2026-11-17T10:49:00.628919+08:00
+-- km3 target pkg-config dirs: /usr/lib/aarch64-linux-gnu/pkgconfig:/usr/aarch64-linux-gnu/lib/pkgconfig:/usr/share/pkgconfig
+-- km3 host protoc: /usr/bin/protoc (3.12.4); target protobuf: 3.12.4
+-- km3 device configuration:
+--   build type    : Release
+--   protobuf      : TRUE
+--   zeromq        : TRUE
+--   spdlog        : 0
+--   sqlite3       : FALSE
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/zakiu/km3-worktrees/ts5009-lift/build-arm64
+
+rc: 0
+end: 2026-11-17T10:49:00.880087+08:00

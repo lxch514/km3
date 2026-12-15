@@ -1,0 +1,33 @@
+{
+  "old_config": {
+    "local_path": "docs/协作开发/主框架/证据/M37/UNIFIED-R1/inventory/old-body-config.json",
+    "remote_path": "/data/km3/hwtools/lift-bench-7f3f5a4f3953/config.json",
+    "source_sha": "7f3f5a4f3953fd192be03451443823088c458e3c",
+    "sha256": "7091cba578aa99497e3f076c2f73e67d9c47c70f707276edbf4c3d59b6329872"
+  },
+  "reviewed_ts_config": {
+    "path": "docs/协作开发/主框架/证据/M37/PRACTICAL-R1/ROOT-expected-config.json",
+    "sha256": "6f778b97f4aafbe6725adf597ab267cdf4a1126c4eebb7ae28ae05128ef1ee27"
+  },
+  "reviewed_evidence": {
+    "path": "docs/协作开发/主框架/证据/M37/UNIFIED-R1/delivery/ts5009-reviewed-evidence.json",
+    "sha256": "4010cdecacc4c33fb52c1bc2f1e249b9355a998aa1009fbf81a658c61772af0d"
+  },
+  "expected_active_config": {
+    "path": "docs/协作开发/主框架/证据/M37/UNIFIED-R1/delivery/expected-unified-config.json",
+    "sha256": "18dcf4b4c6a10f9293be2e07f87639b9a1ec59d656346fa4ef2fa4880d4b7bf1"
+  },
+  "state_files": [
+    {
+      "path": "/data/km3/hwtools/lift-bench-state.json",
+      "sha256": "c0f1be923eb41c69c11d2f3fadef8a77ee230e144c3ce7c01c542da46f9ae2d7",
+      "action": "retain same external path; install verifies fresh bytes"
+    }
+  ],
+  "policy": "All original AB keys/values and exact TS object preserved. No native operations. Final migration plan awaits Root frozen target source SHA; Root rechecks live source bytes before install.",
+  "package_options": {
+    "vendor_libusb": "/tmp/km3-lift-debug-deploy-20261116/vendor/libusb-1.0.so.0",
+    "vendor_libusb_sha256": "392266971a4bc816ca3f7fe0b0b763306aefb242f14244b83aa8fe6b568ee57c",
+    "fixed_fd2_port": "auto"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "utc": "2026-11-08T05:22:14.826725+00:00",
+  "totals": {
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "class": "com.km3.console.modules.C6ProbeModuleTest",
+      "test_names": [
+        "existingThrusterCapabilityDoesNotExposeNewLeaf",
+        "moduleIdentityAndCapabilityAreIndependentOfRuntimeId",
+        "uniqueKindAddsLeafAndRemovalHidesItWithTheSameModuleSet",
+        "sampleFreshnessUsesExactBudgetAndRejectsUnknownClockOrValidity"
+      ],
+      "sha256": "be4d3823e0fcf7a16cf0b339eda3f006cb55a2ecaad069b7ca79492c7d6e059b"
+    },
+    {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "class": "com.km3.console.modules.ConsoleModuleTest",
+      "test_names": [
+        "unknownOrEmptyCapabilitiesOnlyShowUnconditionalModules",
+        "duplicateRouteIsRejectedEvenForUnavailableModules",
+        "partialCapabilitiesDoNotSatisfyRequirements",
+        "selectsModulesWhenAllRequirementsArePresent",
+        "duplicateIdIsRejectedEvenForUnavailableModules"
+      ],
+      "sha256": "e847e25bace95011a8b7b45d528ca62912367a9897d8128c39845313702f8510"
+    }
+  ],
+  "source_binding": "currentinput004 fiveproductionfixes unchanged aftertargetedtest; noADB/noAPKreplacement",
+  "rc": 0,
+  "actual_runtime_C6_threephase": "pending"
+}

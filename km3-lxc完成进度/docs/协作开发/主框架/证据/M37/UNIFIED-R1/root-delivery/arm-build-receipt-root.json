@@ -1,0 +1,106 @@
+{
+  "source_sha": "ee6120c2bbd7b7249660cd035a3bedd996bb1acf",
+  "architecture": "aarch64",
+  "build_type": "Release",
+  "build_root": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/unified-arm-stage-ee6120c2bbd7-r2",
+  "artifacts": {
+    "tools/lift_bench/libkm3_lift_bench.so.2.0.0": "f7788ca2c35226490cb40c9f448f4612ffdcfa23ac5d965ac6c1ba78e13b91ba",
+    "tools/lift_bench/libkm3_ts5009_bench.so.1.0.0": "a61a9fc82faf091ae5837fee52ec5c95bfca554c8d2dc605b2197bdbf40bb3f9",
+    "tools/lift_bench/km3-lift-can-helper": "b809a620c93362b8ee5732fe611bc58162f498df088ce7a86389880042d79b62",
+    "libpmp4010_velocity.so.1.0.0": "59ab5e0554b12cc21d47ea8b8113387bd4c02c0766ada28def0051986b726404"
+  },
+  "libusb": {
+    "path": "/tmp/km3-lift-debug-deploy-20261116/vendor/libusb-1.0.so.0",
+    "sha256": "392266971a4bc816ca3f7fe0b0b763306aefb242f14244b83aa8fe6b568ee57c"
+  },
+  "sdk": {
+    "path": "/home/zakiu/km3-worktrees/ts5009-lift/device/vendor/lys-sdk/lib/liblyscan.so",
+    "sha256": "ac9128608479af6a50fa26c85a1f7e8cec79e8e88a53cc8318a070e06bceb071",
+    "enabled_compile_definition": "KM3_WITH_LYS_SDK=1"
+  },
+  "artifact_layout": [
+    {
+      "entry_path": "build-arm64/tools/lift_bench/libkm3_lift_bench.so",
+      "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/lift_bench/libkm3_lift_bench.so.2.0.0",
+      "relative_to_build": "tools/lift_bench/libkm3_lift_bench.so.2.0.0",
+      "sha256": "f7788ca2c35226490cb40c9f448f4612ffdcfa23ac5d965ac6c1ba78e13b91ba",
+      "soname": [
+        "libkm3_lift_bench.so.2"
+      ],
+      "symlinks": [
+        {
+          "path": "tools/lift_bench/libkm3_lift_bench.so",
+          "target": "libkm3_lift_bench.so.2"
+        },
+        {
+          "path": "tools/lift_bench/libkm3_lift_bench.so.2",
+          "target": "libkm3_lift_bench.so.2.0.0"
+        }
+      ]
+    },
+    {
+      "entry_path": "build-arm64/tools/lift_bench/libkm3_ts5009_bench.so",
+      "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+      "relative_to_build": "tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+      "sha256": "a61a9fc82faf091ae5837fee52ec5c95bfca554c8d2dc605b2197bdbf40bb3f9",
+      "soname": [
+        "libkm3_ts5009_bench.so.1"
+      ],
+      "symlinks": [
+        {
+          "path": "tools/lift_bench/libkm3_ts5009_bench.so",
+          "target": "libkm3_ts5009_bench.so.1"
+        },
+        {
+          "path": "tools/lift_bench/libkm3_ts5009_bench.so.1",
+          "target": "libkm3_ts5009_bench.so.1.0.0"
+        }
+      ]
+    },
+    {
+      "entry_path": "build-arm64/tools/lift_bench/km3-lift-can-helper",
+      "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/lift_bench/km3-lift-can-helper",
+      "relative_to_build": "tools/lift_bench/km3-lift-can-helper",
+      "sha256": "b809a620c93362b8ee5732fe611bc58162f498df088ce7a86389880042d79b62",
+      "soname": [],
+      "symlinks": []
+    },
+    {
+      "entry_path": "build-arm64/libpmp4010_velocity.so.1.0.0",
+      "resolved_path": "/home/zakiu/km3-worktrees/ts5009-lift/build-arm64/libpmp4010_velocity.so.1.0.0",
+      "relative_to_build": "libpmp4010_velocity.so.1.0.0",
+      "sha256": "59ab5e0554b12cc21d47ea8b8113387bd4c02c0766ada28def0051986b726404",
+      "soname": [
+        "libpmp4010_velocity.so.1"
+      ],
+      "symlinks": [
+        {
+          "path": "libpmp4010_velocity.so",
+          "target": "libpmp4010_velocity.so.1"
+        },
+        {
+          "path": "libpmp4010_velocity.so.1",
+          "target": "libpmp4010_velocity.so.1.0.0"
+        }
+      ]
+    }
+  ],
+  "cmake_cache": {
+    "path": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/unified-arm-stage-ee6120c2bbd7-r2/CMakeCache.txt",
+    "sha256": "ef6ffc0f6bab6b7d2a58cc9e8798a7884f76e71b7ebb69a9ca3a828b8f1063f8"
+  },
+  "cpp_input_aggregate_sha256": "18975ba54873c91b33bda2ea95a5d22e51b8fac4923014e3b4c1b35751ac2b39",
+  "source_binding": {
+    "build_start_head": "d26845a2c57860e6e225a2fd65858d32c92b6dbd",
+    "configure_preceded_freeze_commit": true,
+    "method": "all429 pre-build file SHA256 values match frozen git blob bytes and unchanged post-build files",
+    "evidence": "frozen-source-match.json",
+    "source_label_at_configure_was_not_frozen_commit": true
+  },
+  "staging_provenance": {
+    "original_build_root": "/home/zakiu/km3-worktrees/ts5009-lift/build-arm64",
+    "original_receipt_sha256": "8c9e0d1cd78cc90206597ef9f7b7fb239e5df87af9753fe05d07ad32f629fb29",
+    "staging_action": "exact copies of 4 receipted real ELFs and verified aliases/cache; excludes preexisting duplicate TS paths; no rebuild/no deletion",
+    "staging_root": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/unified-arm-stage-ee6120c2bbd7-r2"
+  }
+}

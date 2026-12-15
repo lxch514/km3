@@ -1,0 +1,24 @@
+{
+  "command": [
+    "cmake",
+    "-S",
+    "device",
+    "-B",
+    "build-arm64",
+    "-DCMAKE_TOOLCHAIN_FILE=/home/zakiu/km3-worktrees/ts5009-lift/device/cmake/aarch64-linux-gnu.cmake",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DKM3_SANITIZER=none",
+    "-DKM3_BUILD_TESTS=ON",
+    "-DKM3_BENCH_SANITIZER=none",
+    "-DKM3_LYS_SYSTEM_LIBUSB=/tmp/km3-lift-debug-deploy-20261116/vendor/libusb-1.0.so.0"
+  ],
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "start": "2026-11-18T02:40:07.165492+00:00",
+  "end": "2026-11-18T02:40:07.466245+00:00",
+  "rc": 0,
+  "stdout": "12-arm-config.stdout",
+  "stderr": "12-arm-config.stderr",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

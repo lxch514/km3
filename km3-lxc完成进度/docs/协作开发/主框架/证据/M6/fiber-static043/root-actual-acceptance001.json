@@ -1,0 +1,52 @@
+{
+  "schema": "km3-root-static043-actual-acceptance-v1",
+  "accepted": true,
+  "reviewed_utc": "2026-11-09T03:50:24.053209+00:00",
+  "measured_utc": "2026-11-09T03:48:55.459754Z",
+  "board_binding": {
+    "receipt_path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-static043/apply001.json",
+    "receipt_sha256": "8594d3ec01275c5f6fe6ea39d7e6284c3d044eeee7764c40fd54f0cd6d9611ed",
+    "profile_sha256": "35b970948e20738a88db8192eb26f4c9a94bb2c4aa62cba24c8203799d2b88f7",
+    "config_sha256": "5f616957c0230bcfbf4b3ada3838bea1e0beed417c68b1c46ab52ecbdafd7b7a",
+    "core_pid": 12283,
+    "ipc_boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+    "core_listener": "192.168.144.10:8888"
+  },
+  "post_core": {
+    "ActiveState": "active",
+    "ExecMainStartTimestampMonotonic": "96225556176",
+    "MainPID": "12283",
+    "NRestarts": "0",
+    "SubState": "running",
+    "UnitFileState": "enabled",
+    "elf_sha256": "b0d446ba0be5564877ef1e3bffa1f712cdc0745b6b84ba452af733569120d3c5",
+    "exe_link": "/opt/km3/releases/rt-report-time-baseline-008-20261108/km3-core",
+    "executable_inode": {
+      "device": 20,
+      "inode": 104053
+    },
+    "nrestarts": 0,
+    "pid": 12283,
+    "starttime_ticks": 9622554,
+    "unit_start_monotonic": 96225556176
+  },
+  "mock_only": true,
+  "mock_evidence": "byte-preserving candidate guard exact2softwaremocks before and postcheck originalcandidate bytes",
+  "can_tx_zero": true,
+  "can_sockets_zero": "postcheck matched exact original zeroCAN_RAW/BCM, source-bound guard; not separate replay",
+  "hardware_fds_none": true,
+  "vps_pending": 0,
+  "vps_proof": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/fiber-vps044/actual001/measured-vps.json",
+    "sha256": "832d5cf6584ec95a6693e3942930563b9a7e6014e8dfa88389a47c4b8f6350fd",
+    "receipt_utc": "2026-11-09T03:48:44.650112Z"
+  },
+  "oldest_measured_epoch": 1794196124.650112,
+  "counter_deltas": {
+    "driver_dispatch_count": 0,
+    "driver_submit_count": 0,
+    "stop_request_count": 0
+  },
+  "backup_dir": "/data/km3-fiber-acceptance/fiber-static-20261109T034852Z-fiber-static043-main",
+  "app_A_connectivity": "UNPROVEN"
+}

@@ -1,0 +1,76 @@
+{
+  "version": "database-evidence/v1",
+  "object_ref": "database://km3-server-migrations/public/device_public_keys",
+  "engine": "postgresql",
+  "source_id": "km3-server-migrations",
+  "database": "km3_migration_schema",
+  "namespace": "public",
+  "name": "device_public_keys",
+  "kind": "base_table",
+  "columns": [
+    {
+      "ordinal": 1,
+      "name": "device_id",
+      "native_type": "character varying(50)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 2,
+      "name": "public_key",
+      "native_type": "bytea",
+      "canonical_type": "bytea",
+      "nullable": false
+    },
+    {
+      "ordinal": 3,
+      "name": "fingerprint",
+      "native_type": "character varying(64)",
+      "canonical_type": "character varying",
+      "nullable": false
+    },
+    {
+      "ordinal": 4,
+      "name": "valid_from",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": false,
+      "default_expression": "now()"
+    },
+    {
+      "ordinal": 5,
+      "name": "revoked_at",
+      "native_type": "timestamp with time zone",
+      "canonical_type": "timestamp with time zone",
+      "nullable": true
+    }
+  ],
+  "primary_key": {
+    "name": "device_public_keys_pkey",
+    "columns": [
+      "device_id",
+      "fingerprint"
+    ]
+  },
+  "unique_constraints": [],
+  "foreign_keys": [],
+  "checks": [],
+  "indexes": [
+    {
+      "name": "device_public_keys_pkey",
+      "unique": true,
+      "primary": true,
+      "method": "btree",
+      "elements": [
+        {
+          "position": 1,
+          "column": "device_id"
+        },
+        {
+          "position": 2,
+          "column": "fingerprint"
+        }
+      ]
+    }
+  ]
+}

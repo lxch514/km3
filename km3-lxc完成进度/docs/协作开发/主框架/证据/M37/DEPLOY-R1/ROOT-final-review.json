@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-17T14:32:11+08:00",
+  "scope": "local docs/evidence only; no software changes or push",
+  "source_checks": [
+    {
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "stdout": "feat/ts5009-lift-drivers\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "92877a9bceb5015a7dcfee931d2fc4637e896334\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "79e0ef972bc76680faaaf8a2346e501dadc9b641",
+        "--",
+        "device",
+        "common",
+        "tools"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "92877a9bceb5015a7dcfee931d2fc4637e896334",
+        "--",
+        "docs/架构设计"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "gates": [
+    {
+      "command": "bash tools/check-docs.sh",
+      "rc": 0
+    },
+    {
+      "command": "bash tools/check-deps.sh",
+      "rc": 0
+    },
+    {
+      "command": "bash tools/check-drivers.sh",
+      "rc": 0
+    },
+    {
+      "command": "bash tools/check-manual-citations.sh",
+      "rc": 0
+    }
+  ],
+  "gate_raw": "final-gates.txt",
+  "links_initial": "159 existing, 1 pending ROOT-final-review.json, 0 other invalid; see final-links.json",
+  "hardware": "deployment/ARM ABI/render passed; first 1419A timeout; native communication failed; motion skipped; no additional CAN after failure",
+  "hardware_independent_review": "ROOT-field-independent-review.json",
+  "doc_trailing_whitespace_errors": 0,
+  "raw_evidence_preserved": true,
+  "route_final_validation": {
+    "task": "deploy_config_prepare_r1 third follow-up",
+    "role": "light_worker",
+    "requested_model": "gpt-6.1-terra",
+    "requested_effort": "medium",
+    "last_token_usage_input_tokens": "unknown",
+    "conservative_estimate": "<110K focused context; not actual usage",
+    "resolved_model": "unknown",
+    "resolved_effort": "unknown"
+  },
+  "previously_pending_link": "resolved: ROOT-final-review.json now exists",
+  "local_links_final": "160/160 present, based on initial link inventory and explicit pending-file existence check"
+}

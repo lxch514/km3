@@ -1,0 +1,101 @@
+{
+  "status": "USER_MANUAL_COMMAND_READONLY_INITIAL_CAPTURE_COMPLETE",
+  "actual_calls": 4,
+  "raw_ui_retained_or_hashed": false,
+  "observation": {
+    "source_control_a_fresh": true,
+    "known_target": "thruster.left",
+    "known_command": "thruster.set_output",
+    "known_field_literal": "0",
+    "field_bounds": "[72,756][888,900]",
+    "visible_timeline": {
+      "command_id": "01a1bf1e-aa10-7148-9846-f5a965ac574d",
+      "steps": [
+        "1. 等待签名与派发",
+        "2. 已发出 · 等待 ACK",
+        "3. ACK · 已受理",
+        "4. RESULT · 反馈达到（按上报来源）",
+        "execution_state=confirmed · completion_basis=feedback_reached"
+      ],
+      "terminal_visible": true
+    },
+    "same_card_eok_visible": true,
+    "same_card_bounds": "[996,597][1884,1092]",
+    "ordered_ack_confirmed_feedback_eok_visible": true,
+    "excluded_historical_visible_ids": [],
+    "visible_history_body_bounds": [
+      "[960,406][1920,1092]"
+    ],
+    "timing": {
+      "manual_click_exact_timestamp_measured": false,
+      "window_lower_epoch": 1794207139.140669,
+      "window_lower_basis": "conservative previous065 no-send stop; agents065send0 and079readonly only; manual confirmation attributed to USER",
+      "window_upper_epoch": 1794208056.6627216,
+      "uuid7_time_is_app_generated_not_physical_click": true
+    },
+    "raw_ui_retained_or_hashed": false
+  },
+  "foreground": {
+    "component": "com.km3.console/com.km3.console.MainActivity",
+    "task_id": 74,
+    "matching_record_count": 1
+  },
+  "ime": {
+    "mInputShown": false,
+    "mIsInputViewShown": true,
+    "mDecorViewVisible": false
+  },
+  "pid": 28215,
+  "events": [
+    {
+      "index": 0,
+      "kind": "XML",
+      "started_utc": "2026-11-09T07:07:34.068726+00:00",
+      "rc": 0
+    },
+    {
+      "index": 1,
+      "kind": "FOREGROUND",
+      "started_utc": "2026-11-09T07:07:36.682849+00:00",
+      "rc": 0
+    },
+    {
+      "index": 2,
+      "kind": "IME",
+      "started_utc": "2026-11-09T07:07:36.771926+00:00",
+      "rc": 0
+    },
+    {
+      "index": 3,
+      "kind": "PID",
+      "started_utc": "2026-11-09T07:07:36.955285+00:00",
+      "rc": 0
+    }
+  ],
+  "source_binding": {
+    "manifest": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/app-status-trace056/integrated-v3-001/source81-frozen.json",
+      "sha256": "80a67e1245aa5ef1fa62c0379bb6d0fb2f25252ad18f770c08f3dd6149d675e5"
+    },
+    "installed": {
+      "com.km3.console": {
+        "path": "/data/app/~~dGvi4LS9ixTgiuYNvFu4Kg==/com.km3.console-RujxCJaUbqDz22Jc9k41YA==/base.apk",
+        "sha256": "1147abb7c82f06daeca77b6fd1a325599e24e3b18c9c80794a31a29d58280d61"
+      },
+      "com.km3.console.test": {
+        "path": "/data/app/~~s31pn3wqxWCU0W22UKGHiQ==/com.km3.console.test-OU9SEHA5lnN3o7B9SU3mKA==/base.apk",
+        "sha256": "844c38e047f468a8e84e0f7cd4ef91089e32283d7a98e9f962e563a13db252e4"
+      }
+    },
+    "pid": 28215,
+    "task_id": 74
+  },
+  "provenance": {
+    "079_helper_sha256": "5b039bcbfea432f3cd15c375e4e153d23b4796cdb164c7bb08a1ce7c1dd232ed",
+    "071_ui_sha256": "e1be4de994b10e334efbbdebe8eddfa8327f80411968c303382322452c825d24",
+    "065_command_sha256": "af190469edd033f9853bf973539f29bc4dbc053b5b893a96c30ab8a629faae7a",
+    "065_actual_sha256": "53c27ad67bc0b7f2a711a9b8f2464b147ec1b589b1a57023f5518a793a4c677d"
+  },
+  "attribution": "USER explicitly confirmed manualinput0 andoneclick; original065failednosend; thisscopeREADONLY",
+  "no_agent_command_or_navigation": true
+}

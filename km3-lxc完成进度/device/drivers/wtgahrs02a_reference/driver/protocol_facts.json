@@ -1,0 +1,67 @@
+{
+  "model": "wtgahrs02a_reference",
+  "status": "unverified",
+  "production_factory": "blocked_EInvalidConfig",
+  "facts": [
+    {
+      "key": "身份差异",
+      "candidate": "物理型号SINDT-485；仅compatible寄存器协议，不证明WTGAHRS02A实体",
+      "status": "unverified",
+      "cite": null,
+      "manual_page": null,
+      "source": {
+        "repository": "/home/zakiu/km2-x/cleaning-robot",
+        "head": "47507f360ddce542ea66eb14825de549cd720ba3",
+        "file": "drivers/wit_motion/include/wit_motion.h",
+        "line_start": 5,
+        "line_end": 14,
+        "sha256": "878e60f892194a3c990e9c6f9103b1c5c347093e08b3b02e486d6f2b6954c9b2"
+      }
+    },
+    {
+      "key": "布局候选",
+      "candidate": "FC03 角度0x003D..0x003F、温度0x0040，共4word；本任务无请求builder",
+      "status": "unverified",
+      "cite": null,
+      "manual_page": null,
+      "source": {
+        "repository": "/home/zakiu/km2-x/cleaning-robot",
+        "head": "47507f360ddce542ea66eb14825de549cd720ba3",
+        "file": "drivers/wit_motion/include/wit_motion_config.h",
+        "line_start": 40,
+        "line_end": 46,
+        "sha256": "4d25a967534983a05c31308356a0ae9b6bf15f36b98e93f53a33f7b97446215c"
+      }
+    },
+    {
+      "key": "换算",
+      "candidate": "signed16角度180/32768 deg/count，温度1/100 C/count",
+      "status": "unverified",
+      "cite": null,
+      "manual_page": null,
+      "source": {
+        "repository": "/home/zakiu/km2-x/cleaning-robot",
+        "head": "47507f360ddce542ea66eb14825de549cd720ba3",
+        "file": "drivers/wit_motion/include/wit_motion_config.h",
+        "line_start": 164,
+        "line_end": 168,
+        "sha256": "4d25a967534983a05c31308356a0ae9b6bf15f36b98e93f53a33f7b97446215c"
+      }
+    },
+    {
+      "key": "SDK溯源",
+      "candidate": "README声称WitMotion官方SDK来自厂商资料，但没有固定发布版本/仓库commit/license",
+      "status": "unverified",
+      "cite": null,
+      "manual_page": null,
+      "source": {
+        "repository": "/home/zakiu/km2-x/cleaning-robot",
+        "head": "47507f360ddce542ea66eb14825de549cd720ba3",
+        "file": "drivers/wit_motion/README.md",
+        "line_start": 7,
+        "line_end": 9,
+        "sha256": "577131b14823fafa4e1271b9f9ebffd5d7d4296bb125cb147ad6a04cd2ce27dc"
+      }
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+syntax = "proto3";
+package km3.protocol;
+
+// 权威协议定义（见 docs/架构设计/通信协议规范.md §2）。
+// 该文件是设备端与前端之间的唯一契约；前端用 protobuf-javalite 生成 Kotlin 代码。
+
+enum MessageType {
+  // proto3 要求枚举首值为零。协议规范 §2.2 未定义该值，此处仅作占位，不上线。
+  UNKNOWN            = 0x0000;
+  HEARTBEAT          = 0x0001;
+  COMMAND            = 0x0100;
+  COMMAND_ACK        = 0x0101;
+  COMMAND_RESULT     = 0x0102;
+  ESTOP              = 0x0103;
+  STATUS_REPORT      = 0x0200;
+  SENSOR_DATA        = 0x0300;
+  CONFIG_GET         = 0x0500;
+  CONFIG_SET         = 0x0501;
+  CONFIG_RESPONSE    = 0x0502;
+  OTA_OFFER          = 0x0600;
+  OTA_PROGRESS       = 0x0601;
+  OTA_REPORT         = 0x0602;
+  OTA_ROLLBACK       = 0x0603;
+  TUNNEL_OPEN        = 0x0700;
+  TUNNEL_DATA        = 0x0701;
+  TUNNEL_CLOSE       = 0x0702;
+  LOG_BATCH          = 0x0800;
+  ERROR              = 0xFFFF;
+}
+
+// 帧头（10 字节，网络字节序），见协议规范 §2.1。
+// Length(4) | Type(2) | SeqNum(2) | CRC16(2) | Payload(N)
+message FrameHeader {
+  uint32 length  = 1;
+  uint32 type    = 2;
+  uint32 seq_num = 3;
+  uint32 crc16   = 4;
+}
+
+message Heartbeat { uint32 sequence = 1; }
+
+enum CommandType {
+  CMD_UNKNOWN        = 0;
+  CMD_CLIMB          = 1;
+  CMD_STOP           = 2;
+  CMD_SET_POSITION   = 3;
+  CMD_SET_THRUSTER   = 4;
+  CMD_SET_LIFT       = 5;
+  CMD_SET_BRUSH      = 6;   // deprecated: configured relay brush_channel alias
+  CMD_SET_SUCTION    = 7;   // enabled，协议支持不代表实物已获准
+  CMD_SET_AIR_KNIFE  = 8;   // enabled
+  CMD_ESTOP          = 9;   // 独立 ESTOP 封装，priority 必须 1
+  CMD_CONFIG_UPDATE  = 10;
+  CMD_ESTOP_CLEAR    = 11;  // ordinary signed COMMAND, path A only
+  CMD_SET_RELAY      = 12;  // generic configured relay channel
+  CMD_SET_LIFT_ENABLE = 13; // 升降关节显式使能/失能；params 为 target_id + enabled
+  CMD_REBOOT         = 30;
+}
+
+message Command {
+  string      command_id   = 1;   // UUIDv7，发起方生成
+  string      device_id    = 2;
+  CommandType type         = 3;
+  map<string, string> params = 4;
+  uint32      priority     = 5;   // 1..5，1 最高
+  uint32      timeout_ms   = 6;
+  uint64      ts_us        = 7;   // 兼容墙钟微秒；不能反向重建/改写已签 ts
+  string      signature    = 8;   // ECDSA P-256 / SHA-256 / DER，标准 base64；JSON 键 sig
+  uint64      command_seq  = 9;   // 非零单调序号；JSON/JCS 用无前导零十进制字符串
+  string      key_id       = 10;  // SPKI DER 的 SHA-256，小写64位hex
+  string      sig_alg      = 11;  // 固定 ECDSA_P256_SHA256_DER；不能切换算法绕验签
+  string      ts           = 12;  // 原始 RFC3339 UTF-8 字符串；A/B/C 原样保持
+}
+
+// F1/F3/F6：Estop.command 具有完整签名字段，type=CMD_ESTOP、priority=1。
+// 旁路普通命令队列和本地权威仲裁，但不绕过验签/授权/过期/防重放。
+message Estop { Command command = 1; }
+
+message CommandAck {
+  string command_id = 1;
+  bool   accepted   = 2;
+  string error_code = 3;   // 使用协议规范 §六 枚举名
+  string message = 4;
+}
+
+message CommandResult {
+  string command_id = 1;
+  bool   success    = 2;
+  string error_code = 3;
+  string message    = 4;
+  // 保留键 execution_state=confirmed/failed/unknown，
+  // completion_basis=write_ack/feedback_reached/unconfirmed，target_id。
+  // 这是执行状态的唯一来源；success=false 的服务器状态 failed 不抹除 unknown。
+  map<string, string> data = 5;
+}
+
+message StatusReport {
+  string device_id        = 1;
+  string firmware_version = 2;
+  string mode             = 3;
+  float  position_mm      = 4;
+  float  speed_mps        = 5;
+  float  voltage_24v      = 6;
+  float  voltage_48v      = 7;
+  int32  battery_percent  = 8;
+  float  temperature_c    = 9;
+  uint32 uptime_s         = 10;
+  string boot_id          = 11;  // 源进程 UUID；不同 boot 单调时间不可比较
+  uint64 sample_seq       = 12;  // 同 boot、同源递增；0 未知
+  uint64 sample_mono_us   = 13;
+  uint64 received_mono_us = 14;
+  uint32 schema_version   = 15;
+  Capabilities capabilities = 16;
+  repeated TargetState targets = 17;
+  SampleValidity validity = 18;
+  uint32 max_age_ms       = 19;  // 0 未核定；不能视为无限新鲜
+  string clock_domain    = 20;  // device_monotonic；须结合 boot_id
+  bool estop_latched = 22;
+  bool estop_state_known = 23;  // absent/false must not be inferred cleared
+  repeated string estop_reasons = 24;
+  bool estop_clear_supported = 25;
+  repeated string valid_fields = 21;  // 旧聚合字段仅列出的可用；缺失不等于0
+  repeated string estop_clear_blockers = 26;  // <runtime_id>:no_stop_predicate；仅静态阻塞原因
+}
+
+message ImuData {
+  float roll = 1;  float pitch = 2;  float yaw = 3;
+  float acc_x = 4; float acc_y = 5;  float acc_z = 6;
+  float gyro_x = 7; float gyro_y = 8; float gyro_z = 9;
+}
+
+message ScalarSample {
+  string sensor_id = 1;
+  float  value     = 2;
+  int32  quality   = 3;
+  string unit      = 4;
+  string boot_id   = 5;
+  uint64 sample_seq = 6;
+  uint64 sample_mono_us = 7;
+  uint64 received_mono_us = 8;
+  SampleValidity validity = 9;
+  string error_code = 10;
+  bool has_value = 11;  // false 表示无值，不能展示 proto 默认0为测量
+  uint32 max_age_ms = 12;
+  string raw_count = 13;  // 可选精确有符号十进制整数；不得经float/Double
+  bool has_quality = 14;  // quality 原有0值并不证明实际质量
+  string clock_domain = 15;
+  string source = 16;     // 可追溯采样源，模拟源必须明确标示
+}
+
+message SensorData {
+  uint64 ts_us        = 1;
+  ImuData imu         = 2;
+  repeated ScalarSample ultrasonics = 3;  // KS114-V100，front/rear
+  repeated ScalarSample pressures   = 4;  // JC-102-RS485，front/middle/rear
+  repeated ScalarSample analog      = 5;  // 液压/水压变送器
+  float  temperature_c = 6;
+  float  humidity_pct  = 7;
+  uint32 schema_version = 15;
+  string boot_id = 16;
+  uint64 sample_seq = 17;
+  string clock_domain = 18;
+  uint64 received_mono_us = 19;
+  SampleValidity validity = 20;
+  uint32 max_age_ms = 21;
+  repeated string valid_fields = 22;  // IMU/温湿度等旧聚合字段的有效性
+}
+
+// 字段缺失、陈旧与未知必须独立于默认数值表达。
+enum SampleValidity {
+  VALIDITY_UNKNOWN = 0;
+  VALIDITY_VALID = 1;
+  VALIDITY_STALE = 2;
+  VALIDITY_MISSING = 3;
+  VALIDITY_FAULT = 4;
+  VALIDITY_UNSUPPORTED = 5;
+}
+message ControlRange {
+  string parameter = 1;
+  string min_value = 2;  // 精确十进制配置边界；空表示未知，不猜厂家范围
+  string max_value = 3;
+  string unit = 4;
+}
+message TargetCapability {
+  string target_id = 1;
+  string kind = 2;
+  repeated CommandType supported_commands = 3;
+  repeated ControlRange ranges = 4;
+  string feedback = 5;  // write_ack/feedback_reached/unconfirmed
+  bool available = 6;
+  string reason = 7;
+  repeated uint32 channels = 8;
+  repeated string position_units = 9;
+  oneof deprecated_brush_channel_presence { uint32 deprecated_brush_channel = 10; }
+}
+message SensorCapability {
+  string sensor_id = 1;
+  string kind = 2;
+  string unit = 3;
+  uint32 period_ms = 4;
+  uint32 max_age_ms = 5;
+  bool per_sample_time = 6;
+  bool available = 7;
+  string reason = 8;
+}
+message CameraProfile {
+  string profile_id = 1;
+  uint32 width = 2;
+  uint32 height = 3;
+  uint32 fps = 4;
+  uint32 bitrate_kbps = 5;
+  string codec = 6;
+  string transport = 7;
+}
+message CameraCapability {
+  string camera_id = 1;
+  string label = 2;
+  string position = 3;
+  string state = 4;  // available/offline/busy/fault/unsupported
+  repeated CameraProfile profiles = 5;
+  uint32 max_sessions = 6;  // 0 未核定；不代表无限
+  string error_code = 7;
+}
+message Capabilities {
+  string protocol_version = 1;  // 主.次版本，例如1.0；不得压成整数
+  uint32 dictionary_version = 2;
+  repeated TargetCapability targets = 3;
+  repeated SensorCapability sensors = 4;
+  repeated CameraCapability cameras = 5;
+  uint32 max_total_video_sessions = 6;
+}
+enum TimestampSource {
+  TS_UNKNOWN = 0;
+  TS_DEVICE = 1;
+  TS_HOST_RECEIVE = 2;
+}
+enum PressureReference {
+  PRESSURE_UNKNOWN = 0;
+  PRESSURE_GAUGE = 1;
+  PRESSURE_ABSOLUTE = 2;
+  PRESSURE_DIFFERENTIAL = 3;
+}
+message TargetState {
+  string target_id = 1;
+  string boot_id = 2;
+  uint64 sample_seq = 3;
+  uint64 sample_mono_us = 4;
+  uint64 received_mono_us = 5;
+  SampleValidity validity = 6;
+  uint32 max_age_ms = 7;
+  string error_code = 8;
+  string manufacturer_error = 9;  // 有来源才填，不发明厂家码
+  map<string, string> target = 10;
+  map<string, string> measured = 11;  // 没实测则为空，不能以target合成
+  repeated string valid_fields = 12; // target.<field>/measured.<field>
+  int32 quality = 13;
+  bool has_quality = 14;
+  string clock_domain = 15;
+  TimestampSource timestamp_source = 16;
+  uint32 capture_uncertainty_us = 17;
+  PressureReference pressure_reference = 18;
+}
+
+message ConfigGet  { string config_key = 1; }
+message ConfigSet  { string config_key = 1; string value_json = 2; }
+message ConfigResponse {
+  string config_key = 1;
+  bool   success    = 2;
+  string value_json = 3;
+  string error_code = 4;
+}
+
+message OtaOffer {
+  string deployment_id = 1;
+  string kind          = 2;   // "full" | "incremental"
+  string version       = 3;
+  string url           = 4;
+  uint64 size          = 5;
+  string sha256        = 6;
+  string signature     = 7;
+}
+message OtaProgress {
+  string deployment_id = 1;
+  uint32 progress      = 2;
+  string status        = 3;
+}
+message OtaReport {
+  string deployment_id = 1;
+  string status        = 2;
+  string error_code    = 3;
+}
+message OtaRollback { string target_version = 1; }
+
+message TunnelOpen  { uint32 tunnel_id = 1; string target = 2; string protocol_version = 3; }
+message TunnelData  { uint32 tunnel_id = 1; bytes payload = 2; }  // 内层为 JSON，G30 只转发
+message TunnelClose { uint32 tunnel_id = 1; string reason = 2; }
+
+enum LogLevel { LOG_TRACE = 0; LOG_DEBUG = 1; LOG_INFO = 2; LOG_WARN = 3; LOG_ERROR = 4; LOG_FATAL = 5; }
+
+message LogEntry {
+  uint64   ts_us   = 1;
+  LogLevel level   = 2;
+  string   module  = 3;
+  string   message = 4;
+  map<string, string> fields = 5;
+}
+message LogBatch { repeated LogEntry entries = 1; }
+
+message ErrorMessage {
+  string error_code = 1;   // 协议规范 §六 枚举名
+  string message    = 2;
+  map<string, string> context = 3;
+}
+
+message Message {
+  MessageType type      = 1;
+  string      id        = 2;   // 传输标识，UUIDv4
+  uint64      ts_us     = 3;
+  uint32      seq_num   = 4;
+  oneof payload {
+    Heartbeat      heartbeat       = 10;
+    Command        command         = 11;
+    CommandAck     command_ack     = 12;
+    CommandResult  command_result  = 13;
+    StatusReport   status          = 14;
+    SensorData     sensor_data     = 15;
+    ConfigGet      config_get      = 16;
+    ConfigSet      config_set      = 17;
+    ConfigResponse config_response = 18;
+    OtaOffer       ota_offer       = 19;
+    OtaProgress    ota_progress    = 20;
+    OtaReport      ota_report      = 21;
+    TunnelOpen     tunnel_open     = 22;
+    TunnelData     tunnel_data     = 23;
+    TunnelClose    tunnel_close    = 24;
+    LogBatch       log_batch       = 25;
+    ErrorMessage   error           = 26;
+    Estop          estop           = 27;
+  }
+}

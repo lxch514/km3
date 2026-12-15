@@ -1,0 +1,884 @@
+{
+  "started_utc": "2026-11-08T18:46:01.851191+00:00",
+  "source_sha256": "0e63268144e9187de2b499fec206057e688b45940c2ca5c0665ec050e340674b",
+  "plan_sha256": "53de5f52a4fe77da83407502f6fbcba407d7c82ace3daefdf1d82d8d4988569e",
+  "header_source_sha256": "a674a39c9d858f9af49aff73d88880e2773600566d05fca8829e1377764845d0",
+  "phase_lock": "exclusive_nonblocking_acquired_existing_file",
+  "hold_absent_before": true,
+  "once_marker_created": true,
+  "raw_xml_or_dumpsys_saved": false,
+  "unknown_ui_text_saved_or_hashed": false,
+  "screenshots": 0,
+  "inputs": 0,
+  "status": "COMPLETE_READONLY",
+  "commands": [
+    {
+      "phase": "public_ui",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-08T18:46:01.852319+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:46:04.269331+00:00"
+    },
+    {
+      "phase": "foreground",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-08T18:46:04.276527+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:46:04.359542+00:00"
+    },
+    {
+      "phase": "readonly_default_ime",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "settings",
+        "get",
+        "secure",
+        "default_input_method"
+      ],
+      "started_utc": "2026-11-08T18:46:04.367518+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:46:04.443000+00:00"
+    }
+  ],
+  "adb_calls": 3,
+  "password_latched": false,
+  "ui_unverified_latched": false,
+  "package_counts": {
+    "com.km3.console": 44
+  },
+  "invalid_package_count": 0,
+  "foreign_package_classes": [],
+  "scrollview_count": 2,
+  "scrollviews": [
+    {
+      "class": "android.widget.HorizontalScrollView",
+      "clickable": "false",
+      "enabled": "true",
+      "selected": "false",
+      "focused": "false",
+      "focusable": "false",
+      "scrollable": "false",
+      "password": "false",
+      "visible-to-user": "unknown",
+      "bounds": [
+        0,
+        187,
+        1920,
+        295
+      ],
+      "invalid_geometry": false
+    },
+    {
+      "class": "android.widget.ScrollView",
+      "clickable": "false",
+      "enabled": "true",
+      "selected": "false",
+      "focused": "false",
+      "focusable": "false",
+      "scrollable": "true",
+      "password": "false",
+      "visible-to-user": "unknown",
+      "bounds": [
+        0,
+        295,
+        1920,
+        1063
+      ],
+      "invalid_geometry": false
+    }
+  ],
+  "edittext_count": 5,
+  "edittexts": [
+    {
+      "class": "android.widget.EditText",
+      "clickable": "true",
+      "enabled": "true",
+      "selected": "false",
+      "focused": "false",
+      "focusable": "true",
+      "scrollable": "false",
+      "password": "false",
+      "visible-to-user": "unknown",
+      "bounds": [
+        36,
+        241,
+        1476,
+        354
+      ],
+      "invalid_geometry": false
+    },
+    {
+      "class": "android.widget.EditText",
+      "clickable": "true",
+      "enabled": "true",
+      "selected": "false",
+      "focused": "false",
+      "focusable": "true",
+      "scrollable": "false",
+      "password": "false",
+      "visible-to-user": "unknown",
+      "bounds": [
+        36,
+        381,
+        1476,
+        525
+      ],
+      "invalid_geometry": false
+    },
+    {
+      "class": "android.widget.EditText",
+      "clickable": "true",
+      "enabled": "true",
+      "selected": "false",
+      "focused": "true",
+      "focusable": "true",
+      "scrollable": "false",
+      "password": "false",
+      "visible-to-user": "unknown",
+      "bounds": [
+        36,
+        552,
+        1476,
+        696
+      ],
+      "invalid_geometry": false
+    },
+    {
+      "class": "android.widget.EditText",
+      "clickable": "true",
+      "enabled": "true",
+      "selected": "false",
+      "focused": "false",
+      "focusable": "true",
+      "scrollable": "false",
+      "password": "false",
+      "visible-to-user": "unknown",
+      "bounds": [
+        36,
+        723,
+        1476,
+        867
+      ],
+      "invalid_geometry": false
+    },
+    {
+      "class": "android.widget.EditText",
+      "clickable": "true",
+      "enabled": "true",
+      "selected": "false",
+      "focused": "false",
+      "focusable": "true",
+      "scrollable": "false",
+      "password": "false",
+      "visible-to-user": "unknown",
+      "bounds": [
+        36,
+        894,
+        1476,
+        1038
+      ],
+      "invalid_geometry": false
+    }
+  ],
+  "known_public_nodes": [
+    {
+      "known_label": "状态",
+      "known_tag": null,
+      "clickable": "false",
+      "enabled": "true",
+      "selected": "false",
+      "focused": "false",
+      "focusable": "false",
+      "scrollable": "false",
+      "password": "false",
+      "visible-to-user": "unknown",
+      "bounds": [
+        216,
+        222,
+        270,
+        241
+      ],
+      "invalid_geometry": false,
+      "ancestors": [
+        {
+          "clickable": "true",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "true",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            180,
+            187,
+            306,
+            241
+          ],
+          "invalid_geometry": false,
+          "is_scrollview": false
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            187,
+            1920,
+            295
+          ],
+          "invalid_geometry": false,
+          "is_scrollview": true
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            25,
+            1920,
+            1063
+          ],
+          "invalid_geometry": true,
+          "is_scrollview": false
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            25,
+            1920,
+            1063
+          ],
+          "invalid_geometry": true,
+          "is_scrollview": false
+        }
+      ],
+      "has_scrollview_ancestor": true
+    },
+    {
+      "known_label": "设置",
+      "known_tag": null,
+      "clickable": "false",
+      "enabled": "true",
+      "selected": "false",
+      "focused": "false",
+      "focusable": "false",
+      "scrollable": "false",
+      "password": "false",
+      "visible-to-user": "unknown",
+      "bounds": [
+        700,
+        222,
+        754,
+        241
+      ],
+      "invalid_geometry": false,
+      "ancestors": [
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "true",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            664,
+            187,
+            790,
+            241
+          ],
+          "invalid_geometry": false,
+          "is_scrollview": false
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            187,
+            1920,
+            295
+          ],
+          "invalid_geometry": false,
+          "is_scrollview": true
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            25,
+            1920,
+            1063
+          ],
+          "invalid_geometry": true,
+          "is_scrollview": false
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            25,
+            1920,
+            1063
+          ],
+          "invalid_geometry": true,
+          "is_scrollview": false
+        }
+      ],
+      "has_scrollview_ancestor": true
+    },
+    {
+      "known_label": "设备直连主机",
+      "known_tag": null,
+      "clickable": "false",
+      "enabled": "true",
+      "selected": "false",
+      "focused": "false",
+      "focusable": "false",
+      "scrollable": "false",
+      "password": "false",
+      "visible-to-user": "unknown",
+      "bounds": [
+        72,
+        295,
+        259,
+        314
+      ],
+      "invalid_geometry": false,
+      "ancestors": [
+        {
+          "clickable": "true",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "true",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            36,
+            241,
+            1476,
+            354
+          ],
+          "invalid_geometry": false,
+          "is_scrollview": false
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "true",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            295,
+            1920,
+            1063
+          ],
+          "invalid_geometry": false,
+          "is_scrollview": true
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            25,
+            1920,
+            1063
+          ],
+          "invalid_geometry": true,
+          "is_scrollview": false
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            25,
+            1920,
+            1063
+          ],
+          "invalid_geometry": true,
+          "is_scrollview": false
+        }
+      ],
+      "has_scrollview_ancestor": true
+    },
+    {
+      "known_label": "设备直连端口",
+      "known_tag": null,
+      "clickable": "false",
+      "enabled": "true",
+      "selected": "false",
+      "focused": "false",
+      "focusable": "false",
+      "scrollable": "false",
+      "password": "false",
+      "visible-to-user": "unknown",
+      "bounds": [
+        72,
+        439,
+        259,
+        485
+      ],
+      "invalid_geometry": false,
+      "ancestors": [
+        {
+          "clickable": "true",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "true",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            36,
+            381,
+            1476,
+            525
+          ],
+          "invalid_geometry": false,
+          "is_scrollview": false
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "true",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            295,
+            1920,
+            1063
+          ],
+          "invalid_geometry": false,
+          "is_scrollview": true
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            25,
+            1920,
+            1063
+          ],
+          "invalid_geometry": true,
+          "is_scrollview": false
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            25,
+            1920,
+            1063
+          ],
+          "invalid_geometry": true,
+          "is_scrollview": false
+        }
+      ],
+      "has_scrollview_ancestor": true
+    },
+    {
+      "known_label": "命令超时（毫秒）",
+      "known_tag": null,
+      "clickable": "false",
+      "enabled": "true",
+      "selected": "false",
+      "focused": "false",
+      "focusable": "false",
+      "scrollable": "false",
+      "password": "false",
+      "visible-to-user": "unknown",
+      "bounds": [
+        72,
+        554,
+        255,
+        586
+      ],
+      "invalid_geometry": false,
+      "ancestors": [
+        {
+          "clickable": "true",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "true",
+          "focusable": "true",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            36,
+            552,
+            1476,
+            696
+          ],
+          "invalid_geometry": false,
+          "is_scrollview": false
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "true",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            295,
+            1920,
+            1063
+          ],
+          "invalid_geometry": false,
+          "is_scrollview": true
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            25,
+            1920,
+            1063
+          ],
+          "invalid_geometry": true,
+          "is_scrollview": false
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            25,
+            1920,
+            1063
+          ],
+          "invalid_geometry": true,
+          "is_scrollview": false
+        }
+      ],
+      "has_scrollview_ancestor": true
+    },
+    {
+      "known_label": "状态陈旧阈值（毫秒）",
+      "known_tag": null,
+      "clickable": "false",
+      "enabled": "true",
+      "selected": "false",
+      "focused": "false",
+      "focusable": "false",
+      "scrollable": "false",
+      "password": "false",
+      "visible-to-user": "unknown",
+      "bounds": [
+        72,
+        725,
+        301,
+        757
+      ],
+      "invalid_geometry": false,
+      "ancestors": [
+        {
+          "clickable": "true",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "true",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            36,
+            723,
+            1476,
+            867
+          ],
+          "invalid_geometry": false,
+          "is_scrollview": false
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "true",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            295,
+            1920,
+            1063
+          ],
+          "invalid_geometry": false,
+          "is_scrollview": true
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            25,
+            1920,
+            1063
+          ],
+          "invalid_geometry": true,
+          "is_scrollview": false
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            25,
+            1920,
+            1063
+          ],
+          "invalid_geometry": true,
+          "is_scrollview": false
+        }
+      ],
+      "has_scrollview_ancestor": true
+    },
+    {
+      "known_label": "心跳间隔（毫秒）",
+      "known_tag": null,
+      "clickable": "false",
+      "enabled": "true",
+      "selected": "false",
+      "focused": "false",
+      "focusable": "false",
+      "scrollable": "false",
+      "password": "false",
+      "visible-to-user": "unknown",
+      "bounds": [
+        72,
+        896,
+        255,
+        928
+      ],
+      "invalid_geometry": false,
+      "ancestors": [
+        {
+          "clickable": "true",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "true",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            36,
+            894,
+            1476,
+            1038
+          ],
+          "invalid_geometry": false,
+          "is_scrollview": false
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "true",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            295,
+            1920,
+            1063
+          ],
+          "invalid_geometry": false,
+          "is_scrollview": true
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            25,
+            1920,
+            1063
+          ],
+          "invalid_geometry": true,
+          "is_scrollview": false
+        },
+        {
+          "clickable": "false",
+          "enabled": "true",
+          "selected": "false",
+          "focused": "false",
+          "focusable": "false",
+          "scrollable": "false",
+          "password": "false",
+          "visible-to-user": "unknown",
+          "bounds": [
+            0,
+            25,
+            1920,
+            1063
+          ],
+          "invalid_geometry": true,
+          "is_scrollview": false
+        }
+      ],
+      "has_scrollview_ancestor": true
+    }
+  ],
+  "metadata_saved_before_header": true,
+  "header_device_B_fresh": true,
+  "default_ime": "com.google.android.inputmethod.pinyin/.PinyinIME",
+  "ended_utc": "2026-11-08T18:46:04.446119+00:00",
+  "hold_absent_after_local_check": true,
+  "phase_lock_released_by_finally": true
+}

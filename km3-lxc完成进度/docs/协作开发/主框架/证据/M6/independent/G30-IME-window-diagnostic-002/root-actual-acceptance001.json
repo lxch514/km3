@@ -1,0 +1,84 @@
+{
+  "schema": "root-g30-ime-diagnostic-acceptance-v1",
+  "utc": "2026-11-08T22:28:26.271956Z",
+  "status": "READONLY_DIAGNOSTIC_ACCEPTED_NOT_OPERATIONAL_GEOMETRY",
+  "actual_calls": 4,
+  "all_rc": 0,
+  "inputs_sign_send_ssh_lifecycle": 0,
+  "password_seen": false,
+  "foreign_sensitive_ui_seen": false,
+  "same_pid_mainactivity_fresh_header_focused_zero": true,
+  "geometry": {
+    "body_bounds": [
+      [
+        0,
+        159,
+        1920,
+        845
+      ]
+    ],
+    "nav_bounds": [
+      [
+        0,
+        0,
+        1920,
+        77
+      ]
+    ],
+    "root_node_bounds": [
+      [
+        0,
+        0,
+        1920,
+        953
+      ]
+    ]
+  },
+  "ime": {
+    "mCurId": {
+      "match_count": 1,
+      "valid": true,
+      "value": "known-pinyin"
+    },
+    "mCurTokenDisplayId": {
+      "match_count": 1,
+      "valid": true,
+      "value": 0
+    },
+    "mInputShown": {
+      "match_count": 1,
+      "valid": true,
+      "value": true
+    },
+    "mIsInputViewShown": {
+      "match_count": 1,
+      "valid": true,
+      "value": true
+    }
+  },
+  "normal_app_frame": {
+    "error_code": "FRAME_SHARED_APP_BOUNDS",
+    "error_type": "ValueError",
+    "status": "FAIL"
+  },
+  "conclusion": "known IME currently shown; observed window pan explains full-frame guard failure before IME query; original failure exception itself was not retained",
+  "old_settings_expired_and_never_restamped": true,
+  "files": {
+    "diagnostic": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-IME-window-diagnostic-002/actual-once-001/diagnostic.json",
+      "sha256": "570ca1dca709341ce300c418b38f41bed343492c6b97f4a11d5b6b4676f3ba4d"
+    },
+    "commands": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-IME-window-diagnostic-002/actual-once-001/commands.json",
+      "sha256": "7d99a3b8e6bfef9ca30e0b75ec4463a7de68752cbad9c47246d5eaafeccc0bce"
+    },
+    "executor": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-IME-window-diagnostic-002/executor-command001.json",
+      "sha256": "b296637913d39a8b86a0c7a473b0983b7118f46ba05d0242c110beba27b5044b"
+    },
+    "local_review": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-IME-window-diagnostic-002/root-local-review001.json",
+      "sha256": "27af610e29ebb8dd01523bb1dd5455918c8819a28c531de4a7583ca7fcac44f3"
+    }
+  }
+}

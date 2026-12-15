@@ -1,0 +1,93 @@
+{
+  "schema": "km3-root-public-settings-restoration022-v1",
+  "accepted": true,
+  "reviewed_utc": "2026-11-09T02:09:45.695714+00:00",
+  "measured_window": {
+    "started_utc": "2026-11-09T02:05:45.558157+00:00",
+    "ended_utc": "2026-11-09T02:06:49.138879+00:00",
+    "presave_board_utc": "2026-11-09T02:06:18.727936Z",
+    "presave_vps_utc": "2026-11-09T02:06:19.700134Z"
+  },
+  "status": "PUBLIC_SETTINGS_RESTORED_SAVED_REOPENED_ALL_EIGHT_EXACT",
+  "original8": {
+    "settings-connect-timeout": "5000",
+    "settings-heartbeat": "5000",
+    "settings-heartbeat-timeout": "30000",
+    "settings-host": "",
+    "settings-port": "",
+    "settings-server": "https://api.km3.robot.klnzz.com",
+    "settings-stale": "3000",
+    "settings-timeout": "15000"
+  },
+  "counts": {
+    "adb": 108,
+    "back": 1,
+    "board_ssh": 1,
+    "database_writes": 0,
+    "edit": 0,
+    "install": 0,
+    "lifecycle": 0,
+    "nav": 2,
+    "observer3": 1,
+    "retry": 0,
+    "save": 1,
+    "scroll": 8,
+    "send": 0,
+    "sign": 0,
+    "ssh": 2,
+    "vps_ssh": 1
+  },
+  "no_pending_measured_presave": true,
+  "current_and_immutable_source77_exact": {
+    "manifest_sha256": "8584162e96ea0a6a246a314fc6c345d739faa538b7dde625934e2cf9b538df1a",
+    "bindings_sha256": "b1976e8b096f6e8283524a448800c97340bace77c6b3c26720b192aaa296f375",
+    "entries": 77,
+    "regular": 76,
+    "symlinks": 1,
+    "current_and_immutable_exact": true
+  },
+  "runtime": {
+    "os_boot_id": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3",
+    "ipc_boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+    "core": {
+      "elf_sha256": "b0d446ba0be5564877ef1e3bffa1f712cdc0745b6b84ba452af733569120d3c5",
+      "exe_link": "/opt/km3/releases/rt-report-time-baseline-008-20261108/km3-core",
+      "pid": 11116,
+      "starttime_ticks": 8735846,
+      "unit_start_monotonic": 87358471337,
+      "nrestarts": 0
+    },
+    "rt": {
+      "elf_sha256": "cd8d63581e65a4f5f2c30ea4e050b75d81b76ec3b86837387e95311d46edaf32",
+      "exe_link": "/opt/km3/releases/rt-report-time-baseline-008-20261108/km3-rt-controller",
+      "pid": 9878,
+      "starttime_ticks": 7535049,
+      "unit_start_monotonic": 75350504178,
+      "nrestarts": 0
+    },
+    "video": {
+      "elf_sha256": "b16c14d0f97c9c498ef3ee989a867137792c890bfeabdc5dfbb4f4a310a9833f",
+      "exe_link": "/opt/km3/releases/m5-framework-20261106/km3-video",
+      "pid": 2221,
+      "starttime_ticks": 1087,
+      "unit_start_monotonic": 10873399,
+      "nrestarts": 0
+    }
+  },
+  "can_four_counters_zero": true,
+  "ntp_yes": true,
+  "observer_counts": [
+    1,
+    1,
+    2
+  ],
+  "observer_freshness_validated_against_original_measured_receipt_never_restamped": true,
+  "evidence_sha256": {
+    "independent/G30-settings-restore-022/actual-022-restore001/result.json": "45a1e0f11f1108c304e9aa41d948269da4dac6f41382004bf4a20d6fd07a04be",
+    "independent/G30-settings-restore-022/actual-022-restore001/commands.json": "f69e8013a28f970055511784abe99f0db2b7bc1e15039fc13ce9f71b7dd752e9",
+    "independent/G30-settings-restore-022/actual-022-restore001/board-measured.json": "18a364bde7249e30e33415976e9245d0135332a37eb420050d11e4dbd4421d5a",
+    "independent/G30-settings-restore-022/actual-022-restore001/vps-measured.json": "316ac0eda90794f1974bcd971708d1b8cc8100025d3cd3fa22d1edd38e5688c0",
+    "independent/G30-settings-restore-022/executor-command001.json": "3ce175e0f39774934ea1b919b77064e39652e586ca27835afd623f4bf6423eb3"
+  },
+  "past_restore015_rc1_preserved": true
+}

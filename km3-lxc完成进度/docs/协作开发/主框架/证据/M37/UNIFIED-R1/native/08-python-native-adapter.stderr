@@ -1,0 +1,23 @@
+test_action_boundaries (test_abi.AdapterTests) ... ok
+test_action_rejects_invalid_without_native_call (test_abi.AdapterTests) ... ok
+test_close_idempotent_and_failure_code_retained (test_abi.AdapterTests) ... ok
+test_close_success_and_destroy_failure_code (test_abi.AdapterTests) ... ok
+test_destroy_failure_does_not_replace_snapshot_failure (test_abi.AdapterTests) ... ok
+test_extension_handshake_precedes_create_and_methods_pass_units_unchanged (test_abi.AdapterTests) ... ok
+test_extension_missing_or_wrong_version_refuses_before_create (test_abi.AdapterTests) ... ok
+test_invalid_reported_lengths_fail_without_further_reads (test_abi.AdapterTests) ... ok
+test_non_buffer_failure_is_not_retried (test_abi.AdapterTests) ... ok
+test_normal_output_and_last_error (test_abi.AdapterTests) ... ok
+test_original_eight_exports_remain_usable_without_extension (test_abi.AdapterTests) ... ok
+test_output_growth_is_bounded (test_abi.AdapterTests) ... ok
+test_output_motion_validates_ctypes_types_but_leaves_finite_and_units_to_native (test_abi.AdapterTests) ... ok
+test_refresh_validation (test_abi.AdapterTests) ... ok
+test_snapshot_failure_retained_and_destroy_once (test_abi.AdapterTests) ... ok
+test_snapshot_growth_after_action_reads_again_without_repeating_action (test_abi.AdapterTests) ... ok
+test_success_must_report_complete_terminated_output (test_abi.AdapterTests) ... ok
+test_real_extension_roundtrip_and_zero_frame_validation (test_abi.NativeOutputAdapterTests) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.017s
+
+OK

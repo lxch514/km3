@@ -1,0 +1,307 @@
+{
+  "success": false,
+  "source_sha": "d0d58565ca40067a57abba1c1978c58e04cd0286",
+  "nodes": {},
+  "checks": [],
+  "skipped": [
+    {
+      "node_id": 3,
+      "reason": "disabled or unknown; no RUN authorized"
+    }
+  ],
+  "failure": "eligible-node gate: readonly completed, control not created",
+  "stop_only": false,
+  "control_created": false,
+  "mechanical": {
+    "acoustic": "unknown: no acoustic observation channel",
+    "rated_brake_force": "unknown",
+    "peak_speed": "unknown",
+    "physical_emergency_stop": "not exercised",
+    "reduction_ratio": "configuration only, not calibrated",
+    "node_roles": "unassigned"
+  },
+  "readonly_exit": {
+    "readonly": true,
+    "mock": false,
+    "nodes": [
+      {
+        "node_id": 1,
+        "samples": {
+          "0x9A": {
+            "valid": true,
+            "retained_raw_is_current": true,
+            "id": 321,
+            "id_hex": "0x141",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "9A 00 00 00 00 00 00 00",
+            "received_mono_us": 10001000
+          },
+          "0x9C": {
+            "valid": true,
+            "retained_raw_is_current": true,
+            "id": 321,
+            "id_hex": "0x141",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "9C 00 00 00 00 00 00 00",
+            "received_mono_us": 10001000
+          },
+          "0x8C": {
+            "valid": true,
+            "retained_raw_is_current": true,
+            "id": 321,
+            "id_hex": "0x141",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "8C 00 00 00 00 00 00 00",
+            "received_mono_us": 10001000
+          },
+          "0x92": {
+            "valid": true,
+            "retained_raw_is_current": true,
+            "id": 321,
+            "id_hex": "0x141",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "92 A0 86 01 00 00 00 00",
+            "received_mono_us": 10001000
+          },
+          "0x90": {
+            "valid": true,
+            "retained_raw_is_current": true,
+            "id": 321,
+            "id_hex": "0x141",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "90 00 00 00 00 00 00 00",
+            "received_mono_us": 10001000
+          },
+          "0x94": {
+            "valid": true,
+            "retained_raw_is_current": true,
+            "id": 321,
+            "id_hex": "0x141",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "94 00 00 00 00 00 00 00",
+            "received_mono_us": 10001000
+          },
+          "0x30": {
+            "valid": false,
+            "retained_raw_is_current": false,
+            "id": 321,
+            "id_hex": "0x141",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "30 00 00 00 00 00 00 00",
+            "received_mono_us": 0
+          },
+          "0x33": {
+            "valid": false,
+            "retained_raw_is_current": false,
+            "id": 321,
+            "id_hex": "0x141",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "33 00 00 00 00 00 00 00",
+            "received_mono_us": 0
+          },
+          "0x37": {
+            "valid": false,
+            "retained_raw_is_current": false,
+            "id": 321,
+            "id_hex": "0x141",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "37 00 00 00 00 00 00 00",
+            "received_mono_us": 0
+          }
+        },
+        "isolated": false,
+        "last_error": 0,
+        "abort_reason": 0,
+        "error_state": 0,
+        "brake_tainted": false,
+        "motor_state_known": true,
+        "motor_enabled": true,
+        "motor_state": 0,
+        "brake": "刹住",
+        "speed_dps": 0,
+        "multi_angle_raw": 100000,
+        "origin_raw": 100000,
+        "return_delta_raw": 0,
+        "cumulative_raw": 0,
+        "session_cumulative_raw": 0,
+        "motion_target_raw": 0,
+        "motion_active": false,
+        "temperature_c": 25,
+        "status2_temperature_c": 25
+      },
+      {
+        "node_id": 3,
+        "samples": {
+          "0x9A": {
+            "valid": true,
+            "retained_raw_is_current": true,
+            "id": 323,
+            "id_hex": "0x143",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "9A 00 00 00 00 00 00 00",
+            "received_mono_us": 10002000
+          },
+          "0x9C": {
+            "valid": true,
+            "retained_raw_is_current": true,
+            "id": 323,
+            "id_hex": "0x143",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "9C 00 00 00 00 00 00 00",
+            "received_mono_us": 10002000
+          },
+          "0x8C": {
+            "valid": true,
+            "retained_raw_is_current": true,
+            "id": 323,
+            "id_hex": "0x143",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "8C 00 00 00 00 00 00 00",
+            "received_mono_us": 10002000
+          },
+          "0x92": {
+            "valid": true,
+            "retained_raw_is_current": true,
+            "id": 323,
+            "id_hex": "0x143",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "92 C0 F2 FC FF FF FF FF",
+            "received_mono_us": 10002000
+          },
+          "0x90": {
+            "valid": true,
+            "retained_raw_is_current": true,
+            "id": 323,
+            "id_hex": "0x143",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "90 00 00 00 00 00 00 00",
+            "received_mono_us": 10002000
+          },
+          "0x94": {
+            "valid": true,
+            "retained_raw_is_current": true,
+            "id": 323,
+            "id_hex": "0x143",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "94 00 00 00 00 00 00 00",
+            "received_mono_us": 10002000
+          },
+          "0x30": {
+            "valid": false,
+            "retained_raw_is_current": false,
+            "id": 323,
+            "id_hex": "0x143",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "30 00 00 00 00 00 00 00",
+            "received_mono_us": 0
+          },
+          "0x33": {
+            "valid": false,
+            "retained_raw_is_current": false,
+            "id": 323,
+            "id_hex": "0x143",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "33 00 00 00 00 00 00 00",
+            "received_mono_us": 0
+          },
+          "0x37": {
+            "valid": false,
+            "retained_raw_is_current": false,
+            "id": 323,
+            "id_hex": "0x143",
+            "dlc": 8,
+            "extended": false,
+            "remote": false,
+            "fd": false,
+            "hex": "37 00 00 00 00 00 00 00",
+            "received_mono_us": 0
+          }
+        },
+        "isolated": false,
+        "last_error": 0,
+        "abort_reason": 0,
+        "error_state": 0,
+        "brake_tainted": false,
+        "motor_state_known": false,
+        "motor_enabled": true,
+        "motor_state": 48,
+        "brake": "刹住",
+        "speed_dps": 0,
+        "multi_angle_raw": -200000,
+        "origin_raw": -200000,
+        "return_delta_raw": 0,
+        "cumulative_raw": 0,
+        "session_cumulative_raw": 0,
+        "motion_target_raw": 0,
+        "motion_active": false,
+        "temperature_c": 25,
+        "status2_temperature_c": 25
+      }
+    ],
+    "last_action": {},
+    "tx_count": 12,
+    "closed": true,
+    "exit": {
+      "result": 0,
+      "bus_close_error": 0,
+      "readonly_zero_control_writes": true,
+      "nodes": []
+    },
+    "tx_audit": {
+      "call_sequence": 3,
+      "overflow": false,
+      "records": []
+    }
+  }
+}

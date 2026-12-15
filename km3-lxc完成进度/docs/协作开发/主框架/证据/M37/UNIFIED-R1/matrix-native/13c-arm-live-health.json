@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "-c",
+    "import pathlib,subprocess,datetime; print(datetime.datetime.now(datetime.timezone.utc).isoformat()); subprocess.run([\"ps\",\"-p\",\"3184795,3184809,3184810,3184814,3186242,3186259,3186261,3186263\",\"-o\",\"pid,ppid,stat,etime,time,pcpu,pmem,rss,vsz,wchan:24,comm\"],check=True); subprocess.run([\"free\",\"-h\"],check=True); print(pathlib.Path(\"/proc/pressure/memory\").read_text()); print(pathlib.Path(\"/proc/3186261/status\").read_text())"
+  ],
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "start": "2026-11-18T03:06:33.550218+00:00",
+  "end": "2026-11-18T03:06:33.584125+00:00",
+  "rc": 0,
+  "stdout": "13c-arm-live-health.stdout",
+  "stderr": "13c-arm-live-health.stderr",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

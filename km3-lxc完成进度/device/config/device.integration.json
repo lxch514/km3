@@ -1,0 +1,144 @@
+{
+  "schema_version": 2,
+  "device": {
+    "id": "km3-test-001",
+    "name": "km3 台架（风机 + 爬绳器）",
+    "model": "km3"
+  },
+  "network": {
+    "server_url": "",
+    "iface_uplink": "eth0",
+    "iface_g30": "wlan0",
+    "heartbeat_interval_ms": 5000,
+    "heartbeat_timeout_ms": 30000,
+    "direct_takeover_idle_ms": 10000,
+    "sync_period_us": 4000,
+    "sync_cob_id": 128,
+    "sync_enabled": false,
+    "watchdog_direct_us": 500000,
+    "watchdog_relay_us": 3000000,
+    "listen_address": "192.168.0.211",
+    "listen_port": 8888,
+    "direct_allowed_peers": ["192.168.0.105"],
+    "server_ca_file": "",
+    "status_interval_ms": 1000
+  },
+  "command": {
+    "timeout_max_ms": 60000,
+    "future_skew_ms": 30000
+  },
+  "storage": {
+    "data_root": "/data",
+    "log_retention_days": 30,
+    "log_max_bytes": 1048576,
+    "log_archive_max_bytes": 67108864,
+    "sensor_data_retention_days": 30,
+    "recording_enabled": false,
+    "recording_root": "/data/recordings"
+  },
+  "bus": {
+    "rs485": [
+      {
+        "logical": "rs485-1",
+        "device": "/dev/ttyS3",
+        "baudrate": 9600,
+        "protocol": "modbus",
+        "data_bits": 8,
+        "stop_bits": 1,
+        "parity": "N",
+        "read_timeout_ms": 100,
+        "direction_delay_us": 200,
+        "direction_mode": "transceiver_auto"
+      }
+    ],
+    "rs485_usb": [],
+    "can": [
+      {
+        "logical": "can-1",
+        "iface": "can0",
+        "bitrate": 1000000,
+        "protocol": "raw"
+      }
+    ],
+    "usb_can": [],
+    "mock": []
+  },
+  "video": {
+    "cameras": []
+  },
+  "time": {
+    "ntp_servers": ["ntp.aliyun.com"],
+    "require_sync_before_signed_ops": true
+  },
+  "ipc": {
+    "command_endpoint": "ipc:///data/km3/ipc/cmd.sock",
+    "state_endpoint": "ipc:///data/km3/ipc/state.sock",
+    "video_endpoint": "ipc:///data/km3/ipc/video.sock"
+  },
+  "security": {
+    "authorized_users_file": "/root/km3/device/config/security/authorized_users.json",
+    "device_key_file": "/root/km3/device/config/security/device_key.pem",
+    "replay_state_file": "/data/km3/state/replay.state",
+    "estop_latch_file": "/data/km3/state/estop.latch",
+    "replay_max_records": 1024,
+    "replay_max_bytes": 1048576,
+    "replay_expiry_skew_ms": 30000
+  },
+  "runtime": {
+    "rt_priority": 90,
+    "rt_cpus": [4, 5, 6, 7],
+    "boundary_cpus": [0, 1, 2, 3],
+    "require_realtime": true
+  },
+  "drivers": {
+    "queue_capacity": 32,
+    "max_pending": 128
+  },
+  "instances": [
+    {
+      "instance_id": 1,
+      "runtime_id": "thruster.left",
+      "inventory_id": "km3.thruster.left",
+      "model": "x6_plus",
+      "bus": "can-1",
+      "address": 257,
+      "limits": {
+        "max_percent": 100,
+        "max_climb_speed_mps": 0
+      },
+      "stop_policy_approved": true,
+      "max_age_ms": 1000,
+      "completion_basis": "write_ack"
+    },
+    {
+      "instance_id": 3,
+      "runtime_id": "thruster.right",
+      "inventory_id": "km3.thruster.right",
+      "model": "x6_plus",
+      "bus": "can-1",
+      "address": 514,
+      "limits": {
+        "max_percent": 100,
+        "max_climb_speed_mps": 0
+      },
+      "stop_policy_approved": true,
+      "max_age_ms": 1000,
+      "completion_basis": "write_ack"
+    },
+    {
+      "instance_id": 2,
+      "runtime_id": "climb.main",
+      "inventory_id": "km3.climb.main",
+      "model": "l7p",
+      "bus": "rs485-1",
+      "address": 2,
+      "limits": {
+        "max_percent": 0,
+        "max_climb_speed_mps": 30
+      },
+      "stop_policy_approved": true,
+      "max_age_ms": 500,
+      "completion_basis": "feedback_reached"
+    }
+  ]
+}

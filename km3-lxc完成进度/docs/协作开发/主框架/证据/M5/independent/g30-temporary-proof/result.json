@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "assertions": 24,
+  "failed": 0,
+  "checks": [
+    "public key is EC P-256",
+    "SPKI SHA256 equals published key_id",
+    "random proof length32",
+    "canonical DER ECDSA encoding",
+    "independent cryptography signature verification",
+    "modified proof rejected",
+    "modified signature rejected",
+    "target/process UID10140 reported",
+    "KeyInfo exactTEE reported",
+    "private encoded null reported",
+    "own random diagnostic alias absent before",
+    "temporary alias absent after cleanup reported",
+    "protected alias presence unchanged reported",
+    "original chain requirement explicitly unmet",
+    "no attestation challenge requested",
+    "public report matches raw instrumentation output",
+    "instrumentation exactly one test passed",
+    "all21 recorded adb calls rc0",
+    "every adb call explicit target",
+    "only new temporary probe invoked once",
+    "only test APK updated once",
+    "original failed-state content unchanged",
+    "no formal success receipt created",
+    "independent OpenSSL signature verification"
+  ],
+  "key_id": "6f6185f16218519ad378ebf7aa64261f346630d2eeb1766c532dfb576753b0fb",
+  "report_sha256": "3596e291de86d017b5db20b142635f7c7c7635fbe51ccf5130877d6784659c2b",
+  "openssl": {
+    "argv": [
+      "openssl",
+      "dgst",
+      "-sha256",
+      "-verify",
+      "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/independent/g30-temporary-proof/public-key.pem",
+      "-signature",
+      "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/independent/g30-temporary-proof/signature.der",
+      "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/independent/g30-temporary-proof/proof.bin"
+    ],
+    "rc": 0,
+    "stdout": "Verified OK\n"
+  },
+  "evidence_limits": "Public signature/key_id independently verified; TEE/nonexportability/cleanup/protected-alias observations are source-reviewed in-process KeyInfo/KeyStore results, not a hardware attestation chain. Alias-presence equality does not prove arbitrary key bytes or DataStore bytes equal. Source contains no production counter/DataStore access.",
+  "fulfills_original_attestation_requirement": false,
+  "new_device_commands_executed_by_root": 0
+}

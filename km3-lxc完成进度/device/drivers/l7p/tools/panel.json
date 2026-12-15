@@ -1,0 +1,14 @@
+{
+  "model": "l7p",
+  "title": "L7P 爬绳器（离线适配）",
+  "binding_enabled": false,
+  "fields": [
+    {"source": "validity", "label": "通信与新鲜度"},
+    {"source": "measured.speed_mps", "label": "速度", "unit": "m/s"},
+    {"source": "measured.enabled", "label": "SRV-ON 有效输入"},
+    {"source": "manufacturer_error", "label": "当前报警原始码"},
+    {"source": "received_mono_us", "label": "主机接收时间"}
+  ],
+  "actions": [],
+  "note": "DO3 不是机械抱闸反馈；没有有效位时显示缺失，不显示0"
+}

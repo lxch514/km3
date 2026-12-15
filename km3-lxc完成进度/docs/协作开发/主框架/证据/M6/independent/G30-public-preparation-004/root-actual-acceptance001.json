@@ -1,0 +1,108 @@
+{
+  "schema": "root-g30-public-preparation-actual-acceptance-v1",
+  "version": 4,
+  "utc": "2026-11-08T23:00:34.528220Z",
+  "status": "PUBLIC_PREPARATION_ACCEPTED_NOT_SIGNED",
+  "actual_adb": 112,
+  "all_rc": 0,
+  "actual_inputs": {
+    "tap": 1,
+    "swipe": 16,
+    "back": 1
+  },
+  "counts": {
+    "about": 0,
+    "debug_tap": 0,
+    "ime_back": 0,
+    "navigation_back": 1,
+    "save": 0,
+    "scrolls": 16,
+    "send": 0,
+    "settings_nav": 1,
+    "sign": 0,
+    "timeout_edit": 0,
+    "zero_edit": 0
+  },
+  "settings_measured_utc": "2026-11-08T22:58:45.873091Z",
+  "settings_expires_utc": "2026-11-08T23:13:45.873091Z",
+  "geometry": {
+    "command": "thruster.set_output",
+    "debug_witness": {
+      "event": {
+        "app_pid": "22806",
+        "body_bounds": [
+          0,
+          488,
+          1920,
+          1092
+        ],
+        "body_class": "android.widget.ScrollView",
+        "known_label_bounds": {
+          "notice": [
+            36,
+            613,
+            864,
+            652
+          ],
+          "title": [
+            36,
+            524,
+            204,
+            586
+          ]
+        },
+        "schema": "km3-b4-debug-entry-witness-v1",
+        "settings_transition_sha256": "97d2f84dfeb05f366b9dff82045a208919cef9b3d6b782361f6335b95fe26e59",
+        "source_sha256": "9723869f5279c2c86ee017af38c6d39eee547eaf3dd17431d23f0ce4bbb5d5e2"
+      },
+      "event_sha256": "ad1a162062ded3b30935647f3faf679708fd6fda2f923cd564b0aa84e86170fc",
+      "settings_receipt_sha256": "20123684bf1530ac79b0a88a5c5bb276e82a247b83d9c0b3dbe6e00e0627fd9d"
+    },
+    "export_scroll_bounds": [
+      0,
+      488,
+      1920,
+      1092
+    ],
+    "gesture_algorithm": "MEASURED_BODY_QUARTER_INSETS_V1",
+    "sign_bounds": [
+      36,
+      983,
+      303,
+      1091
+    ],
+    "target_id": "thruster.left",
+    "value_bounds": [
+      36,
+      812,
+      1884,
+      956
+    ]
+  },
+  "receipt_original_validator_passed": true,
+  "geometry_original_validator_passed": true,
+  "actual_full_ready_returned_from_frozen_validator": true,
+  "fresh_settings_not_restamped": true,
+  "files": {
+    "commands.json": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-004/actual-once-001/commands.json",
+      "sha256": "d6f30366db6cdddd715c7d32c030b347bd05e608e9542766426ccec225017158"
+    },
+    "receipt.json": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-004/actual-once-001/receipt.json",
+      "sha256": "f49305ad7e7d5a7585906bce499691f5b686181e4a0bd3c31617e2e897d06bb7"
+    },
+    "settings-receipt.json": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-004/actual-once-001/settings-receipt.json",
+      "sha256": "20123684bf1530ac79b0a88a5c5bb276e82a247b83d9c0b3dbe6e00e0627fd9d"
+    },
+    "sign-geometry.json": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-004/actual-once-001/sign-geometry.json",
+      "sha256": "673fe3e97943c8282c167087525de6b1e342e26f156d4ad4f909c33b066bc379"
+    },
+    "completion-provenance.json": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-public-preparation-004/actual-once-001/completion-provenance.json",
+      "sha256": "09a33aafaab6c02f0c3ededcdc091410def49aa195af85b73ec6170c0a5a27c1"
+    }
+  }
+}

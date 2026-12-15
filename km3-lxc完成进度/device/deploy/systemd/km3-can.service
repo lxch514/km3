@@ -1,0 +1,16 @@
+[Unit]
+Description=km3 CAN interface setup (no frames)
+Before=km3-rt-controller.service
+After=local-fs.target
+RequiresMountsFor=/data
+
+[Service]
+Type=oneshot
+StandardOutput=append:/data/km3/logs/km3-can.log
+StandardError=inherit
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 /opt/km3/current/setup_can.py --config /etc/km3/device.json
+ExecStop=/usr/bin/python3 /opt/km3/current/setup_can.py --config /etc/km3/device.json --stop
+
+[Install]
+WantedBy=multi-user.target

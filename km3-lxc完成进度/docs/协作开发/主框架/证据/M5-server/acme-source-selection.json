@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "root@47.102.210.95",
+    "cat /etc/km3-driver-dashboard/acme-provenance.json"
+  ],
+  "rc": 0,
+  "source_sha256": "fcb2ae182b708711f07cfb269478dfa6eff5b840950e4b00ea21aa6d93d544c5",
+  "certbot_image": "sha256:b7ad64eaaada10a7659686ef50623e7eea6c7b9f6f2fadb0e8b4ca2a3506a8d4",
+  "local_config_mode": "0600",
+  "contact": "user-confirmed-private-input"
+}

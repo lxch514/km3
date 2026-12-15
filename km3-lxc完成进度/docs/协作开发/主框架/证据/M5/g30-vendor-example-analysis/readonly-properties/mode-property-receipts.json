@@ -1,0 +1,19 @@
+{
+  "provenance": "Already executed read-only exec tool merged output relayed by /root/g30_example_properties; no rerun by parent",
+  "separate_stdout_stderr": "not provided; unknown",
+  "exact_collection_timestamp": "not provided; unknown",
+  "identity_checks": "existing127.0.0.1:5037 + get-state/model/manufacturer/API/ABI/fullBuild matched, all rc0",
+  "mutations": 0,
+  "records": [
+    {
+      "cmd": "timeout 8 /home/zakiu/Android/Sdk/platform-tools/adb -s 192.168.0.199:1234 shell getprop persist.rc_service.link_mode",
+      "rc": 0,
+      "combined_output": "0\n"
+    },
+    {
+      "cmd": "timeout 8 /home/zakiu/Android/Sdk/platform-tools/adb -s 192.168.0.199:1234 shell getprop persist.rc_service.fiber_mode_ip",
+      "rc": 0,
+      "combined_output": "\n"
+    }
+  ]
+}

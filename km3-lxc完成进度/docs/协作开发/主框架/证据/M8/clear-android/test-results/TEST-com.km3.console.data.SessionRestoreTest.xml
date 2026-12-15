@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.km3.console.data.SessionRestoreTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-11-10T03:49:38" hostname="klnserver" time="0.512">
+  <properties/>
+  <testcase name="corruptEncryptedSessionRequiresLoginWithoutResettingSettingsOrCounters" classname="com.km3.console.data.SessionRestoreTest" time="0.049"/>
+  <testcase name="server503DuringBootstrapPreservesBundleAndCanRecoverOnNextRestart" classname="com.km3.console.data.SessionRestoreTest" time="0.055"/>
+  <testcase name="unknownServerRoleOrChangedIdentityCannotRestoreCachedPrivileges" classname="com.km3.console.data.SessionRestoreTest" time="0.059"/>
+  <testcase name="serverDemotionReplacesCachedAdminAndViewerCannotControlOrExport" classname="com.km3.console.data.SessionRestoreTest" time="0.033"/>
+  <testcase name="transientDeviceListFailureDoesNotPublishPartiallyBootstrappedIdentity" classname="com.km3.console.data.SessionRestoreTest" time="0.025"/>
+  <testcase name="removedDeviceSelectionIsClearedUsingCurrentAuthorizedList" classname="com.km3.console.data.SessionRestoreTest" time="0.024"/>
+  <testcase name="alteredServerOriginClearsBundleWithoutSendingOldTicket" classname="com.km3.console.data.SessionRestoreTest" time="0.031"/>
+  <testcase name="revoked401DuringIdentityBootstrapClearsAllRestartMaterial" classname="com.km3.console.data.SessionRestoreTest" time="0.039"/>
+  <testcase name="legacyTokenWithoutMetadataMigratesByRequiringFreshLogin" classname="com.km3.console.data.SessionRestoreTest" time="0.019"/>
+  <testcase name="expiredBundleClearsBeforeAnyAuthenticatedRequest" classname="com.km3.console.data.SessionRestoreTest" time="0.043"/>
+  <testcase name="revoked401DuringDeviceBootstrapNeverPublishesSession" classname="com.km3.console.data.SessionRestoreTest" time="0.026"/>
+  <testcase name="transientIdentityNetworkFailurePreservesBundleWithoutAuthenticatedUiOrControl" classname="com.km3.console.data.SessionRestoreTest" time="0.023"/>
+  <testcase name="malformedMissingOrOverflowExpiryRejectsLoginAndClearsAllRestartMaterial" classname="com.km3.console.data.SessionRestoreTest" time="0.03"/>
+  <testcase name="freshRepositoryAndFreshDataStoreRestoreLiveIdentityDevicesSettingsAndSelection" classname="com.km3.console.data.SessionRestoreTest" time="0.017"/>
+  <testcase name="logoutErasesBearerAndMetadataDurablyEvenWhenServerUnavailable" classname="com.km3.console.data.SessionRestoreTest" time="0.022"/>
+  <testcase name="savingUnauthenticatedSettingsNeverConnectsDirectAndChangingOriginRevokesOldLogin" classname="com.km3.console.data.SessionRestoreTest" time="0.017"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

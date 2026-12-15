@@ -1,0 +1,28 @@
+{
+  "schema": "km3-root-heartbeat062-conditional-acceptance-v1",
+  "reviewed_utc": "2026-11-09T05:08:12.549825+00:00",
+  "accepted_for_one_passive_capture_conditional": true,
+  "reviewed_code_pins": {
+    "capture.py": "3dccc9df0ec29fd5663168d3eac8b006e55a594ed959fc2a08e41150ec0fae7b",
+    "driver.py": "995362f8885e015351fc0531c802d8223f79fe43993488182a4b75019fd3a140",
+    "test_capture.py": "4c7cfa842c3877c54f57efeab0ed455fffa591bfe555b745a5dffa73a1babba1",
+    "manifest.json": "4f053ffa7e3a93a4b19bab915039169944034307c5606254b74d0850f5864c8d"
+  },
+  "root_independent_tests": {
+    "count": 14,
+    "exit_code": 0,
+    "raw_path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-heartbeat062/root-tests001.txt",
+    "sha256": "6b1448fff05cc388b546ef6d885304db55834d26fefc677528c2360466d1cce4"
+  },
+  "sole_required_change_before_execution": "TCPDUMP interface literal any→eth1; refresh capture SHA in manifest only; unchanged driver/tests/parser/identity/limits, local exactdiff+14tests+defaultcheck mustpass",
+  "scope": "ONE fixedisolatedSSH, passiveBPF144.11→144.10TCP8888 oneth1 only; noactiveconnect/send/config/servicechanges",
+  "limits": "15sSSH, remote12s alarm/capture8s/64packets/8flows/twoheartbeats",
+  "verified": [
+    "SYNanchored boundedTCP reassembly",
+    "F1 total/type/CRC16 validated andHeartbeatproto strictwhitelist; omittedseqdefaults0",
+    "rawPCAP/payload/SSHstdoutstderr neitherpersistnorhash",
+    "onlyfixedpublicnumeric summaries saved afterstrictlocalschema",
+    "prepost liveidentitymustmatch; allsummarysuppressedonfailure"
+  ],
+  "claim_boundary": "selectedflowmismatch ifobserved; sourceM5receiverequalityassociation declaredrelease, nocausalclaimsolelyfromTIMEWAIT"
+}

@@ -1,0 +1,367 @@
+{
+  "source_sha": "1aa68eb7b2ff4d994a900a1520e705a067215fd9",
+  "prior_source_sha": "d58bd4cecd8095bbd56c9d5c830e7124d7809877",
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "environment_policy": {
+    "PYTHONDONTWRITEBYTECODE": "1 for every command"
+  },
+  "steps": [
+    {
+      "name": "00-production-diff",
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "1aa68eb7b2ff4d994a900a1520e705a067215fd9",
+        "--",
+        "device",
+        "common",
+        "tools"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout_file": "00-production-diff.stdout",
+      "stderr_file": "00-production-diff.stderr",
+      "assertions": [
+        {
+          "assertion": "production source diff is empty",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "01-cpp-reuse-diff",
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "d58bd4cecd8095bbd56c9d5c830e7124d7809877",
+        "--",
+        "device",
+        "common"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout_file": "01-cpp-reuse-diff.stdout",
+      "stderr_file": "01-cpp-reuse-diff.stderr",
+      "assertions": [
+        {
+          "assertion": "D58 device/common diff is empty",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "02-tools-paths",
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "d58bd4cecd8095bbd56c9d5c830e7124d7809877",
+        "--",
+        "tools"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout_file": "02-tools-paths.stdout",
+      "stderr_file": "02-tools-paths.stderr",
+      "assertions": [
+        {
+          "assertion": "changed tools paths equal the two specified files",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "03-python-tests",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/ts5009_bench/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "tools",
+        "KM3_TS5009_TEST_LIBRARY": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/libkm3_ts5009_bench.so"
+      },
+      "rc": 0,
+      "stdout_file": "03-python-tests.stdout",
+      "stderr_file": "03-python-tests.stderr",
+      "assertions": [
+        {
+          "assertion": "51 Python tests, none skipped",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "04-delivery-tests",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/testing/ts5009-bench-delivery/tests",
+        "-v"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout_file": "04-delivery-tests.stdout",
+      "stderr_file": "04-delivery-tests.stderr",
+      "assertions": [
+        {
+          "assertion": "28 delivery tests, none skipped",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "05-pty",
+      "argv": [
+        "python3",
+        "tools/ts5009_bench/tests/verify_pty.py",
+        "--library",
+        "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/libkm3_ts5009_bench.so",
+        "--output",
+        "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/practical-buffer-r1-matrix/pty"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "tools"
+      },
+      "rc": 0,
+      "stdout_file": "05-pty.stdout",
+      "stderr_file": "05-pty.stderr",
+      "assertions": [
+        {
+          "assertion": "33 PTY scenarios",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "06-check-docs",
+      "argv": [
+        "bash",
+        "tools/check-docs.sh"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout_file": "06-check-docs.stdout",
+      "stderr_file": "06-check-docs.stderr",
+      "assertions": []
+    },
+    {
+      "name": "07-check-deps",
+      "argv": [
+        "bash",
+        "tools/check-deps.sh"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout_file": "07-check-deps.stdout",
+      "stderr_file": "07-check-deps.stderr",
+      "assertions": []
+    },
+    {
+      "name": "08-check-drivers",
+      "argv": [
+        "bash",
+        "tools/check-drivers.sh"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout_file": "08-check-drivers.stdout",
+      "stderr_file": "08-check-drivers.stderr",
+      "assertions": []
+    },
+    {
+      "name": "09-check-manual-citations",
+      "argv": [
+        "bash",
+        "tools/check-manual-citations.sh"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout_file": "09-check-manual-citations.stdout",
+      "stderr_file": "09-check-manual-citations.stderr",
+      "assertions": []
+    },
+    {
+      "name": "10-arm-library-sha256",
+      "argv": [
+        "sha256sum",
+        "/home/zakiu/km3-worktrees/ts5009-lift/build-arm64/tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout_file": "10-arm-library-sha256.stdout",
+      "stderr_file": "10-arm-library-sha256.stderr",
+      "assertions": [
+        {
+          "assertion": "reused ARM64 library SHA256 equals the specified D58 artifact",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "write-reuse-receipts",
+      "argv": [],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout_file": null,
+      "stderr_file": null,
+      "assertions": [
+        {
+          "assertion": "wrote exact ARM receipt and explicit prior C++ reuse record",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "11-package-release",
+      "argv": [
+        "python3",
+        "tools/testing/ts5009-bench-delivery/package_release.py",
+        "--source-sha",
+        "1aa68eb7b2ff4d994a900a1520e705a067215fd9",
+        "--build",
+        "build-arm64",
+        "--build-receipt",
+        "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/practical-buffer-r1-matrix/arm-build-receipt.json",
+        "--output",
+        "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/practical-buffer-r1-matrix/package"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout_file": "11-package-release.stdout",
+      "stderr_file": "11-package-release.stderr",
+      "assertions": []
+    },
+    {
+      "name": "12-package-sums",
+      "argv": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/practical-buffer-r1-matrix/package/ts5009-bench-1aa68eb7b2ff",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout_file": "12-package-sums.stdout",
+      "stderr_file": "12-package-sums.stderr",
+      "assertions": []
+    },
+    {
+      "name": "13-independent-audit",
+      "argv": [
+        "python3",
+        "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/practical-r1-runner.py",
+        "--audit",
+        "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/practical-buffer-r1-matrix/package/ts5009-bench-1aa68eb7b2ff.tar.gz",
+        "1aa68eb7b2ff4d994a900a1520e705a067215fd9"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout_file": "13-independent-audit.stdout",
+      "stderr_file": "13-independent-audit.stderr",
+      "assertions": []
+    },
+    {
+      "name": "14-package-hashes",
+      "argv": [
+        "sha256sum",
+        "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/practical-buffer-r1-matrix/package/ts5009-bench-1aa68eb7b2ff.tar.gz",
+        "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/practical-buffer-r1-matrix/package/ts5009-bench-1aa68eb7b2ff/MANIFEST.json",
+        "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/practical-buffer-r1-matrix/package/ts5009-bench-1aa68eb7b2ff/libkm3_ts5009_bench.so"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout_file": "14-package-hashes.stdout",
+      "stderr_file": "14-package-hashes.stderr",
+      "assertions": [
+        {
+          "assertion": "exactly three package SHA256 lines and library hash matches reused ARM artifact",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "15-final-production-diff",
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "1aa68eb7b2ff4d994a900a1520e705a067215fd9",
+        "--",
+        "device",
+        "common",
+        "tools"
+      ],
+      "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "rc": 0,
+      "stdout_file": "15-final-production-diff.stdout",
+      "stderr_file": "15-final-production-diff.stderr",
+      "assertions": [
+        {
+          "assertion": "final production source diff is empty",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "result": "COMPLETE"
+}

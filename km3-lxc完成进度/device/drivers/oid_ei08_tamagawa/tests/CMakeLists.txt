@@ -1,0 +1,6 @@
+find_package(Threads REQUIRED)
+add_executable(test_oid_ei08_tamagawa test_oid_ei08_tamagawa.cpp)
+target_include_directories(test_oid_ei08_tamagawa PRIVATE ../../../tests)
+target_link_libraries(test_oid_ei08_tamagawa PRIVATE km3_drv_oid_ei08_tamagawa Threads::Threads)
+add_test(NAME oid_ei08_tamagawa COMMAND test_oid_ei08_tamagawa)
+set_tests_properties(oid_ei08_tamagawa PROPERTIES TIMEOUT 10)

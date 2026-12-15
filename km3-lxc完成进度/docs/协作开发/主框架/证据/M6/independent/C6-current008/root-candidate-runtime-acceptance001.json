@@ -1,0 +1,76 @@
+{
+  "status": "C6_CANDIDATE_RUNTIME_INDEPENDENTLY_ACCEPTED_PENDING_G30",
+  "utc": "2026-11-08T15:53:01.982650+00:00",
+  "rt_elf_sha256": "54024ab89f0b02959f778c69078aa18e48c618d72c6a84c747d4c733298a608b",
+  "source_boot_id": "79b3c033-1bf9-41f6-a19c-f0da07e703cf",
+  "config_sha256": "a812b8363940074888a697b7aeddadab1266f06c748db4a63ca16e1b1af08c28",
+  "target_count": 3,
+  "frozen_source_manifest_sha256": "a3d25e4be08e0cc8c2a7b79610608b12b13301198ff566221e8fa2caa4ef1019",
+  "public_sha256": "48e654af076141623a60728ff5d1bcc1cc0c38eeb62b3ceb04f966f8b18729cb",
+  "rt_fifo90_cpu4to7_measured": true,
+  "full44_release_tree_exact": true,
+  "protected9_exact": true,
+  "nonrt_processes_same": true,
+  "can_tx_all_zero": true,
+  "passive_ipc_rows": 3,
+  "ipc_counters_all_zero": true,
+  "server_samples": 8,
+  "report_minus_target_us": {
+    "min": 69,
+    "max": 101
+  },
+  "actual_instances": [
+    {
+      "address": 1,
+      "bus": "m5-software",
+      "completion_basis": "feedback_reached",
+      "instance_id": 1,
+      "inventory_id": "m5.thruster.left",
+      "limits": {
+        "max_climb_speed_mps": 1,
+        "max_percent": 80
+      },
+      "max_age_ms": 1000,
+      "model": "mock_thruster",
+      "runtime_id": "thruster.left",
+      "stop_policy_approved": true
+    },
+    {
+      "address": 2,
+      "bus": "m5-software",
+      "completion_basis": "feedback_reached",
+      "instance_id": 2,
+      "inventory_id": "m5.climb.main",
+      "limits": {
+        "max_climb_speed_mps": 1,
+        "max_percent": 80
+      },
+      "max_age_ms": 1000,
+      "model": "mock_climber",
+      "runtime_id": "climb.main",
+      "stop_policy_approved": true
+    },
+    {
+      "address": 3,
+      "bus": "m5-software",
+      "completion_basis": "feedback_reached",
+      "instance_id": 3,
+      "inventory_id": "m6.c6.probe",
+      "limits": {
+        "max_climb_speed_mps": 0,
+        "max_percent": 60
+      },
+      "max_age_ms": 1000,
+      "model": "mock_c6_probe",
+      "runtime_id": "c6.probe",
+      "stop_policy_approved": true
+    }
+  ],
+  "limits": "Only softwaremockleaf and configurationaddition; no C6command sent; G30module observationpending.",
+  "raw_refs": {
+    "candidate-board001.stdout": "addcad3088aef348f3b8110123a55b7bcf12250fa913997d2e6454f45593a738",
+    "candidate-server001.stdout": "ac14f42cc2d1e80c24056e5a0b838ee32604cc7fad6cd8b27130a5cea3d93a58",
+    "candidate-board001.source.py": "3cbb4e210c65ce190962cc3bed85fc05024bd3dfccc8e0c24aba5e27da220ed1",
+    "candidate-server001.source.py": "cee20a8d6d602210dd3f3d9baf1c2b1a6a1e8e3bf4ce5d916ba86d4fc02d070b"
+  }
+}

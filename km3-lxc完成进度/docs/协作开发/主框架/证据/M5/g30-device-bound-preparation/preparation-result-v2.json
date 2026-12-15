@@ -1,0 +1,123 @@
+{
+  "phase": "device-bound-exception-final-stages-local-preparation",
+  "artifacts": {
+    "driver": {
+      "path": "/home/zakiu/km3/tools/testing/g30_acceptance.py",
+      "sha256": "83ba4bc0677bb410d70942e758711b0fb77209d19b65f4776db66ae2259082d5",
+      "bytes": 65224
+    },
+    "new_main": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m5-g30-device-bound-001/app-debug.apk",
+      "sha256": "2be970c783f4421f7866a35d67a0230f80e4568e3239cc63031f7ec7348ad7c8",
+      "bytes": 22673508
+    },
+    "new_test": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m5-g30-device-bound-001/app-debug-androidTest.apk",
+      "sha256": "ad09dcce5572032850affbf296ac3fc94ff79d29ff1004082a4a758bfb17bc16",
+      "bytes": 1048084
+    },
+    "frozen_compact_policy": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m5-g30-device-bound-001/signing-policy.g30.json",
+      "sha256": "3e4b699e50b4feb9bab72aebdc9119340d131d8756f2efa8dc222c8725af26a6",
+      "bytes": 244
+    },
+    "prior_pretty_candidate_never_deployed": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-device-bound-preparation/signing-policy.json",
+      "sha256": "5939999384f0339667730a1d44f4a1e6c08b197e37fe0c69efe5f3c7a02a8d09",
+      "bytes": 261
+    },
+    "identity_receipt": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-identity-live-001/device-identity-public.json",
+      "sha256": "4dae5a432ae6031d44f9eca866cfe32d4b73b1de394616d60ad7eddb13ce3f6f",
+      "bytes": 524
+    },
+    "identity_state": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-identity-live-001/state.json",
+      "sha256": "fea792f98c06d7522a1296979fca9c4c1ad37a3819d9b419f2328ef9b240b3bb",
+      "bytes": 1355
+    },
+    "old_main_rollback": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m4/app-debug.apk",
+      "sha256": "e2d1cf6f142ea4c82c9562c736e70df48e5f6da619ed0bd38e74cb8fe2e2b4d3",
+      "bytes": 22673508
+    },
+    "old_test_rollback": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m5-g30-device-identity-001/app-debug-androidTest.apk",
+      "sha256": "17ae3495fa8ec0e0e46e274526343fe59b54c82149c9cf2d4612d963cb0aa194",
+      "bytes": 1043134
+    }
+  },
+  "policy_semantically_equal_but_bytes_different": true,
+  "local_signing_certificate_sha256": "9e76304b1179aefc9f81ad46dc8e4be1e7d05bab93c01b4312f5597f8605612b",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "docs/协作开发/主框架/证据/M5/g30-device-bound-preparation/verify_bound_driver_locally.py"
+      ],
+      "rc": 1,
+      "tests": 52,
+      "failed": 1,
+      "log": "local-driver-checks-001.log",
+      "cause": "Test fault injection matched unused rollback branch rather than main rename; source transaction ran successfully; test injection corrected, no device action"
+    },
+    {
+      "argv": [
+        "python3",
+        "docs/协作开发/主框架/证据/M5/g30-device-bound-preparation/verify_bound_driver_locally.py"
+      ],
+      "rc": 0,
+      "tests": 52,
+      "failed": 0,
+      "log": "local-driver-checks-002.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "docs/协作开发/主框架/证据/M5/g30-device-bound-preparation/verify_bound_driver_locally.py"
+      ],
+      "rc": 0,
+      "tests": 52,
+      "failed": 0,
+      "log": "local-driver-checks-003.log",
+      "source_change": "Signal traps hardened so HUP/INT/TERM cause nonzero EXIT cleanup"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/testing/g30_acceptance.py"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "tools/testing/g30_acceptance.py",
+        "docs/协作开发/主框架/证据/M5/g30-device-bound-preparation"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "docs/协作开发/主框架/证据/M5/g30-device-bound-preparation/verify_bound_driver_locally.py"
+      ],
+      "rc": 0,
+      "tests": 54,
+      "failed": 0,
+      "log": "local-driver-checks-004.log",
+      "source_change": "Explicit force-stop ONLY com.km3.console after installed APK hashes, before policy inspect/write and explicit rollback; 2 ordering/no-data-clear guards added."
+    }
+  ],
+  "dry_run": "plan-v2/dry-run.json",
+  "new_adb_commands_executed_since_identity": 0,
+  "cleanup": "All local stub/script transactions confined to TemporaryDirectory, removed after tests. No new device actions; exact frozen source/APKs/config await root ordered stage greenlight.",
+  "guards": "Original strict probe not weakened or rerun; exception uses separate device_bound_probe_ok tied to matching artifacts/public identity/policy hash/receipt. Human primary fingerprint still unconfirmed; no trust provisioned.",
+  "previous_manifest": "preparation-result.json (driver28e1 and old52checks; neverdeployed)",
+  "root_review_correction": "Root rejected prior28e1 candidate before any device action because policy maintenance omitted explicit main App force-stop. Corrected83ba source/plan-v2 require stopped App to avoid stale Hilt signer snapshot/config race. All old logs/plan/manifest preserved."
+}

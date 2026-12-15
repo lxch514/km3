@@ -1,0 +1,11 @@
+{
+  "step": "36-arm-receipt",
+  "command": "python3 -c 'import pathlib,hashlib,json; root=pathlib.Path('\"'\"'build-arm64'\"'\"'); f=(root/'\"'\"'tools/ts5009_bench/libkm3_ts5009_bench.so'\"'\"').resolve(); rel=f.relative_to(root.resolve()); r={'\"'\"'source_sha'\"'\"':'\"'\"'9c7d2ba08025c8be63350fbbe83bc32fc3988680'\"'\"','\"'\"'architecture'\"'\"':'\"'\"'aarch64'\"'\"','\"'\"'build_type'\"'\"':'\"'\"'Release'\"'\"','\"'\"'artifacts'\"'\"':{str(rel):hashlib.sha256(f.read_bytes()).hexdigest()}}; p=pathlib.Path('\"'\"'docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M37/PID-optional/matrix/arm-build-receipt.json'\"'\"'); p.write_text(json.dumps(r,indent=2)+'\"'\"'\\n'\"'\"'); print(json.dumps(r,indent=2))'",
+  "cwd": null,
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "rc": 0,
+  "stdout": "36-arm-receipt.stdout",
+  "stderr": "36-arm-receipt.stderr"
+}

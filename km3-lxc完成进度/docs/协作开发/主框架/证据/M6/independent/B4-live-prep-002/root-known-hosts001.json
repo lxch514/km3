@@ -1,0 +1,28 @@
+{
+  "utc": "2026-11-08T16:12:42.718914+00:00",
+  "path": "/home/zakiu/km3/docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M6/B4-live-prep-002/root-known-hosts-001",
+  "sha256": "b33a7310687a4663db1777718f250c20faf2ea6dd8e02201a0d367033b3975eb",
+  "source": "existing trusted ssh-keygen -F matches only; no network/keyscan/learning",
+  "records": [
+    {
+      "argv": [
+        "ssh-keygen",
+        "-F",
+        "192.168.0.246"
+      ],
+      "rc": 0,
+      "output_sha256": "f73d827837d9a2f3009b304d978b39e0d463efb6692dbcacb5c1b7b2ba67a096",
+      "matched_public_entries": 3
+    },
+    {
+      "argv": [
+        "ssh-keygen",
+        "-F",
+        "47.102.210.95"
+      ],
+      "rc": 0,
+      "output_sha256": "fb7a5b2468d18f99ab406540ebbf4cf1fa78f1a8a8e05ff81195f7a23559bafb",
+      "matched_public_entries": 3
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "before_methods": 327,
+  "after_methods": 335,
+  "all_old_assertion_asts_preserved": true,
+  "old_assertions": 1166,
+  "new_methods": [
+    "tools/tests/test_backup_uplink_v2.py:RuleDirectoryTests.test_all_selected_parent_owner_mode_symlink_and_temporary_paths_refuse_early",
+    "tools/tests/test_backup_uplink_v2.py:RuleDirectoryTests.test_all_shadow_locations_refuse_regular_and_broken_masks_without_reading_contents",
+    "tools/tests/test_backup_uplink_v2.py:RuleDirectoryTests.test_full_provision_bad_usr_parent_refuses_before_timer_and_every_managed_write",
+    "tools/tests/test_backup_uplink_v2.py:RuleDirectoryTests.test_full_usr_provision_late_failure_removes_pair_and_preserves_etc_metadata",
+    "tools/tests/test_backup_uplink_v2.py:RuleDirectoryTests.test_invalid_directory_schema_and_injection_fail_before_ssh",
+    "tools/tests/test_backup_uplink_v2.py:RuleDirectoryTests.test_usr_upgrade_preserves_pair_and_untrusted_etc_directory_without_network_mutations",
+    "tools/tests/test_backup_uplink_v2.py:RuleDirectoryTests.test_v2_selects_only_rule_path_and_v1_and_v2_etc_remain_byte_compatible",
+    "tools/tests/test_backup_uplink_v2.py:RuleDirectoryTests.test_watchdog_restores_usr_rule_with_atomic_replace_and_leaves_etc_entries_alone"
+  ],
+  "new_assertions": 42,
+  "fixture_only_changed_methods": [
+    "tools/tests/test_backup_uplink.py:ProvisionUplinkTests.test_first_provision_generates_pair_existing_preserves_and_partial_refuses"
+  ],
+  "fixture_change_reason": "Create trusted destination directories and emulate root metadata before the first-provision assertion; no existing assertion removed or edited.",
+  "full_file_assertions_before": 1184,
+  "full_file_assertions_after": 1226,
+  "baseline_file": "/home/zakiu/km3-artifacts/M8/uplink-tools/schema-v2/baseline-327-methods.json",
+  "baseline_file_sha256": "f914f206426da6bfd3c84d5791a627f950e108d9edebd02d5ef76ece2e409b3a"
+}

@@ -1,0 +1,80 @@
+{
+  "time": "2026-11-18T10:17:57+08:00",
+  "review_scope": "root independent final frontend review; hardware acceptance separately recorded",
+  "findings": [
+    {
+      "id": "TS-init-stop",
+      "detail": "Initial refresh exception left live native backend unable to drain STOP; product fixed plus regression",
+      "final_status": "resolved; root source review and frozen final Python/real-native mock PTY receipts passed"
+    },
+    {
+      "id": "TS-fault-poll",
+      "detail": "Unhealthy snapshot without ABI exception must lock actor/cancel tail and stop ordinary polling; product fixed plus regression",
+      "final_status": "resolved; root source review and frozen final Python/real-native mock PTY receipts passed"
+    },
+    {
+      "id": "TS-stale-values",
+      "detail": "Retained sample validity alone does not imply fresh; timestamp/config age rendered explicitly old",
+      "final_status": "resolved; root source review and frozen final Python/real-native mock PTY receipts passed"
+    },
+    {
+      "id": "TS-small-terminal",
+      "detail": "Unified TS direct dispatch bypassed old 60x20 control floor; fix/tests requested",
+      "final_status": "resolved; root source review and frozen final Python/real-native mock PTY receipts passed"
+    },
+    {
+      "id": "AB-discovery-ui",
+      "detail": "Unified working table omitted candidate IDs before control opens; preserve old discovery selection",
+      "final_status": "resolved; root source review and frozen final Python/real-native mock PTY receipts passed"
+    },
+    {
+      "id": "AB-debug-total",
+      "detail": "Generic total table omitted deployed per-B requested/feedback/error/gain/mode comparison; preserve existing debug table",
+      "final_status": "resolved; root source review and frozen final Python/real-native mock PTY receipts passed"
+    },
+    {
+      "id": "AB-mode-freeze",
+      "detail": "Unified navigation must honor pending B mode transition object freeze",
+      "final_status": "resolved; root source review and frozen final Python/real-native mock PTY receipts passed"
+    },
+    {
+      "id": "PTY-origin",
+      "detail": "Explicit native origin return before Close; never relax native restoration to make test exit0",
+      "final_status": "resolved; root source review and frozen final Python/real-native mock PTY receipts passed"
+    },
+    {
+      "id": "TS-model2-global-stop",
+      "detail": "AB stop uses AB model scope; TS independent stop always dispatched",
+      "final_status": "resolved; final regression passed"
+    },
+    {
+      "id": "TS-motion-stop-reservation",
+      "detail": "motion_inflight reservation retained across stop during in-flight ABI",
+      "final_status": "resolved; final regression passed"
+    },
+    {
+      "id": "TS-stop-coalescing",
+      "detail": "pending STOP future bounded and coalesced; 1000-event regression",
+      "final_status": "resolved; final regression passed"
+    },
+    {
+      "id": "TS-target-evidence",
+      "detail": "native target hidden until native cumulative evidence",
+      "final_status": "resolved; final regression passed"
+    },
+    {
+      "id": "AB-stop-exception",
+      "detail": "TS stop attempted; AB failure clears editors and locks despite diagnostic exception",
+      "final_status": "resolved; final regression passed"
+    },
+    {
+      "id": "TS-stop-close-future",
+      "detail": "unadmitted pending stop future canceled on close; in-flight native result retained",
+      "final_status": "resolved; final regression passed"
+    }
+  ],
+  "deployment_approved": true,
+  "final_manifest_sha256": "0bbd779e6f059019f0385eb9527ad366d324825c7543713caf01692aa8c52650",
+  "final_test_receipt": "frontend/final-gates.json",
+  "deployment_artifacts": "root-delivery/ROOT-package-review.json"
+}

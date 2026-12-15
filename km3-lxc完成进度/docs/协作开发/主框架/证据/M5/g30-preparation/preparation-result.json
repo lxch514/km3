@@ -1,0 +1,103 @@
+{
+  "artifacts": {
+    "main_built": {
+      "path": "/home/zakiu/km3/android/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "e2d1cf6f142ea4c82c9562c736e70df48e5f6da619ed0bd38e74cb8fe2e2b4d3",
+      "bytes": 22673508
+    },
+    "main_retained": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m4/app-debug.apk",
+      "sha256": "e2d1cf6f142ea4c82c9562c736e70df48e5f6da619ed0bd38e74cb8fe2e2b4d3",
+      "bytes": 22673508
+    },
+    "new_test_retained": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m5-g30/app-debug-androidTest.apk",
+      "sha256": "7e5ab9a247b6202e1063c91dd5bfa8a87de47ca5311054d062989c31ff6ffa79",
+      "bytes": 1024899
+    },
+    "existing_ui_test": {
+      "path": "/home/zakiu/km3/android/app/src/androidTest/java/com/km3/console/ui/ConsoleNavigationTest.kt",
+      "sha256": "212aabdef6e35f051d9e301c6746e304fdb890f1d7daf6145c2c47e1117d0c5d",
+      "bytes": 7304
+    },
+    "probe_source": {
+      "path": "/home/zakiu/km3/android/app/src/androidTest/java/com/km3/console/acceptance/HardwareKeystoreProbeTest.kt",
+      "sha256": "7fdf63379fb9e4c280dffc8e6bd2752f5f37afc3eb78cec1b2666b73d7c281e5",
+      "bytes": 7568
+    },
+    "driver_source": {
+      "path": "/home/zakiu/km3/tools/testing/g30_acceptance.py",
+      "sha256": "0fb99d9e7fb9d86b6c7fbfdc9e36b01698a8b7f5641189a4688df97f44c14c00",
+      "bytes": 18584
+    }
+  },
+  "main_apk_unchanged": true,
+  "existing_ui_source_unchanged": true,
+  "commands": [
+    {
+      "cwd": "/home/zakiu/km3/android",
+      "argv": [
+        "env",
+        "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64",
+        "./gradlew",
+        "--no-daemon",
+        "--console=plain",
+        "--max-workers=2",
+        ":app:assembleDebugAndroidTest"
+      ],
+      "rc": 0,
+      "log": "gradle.log"
+    },
+    {
+      "cwd": "/home/zakiu/km3",
+      "argv": [
+        "python3",
+        "docs/协作开发/主框架/证据/M5/g30-preparation/verify_driver_locally.py"
+      ],
+      "rc": 0,
+      "assertions": 10,
+      "log": "local-driver-checks.log"
+    },
+    {
+      "cwd": "/home/zakiu/km3",
+      "argv": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/testing/g30_acceptance.py"
+      ],
+      "rc": 0
+    },
+    {
+      "cwd": "/home/zakiu/km3",
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "android/app/src/androidTest/java/com/km3/console/acceptance",
+        "tools/testing/g30_acceptance.py",
+        "docs/协作开发/主框架/证据/M5/g30-preparation"
+      ],
+      "rc": 0
+    }
+  ],
+  "failures": [
+    {
+      "cwd": "/home/zakiu/km3/android",
+      "argv": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/testing/g30_acceptance.py"
+      ],
+      "rc": 1,
+      "output": "[Errno 2] No such file or directory: 'tools/testing/g30_acceptance.py'",
+      "cause": "Wrong relative path; Gradle was not started by this attempt. Corrected to ../tools/testing/g30_acceptance.py."
+    }
+  ],
+  "adb_commands_executed": 0,
+  "g30_instrumentation_tests_executed": 0,
+  "g30_hardware_acceptance": "pending root greenlight after server and board",
+  "cleanup": "No adb/server/emulator/device process started. Local mocked-test TemporaryDirectory cleaned. New retained test APK and evidence intentionally retained."
+}

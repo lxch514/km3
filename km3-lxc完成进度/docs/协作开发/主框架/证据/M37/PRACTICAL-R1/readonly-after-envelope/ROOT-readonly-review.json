@@ -1,0 +1,30 @@
+{
+  "rc": 0,
+  "same_raw_readonly_attempt": true,
+  "parser_correction": "Remote output is pretty JSON; single-line parser failed. Parsed full same saved output; no repeated CAN.",
+  "nodes": [
+    {
+      "node_id": 1,
+      "multi_angle_raw": -29709,
+      "speed_dps": 0,
+      "brake": "释放",
+      "error_state": 0,
+      "motor_state": 0
+    },
+    {
+      "node_id": 3,
+      "multi_angle_raw": 204274,
+      "speed_dps": 0,
+      "brake": "刹住",
+      "error_state": 0,
+      "motor_state": 48
+    }
+  ],
+  "exit": {
+    "bus_close_error": 0,
+    "nodes": [],
+    "notice": "只读退出未发送停止、抱闸或运行命令",
+    "readonly_zero_control_writes": true,
+    "result": 0
+  }
+}

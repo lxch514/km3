@@ -1,0 +1,17 @@
+# 人工核验后保存 /etc/km3-driver-dashboard/renewal.conf，root:root 0600。
+# 不使用 shell source；仅接受 CERTBOT_IMAGE / ACME_EMAIL / ACME_PROVENANCE_PATH。
+# 路径一：官方 certbot/certbot RepoDigest（不要使用 tag/latest/mirror）。
+CERTBOT_IMAGE=docker.io/certbot/certbot@sha256:REPLACE_WITH_VERIFIED_64_HEX_DIGEST
+ACME_EMAIL=REPLACE_WITH_USER_CONFIRMED_CONTACT
+
+# 路径二：用户批准的离线构建固定本地 image ID；替换上面的 CERTBOT_IMAGE，不能保留重复键。
+# CERTBOT_IMAGE=sha256:REPLACE_WITH_VERIFIED_LOCAL_64_HEX_IMAGE_ID
+# ACME_PROVENANCE_PATH=/etc/km3-driver-dashboard/acme-provenance.json
+# 本地 ID 路径必须启用上面精确 proof 路径；不能引用任意目录或符号链接。
+# proof 必须 root:root 普通 0600 JSON，最小结构：
+# {"imageId":"sha256:<64hex>","baseDigest":"python@sha256:<64hex>",
+#  "certbotVersion":"<已验证版本>","wheels":[{"name":"certbot","version":"<相同版本>","sha256":"<64hex>"}]}
+# wheels 记录全部已核验依赖，含 certbot；可额外记录 filename。
+# proof 是管理员核准的构建来源审计，不将本地 ID 冒称官方 RepoDigest。
+# 脚本核验 proof/image ID 一致并核对 docker inspect 实际 Id；始终 --pull=never，不隐式下载。
+# 实际联系邮箱由部署者按用户确认值注入；示例不放真实凭据或私钥。

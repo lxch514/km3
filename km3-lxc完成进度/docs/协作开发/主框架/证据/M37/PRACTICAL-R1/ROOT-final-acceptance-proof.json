@@ -1,0 +1,107 @@
+{
+  "time": "2026-11-18T09:35:03.582383+08:00",
+  "source_sha": "1aa68eb7b2ff4d994a900a1520e705a067215fd9",
+  "electrical_workflow_passed": true,
+  "full_j6_target_before_stop_passed": false,
+  "physical_final": [
+    {
+      "node_id": 1,
+      "multi_angle_raw": -40040,
+      "speed_dps": 0,
+      "brake": "释放",
+      "error_state": 0,
+      "motor_state": 0,
+      "historical_target_raw": -40053,
+      "historical_error_raw": 13,
+      "close_restoration": {
+        "arrival_tolerance_raw": 100,
+        "brake_restored": true,
+        "brake_write_needed": false,
+        "final_motor_state": "0x00",
+        "final_position_raw": -40040,
+        "initial_brake": "释放",
+        "initial_motor_state": "0x00",
+        "initial_position_raw": -40048,
+        "motor_state_restored": true,
+        "node_id": 1,
+        "observation_error": 0,
+        "physical_stop_observed": true,
+        "position_restored": true,
+        "stability_observation": "容差内稳定",
+        "stationary_speed_dps": 20,
+        "stop_error": 0,
+        "stop_sent": true
+      },
+      "final_raw_samples": {
+        "0x9A": "9A 1E 62 09 00 00 00 00",
+        "0x9C": "9C 1E 00 00 00 00 17 F8",
+        "0x8C": "8C 01 00 00 00 00 00 00",
+        "0x92": "92 98 63 FF FF FF FF FF"
+      }
+    },
+    {
+      "node_id": 3,
+      "multi_angle_raw": 204316,
+      "speed_dps": 0,
+      "brake": "刹住",
+      "error_state": 0,
+      "motor_state": 48,
+      "historical_target_raw": 204274,
+      "historical_error_raw": 42,
+      "close_restoration": {
+        "arrival_tolerance_raw": 100,
+        "brake_restored": true,
+        "brake_write_needed": false,
+        "final_motor_state": "0x30",
+        "final_position_raw": 204316,
+        "initial_brake": "刹住",
+        "initial_motor_state": "0x30",
+        "initial_position_raw": 204282,
+        "motor_state_restored": true,
+        "node_id": 3,
+        "observation_error": 0,
+        "physical_stop_observed": true,
+        "position_restored": true,
+        "stability_observation": "容差内稳定",
+        "stationary_speed_dps": 20,
+        "stop_error": 0,
+        "stop_sent": true
+      },
+      "final_raw_samples": {
+        "0x9A": "9A 1E 5B 09 00 00 30 00",
+        "0x9C": "9C 1E 00 00 00 00 5B 28",
+        "0x8C": "8C 00 00 00 00 00 00 00",
+        "0x92": "92 1C 1E 03 00 00 00 00"
+      }
+    }
+  ],
+  "normal_close_result": 0,
+  "normal_destroy_completed": true,
+  "J6": [
+    {
+      "node_id": 1,
+      "stop_requested_observed_raw": -30429,
+      "target_raw": -21965,
+      "final_raw": -9841,
+      "past_target_raw": 12124,
+      "after_observed_stop_position_travel_raw": 20588,
+      "criterion": "target-before-stop not achieved; coasting settles"
+    },
+    {
+      "node_id": 3,
+      "stop_requested_observed_raw": 213888,
+      "target_raw": 222292,
+      "final_raw": 235067,
+      "past_target_raw": 12775,
+      "after_observed_stop_position_travel_raw": 21179,
+      "criterion": "target-before-stop not achieved; coasting settles"
+    }
+  ],
+  "final_os_zero_listeners": true,
+  "can1_tx_rx": 2435,
+  "can1_errors": {
+    "tx": 0,
+    "rx": 0
+  },
+  "scope": "Manual low-speed jog/return/brake controls exercised; 0x81 coasting measured, not rapid braking or emergency stop. No sound/rated load/full trajectory peak claim."
+}

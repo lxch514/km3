@@ -1,0 +1,127 @@
+{
+  "mock_only": true,
+  "steps": [
+    "native mock feedback for 4 nodes",
+    "e/d did not invoke a native action",
+    "group mode",
+    "group empty",
+    "pick only ID1",
+    "next ID2",
+    "next ID3",
+    "pick ID1 and ID3",
+    "next ID4",
+    "pick ID1, ID3 and ID4",
+    "selected group brake: 刹住",
+    "selected group brake: 释放"
+  ],
+  "changes": [
+    {
+      "receipt": {
+        "action": "group_brake_toggle",
+        "action_seq": 1,
+        "brake": "刹住",
+        "error": 0,
+        "members": [
+          {
+            "brake": "刹住",
+            "node_id": 1,
+            "observation_confirmed": true,
+            "sent": true,
+            "write_attempted": true
+          },
+          {
+            "brake": "刹住",
+            "node_id": 3,
+            "observation_confirmed": true,
+            "sent": true,
+            "write_attempted": true
+          },
+          {
+            "brake": "刹住",
+            "node_id": 4,
+            "observation_confirmed": true,
+            "sent": true,
+            "write_attempted": true
+          }
+        ],
+        "node_mask": 13,
+        "source": "用户界面输入"
+      },
+      "brake_writes": [
+        [
+          321,
+          "8C 00 00 00 00 00 00 00"
+        ],
+        [
+          323,
+          "8C 00 00 00 00 00 00 00"
+        ],
+        [
+          324,
+          "8C 00 00 00 00 00 00 00"
+        ]
+      ],
+      "observed_brakes": {
+        "1": "刹住",
+        "3": "刹住",
+        "2": "释放",
+        "4": "刹住"
+      }
+    },
+    {
+      "receipt": {
+        "action": "group_brake_toggle",
+        "action_seq": 2,
+        "brake": "释放",
+        "error": 0,
+        "members": [
+          {
+            "brake": "释放",
+            "node_id": 1,
+            "observation_confirmed": true,
+            "sent": true,
+            "write_attempted": true
+          },
+          {
+            "brake": "释放",
+            "node_id": 3,
+            "observation_confirmed": true,
+            "sent": true,
+            "write_attempted": true
+          },
+          {
+            "brake": "释放",
+            "node_id": 4,
+            "observation_confirmed": true,
+            "sent": true,
+            "write_attempted": true
+          }
+        ],
+        "node_mask": 13,
+        "source": "用户界面输入"
+      },
+      "brake_writes": [
+        [
+          321,
+          "8C 01 00 00 00 00 00 00"
+        ],
+        [
+          323,
+          "8C 01 00 00 00 00 00 00"
+        ],
+        [
+          324,
+          "8C 01 00 00 00 00 00 00"
+        ]
+      ],
+      "observed_brakes": {
+        "1": "释放",
+        "3": "释放",
+        "2": "释放",
+        "4": "释放"
+      }
+    }
+  ],
+  "child_exit": 0,
+  "terminal_restored": true
+}

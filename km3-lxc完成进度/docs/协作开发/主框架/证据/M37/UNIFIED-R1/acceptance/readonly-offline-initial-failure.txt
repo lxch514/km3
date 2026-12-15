@@ -1,0 +1,1 @@
+First offline run: 8 tests, one failure, exit1. Cause: test incorrectly assumed directory iteration order for /proc fixture (observed [2,1] vs expected [1,2]); production inventory correctly found both PIDs. Changed assertion to compare sorted IDs. No hardware/library/subprocess execution occurred in that test.

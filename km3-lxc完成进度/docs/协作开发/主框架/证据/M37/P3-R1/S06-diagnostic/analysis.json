@@ -1,0 +1,50 @@
+{
+  "diagnostic_only": true,
+  "run1": {
+    "rc": 1,
+    "checks": 77,
+    "failures": 4,
+    "setup_invalid": true,
+    "cause": "EInvalidConfig from ownership ancestor mode0775; not original target failure"
+  },
+  "run2": {
+    "rc": 0,
+    "checks": 20301,
+    "failures": 0,
+    "tsan_report_seen": false,
+    "records": 5370,
+    "overflow": 0,
+    "event_counts": {
+      "owner-health": 546,
+      "snapshot": 4810,
+      "initial-wait-begin": 2,
+      "initial-predicate": 9,
+      "initial-wait-passed": 2,
+      "health-odd": 1
+    },
+    "inconsistent_snapshots": [
+      {
+        "ordinal": "3528",
+        "at": "2512238741608",
+        "tid": "2965366",
+        "kind": "snapshot",
+        "id": "2",
+        "v0": "0",
+        "v1": "0",
+        "v2": "0",
+        "v3": "4",
+        "v4": "2002",
+        "v5": "19",
+        "v6": "41",
+        "v7": "41",
+        "v8": "1",
+        "v9": "0",
+        "v10": "0",
+        "v11": "0"
+      }
+    ],
+    "initial_wait_flip_reproduced": false,
+    "original_failure_conclusively_reproduced": false
+  },
+  "text_log_index": "full-text-log-index.json"
+}

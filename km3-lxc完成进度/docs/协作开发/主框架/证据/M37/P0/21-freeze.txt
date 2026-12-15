@@ -1,0 +1,156 @@
+command: ctest --test-dir build-tsan -N
+start: 2026-11-17T10:38:54.745802+08:00
+Internal ctest changing into directory: /home/zakiu/km3-worktrees/ts5009-lift/build-tsan
+Test project /home/zakiu/km3-worktrees/ts5009-lift/build-tsan
+  Test   #1: driver_host
+  Test   #2: rs485
+  Test   #3: core_security
+  Test   #4: core_safety_journal
+  Test   #5: ipc_core_shutdown
+  Test   #6: core_admission
+  Test   #7: rt_pipeline
+  Test   #8: estop_latch
+  Test   #9: stop_correlations
+  Test  #10: process_log
+  Test  #11: rt_pipeline_bridge
+  Test  #12: rt_pipeline_lift
+  Test  #13: lift_p3g_p65_reply30_oldmid
+  Test  #14: lift_p3g_p65_stale100
+  Test  #15: lift_p3g_estop_before_admit
+  Test  #16: lift_p3g_estop_after_admit
+  Test  #17: lift_p3g_b_enabled_restart
+  Test  #18: lift_p3g_aggregate_send_all_unknown
+  Test  #19: lift_p3g_sdo_cal_608f_1
+  Test  #20: lift_p3g_sdo_cal_608f_2
+  Test  #21: lift_p3g_sdo_cal_6091_1
+  Test  #22: lift_p3g_sdo_cal_6091_2
+  Test  #23: lift_p3g_pmmp_warning_history
+  Test  #24: lift_p3g_pmmp_startup_policy
+  Test  #25: lift_p3g_sdo_status_read
+  Test  #26: lift_p3g_sdo_position_read
+  Test  #27: lift_p3g_sdo_history_read
+  Test  #28: lift_p3g_sdo_anchor_write
+  Test  #29: lift_p3g_sdo_goal_write
+  Test  #30: lift_p3g_sdo_setpoint_control
+  Test  #31: lift_p3g_sdo_stop_write
+  Test  #32: lift_p3g_one_confirmed_three_fail
+  Test  #33: lift_p3g_core_mm_direct
+  Test  #34: lift_p3g_core_deg_direct
+  Test  #35: lift_p3g_host_pmmp_parameters
+  Test  #36: lift_p3g_host_p65_parameters
+  Test  #37: lift_p3g_core_security_rejects_dedup
+  Test  #38: lift_p3g_core_persist_revalidation_terminal
+  Test  #39: lift_p3g_core_direct_expiry
+  Test  #40: lift_p3g_core_cold_stops_clear
+  Test  #41: lift_p3g_sdk_open_hang
+  Test  #42: lift_p3g_sdk_send_hang
+  Test  #43: lift_p3g_sdk_recv_hang
+  Test  #44: lift_p3g_usb_disconnect_generation
+  Test  #45: rt_controller_startup
+  Test  #46: rt_pipeline_discipline
+  Test  #47: m13_offline_registration
+  Test  #48: lys_can_device
+  Test  #49: lys_shared_device
+  Test  #50: driver_api
+  Test  #51: proto_contract
+  Test  #52: spsc_ring
+  Test  #53: error_code
+  Test  #54: frame
+  Test  #55: config
+  Test  #56: lift_runtime_config
+  Test  #57: hal
+  Test  #58: socketcan
+  Test  #59: canopen_pdo
+  Test  #60: canopen_sync
+  Test  #61: sync_config_cli
+  Test  #62: clock
+  Test  #63: rt_control
+  Test  #64: security
+  Test  #65: p65max_s
+  Test  #66: hydraulic_reference
+  Test  #67: jc102_rs485
+  Test  #68: ks114_v100
+  Test  #69: nvvv_rs485
+  Test  #70: sht30_rs485
+  Test  #71: ts5009_36b
+  Test  #72: wtgahrs02a_reference
+  Test  #73: zs_di0_r_10a_10_r_485
+  Test  #74: lift_runtime
+  Test  #75: lift_adapter
+  Test  #76: lift_factory
+  Test  #77: lift_ipc
+  Test  #78: lift_bench_concurrency
+  Test  #79: lift_bench_helper_signals
+  Test  #80: lift_bench_helper_ipc
+  Test  #81: lift_bench_discovery
+  Test  #82: lift_bench_multi_transport
+  Test  #83: lift_bench_multi_p65
+  Test  #84: lift_bench_multi_runtime
+  Test  #85: pmp4010_mock_contract
+  Test  #86: pmp4010_production_od_guard
+  Test  #87: pmp4010_verified_fixture
+  Test  #88: pmp4010_velocity_shared_vectors
+  Test  #89: pmp4010_protocol_generated_check
+  Test  #90: pmp4010_access_generated_check
+  Test  #91: pmp4010_linear_session
+  Test  #92: l7p_offline_pty_contract
+  Test  #93: port_modbus_pty_contract
+  Test  #94: lys_usb_identity
+  Test  #95: lys_usb_identity_early_foreign
+  Test  #96: lys_usb_identity_first_prepare_race
+  Test  #97: lys_usb_identity_sdk_prebound
+  Test  #98: lys_usb_identity_preexisting_global_usb
+  Test  #99: lys_usb_identity_missing_symbol
+  Test #100: lys_shared_usb_identity
+
+Total Tests: 100
+rc: 0
+end: 2026-11-17T10:38:54.758122+08:00
+command: find device/drivers/ts5009_36b -type f -print0 | sort -z | xargs -0 sha256sum
+start: 2026-11-17T10:38:54.758157+08:00
+88016074dea3a50654d002da98d954a899e57ceb40d02f3fa69d1071de556e60  device/drivers/ts5009_36b/CMakeLists.txt
+7f8cd63293150089ec6497942c0d3660c85db3c31b3b36f228a0b90202474a74  device/drivers/ts5009_36b/CONTRACT.md
+19c89d83153a7bf4e6e340926524ea6b3a07bedaaed7ab37123f30c8291a9989  device/drivers/ts5009_36b/README.md
+2e8d267695356bd77a5fa45b6a68f6d8ae9b27f8d83c8a3738c3e4033d7b9202  device/drivers/ts5009_36b/driver/ts5009_36b_driver.cpp
+ae4d3bb6af00020a04b4402e1bf95b14c3357e751771b2a032d85384525516ab  device/drivers/ts5009_36b/driver/ts5009_36b_driver.hpp
+f7983867a5cd26e891a900b0aa12518ce292ea391fec1ea36fb4fb29ab309b1d  device/drivers/ts5009_36b/driver/ts5009_36b_protocol.cpp
+f6d3aff9054236d44d54c5fb2e1e9ae66448c31f3e5d994ef481126b19453a12  device/drivers/ts5009_36b/driver/ts5009_36b_protocol.hpp
+f1d766e984a3e1998c7f9dde0287a929dd9d4f9334d4cd0930fb0e2edda134da  device/drivers/ts5009_36b/driver/ts5009_36b_registration.hpp
+f5877ddce9612c996a56818da816c4dd12f6274ea972277ec756cb9d66f65860  device/drivers/ts5009_36b/registration.json
+8d77628a433a228e03b1bd099626b30a2f4721d46c2d11d1c6ea1112c871b11b  device/drivers/ts5009_36b/tests/CMakeLists.txt
+5b830cd7516e1d3aed6196e31cf86adf70d3a0706dfafa4af76a1086f8919ec2  device/drivers/ts5009_36b/tests/test_ts5009_36b.cpp
+38abb2a96b16bea6ec03ac3c809125ab7eb9fd8f236ec0237670b46f18b0df62  device/drivers/ts5009_36b/tools/README.md
+rc: 0
+end: 2026-11-17T10:38:54.767873+08:00
+command: sha256sum build-tsan/m37-deps/zmq-prefix/lib/libzmq.so.5.2.4 /usr/lib/x86_64-linux-gnu/libtsan.so.2.0.0
+start: 2026-11-17T10:38:54.767920+08:00
+0a0284eee1c49874da296349e03184b959c56d3aef771c8c2a7d14a6c939b5b5  build-tsan/m37-deps/zmq-prefix/lib/libzmq.so.5.2.4
+799ef930fae2168efc20041c9b2f9ac9e730101fe35fdcecbd2da622d3a0d16f  /usr/lib/x86_64-linux-gnu/libtsan.so.2.0.0
+rc: 0
+end: 2026-11-17T10:38:54.837142+08:00
+command: readlink -f build-tsan/m37-deps/zmq-prefix/lib/libzmq.so build-tsan/m37-deps/zmq-prefix/lib/libzmq.so.5
+start: 2026-11-17T10:38:54.837178+08:00
+/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib/libzmq.so.5.2.4
+/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib/libzmq.so.5.2.4
+rc: 0
+end: 2026-11-17T10:38:54.838891+08:00
+command: cat build-tsan/m37-deps/zmq-prefix/lib/pkgconfig/libzmq.pc
+start: 2026-11-17T10:38:54.838916+08:00
+prefix=/home/zakiu/km3-artifacts/M36/resume-20261116-0846/tsan015-runtime-diagnosis001/runtime-control001/deps/zmq-prefix
+exec_prefix=/home/zakiu/km3-artifacts/M36/resume-20261116-0846/tsan015-runtime-diagnosis001/runtime-control001/deps/zmq-prefix
+libdir=/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib
+includedir=/usr/include
+
+Name: libzmq
+Description: 0MQ c++ library
+Version: 4.3.4
+Libs: -L${libdir} -lzmq
+Libs.private: -lstdc++  -lrt
+Requires.private:  libbsd libsodium
+Cflags: -I${includedir} 
+rc: 0
+end: 2026-11-17T10:38:54.840369+08:00
+command: git diff --exit-code adb099a -- device common tools
+start: 2026-11-17T10:38:54.840394+08:00
+rc: 0
+end: 2026-11-17T10:38:54.845242+08:00

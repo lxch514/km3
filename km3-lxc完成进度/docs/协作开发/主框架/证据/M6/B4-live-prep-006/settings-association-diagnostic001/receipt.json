@@ -1,0 +1,1083 @@
+{
+  "started_utc": "2026-11-08T19:21:11.390925+00:00",
+  "source_sha256": "75502adab7e42c6af69237a51348022d6074833619b7273f5ebb7038fbcb4585",
+  "runner_sha256": "0e63268144e9187de2b499fec206057e688b45940c2ca5c0665ec050e340674b",
+  "plan_sha256": "53de5f52a4fe77da83407502f6fbcba407d7c82ace3daefdf1d82d8d4988569e",
+  "public_ui_sha256": "e2e23c4d9f14726f34083549bc490044245030e811a447696fdfa9aa865f0c8d",
+  "phase_lock": "exclusive_nonblocking_acquired_existing_file",
+  "hold_absent_before": true,
+  "existing_listener_before": true,
+  "once_marker_created": true,
+  "raw_output_saved": false,
+  "unknown_text_saved_or_hashed": false,
+  "inputs": 0,
+  "status": "COMPLETE_READONLY",
+  "gate_issued_epoch": 1794165671.39096,
+  "commands": [
+    {
+      "phase": "fixed_expected_pid",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "pidof",
+        "com.km3.console"
+      ],
+      "started_utc": "2026-11-08T19:21:11.391829+00:00",
+      "retention": "MEMORY_ONLY",
+      "stdout_bytes": 6,
+      "stderr_bytes": 0,
+      "rc": 0,
+      "finished_utc": "2026-11-08T19:21:11.588534+00:00"
+    },
+    {
+      "phase": "public_ui",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-08T19:21:11.593536+00:00",
+      "retention": "MEMORY_ONLY",
+      "stdout_bytes": 14568,
+      "stderr_bytes": 0,
+      "rc": 0,
+      "finished_utc": "2026-11-08T19:21:13.876207+00:00"
+    },
+    {
+      "phase": "foreground",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-08T19:21:13.884288+00:00",
+      "retention": "MEMORY_ONLY",
+      "stdout_bytes": 27273,
+      "stderr_bytes": 0,
+      "rc": 0,
+      "finished_utc": "2026-11-08T19:21:13.979872+00:00"
+    }
+  ],
+  "adb_calls": 3,
+  "password_latched": false,
+  "ui_unverified_latched": false,
+  "node_counts": {
+    "app": 44,
+    "other": 0
+  },
+  "sanitized_settings_geometry": {
+    "app_node_cap": 128,
+    "field_cap": 16,
+    "fields": [
+      {
+        "node_index": 31,
+        "bounds": [
+          36,
+          270,
+          1476,
+          379
+        ],
+        "flags": {
+          "focused": "false",
+          "focusable": "true",
+          "enabled": "true",
+          "clickable": "true",
+          "scrollable": "false",
+          "selected": "false",
+          "visible-to-user": "UNKNOWN"
+        },
+        "known_fields_tag": "OMITTED",
+        "self_and_ancestors": [
+          {
+            "node_index": 31,
+            "parent_index": 30,
+            "class_enum": "android.widget.EditText",
+            "bounds": [
+              36,
+              270,
+              1476,
+              379
+            ],
+            "descendant_edittext_count": 1,
+            "matching_label_keys": [
+              "settings-host"
+            ]
+          },
+          {
+            "node_index": 30,
+            "parent_index": 5,
+            "class_enum": "android.widget.ScrollView",
+            "bounds": [
+              0,
+              324,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 5,
+            "parent_index": 4,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 4,
+            "parent_index": 3,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          }
+        ]
+      },
+      {
+        "node_index": 33,
+        "bounds": [
+          36,
+          406,
+          1476,
+          550
+        ],
+        "flags": {
+          "focused": "false",
+          "focusable": "true",
+          "enabled": "true",
+          "clickable": "true",
+          "scrollable": "false",
+          "selected": "false",
+          "visible-to-user": "UNKNOWN"
+        },
+        "known_fields_tag": "OMITTED",
+        "self_and_ancestors": [
+          {
+            "node_index": 33,
+            "parent_index": 30,
+            "class_enum": "android.widget.EditText",
+            "bounds": [
+              36,
+              406,
+              1476,
+              550
+            ],
+            "descendant_edittext_count": 1,
+            "matching_label_keys": [
+              "settings-port"
+            ]
+          },
+          {
+            "node_index": 30,
+            "parent_index": 5,
+            "class_enum": "android.widget.ScrollView",
+            "bounds": [
+              0,
+              324,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 5,
+            "parent_index": 4,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 4,
+            "parent_index": 3,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          }
+        ]
+      },
+      {
+        "node_index": 35,
+        "bounds": [
+          36,
+          577,
+          1476,
+          721
+        ],
+        "flags": {
+          "focused": "false",
+          "focusable": "true",
+          "enabled": "true",
+          "clickable": "true",
+          "scrollable": "false",
+          "selected": "false",
+          "visible-to-user": "UNKNOWN"
+        },
+        "known_fields_tag": "OMITTED",
+        "self_and_ancestors": [
+          {
+            "node_index": 35,
+            "parent_index": 30,
+            "class_enum": "android.widget.EditText",
+            "bounds": [
+              36,
+              577,
+              1476,
+              721
+            ],
+            "descendant_edittext_count": 1,
+            "matching_label_keys": [
+              "settings-timeout"
+            ]
+          },
+          {
+            "node_index": 30,
+            "parent_index": 5,
+            "class_enum": "android.widget.ScrollView",
+            "bounds": [
+              0,
+              324,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 5,
+            "parent_index": 4,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 4,
+            "parent_index": 3,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          }
+        ]
+      },
+      {
+        "node_index": 37,
+        "bounds": [
+          36,
+          748,
+          1476,
+          892
+        ],
+        "flags": {
+          "focused": "false",
+          "focusable": "true",
+          "enabled": "true",
+          "clickable": "true",
+          "scrollable": "false",
+          "selected": "false",
+          "visible-to-user": "UNKNOWN"
+        },
+        "known_fields_tag": "OMITTED",
+        "self_and_ancestors": [
+          {
+            "node_index": 37,
+            "parent_index": 30,
+            "class_enum": "android.widget.EditText",
+            "bounds": [
+              36,
+              748,
+              1476,
+              892
+            ],
+            "descendant_edittext_count": 1,
+            "matching_label_keys": [
+              "settings-stale"
+            ]
+          },
+          {
+            "node_index": 30,
+            "parent_index": 5,
+            "class_enum": "android.widget.ScrollView",
+            "bounds": [
+              0,
+              324,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 5,
+            "parent_index": 4,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 4,
+            "parent_index": 3,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          }
+        ]
+      },
+      {
+        "node_index": 39,
+        "bounds": [
+          36,
+          919,
+          1476,
+          1063
+        ],
+        "flags": {
+          "focused": "false",
+          "focusable": "true",
+          "enabled": "true",
+          "clickable": "true",
+          "scrollable": "false",
+          "selected": "false",
+          "visible-to-user": "UNKNOWN"
+        },
+        "known_fields_tag": "OMITTED",
+        "self_and_ancestors": [
+          {
+            "node_index": 39,
+            "parent_index": 30,
+            "class_enum": "android.widget.EditText",
+            "bounds": [
+              36,
+              919,
+              1476,
+              1063
+            ],
+            "descendant_edittext_count": 1,
+            "matching_label_keys": [
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 30,
+            "parent_index": 5,
+            "class_enum": "android.widget.ScrollView",
+            "bounds": [
+              0,
+              324,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 5,
+            "parent_index": 4,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 4,
+            "parent_index": 3,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          }
+        ]
+      },
+      {
+        "node_index": 41,
+        "bounds": [
+          36,
+          1090,
+          1476,
+          1092
+        ],
+        "flags": {
+          "focused": "false",
+          "focusable": "true",
+          "enabled": "true",
+          "clickable": "true",
+          "scrollable": "false",
+          "selected": "false",
+          "visible-to-user": "UNKNOWN"
+        },
+        "known_fields_tag": "OMITTED",
+        "self_and_ancestors": [
+          {
+            "node_index": 41,
+            "parent_index": 30,
+            "class_enum": "android.widget.EditText",
+            "bounds": [
+              36,
+              1090,
+              1476,
+              1092
+            ],
+            "descendant_edittext_count": 1,
+            "matching_label_keys": []
+          },
+          {
+            "node_index": 30,
+            "parent_index": 5,
+            "class_enum": "android.widget.ScrollView",
+            "bounds": [
+              0,
+              324,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 5,
+            "parent_index": 4,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 4,
+            "parent_index": 3,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          }
+        ]
+      }
+    ],
+    "known_labels": [
+      {
+        "node_index": 32,
+        "fixed_label": "设备直连主机",
+        "bounds": [
+          72,
+          324,
+          259,
+          339
+        ],
+        "self_and_ancestors": [
+          {
+            "node_index": 32,
+            "parent_index": 31,
+            "class_enum": "android.widget.TextView",
+            "bounds": [
+              72,
+              324,
+              259,
+              339
+            ],
+            "descendant_edittext_count": 0,
+            "matching_label_keys": [
+              "settings-host"
+            ]
+          },
+          {
+            "node_index": 31,
+            "parent_index": 30,
+            "class_enum": "android.widget.EditText",
+            "bounds": [
+              36,
+              270,
+              1476,
+              379
+            ],
+            "descendant_edittext_count": 1,
+            "matching_label_keys": [
+              "settings-host"
+            ]
+          },
+          {
+            "node_index": 30,
+            "parent_index": 5,
+            "class_enum": "android.widget.ScrollView",
+            "bounds": [
+              0,
+              324,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 5,
+            "parent_index": 4,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          }
+        ]
+      },
+      {
+        "node_index": 34,
+        "fixed_label": "设备直连端口",
+        "bounds": [
+          72,
+          464,
+          259,
+          510
+        ],
+        "self_and_ancestors": [
+          {
+            "node_index": 34,
+            "parent_index": 33,
+            "class_enum": "android.widget.TextView",
+            "bounds": [
+              72,
+              464,
+              259,
+              510
+            ],
+            "descendant_edittext_count": 0,
+            "matching_label_keys": [
+              "settings-port"
+            ]
+          },
+          {
+            "node_index": 33,
+            "parent_index": 30,
+            "class_enum": "android.widget.EditText",
+            "bounds": [
+              36,
+              406,
+              1476,
+              550
+            ],
+            "descendant_edittext_count": 1,
+            "matching_label_keys": [
+              "settings-port"
+            ]
+          },
+          {
+            "node_index": 30,
+            "parent_index": 5,
+            "class_enum": "android.widget.ScrollView",
+            "bounds": [
+              0,
+              324,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 5,
+            "parent_index": 4,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          }
+        ]
+      },
+      {
+        "node_index": 36,
+        "fixed_label": "命令超时（毫秒）",
+        "bounds": [
+          72,
+          579,
+          255,
+          611
+        ],
+        "self_and_ancestors": [
+          {
+            "node_index": 36,
+            "parent_index": 35,
+            "class_enum": "android.widget.TextView",
+            "bounds": [
+              72,
+              579,
+              255,
+              611
+            ],
+            "descendant_edittext_count": 0,
+            "matching_label_keys": [
+              "settings-timeout"
+            ]
+          },
+          {
+            "node_index": 35,
+            "parent_index": 30,
+            "class_enum": "android.widget.EditText",
+            "bounds": [
+              36,
+              577,
+              1476,
+              721
+            ],
+            "descendant_edittext_count": 1,
+            "matching_label_keys": [
+              "settings-timeout"
+            ]
+          },
+          {
+            "node_index": 30,
+            "parent_index": 5,
+            "class_enum": "android.widget.ScrollView",
+            "bounds": [
+              0,
+              324,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 5,
+            "parent_index": 4,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          }
+        ]
+      },
+      {
+        "node_index": 38,
+        "fixed_label": "状态陈旧阈值（毫秒）",
+        "bounds": [
+          72,
+          750,
+          301,
+          782
+        ],
+        "self_and_ancestors": [
+          {
+            "node_index": 38,
+            "parent_index": 37,
+            "class_enum": "android.widget.TextView",
+            "bounds": [
+              72,
+              750,
+              301,
+              782
+            ],
+            "descendant_edittext_count": 0,
+            "matching_label_keys": [
+              "settings-stale"
+            ]
+          },
+          {
+            "node_index": 37,
+            "parent_index": 30,
+            "class_enum": "android.widget.EditText",
+            "bounds": [
+              36,
+              748,
+              1476,
+              892
+            ],
+            "descendant_edittext_count": 1,
+            "matching_label_keys": [
+              "settings-stale"
+            ]
+          },
+          {
+            "node_index": 30,
+            "parent_index": 5,
+            "class_enum": "android.widget.ScrollView",
+            "bounds": [
+              0,
+              324,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 5,
+            "parent_index": 4,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          }
+        ]
+      },
+      {
+        "node_index": 40,
+        "fixed_label": "心跳间隔（毫秒）",
+        "bounds": [
+          72,
+          921,
+          255,
+          953
+        ],
+        "self_and_ancestors": [
+          {
+            "node_index": 40,
+            "parent_index": 39,
+            "class_enum": "android.widget.TextView",
+            "bounds": [
+              72,
+              921,
+              255,
+              953
+            ],
+            "descendant_edittext_count": 0,
+            "matching_label_keys": [
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 39,
+            "parent_index": 30,
+            "class_enum": "android.widget.EditText",
+            "bounds": [
+              36,
+              919,
+              1476,
+              1063
+            ],
+            "descendant_edittext_count": 1,
+            "matching_label_keys": [
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 30,
+            "parent_index": 5,
+            "class_enum": "android.widget.ScrollView",
+            "bounds": [
+              0,
+              324,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          },
+          {
+            "node_index": 5,
+            "parent_index": 4,
+            "class_enum": "android.view.View",
+            "bounds": [
+              0,
+              54,
+              1920,
+              1092
+            ],
+            "descendant_edittext_count": 6,
+            "matching_label_keys": [
+              "settings-host",
+              "settings-port",
+              "settings-timeout",
+              "settings-stale",
+              "settings-heartbeat"
+            ]
+          }
+        ]
+      }
+    ],
+    "scrollview_count": 1,
+    "unique_scrollview_bounds": [
+      0,
+      324,
+      1920,
+      1092
+    ],
+    "nav_horizontal_count": 1,
+    "nav_horizontal_bounds": [
+      [
+        0,
+        216,
+        1920,
+        324
+      ]
+    ],
+    "values_and_unknown_identity_omitted": true
+  },
+  "header_valid": true,
+  "source_settings_viewport_valid": true,
+  "validated_settings_viewport_bounds": [
+    0,
+    324,
+    1920,
+    1092
+  ],
+  "ended_utc": "2026-11-08T19:21:13.987468+00:00",
+  "hold_absent_after_local_check": true,
+  "phase_lock_released_by_finally": true
+}

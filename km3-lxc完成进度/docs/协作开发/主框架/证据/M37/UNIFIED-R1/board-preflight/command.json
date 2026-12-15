@@ -1,0 +1,9 @@
+[
+  "ssh",
+  "-o",
+  "BatchMode=yes",
+  "-o",
+  "ConnectTimeout=10",
+  "root@192.168.0.246",
+  "sh -c 'set -eu\ncd /data/km3/hwtools/lift-bench-ee6120c2bbd7\nexport PYTHONDONTWRITEBYTECODE=1\npwd\nsha256sum -c SHA256SUMS\nif [ -f INSTALL-SHA256SUMS ]; then sha256sum -c INSTALL-SHA256SUMS; fi\nsh -n run.sh\n./run.sh --help\nreadlink /proc/self/ns/mnt\ncat /proc/sys/kernel/random/boot_id\nfindmnt -n -o SOURCE,FSTYPE,TARGET /data\nsystemctl is-enabled data.mount\ncat /sys/class/net/can0/operstate /sys/class/net/can1/operstate\n'"
+]

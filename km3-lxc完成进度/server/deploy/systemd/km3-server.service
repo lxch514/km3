@@ -1,0 +1,36 @@
+[Unit]
+Description=KM3 native backend
+After=network-online.target postgresql@16-main.service docker.service
+Wants=network-online.target
+Requires=postgresql@16-main.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=km3
+Group=km3
+EnvironmentFile=/etc/km3-server/server.env
+WorkingDirectory=/var/lib/km3-server
+ExecStart=/opt/km3-server/current/km3-server --config /etc/km3-server/config.json --migrations-dir /opt/km3-server/current/migrations
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/km3-server
+CapabilityBoundingSet=
+MemoryMax=384M
+TasksMax=64
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

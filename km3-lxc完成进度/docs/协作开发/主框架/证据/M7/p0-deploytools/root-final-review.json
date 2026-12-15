@@ -1,0 +1,14 @@
+{
+  "reviewed_utc": "2026-11-09T12:05:10.614047+00:00",
+  "command": "python3 -B -m unittest discover -s tools/tests -p test_deploy_board.py -v",
+  "exit_code": 0,
+  "tests": 54,
+  "independent_result": "Ran 54 tests in 3.260s; OK",
+  "scope": "local mock filesystem only; no SSH or deployment",
+  "source_sha256": {
+    "tools/deploy_board.py": "98973c3d07b3ee2854c6b94ac784befc25fc34f2542c879aad7101746d092052",
+    "tools/deploy_board_remote.py": "be55bacaa1ebc2af7f4861bf11b54768faaac4b777947d6f044e3f3f4e608744",
+    "tools/tests/test_deploy_board.py": "065dda4d632879c7236b42fa017a20b1a18544ed82c5ced6f2ab298de4c88d87"
+  },
+  "review": "root-controlled immutable payload; private logs precreated before unitstart; preserveCAN + legacyrollbackSafeStop"
+}

@@ -1,0 +1,56 @@
+{
+  "time": "2026-11-17T11:10:50+08:00",
+  "source_sha": "20029581b913a6b78bae8a29724ff43d308a057d",
+  "source_diff_rc": 0,
+  "results": {
+    "01-host.txt": {
+      "command_count": 3,
+      "all_rc": 0,
+      "sha256": "37386a7cae85d8117c6946095f97258151d11288526ceb95ccfbf50a9df6b88e"
+    },
+    "02-standalone.txt": {
+      "command_count": 3,
+      "all_rc": 0,
+      "sha256": "b040e09d492d336f9b2b24fc3ff67d1db401549b8e9363c38840e1fd9e74b70c"
+    },
+    "03-abi-python-pty.txt": {
+      "command_count": 6,
+      "all_rc": 0,
+      "sha256": "86896aaf71d4f9ca7b05b69ba08495fc16ba83fed6fe5bd207a8de1f757c3a04"
+    },
+    "04-tsan.txt": {
+      "command_count": 3,
+      "all_rc": 0,
+      "sha256": "b13f4c2c47d750576f1dcc71c1917e61bc75b8def382868f7878bd4223a8103b"
+    },
+    "05-tsan-elf.txt": {
+      "command_count": 16,
+      "all_rc": 0,
+      "sha256": "b02e30ed06b3b3c1939552721abdc3b7e854eae20d5e3bbb68110c8542228d6c"
+    },
+    "06-arm.txt": {
+      "command_count": 7,
+      "all_rc": 0,
+      "sha256": "f0e9a10d52e86fe8c621a0e764958df98484b8b2748c93ba58c62a2121ab89c5"
+    },
+    "07-source-freeze.txt": {
+      "command_count": 3,
+      "all_rc": 0,
+      "sha256": "e36dcec5cac053156a93511bdc88154383d6121dc9703939163b0fc0b2dfe722"
+    },
+    "08-gates.txt": {
+      "command_count": 4,
+      "all_rc": 0,
+      "sha256": "55955e618defe3c87eb28349f881dfea1b9aedb2766ab6f379a98b62e2d3d3c0"
+    }
+  },
+  "host_ctest": "103/103",
+  "tsan_ctest": "103/103",
+  "standalone_cabi_assertions": 105,
+  "python": "25/25 no skips; delivery11/11",
+  "pty": "21/21 terminal restored",
+  "arm_artifacts": {
+    "tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0": "a670673e1e358765692ca6a1d5b9e6eae8fce08b703094c764737ed883e9b93b"
+  },
+  "hardware_tested": false
+}

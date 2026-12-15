@@ -1,0 +1,80 @@
+{
+  "source_sha": "ee6120c2bbd7b7249660cd035a3bedd996bb1acf",
+  "cpp_input_count": 429,
+  "cpp_input_aggregate_sha256": "18975ba54873c91b33bda2ea95a5d22e51b8fac4923014e3b4c1b35751ac2b39",
+  "inputs_unchanged": true,
+  "tests": {
+    "03-host-ctest": {
+      "rc": 0,
+      "total": 104,
+      "passed": 104,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_seconds": 207.82
+    },
+    "06-standalone-ctest": {
+      "rc": 0,
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_seconds": 48.38
+    },
+    "10-tsan-ctest": {
+      "rc": 8,
+      "total": 104,
+      "passed": 102,
+      "failed": 2,
+      "skipped": 0,
+      "elapsed_seconds": 303.7
+    },
+    "10d-tsan-isolated-repro": {
+      "rc": 0,
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_seconds": 16.38
+    },
+    "10f-tsan-full-quiet": {
+      "rc": 0,
+      "total": 104,
+      "passed": 104,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_seconds": 302.49
+    }
+  },
+  "first_tsan_failure_retained": true,
+  "tsan_root_cause": "unconfirmed",
+  "quiet_start_end": {
+    "binary_sha256_unchanged": true,
+    "start_loadavg": [
+      0.1796875,
+      0.60498046875,
+      0.7763671875
+    ],
+    "end_loadavg": [
+      0.78076171875,
+      0.8466796875,
+      0.84912109375
+    ],
+    "start_utc": "2026-11-18T02:34:24.354167+00:00",
+    "end_utc": "2026-11-18T02:39:27.191741+00:00"
+  },
+  "ts_dso_path_candidates": {
+    "host": {
+      "build-host/tools/lift_bench/libkm3_ts5009_bench.so": "build-host/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+      "build-host/tools/lift_bench/ts5009_bench/libkm3_ts5009_bench.so": "build-host/tools/lift_bench/ts5009_bench/libkm3_ts5009_bench.so.1.0.0",
+      "build-host/tools/ts5009_bench/libkm3_ts5009_bench.so": "build-host/tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0"
+    },
+    "tsan": {
+      "build-tsan/tools/lift_bench/libkm3_ts5009_bench.so": "build-tsan/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0",
+      "build-tsan/tools/ts5009_bench/libkm3_ts5009_bench.so": "build-tsan/tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0"
+    },
+    "arm": {
+      "build-arm64/tools/ts5009_bench/libkm3_ts5009_bench.so": "build-arm64/tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0",
+      "build-arm64/tools/lift_bench/libkm3_ts5009_bench.so": "build-arm64/tools/lift_bench/libkm3_ts5009_bench.so.1.0.0"
+    }
+  }
+}

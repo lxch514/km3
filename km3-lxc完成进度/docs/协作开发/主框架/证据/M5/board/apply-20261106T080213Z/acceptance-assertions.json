@@ -1,0 +1,354 @@
+{
+  "rc": 0,
+  "checks": [
+    {
+      "name": "serial_boot_unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "version_and_all_35_payload_hashes",
+      "passed": true,
+      "detail": 35
+    },
+    {
+      "name": "km3-rt-controller_running_exe_hash",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "thread_13503",
+      "passed": true,
+      "detail": {
+        "comm": "km3-rt-controll",
+        "policy": 1,
+        "rt_priority": 90,
+        "affinity": [
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "name": "thread_13506",
+      "passed": true,
+      "detail": {
+        "comm": "km3-rt-controll",
+        "policy": 0,
+        "rt_priority": 0,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "thread_13507",
+      "passed": true,
+      "detail": {
+        "comm": "ZMQbg/Reaper",
+        "policy": 0,
+        "rt_priority": 0,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "thread_13508",
+      "passed": true,
+      "detail": {
+        "comm": "ZMQbg/IO/0",
+        "policy": 0,
+        "rt_priority": 0,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "km3-rt-controller_no_serial_device_fds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "km3-core_running_exe_hash",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "thread_13504",
+      "passed": true,
+      "detail": {
+        "comm": "km3-core",
+        "policy": 0,
+        "rt_priority": 0,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "thread_13522",
+      "passed": true,
+      "detail": {
+        "comm": "ZMQbg/Reaper",
+        "policy": 0,
+        "rt_priority": 0,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "thread_13523",
+      "passed": true,
+      "detail": {
+        "comm": "ZMQbg/IO/0",
+        "policy": 0,
+        "rt_priority": 0,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "thread_13524",
+      "passed": true,
+      "detail": {
+        "comm": "ZMQbg/Reaper",
+        "policy": 0,
+        "rt_priority": 0,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "thread_13525",
+      "passed": true,
+      "detail": {
+        "comm": "ZMQbg/IO/0",
+        "policy": 0,
+        "rt_priority": 0,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "thread_13526",
+      "passed": true,
+      "detail": {
+        "comm": "km3-core",
+        "policy": 0,
+        "rt_priority": 0,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "km3-core_no_serial_device_fds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "km3-video_running_exe_hash",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "thread_13505",
+      "passed": true,
+      "detail": {
+        "comm": "km3-video",
+        "policy": 0,
+        "rt_priority": 0,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "thread_13520",
+      "passed": true,
+      "detail": {
+        "comm": "ZMQbg/Reaper",
+        "policy": 0,
+        "rt_priority": 0,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "thread_13521",
+      "passed": true,
+      "detail": {
+        "comm": "ZMQbg/IO/0",
+        "policy": 0,
+        "rt_priority": 0,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "km3-video_no_serial_device_fds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "km3-rt-controller_all_sockets_identified_as_unix_or_ip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "km3-core_all_sockets_identified_as_unix_or_ip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "km3-video_all_sockets_identified_as_unix_or_ip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "can_sysfs_tx0_activation_and_both_post_samples",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_can_receive_filters",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "empty_root_trust",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "private_key_board_only_stat",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only_software_mock_bindings_sync_disabled",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "config_matches_reviewed_candidate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all_km3_units_active_enabled_no_restart",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "eth0_dhcp_address_unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "eth1_static_address",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_eth1_default_gateway",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "old_loopback_dns53_preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "path_A_listener",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ntp_synced",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "eth0_ipv4_method_auto",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "board_tls13_system_ca_hostname_verify",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "device_ed25519_cloud_authenticated",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "other_5_of_6_existing_profile_hashes_preserved",
+      "passed": true,
+      "detail": {
+        "existing_profiles": 6,
+        "planned_changed_eth1_profiles": 1,
+        "other_hashes_unchanged": 5
+      }
+    }
+  ],
+  "check_count": 41,
+  "passed": 41,
+  "important_limit": "One acquisition read /proc/net/can/reset_stats; global statistics excluded from cumulative proof. Interface sysfs counters used.",
+  "source_files": [
+    "post-activate-readonly.json",
+    "post-activate-network-fd-tls.json",
+    "activation-receipt.json",
+    "can-stat-reset-incident.json",
+    "continuity-summary.json"
+  ]
+}

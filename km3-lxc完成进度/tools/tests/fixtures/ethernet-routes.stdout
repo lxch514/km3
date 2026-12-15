@@ -1,0 +1,57 @@
+default via 192.168.1.1 dev wlan0 table wlan0 proto static 
+192.168.0.0/23 dev wlan0 table wlan0 proto static scope link 
+224.0.0.0/24 dev rmnet_data0 table rmnet_data0_local proto static scope link 
+224.0.0.0/24 dev r_rmnet_data0 table r_rmnet_data0_local proto static scope link 
+192.168.0.0/23 dev wlan0 table wlan0_local proto static scope link 
+224.0.0.0/24 dev wlan0 table wlan0_local proto static scope link 
+default dev dummy0 table dummy0 proto static scope link 
+255.0.1.0 dev r_rmnet_data0 table r_rmnet_data0 proto static scope link 
+192.168.0.0/23 dev wlan0 proto kernel scope link src 192.168.0.199 
+192.168.144.0/24 dev ar_net0 proto kernel scope link src 192.168.144.11 
+broadcast 127.0.0.0 dev lo table local proto kernel scope link src 127.0.0.1 
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1 
+broadcast 192.168.0.0 dev wlan0 table local proto kernel scope link src 192.168.0.199 
+local 192.168.0.199 dev wlan0 table local proto kernel scope host src 192.168.0.199 
+broadcast 192.168.1.255 dev wlan0 table local proto kernel scope link src 192.168.0.199 
+broadcast 192.168.144.0 dev ar_net0 table local proto kernel scope link src 192.168.144.11 
+local 192.168.144.11 dev ar_net0 table local proto kernel scope host src 192.168.144.11 
+broadcast 192.168.144.255 dev ar_net0 table local proto kernel scope link src 192.168.144.11 
+240e:390:2420:3890::/64 dev wlan0 table wlan0 proto kernel metric 256 expires 582sec pref medium
+240e:390:2420:3890::/64 dev wlan0 table wlan0 proto static metric 1024 pref medium
+fe80::/64 dev wlan0 table wlan0 proto kernel metric 256 pref medium
+fe80::/64 dev wlan0 table wlan0 proto static metric 1024 pref medium
+default via fe80::1 dev wlan0 table wlan0 proto ra metric 1024 expires 1777sec mtu 1492 hoplimit 64 pref medium
+fe80::/64 dev ar_net0 table 1027 proto kernel metric 256 pref medium
+fd95:d1e:12:: dev r_rmnet_data0 table r_rmnet_data0_local proto static metric 1024 pref medium
+240e:390:2420:3890::/64 dev wlan0 table wlan0_local proto static metric 1024 pref medium
+fe80::/64 dev wlan0 table wlan0_local proto static metric 1024 pref medium
+fe80::/64 dev dummy0 table dummy0 proto kernel metric 256 pref medium
+default dev dummy0 table dummy0 proto static metric 1024 pref medium
+fe80::/64 dev eth0 table 1012 proto kernel metric 256 pref medium
+fe80::/64 dev rmnet_data0 table rmnet_data0 proto kernel metric 256 pref medium
+fd95:d1e:12:: dev r_rmnet_data0 table r_rmnet_data0 proto static metric 1024 pref medium
+fe80::/64 dev r_rmnet_data0 table r_rmnet_data0 proto kernel metric 256 pref medium
+local ::1 dev lo table local proto kernel metric 0 pref medium
+anycast 240e:390:2420:3890:: dev wlan0 table local proto kernel metric 0 pref medium
+local 240e:390:2420:3890:4855:2eff:fe35:8ec3 dev wlan0 table local proto kernel metric 0 pref medium
+local 240e:390:2420:3890:69ef:3a8f:8261:4198 dev wlan0 table local proto kernel metric 0 pref medium
+anycast fe80:: dev dummy0 table local proto kernel metric 0 pref medium
+anycast fe80:: dev rmnet_data0 table local proto kernel metric 0 pref medium
+anycast fe80:: dev eth0 table local proto kernel metric 0 pref medium
+anycast fe80:: dev wlan0 table local proto kernel metric 0 pref medium
+anycast fe80:: dev ar_net0 table local proto kernel metric 0 pref medium
+anycast fe80:: dev r_rmnet_data0 table local proto kernel metric 0 pref medium
+local fe80::25c:58ff:fe30:7d92 dev ar_net0 table local proto kernel metric 0 pref medium
+local fe80::31c6:3c21:64d8:5b3d dev eth0 table local proto kernel metric 0 pref medium
+local fe80::4855:2eff:fe35:8ec3 dev wlan0 table local proto kernel metric 0 pref medium
+local fe80::4c2a:8aff:fe91:35c6 dev rmnet_data0 table local proto kernel metric 0 pref medium
+local fe80::c0aa:67ff:fecf:bd8a dev r_rmnet_data0 table local proto kernel metric 0 pref medium
+local fe80::f8f0:bcff:fefd:4026 dev dummy0 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev dummy0 table local proto kernel metric 256 pref medium
+multicast ff00::/8 dev rmnet_data0 table local proto kernel metric 256 pref medium
+multicast ff00::/8 dev eth0 table local proto kernel metric 256 pref medium
+multicast ff00::/8 dev ar_net0 table local proto kernel metric 256 pref medium
+multicast ff00::/8 dev wlan0 table local proto kernel metric 256 pref medium
+multicast ff00::/8 dev r_rmnet_data0 table local proto kernel metric 256 pref medium

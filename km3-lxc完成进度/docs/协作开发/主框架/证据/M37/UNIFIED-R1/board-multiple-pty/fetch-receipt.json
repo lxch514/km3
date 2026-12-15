@@ -1,0 +1,37 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "root@192.168.0.246",
+    "tar -czf - --exclude=logs -C /data/km3/lift-bench-verification/unified-ee6120c2bbd7-root-multiple-pty ."
+  ],
+  "exit_code": 0,
+  "remote_raw_logs_retained": true,
+  "files": [
+    {
+      "path": "artifacts/summary.json",
+      "sha256": "bfbe65936ce6f4cc530382b5965191a26853c5f339747a6c978e995355efb385"
+    },
+    {
+      "path": "artifacts/80x24/state.json",
+      "sha256": "bd57f5a436cce4cf80060160d73d0d211b2d1a837206e24a235bed80782a9d18"
+    },
+    {
+      "path": "artifacts/80x24/command.json",
+      "sha256": "55e65fe2ec2fcdacb01b4773a97a4d780e23f0248b565e0ca152d339244f5845"
+    },
+    {
+      "path": "artifacts/80x24/terminal.raw",
+      "sha256": "c10ce18f9784fe16e7558b6ff7637bda2e9a544c9c395a14662b3529d586ce6b"
+    },
+    {
+      "path": "artifacts/80x24/result.json",
+      "sha256": "c6aa2861482a2dfa9d624404de019adf84350e23704bd291d68360a680d16748"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# B4 public settings geometry observer 001
+
+LOCAL ONLY. No device calls have been made by this packet. The only default action is `local-proof`; it checks the unchanged current/frozen Android77 inputs, both APK files, source provenance, public identity source and retained 003 failure. It imports the hash-bound formal003 local proof, never creates that runner and never calls its device or board methods.
+
+```sh
+python3.10 -B docs/协作开发/主框架/证据/M6/B4-settings-readonly-001/runner.py
+python3.10 -B docs/协作开发/主框架/证据/M6/B4-settings-readonly-001/test_observer.py
+```
+
+The retained 003 command receipt proves 35 ADB calls, one Settings navigation tap and three content scrolls (up/up/down), followed by `unknown/ambiguous public settings field association`. `settings-before.json` contains all eight original public values, including timeout15000, with `saved_and_reopened:false`. This observer does not rerun or reset 003, change its guards, edit settings, sign, send, navigate or access any board/server. The current tree is not retained by the failed run, so neither the exact anonymous field identity nor clipping is established by the old evidence.
+
+The optional future action requires root review and a fresh exact gate at `gates/observe-once.json`. `gate-template.json` has invalid time placeholders and is not an executable gate. Root supplies the gate hash as `--gate-sha256`; there is no approval shortcut, gate generator, navigation option, retry or extra dump option.
+
+```sh
+python3.10 -B docs/协作开发/主框架/证据/M6/B4-settings-readonly-001/runner.py --action observe-once --gate-sha256 ROOT_SUPPLIED_EXACT_SHA256
+```
+
+Gate keys are exact. The gate must match the two executable source hashes, plan hash, all seven input binding hashes, Android77 manifest858416..., fixed one-tree/36-call/zero-input scope and exact attestation. UTC `not_before_utc <= now < expires_utc` and `0 < expires-not_before <=360s` are checked again before every ADB call. Boolean substitutions for integer scope fields, duplicate JSON keys, extra keys and nonfinite constants close the gate. The shared `g30-remote-login/phase.lock` must be exclusively acquired without blocking, and shared `hold.json` must remain absent. A durable O_EXCL+O_NOFOLLOW `issued.json` is consumed before the first device call; it is never deleted or reset automatically.
+
+Only the existing `/home/zakiu/Android/Sdk/platform-tools/adb -H 127.0.0.1 -P 5037 -s 192.168.0.199:1234` listener is allowed. The immutable command allowlist is 17 identity commands plus foreground dumpsys and one UIAutomator dump to `/dev/tty`. A successful run makes exactly 36 calls: identity17, foreground1, UI tree1, identity17. Both identities bind device properties, shell/App UIDs, both installed APK paths+SHA256, policy stat+SHA256 metadata, PID22806 and unlocked policy. The foreground must be exact MainActivity. No new transport is established. There is no SSH, network client, input, screenshot, intent, private-file read, sign, control or installation command.
+
+Raw foreground/window dumpsys, UI XML, process stdout/stderr and all unknown text stay in memory. Logs contain fixed command argv, return codes and byte counts only. The UI parser examines password attributes and password text/content descriptions/classes/input semantics across every package. Any detected password latches the observer closed and prevents every later ADB command, including the after identity. A password found in the tree therefore stops after at most19 calls. Any other tree authentication/foreign/IME/modal/focus/header failure also prevents the after identity. A parsed password-free authenticated tree is required before the after identity; if geometry projection subsequently fails, the after identity still runs once within the same gate/hold/budget. No retry occurs on timeout or ambiguity.
+
+The persisted projection is restricted to visible EditText classes/bounds, a canonical resource-id key only when its tail is one of the eight fixed source field IDs, ancestor classes/bounds/EditText counts/known label keys, known label bounds, and field/label geometry relations to the unique source-shaped content ScrollView. No unknown text, content description, unknown resource ID, raw field value or hash of unknown text is retained. A value is retained only after a unique known field association, exact original `public_setting_value` syntax validation and duplicate-field rejection. A conflicting tag/label or duplicate association suppresses values. The eight source labels are exact-bound to the original003 module.
+
+`legacy_003_association_keys` and `legacy_003_fields_would_pass` reproduce the original first-four-self/ancestor field lookup, without running the original preparation state machine. All ancestor geometry is available for independent review. Bounds touching the viewport edge are reported as such; an absent label is not reconstructed, and a missing field identity or actual offscreen clipping is not asserted from a single cropped tree. Root can compare measured label presence/ancestor edit counts/edge relations with frozen source ordering before deciding whether any separate preparation fix is justified.
+
+Successful future output is confined to `observe-once-001/{geometry,commands,receipt}.json`. Failure retains only sanitized command metadata and fixed failure codes; raw XML and unknown values are never written. Old 003/005, production code, source77, original failures and any separate App fix are outside this packet's write scope. `local-proof.json` and `validation.json` are local evidence, not device acceptance. There is no actual observation in this local deliverable and no claim yet about which field was clipped.

@@ -1,0 +1,217 @@
+{
+  "time": "2026-11-18T09:33:27.000530+08:00",
+  "source_sha": "1aa68eb7b2ff4d994a900a1520e705a067215fd9",
+  "attempt": "actual-recovery",
+  "success": true,
+  "electrical_success": true,
+  "failure": null,
+  "native_audit_occurrences": 250,
+  "unique_hal_tx_attempts": 250,
+  "physical_rx": 250,
+  "pairwise_node_and_command_match": true,
+  "command_counts": {
+    "0x9a": 58,
+    "0x9c": 58,
+    "0x8c": 60,
+    "0x92": 58,
+    "0x90": 6,
+    "0x94": 6,
+    "0xa4": 2,
+    "0x81": 2
+  },
+  "a4_frames": [
+    {
+      "id": "0x141",
+      "hex": "A4 00 10 0E 8B 63 FF FF",
+      "speed_dps": 3600,
+      "target_raw": -40053
+    },
+    {
+      "id": "0x143",
+      "hex": "A4 00 10 0E F2 1D 03 00",
+      "speed_dps": 3600,
+      "target_raw": 204274
+    }
+  ],
+  "checks": [
+    {
+      "check": "recovery initial stable",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -29694,
+      "second_raw": -29694,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "recovery segment1 stable",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -29694,
+      "second_raw": -29694,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "recovery segment1",
+      "passed": true,
+      "status": "passed",
+      "node_id": 1,
+      "preflight_start_raw": -29694,
+      "start_raw": -29694,
+      "target_raw": -40053,
+      "final_raw": -40056,
+      "target_error_raw": 3,
+      "observations": 8,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "not applicable"
+    },
+    {
+      "check": "recovery segment2 stable",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -40056,
+      "second_raw": -40056,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "historical target stable before STOP",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -40056,
+      "second_raw": -40056,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "historical target fresh stable after STOP",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -40055,
+      "second_raw": -40053,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "historical brake already correct; no redundant write",
+      "passed": true,
+      "node_id": 1
+    },
+    {
+      "check": "historical brake separated stable",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -40052,
+      "second_raw": -40051,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "recovery initial stable",
+      "passed": true,
+      "node_id": 3,
+      "first_raw": 205291,
+      "second_raw": 205291,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "recovery segment1 stable",
+      "passed": true,
+      "node_id": 3,
+      "first_raw": 205291,
+      "second_raw": 205291,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "recovery segment1",
+      "passed": true,
+      "status": "passed",
+      "node_id": 3,
+      "preflight_start_raw": 205291,
+      "start_raw": 205291,
+      "target_raw": 204274,
+      "final_raw": 204267,
+      "target_error_raw": 7,
+      "observations": 6,
+      "stopped": false,
+      "stop": null,
+      "acoustic": "not applicable"
+    },
+    {
+      "check": "recovery segment2 stable",
+      "passed": true,
+      "node_id": 3,
+      "first_raw": 204264,
+      "second_raw": 204264,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "historical target stable before STOP",
+      "passed": true,
+      "node_id": 3,
+      "first_raw": 204264,
+      "second_raw": 204264,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "historical target fresh stable after STOP",
+      "passed": true,
+      "node_id": 3,
+      "first_raw": 204280,
+      "second_raw": 204278,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "restore historical brake",
+      "passed": true,
+      "node_id": 3,
+      "ack_and_independent_read": true
+    },
+    {
+      "check": "historical brake separated stable",
+      "passed": true,
+      "node_id": 3,
+      "first_raw": 204278,
+      "second_raw": 204283,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "both final historical target/brake stable",
+      "passed": true,
+      "node_id": 1,
+      "first_raw": -40049,
+      "second_raw": -40049,
+      "drift_limit_raw": 100
+    },
+    {
+      "check": "both final historical target/brake stable",
+      "passed": true,
+      "node_id": 3,
+      "first_raw": 204283,
+      "second_raw": 204283,
+      "drift_limit_raw": 100
+    }
+  ],
+  "last_fresh_position": {
+    "node_id": "0x143",
+    "raw": 204283,
+    "hex": "92 FB 1D 03 00 00 00 00",
+    "capture_line": 248
+  },
+  "motor_error_zero_in_all_status1": true,
+  "stop_ack_lines": [
+    100,
+    196
+  ],
+  "brake_writes": [
+    {
+      "id": "0x143",
+      "hex": "8C 00 00 00 00 00 00 00"
+    }
+  ],
+  "instruction_budget": {
+    "per_node": {
+      "1": 10359,
+      "3": 1017
+    },
+    "total": 11376
+  },
+  "unverified": [],
+  "exit": null
+}

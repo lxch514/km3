@@ -1,0 +1,86 @@
+{
+  "_note": "T03 视频段样例。把本文件的 video 对象整段替换到 device.json 的 video 段。cameras[] 字段名与框架 config.cpp 一致；stream 子段是 T03 自有传输参数。接法与带宽前提见 docs/协作开发/主框架/T03-摄像头接入与带宽测算.md，参数按实机与链路实测调整，不要把示例值当验收值。",
+  "video": {
+    "_note": "六路分两个模块，每模块三路，上行挂同一个 SuperSpeed 口（需带外部供电的 USB3 Hub，六路合计约 1.8A，主机口只给 0.9A）。index 按 (busnum, devpath) 排序，与物理接法一一对应：模块1 对应 0~2，模块2 对应 3~5。定稿接线后不要随意换口，换口等于换序号。前提是摄像头不是“每路占满一条 480M”那类：先用 device/tests/camera_topology_probe.py 看每路的等时额度，40 MB/s 除以它才是这条总线能带的路数；额度接近 24 MB/s 的型号一路就吃满，六路必须分到多条总线。若转换模块上行只有 USB2.0，单口只装得下三路，六路必须走两条独立总线。",
+    "stream": {
+      "_note": "rtsp_port 是媒体推流端口（RTSP/RTP over TCP，标准 8554）；listen_port 是候选会话端点的端口，只发目录与会话，不出媒体。会话预算直接决定编码器与带宽，不给默认值。",
+      "rtsp_port": 8554,
+      "listen_port": 8096,
+      "bind_address": "",
+      "max_total_sessions": 6,
+      "max_sessions_per_camera": 1,
+      "session_ttl_ms": 60000,
+      "first_frame_timeout_ms": 5000,
+      "queue_capacity": 24,
+      "catalog_valid_for_ms": 5000
+    },
+    "cameras": [
+      {
+        "id": "cam_front",
+        "label": "前视",
+        "position": "front",
+        "index": 0,
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "v4l2"
+      },
+      {
+        "id": "cam_rear",
+        "label": "后视",
+        "position": "rear",
+        "index": 1,
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "v4l2"
+      },
+      {
+        "id": "cam_left",
+        "label": "左视",
+        "position": "left",
+        "index": 2,
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "v4l2"
+      },
+      {
+        "id": "cam_right",
+        "label": "右视",
+        "position": "right",
+        "index": 3,
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "v4l2"
+      },
+      {
+        "id": "cam_up",
+        "label": "上视",
+        "position": "up",
+        "index": 4,
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "v4l2"
+      },
+      {
+        "id": "cam_down",
+        "label": "下视",
+        "position": "down",
+        "index": 5,
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "v4l2"
+      }
+    ]
+  }
+}

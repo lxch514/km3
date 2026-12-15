@@ -1,0 +1,87 @@
+{
+  "CAN_fourTX_and_RAW_BCM_zero": true,
+  "VPS_memory_kib": [
+    1434240,
+    1428192
+  ],
+  "VPS_pending": 0,
+  "VPS_total_commands": 2,
+  "core_video_CAN_server_process_identity_unchanged": true,
+  "cumulative_overflow_counters": "UNMEASURED",
+  "exactly_one_RT_restart_rc0": true,
+  "exactly_two_software_mocks_SYNC_false": true,
+  "executor_sha256": "c89e3e614ab730e9d3381a2ba15866b45ba65407751ac52d1b4e090bee4c6340",
+  "files": {
+    "board-before": {
+      "command_sha256": "2976c5964fda3327b971c15a6ff8aed82731d0630bd3ba8ca71790f8159ebbf5",
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/RT-mock-estop-reset-002/execute-once-001/board-before.stdout.raw",
+      "sha256": "ab8286128adfd70ea0531cd1ad55928e9ad19d37f2f62f2c55b0a185be95b309"
+    },
+    "restart-once": {
+      "command_sha256": "d19582a0bbf2d1a669f32c1cda8195493b96c729f0bed82029380079eebda7a6",
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/RT-mock-estop-reset-002/execute-once-001/restart-once.stdout.raw",
+      "sha256": "4e526ea4c218e27ade545a954e1faea86c32bc491eced107bfdd9c1b35c8f634"
+    },
+    "vps-after": {
+      "command_sha256": "138186e7f93f7e48c607da5dd64fd2345b8705a2af9c995236d713f9a0d4f966",
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/RT-mock-estop-reset-002/execute-once-001/vps-after.stdout.raw",
+      "sha256": "4f61de007495c280703894ad8296359ccc022c13d990f7998f019c868ae3dc15"
+    },
+    "vps-before": {
+      "command_sha256": "2489e9e9b3bdc69c06b4893eed290af8152d10d64d01461fc9abd7d000f5365a",
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/RT-mock-estop-reset-002/execute-once-001/vps-before.stdout.raw",
+      "sha256": "ef9535d535b8a6a067d68fbe7812e33985394d1460c4a3310b2493ccc93260b4"
+    }
+  },
+  "four_ssh_rc0": true,
+  "ipc_boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+  "mode_after": "mock",
+  "mode_before": "estop",
+  "new_epoch_three_samples_counters": [
+    0,
+    0,
+    0
+  ],
+  "no_extra_device_actions_for_root_review": true,
+  "old_epoch": "33683396-e281-4b5b-b004-777a6d0adf71",
+  "old_rt_pid": 8255,
+  "protected_unit_config_trust_metadata_exact": true,
+  "result_sha256": "c5866222d9719330c71760fa3ee791a2b0988a5e2924c80bfd7fc9eb6c984a5c",
+  "rt_FIFO90_CPU4to7": true,
+  "rt_elf_sha256": "cd8d63581e65a4f5f2c30ea4e050b75d81b76ec3b86837387e95311d46edaf32",
+  "rt_pid": 9878,
+  "runtime": {
+    "core": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "32481926222",
+      "MainPID": "5803",
+      "NRestarts": "0",
+      "SubState": "running",
+      "UnitFileState": "enabled",
+      "elf_sha256": "b0d446ba0be5564877ef1e3bffa1f712cdc0745b6b84ba452af733569120d3c5",
+      "starttime_ticks": 3248192
+    },
+    "rt": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "75350504178",
+      "MainPID": "9878",
+      "NRestarts": "0",
+      "SubState": "running",
+      "UnitFileState": "enabled",
+      "elf_sha256": "cd8d63581e65a4f5f2c30ea4e050b75d81b76ec3b86837387e95311d46edaf32",
+      "starttime_ticks": 7535049
+    },
+    "video": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "10873399",
+      "MainPID": "2221",
+      "NRestarts": "0",
+      "SubState": "running",
+      "UnitFileState": "enabled",
+      "elf_sha256": "b16c14d0f97c9c498ef3ee989a867137792c890bfeabdc5dfbb4f4a310a9833f",
+      "starttime_ticks": 1087
+    }
+  },
+  "schema": "km3-root-same-elf-software-estop-reset-accepted-v1",
+  "utc": "2026-11-08T22:02:35.614284Z"
+}

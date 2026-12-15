@@ -1,0 +1,49 @@
+{
+  "status": "LOCAL_PREPARED_CLOSED_NO_DEVICE_OPS",
+  "freeze_sha256": "3b3e2831c081233859e7fc6348f7489b17a0b3f2915b88d92bddc565e22565b6",
+  "tests": 29,
+  "tests_rc": 0,
+  "fixture_cli_results": [
+    {
+      "fixture": "synthetic-good35",
+      "rc": 0,
+      "expected_rc": 0
+    },
+    {
+      "fixture": "synthetic-compose-hole",
+      "rc": 2,
+      "expected_rc": 2
+    },
+    {
+      "fixture": "synthetic-reconnect",
+      "rc": 2,
+      "expected_rc": 2
+    },
+    {
+      "fixture": "synthetic-overflow",
+      "rc": 2,
+      "expected_rc": 2
+    }
+  ],
+  "dry_run_rc": 0,
+  "closed_gate_rc": 2,
+  "bindings_filled": false,
+  "device_operations": 0,
+  "network_operations": 0,
+  "cleanup": "NO_DEVICE_ACTIONS_NO_DEVICE_CLEANUP",
+  "local_validation_history": [
+    {
+      "tests": 24,
+      "rc": 0
+    },
+    {
+      "tests": 29,
+      "rc": 1,
+      "fixed_reason": "header channel detector included source debug title Path A; restricted to header region before matching"
+    },
+    {
+      "tests": 29,
+      "rc": 0
+    }
+  ]
+}

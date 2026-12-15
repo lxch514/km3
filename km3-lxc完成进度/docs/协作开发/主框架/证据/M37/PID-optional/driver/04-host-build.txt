@@ -1,0 +1,48 @@
+$ cmake --build build-host --target test_ts5009_36b test_ts5009_36b_golden test_ts5009_36b_controller test_ts5009_bench km3_ts5009_bench -j8
+--- stdout ---
+Consolidate compiler generated dependencies of target km3_drv_ts5009_36b
+[ 50%] Building CXX object drivers/ts5009_36b/CMakeFiles/km3_drv_ts5009_36b.dir/driver/ts5009_36b_controller.cpp.o
+[ 50%] Linking CXX static library libkm3_drv_ts5009_36b.a
+[ 50%] Built target km3_drv_ts5009_36b
+[100%] Linking CXX executable test_ts5009_36b
+[100%] Built target test_ts5009_36b
+Consolidate compiler generated dependencies of target km3_drv_ts5009_36b
+[ 50%] Built target km3_drv_ts5009_36b
+[ 50%] Linking CXX executable test_ts5009_36b_golden
+[100%] Built target test_ts5009_36b_golden
+[100%] Built target km3_drv_ts5009_36b
+Consolidate compiler generated dependencies of target test_ts5009_36b_controller
+[100%] Building CXX object drivers/ts5009_36b/tests/CMakeFiles/test_ts5009_36b_controller.dir/test_ts5009_36b_controller.cpp.o
+[100%] Linking CXX executable test_ts5009_36b_controller
+[100%] Built target test_ts5009_36b_controller
+Consolidate compiler generated dependencies of target test_ts5009_bench
+[ 50%] Building CXX object tools/ts5009_bench/CMakeFiles/test_ts5009_bench.dir/__/__/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp.o
+[ 50%] Building CXX object tools/ts5009_bench/CMakeFiles/test_ts5009_bench.dir/tests/test_bench.cpp.o
+[ 50%] Linking CXX executable test_ts5009_bench
+[100%] Built target test_ts5009_bench
+Consolidate compiler generated dependencies of target km3_ts5009_bench
+[  0%] Building CXX object tools/ts5009_bench/CMakeFiles/km3_ts5009_bench.dir/__/__/drivers/ts5009_36b/driver/ts5009_36b_controller.cpp.o
+[  0%] Linking CXX shared library libkm3_ts5009_bench.so
+[100%] Built target km3_ts5009_bench
+
+--- stderr ---
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp: In member function ‘virtual km3::Status {anonymous}::MockCan::Send(const km3::CanFrame&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:75:31: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+   75 |             reply.data[1] = m.temperature;
+      |                             ~~^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:88:31: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+   88 |             reply.data[1] = m.temperature;
+      |                             ~~^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:110:65: warning: conversion from ‘std::size_t’ {aka ‘long unsigned int’} to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  110 |             for (std::size_t i = 2; i < 8; ++i) reply.data[i] = i;
+      |                                                                 ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp: In function ‘void controller_pid_silent_peer_full_refresh_and_actions_never_request_pid_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:255:33: warning: conversion from ‘int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  255 |         auto result = c.Refresh(id, ts::RefreshKind::Full);
+      |                                 ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp: In function ‘void controller_profiles_are_per_node_and_never_union_known_states_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/ts5009_36b/tests/test_ts5009_36b_controller.cpp:817:62: warning: conversion from ‘int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  817 |         for (std::uint8_t raw : {0x00, 0x10, 0x20, 0x30, 0x40}) {
+      |                                                              ^
+
+rc=0

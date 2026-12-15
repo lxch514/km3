@@ -1,0 +1,5 @@
+# B4 server consumer014 — CLOSED local source only
+
+This is the frozen013 consumer with dependency/schema/module aliases to014 and preparation012. Original003→013 native validation/SQL/consumer algorithms remain exact aliases; no production source, source77, APK, service, signing policy or runtime was changed. Source count remains30. A new Settings/geometry receipt from012 is only an input for a separate future root-approved014 experiment.
+
+`lineage.py` checks original003 through013 native algorithm lineage and exact014 alias bytes. `correction_lineage.py` checks every382 inherited test method/assertion, all declared012 changes, unchanged security/hot-path functions and immutable earlier actual evidence. `approved-delta.json` is an exact local review manifest, not independent authorization. `validation-local.json` records all29 commands/429 test executions. Root static inputs are supplied independently and excluded from source freezes. There has been no actual consumer execution in this delivery.

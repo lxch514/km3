@@ -1,0 +1,21 @@
+DATE: 2026-11-17T11:11:26+08:00
+COMMAND: python3 tools/testing/ts5009-bench-delivery/package_release.py --source-sha 20029581b913a6b78bae8a29724ff43d308a057d --build /home/zakiu/km3-worktrees/ts5009-lift/build-arm64 --build-receipt /home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/P3/BUILD-RECEIPT.json --output /home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/m37-package-20029581b913
+{
+  "bundle": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/m37-package-20029581b913/ts5009-bench-20029581b913",
+  "archive": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/m37-package-20029581b913/ts5009-bench-20029581b913.tar.gz",
+  "archive_sha256": "72a3b85ef135b422a1908481ee0c8242a7bcd9549f4d5ba8016f57c3e005995e",
+  "source_sha": "20029581b913a6b78bae8a29724ff43d308a057d",
+  "manifest_sha256": "a8cb9064815cad72521e3ecfde8abd6009c10a993deaf0ec261397d88590c1c8"
+}
+RC: 0
+
+DATE: 2026-11-17T11:11:46+08:00
+COMMAND: python3 archive verification (tar members, manifest hashes, ELF via identical reviewed build)
+archive_sha256 72a3b85ef135b422a1908481ee0c8242a7bcd9549f4d5ba8016f57c3e005995e
+tar_members 20 files 15 sole_directory ts5009-bench-20029581b913
+manifest_verified 13 SHA256SUMS_verified 14
+ELF AArch64 a670673e1e358765692ca6a1d5b9e6eae8fce08b703094c764737ed883e9b93b
+ABI exports km3_ts5009_bench_abi_version km3_ts5009_bench_action km3_ts5009_bench_close km3_ts5009_bench_create km3_ts5009_bench_destroy km3_ts5009_bench_last_error km3_ts5009_bench_refresh km3_ts5009_bench_snapshot_json
+NEEDED ld-linux-aarch64.so.1 libc.so.6 libgcc_s.so.1 libm.so.6 libstdc++.so.6
+relative_entry ts5009-bench-20029581b913/run.sh
+RC: 0

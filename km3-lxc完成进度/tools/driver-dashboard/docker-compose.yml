@@ -1,0 +1,47 @@
+name: km3-driver-dashboard
+
+services:
+  app:
+    image: ${KM3_IMAGE:?set exact reviewed backend image ID}
+    pull_policy: never
+    container_name: km3-driver-dashboard
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m,mode=0700,uid=10001,gid=10001
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 0.5
+    init: true
+    stop_grace_period: 30s
+    restart: unless-stopped
+    env_file:
+      - /etc/km3-driver-dashboard/app.env
+    environment:
+      NODE_ENV: production
+      DEPLOYMENT_MODE: container
+      HOST: 0.0.0.0
+      PORT: "4631"
+      DATABASE_URL: /data/dashboard.sqlite
+      BETTER_AUTH_URL: https://km3.robot.klnzz.com
+    volumes:
+      - type: bind
+        source: /var/lib/km3-driver-dashboard/data
+        target: /data
+        bind:
+          create_host_path: false
+    networks:
+      private:
+        aliases: [km3-driver-dashboard]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  private:
+    external: true
+    name: km3-private

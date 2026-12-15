@@ -1,0 +1,57 @@
+{
+  "status": "INPUT003_LOCAL_BUILD_COMPLETE_LIVE_UNPROVEN",
+  "created_utc": "2026-11-08T04:54:38.933994+00:00",
+  "freeze_dir": "/tmp/km3-mainframework-release-artifacts/m5-g30-input-options-003",
+  "source_count": 73,
+  "source_manifest_sha256": "4928f09a80c0b353034f02fe4e791f0a775636ebeddc6935386599aa9fdc8657",
+  "source_changed_from_input002": [
+    "android/app/src/androidTest/java/com/km3/console/acceptance/LoginInputExactnessTest.kt",
+    "android/app/src/main/java/com/km3/console/ui/ConsoleApp.kt"
+  ],
+  "production_ui_sha256": "0921ec041855199654e304fbb1d46894738b587d69a1afcc0d46c96311fb5e0e",
+  "new_test_source_sha256": "727df2c894df7930c612cbc92915908b1a841b8f0e7b75e56b861aa6e7ee456c",
+  "apks": {
+    "main": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m5-g30-input-options-003/app-debug.apk",
+      "sha256": "0e7e0e6821e7d4140e6d8fd254ff89099f2cc822420a2a4cb3e208b8007e4323"
+    },
+    "test": {
+      "path": "/tmp/km3-mainframework-release-artifacts/m5-g30-input-options-003/app-debug-androidTest.apk",
+      "sha256": "0c3215cb1ccba31a49d7fe3f2bc47e3ea9dc2e6492424a449cb79ca3d9d9325c"
+    }
+  },
+  "certificate_sha256": "9e76304b1179aefc9f81ad46dc8e4be1e7d05bab93c01b4312f5597f8605612b",
+  "policy_sha256": "3e4b699e50b4feb9bab72aebdc9119340d131d8756f2efa8dc222c8725af26a6",
+  "build_provenance": {
+    "failed_full_build": "build-003.result.json",
+    "failed_full_build_rc": 1,
+    "final_full_build": "build-004.result.json",
+    "final_full_build_rc": 0
+  },
+  "unit_tests": {
+    "tests": 110,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "instrumentation": {
+    "class": "com.km3.console.acceptance.LoginInputExactnessTest",
+    "test_count": 3,
+    "input003_executed": false,
+    "previous_input002_run": "prior-run-001/summary.json",
+    "previous_input002_passed": 1,
+    "previous_input002_failed": 2
+  },
+  "changes": [
+    "Only username keyboard hint Ascii→Uri, no value normalization/filter/validation changes.",
+    "Exact required EditableText.text characters compared, ignoring AnnotatedString style metadata; complete account double-space/punctuation sentinel unchanged."
+  ],
+  "known_limits": [
+    "URI preservation of consecutive double spaces NOT yet proven: prior passing server sentinel did not contain consecutive double spaces.",
+    "Input002 account double-space→period failure is genuine and retained; password sentinel was never injected in that run.",
+    "Input003 all3 real public fixture tests pending separate root deployment/test plan review.",
+    "Historical174-source preC6 snapshot still differs in five productionfiles; actual C6 phases pending newfreeze.",
+    "Human terminal credential workflow remains withheld until exactness and reviewed public prepare; no actual credentials handled."
+  ],
+  "cleanup": "All ADB stopped since prior run; prior fixture force-stopped with PID absent and policy unchanged. Immutable001/002/session freezes preserved. Newlive-v003 runner is bytecopy2d4... only, no plan/execution yet."
+}

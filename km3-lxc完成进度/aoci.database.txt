@@ -1,0 +1,25 @@
+#AOCI-DATABASE-VOLUME: 1
+
+===km3-server-migrations/public/database://km3-server-migrations/public/===
+audit_logs[LO5T]: F:记录用户操作与系统审计事件 | R:code:server/src/storage.cpp | A:操作、目标与结构化详情 | S:迟到结果在命令已终结时记入审计，原终态保持不变
+command_attempts[MM7T]: F:记录设备命令各次发送及对应回执 | R:database://km3-server-migrations/public/device_commands | A:命令内的尝试序号与发送来源 | S:同一来源的持久化重试复用原尝试；后续拒绝回执不能证明首发未执行
+command_dedup[RR4T]: F:保存按设备和命令标识区分的去重记录 | R:code:server/migrations/0001_init.sql | A:设备ID与命令UUID | S:当前服务未读写此表，不能把建表当作生效的去重保证
+device_commands[TB8T]: F:保存设备命令从入队到终结的持久状态 | R:database://km3-server-migrations/public/command_attempts,code:server/src/storage.cpp | A:命令UUID、超时与终态结果 | S:有发送尝试的超时记执行未知；迟到结果不覆盖既有终态
+device_logs[LO4T]: F:按设备和时间保存结构化运行日志 | R:code:server/migrations/0001_init.sql | A:设备标识、时间与可选追踪ID | S:当前服务未写入此表，建表不代表日志采集已接通
+device_public_keys[EI7T]: F:保存供服务器验证设备身份的公钥及其有效期 | R:database://km3-server-migrations/public/devices,code:server/src/storage.cpp | A:设备ID与公钥指纹 | S:登记密钥时在同一事务撤销其他有效密钥；查找仅返回已生效且未撤销的最新密钥
+devices[EH7T]: F:保存设备登记身份、环境归属及最后一次上报的快照 | R:database://km3-server-migrations/public/environments,code:server/src/storage.cpp | A:稳定设备ID与环境ID | S:服务启动恢复会把已在线状态重置为离线；持久标记不能替代当前连接状态
+environments[CC5T]: F:提供设备及固件共用的环境代码字典 | R:code:server/migrations/0001_init.sql | A:test、demo、prod | S:-
+firmware[EV5T]: F:登记各环境中不同设备型号的可签名固件产物 | R:database://km3-server-migrations/public/environments | A:版本、型号与环境的唯一组合 | S:迁移只定义固件目录，当前结构证据不证明分发链路已运行
+ota_deployments[TV5T]: F:记录固件向设备部署的进度与结果 | R:database://km3-server-migrations/public/firmware | A:固件ID、设备标识与部署状态 | S:设备标识没有外键；建表不能证明下发功能已经启用
+readiness_probe[SR5T]: F:保存数据库最近一次可写探测时间 | R:code:server/src/storage.cpp | A:id=1 的探测行 | S:探测用同一行写入或更新，仅证明此次数据库写入
+runtime_configs[KC5T]: F:按设备与配置键保存带版本的运行配置 | R:code:server/migrations/0001_init.sql | A:设备ID与配置键的唯一组合 | S:配置建档不等于已下发或设备已应用
+schema_migrations[HV7T]: F:记录服务器已应用的迁移历史 | R:code:server/src/migrations.cpp | A:版本、原文件名及源码摘要 | S:迁移器持锁对照文件名和摘要；历史不匹配即停止，已应用迁移不能原地重写
+sensor_data[TH7T]: F:保存按设备和类型查询的传感器时序样本 | R:code:server/src/migrations.cpp | A:按样本时间分区与样本结构版本 | S:初始迁移使用无时区日期字面量，运行时建分区使用UTC边界，不能假定两者一致
+sensor_data_2026_10[MH4T]: F:承载传感器数据的2026年10月范围分区 | R:database://km3-server-migrations/public/sensor_data | A:本基线从10月1日零点到11月1日零点，时区+08:00，右端不含 | S:-
+sensor_data_2026_11[MH4T]: F:承载传感器数据的2026年11月范围分区 | R:database://km3-server-migrations/public/sensor_data | A:本基线从11月1日零点到12月1日零点，时区+08:00，右端不含 | S:-
+sessions[SI8T]: F:保存用户认证会话的有效期与撤销状态 | R:database://km3-server-migrations/public/users | A:按会话标识查询和撤销 | S:有效性同时受用户状态、到期时间和撤销约束；删除用户会级联删除会话
+user_device_access[RI8T]: F:保存用户对单台设备的显式权限 | R:database://km3-server-migrations/public/users,database://km3-server-migrations/public/devices | A:授权三元组及 view、control、estop 范围 | S:用户或设备删除会级联移除授权；同一用户设备可持有多个独立范围
+user_invitations[TI5T]: F:登记用户邀请及其接受期限 | R:database://km3-server-migrations/public/users | A:唯一邀请令牌、角色与到期时间 | S:当前服务未写入此表，迁移不能证明邀请流程已接通
+user_public_keys[MI8T]: F:保存用户注册的签名公钥与证明材料 | R:database://km3-server-migrations/public/users | A:用户ID与公钥标识 | S:应用校验 P-256 公钥标识；数据库强制保持不可信，登记不能授予设备权限
+users[EI8T]: F:保存服务用户的登录身份、角色和账户状态 | R:code:server/src/storage.cpp | A:唯一用户名与邮箱 | S:应用要求 Argon2id 密码摘要并校验角色；首个超级管理员在事务锁内创建
+work_hours[TB4T]: F:保存按设备、日期和类别记录的工时 | R:database://km3-server-migrations/public/users | A:设备、可选用户、日期、类别及十进制工时 | S:唯一约束允许多条用户为空的同设备同日同类记录，汇总不能假定只有一条

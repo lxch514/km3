@@ -1,0 +1,121 @@
+{
+  "result": "FIELD_PASS",
+  "runner_exit_code": 0,
+  "runner_sha256": "8e99fc0e40ae9f7606d08384f041ffbdb14442b933f0970153736a36f0f8fbf6",
+  "raw_log_sha256": "f8ba3a3deee4705e00d9f238d2d98229c4cf7b5880276a7a2178654fea301eca",
+  "installed_apk_sha256": "bf0926b6220a6c04e476a2dc4e76052fedae8c72ccb7c47bb67647c62d778fc4",
+  "ui_sequence": [
+    {
+      "classification": "PUBLIC_APP",
+      "path_a": true,
+      "path_b": false,
+      "offline_notice": false,
+      "session_ui": "PRESENT",
+      "status_page": true,
+      "freshness": "FRESH",
+      "age_seconds": 0,
+      "mode": "UNKNOWN",
+      "estop_enabled": true
+    },
+    {
+      "classification": "PUBLIC_APP",
+      "path_a": true,
+      "path_b": false,
+      "offline_notice": true,
+      "session_ui": "OFFLINE",
+      "status_page": true,
+      "freshness": "FRESH",
+      "age_seconds": 0,
+      "mode": "UNKNOWN",
+      "estop_enabled": true
+    },
+    {
+      "classification": "PUBLIC_APP",
+      "path_a": true,
+      "path_b": false,
+      "offline_notice": true,
+      "session_ui": "OFFLINE",
+      "status_page": true,
+      "freshness": "FRESH",
+      "age_seconds": 0,
+      "mode": "UNKNOWN",
+      "estop_enabled": true
+    },
+    {
+      "classification": "PUBLIC_APP",
+      "path_a": true,
+      "path_b": false,
+      "offline_notice": false,
+      "session_ui": "PRESENT",
+      "status_page": true,
+      "freshness": "FRESH",
+      "age_seconds": 0,
+      "mode": "UNKNOWN",
+      "estop_enabled": true
+    }
+  ],
+  "before": {
+    "total": 3,
+    "valid": 2,
+    "min_created": "2026-11-08T17:50:26.677316+08:00",
+    "max_created": "2026-11-10T10:59:03.402626+08:00",
+    "min_expiry": "2026-11-09T17:50:26.677+08:00",
+    "max_expiry": "2026-11-11T10:59:03.402+08:00",
+    "min_revoked": null,
+    "max_revoked": null,
+    "revoked_count": 0,
+    "created_epoch_sum": 5382685460.953262,
+    "expiry_epoch_sum": 5382944660.952,
+    "revoked_epoch_sum": null,
+    "remaining_seconds": 81068.827845,
+    "server_epoch": 1794279822.045155
+  },
+  "after": {
+    "total": 3,
+    "valid": 2,
+    "min_created": "2026-11-08T17:50:26.677316+08:00",
+    "max_created": "2026-11-10T10:59:03.402626+08:00",
+    "min_expiry": "2026-11-09T17:50:26.677+08:00",
+    "max_expiry": "2026-11-11T10:59:03.402+08:00",
+    "min_revoked": null,
+    "max_revoked": null,
+    "revoked_count": 0,
+    "created_epoch_sum": 5382685460.953262,
+    "expiry_epoch_sum": 5382944660.952,
+    "revoked_epoch_sum": null,
+    "remaining_seconds": 81039.329192,
+    "server_epoch": 1794279851.543808
+  },
+  "selected_session_metadata_stable": true,
+  "final_runner_result": {
+    "result": "PASS",
+    "same_valid_preexisting_session_set_metadata": true,
+    "valid_preexisting_count": 2,
+    "postfix_apk_sha256": "bf0926b6220a6c04e476a2dc4e76052fedae8c72ccb7c47bb67647c62d778fc4",
+    "no_new_login_audit": true,
+    "no_user_input": true,
+    "estop_taps": 0,
+    "timer_cancelled": true
+  },
+  "native_and_timer_final": {
+    "rc": 0,
+    "public_snapshot": {
+      "service": "km3-server.service",
+      "state": {
+        "MainPID": "1556355",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "native_executable": "/opt/km3-server/releases/m7-p1-20261109/km3-server",
+      "native_executable_sha256": "694fd69b688ceaf1a84535cbe3541f7dd9a640a3e78265fe3ed340c78a7dba45",
+      "session_timer_queue_count": 0,
+      "session_or_server_pending_job_count": 0
+    }
+  },
+  "first_final_collector_rc": 1,
+  "compatible_final_collector_rc": 0,
+  "server_stops": 1,
+  "app_cold_starts": 1,
+  "control_taps": 0,
+  "board_network_mutations": 0
+}

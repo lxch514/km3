@@ -1,0 +1,32 @@
+/home/zakiu/km3/android/app/src/main/res/xml/data_extraction_rules.xml:10: Error: Unexpected domain device_root, expected one of root, file, database, sharedpref, external [FullBackupContent]
+        <exclude domain="device_root" path="." />
+                         ~~~~~~~~~~~
+/home/zakiu/km3/android/app/src/main/res/xml/data_extraction_rules.xml:11: Error: Unexpected domain device_file, expected one of root, file, database, sharedpref, external [FullBackupContent]
+        <exclude domain="device_file" path="." />
+                         ~~~~~~~~~~~
+/home/zakiu/km3/android/app/src/main/res/xml/data_extraction_rules.xml:12: Error: Unexpected domain device_database, expected one of root, file, database, sharedpref, external [FullBackupContent]
+        <exclude domain="device_database" path="." />
+                         ~~~~~~~~~~~~~~~
+/home/zakiu/km3/android/app/src/main/res/xml/data_extraction_rules.xml:13: Error: Unexpected domain device_sharedpref, expected one of root, file, database, sharedpref, external [FullBackupContent]
+        <exclude domain="device_sharedpref" path="." />
+                         ~~~~~~~~~~~~~~~~~
+/home/zakiu/km3/android/app/src/main/res/xml/data_extraction_rules.xml:21: Error: Unexpected domain device_root, expected one of root, file, database, sharedpref, external [FullBackupContent]
+        <exclude domain="device_root" path="." />
+                         ~~~~~~~~~~~
+/home/zakiu/km3/android/app/src/main/res/xml/data_extraction_rules.xml:22: Error: Unexpected domain device_file, expected one of root, file, database, sharedpref, external [FullBackupContent]
+        <exclude domain="device_file" path="." />
+                         ~~~~~~~~~~~
+/home/zakiu/km3/android/app/src/main/res/xml/data_extraction_rules.xml:23: Error: Unexpected domain device_database, expected one of root, file, database, sharedpref, external [FullBackupContent]
+        <exclude domain="device_database" path="." />
+                         ~~~~~~~~~~~~~~~
+/home/zakiu/km3/android/app/src/main/res/xml/data_extraction_rules.xml:24: Error: Unexpected domain device_sharedpref, expected one of root, file, database, sharedpref, external [FullBackupContent]
+        <exclude domain="device_sharedpref" path="." />
+                         ~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "FullBackupContent":
+   Ensures that <data-extraction-rules> and <full-backup-content> files, which
+   configure backup options, are valid.
+
+   https://android-developers.googleblog.com/2015/07/auto-backup-for-apps-made-simple.html
+
+8 errors, 0 warnings

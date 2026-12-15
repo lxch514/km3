@@ -1,0 +1,396 @@
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/driver/p65max_s_driver.cpp: In member function ‘km3::Result<km3::drivers::p65max_s::Review> km3::drivers::p65max_s::Controller::ReviewTargetDeg(double, uint64_t)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/driver/p65max_s_driver.cpp:320:67: warning: conversion from ‘uint64_t’ {aka ‘long unsigned int’} to ‘double’ may change value [-Wconversion]
+  320 |                                     active_speed_rad_s_ * config_.period_us / 1000000.0);
+      |                                                           ~~~~~~~~^~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/driver/p65max_s_driver.cpp:331:45: warning: conversion from ‘uint64_t’ {aka ‘long unsigned int’} to ‘double’ may change value [-Wconversion]
+  331 |         reference_seconds = ticks * config_.period_us / 1000000.0;
+      |                                     ~~~~~~~~^~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/driver/p65max_s_driver.cpp:333:41: warning: conversion from ‘long unsigned int’ to ‘double’ may change value [-Wconversion]
+  333 |             reference_seconds * std::max(config_.period_us, config_.reply_timeout_us) /
+      |                                 ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/driver/p65max_s_driver.cpp:334:25: warning: conversion from ‘uint64_t’ {aka ‘long unsigned int’} to ‘double’ may change value [-Wconversion]
+  334 |                 config_.period_us + config_.native_arrival_timeout_us / 1000000.0 > 3600) {
+      |                 ~~~~~~~~^~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/driver/p65max_s_driver.cpp:334:45: warning: conversion from ‘uint64_t’ {aka ‘long unsigned int’} to ‘double’ may change value [-Wconversion]
+  334 |                 config_.period_us + config_.native_arrival_timeout_us / 1000000.0 > 3600) {
+      |                                     ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/driver/p65max_s_driver.cpp: In member function ‘uint64_t km3::drivers::p65max_s::Controller::ArrivalBudgetUs(const km3::drivers::p65max_s::Review&) const’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/driver/p65max_s_driver.cpp:722:24: warning: conversion from ‘long unsigned int’ to ‘double’ may change value [-Wconversion]
+  722 |                std::max(config_.period_us, config_.reply_timeout_us) / config_.period_us));
+      |                ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/driver/p65max_s_driver.cpp:722:80: warning: conversion from ‘long unsigned int’ to ‘double’ may change value [-Wconversion]
+  722 |                std::max(config_.period_us, config_.reply_timeout_us) / config_.period_us));
+      |                                                                        ~~~~~~~~^~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/driver/p65max_s_driver.cpp: In member function ‘km3::Status km3::drivers::p65max_s::Controller::TickImpl(uint64_t)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/driver/p65max_s_driver.cpp:1210:67: warning: conversion from ‘uint64_t’ {aka ‘long unsigned int’} to ‘double’ may change value [-Wconversion]
+ 1210 |                                     active_speed_rad_s_ * config_.period_us / 1000000.0);
+      |                                                           ~~~~~~~~^~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp: In function ‘km3::CanFrame {anonymous}::Reply(uint16_t, double, uint8_t, double, double)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:115:23: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  115 |     f.data[0] = msgid & 0xFF;
+      |                 ~~~~~~^~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:116:23: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  116 |     f.data[1] = msgid >> 8;
+      |                 ~~~~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp: In function ‘void native_position_arrival_requires_new_matched_final_near_zero_feedback_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:702:33: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  702 |         feedback.data[4] = code & 255;
+      |                            ~~~~~^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:703:33: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  703 |         feedback.data[5] = code >> 8;
+      |                            ~~~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:708:39: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  708 |         wrong_position.data[4] = code & 255;
+      |                                  ~~~~~^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:709:39: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  709 |         wrong_position.data[5] = code >> 8;
+      |                                  ~~~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:714:52: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  714 |             feedback.data[0] = Id(bus.sent.back()) & 255;
+      |                                ~~~~~~~~~~~~~~~~~~~~^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:715:52: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  715 |             feedback.data[1] = Id(bus.sent.back()) >> 8;
+      |                                ~~~~~~~~~~~~~~~~~~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp: In function ‘void zero_capture_fd_safety_stays_strict_when_feedback_speed_guard_is_off_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:1646:57: warning: conversion from ‘int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+ 1646 |         bus.rx.push_back(Reply(Id(bus.sent.back()), .5, status, velocity, torque));
+      |                                                         ^~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp: In constructor ‘km3::lift_bench::{anonymous}::MultiRuntime::MultiRuntime(const Km3LiftMultiConfig&, km3::lift_bench::SharedIsolatedChannels, std::shared_ptr<km3::lift_bench::MultiRuntimeTestHooks>, bool, uint32_t, const Km3LiftMultiInitialOptions*, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:341:83: warning: conversion from ‘unsigned int’ to ‘std::vector<unsigned char>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  341 |                     for (const auto& m : groups_[model].members) ids.push_back(m->id);
+      |                                                                                ~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:392:64: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  392 |                 m->endpoint = model ? g.joint_bus->Endpoint(m->id) : g.node_bus->Endpoint(m->id);
+      |                                                             ~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:392:94: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  392 |                 m->endpoint = model ? g.joint_bus->Endpoint(m->id) : g.node_bus->Endpoint(m->id);
+      |                                                                                           ~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:396:36: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  396 |                     c.node_id = m->id;
+      |                                 ~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:416:37: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  416 |                     c.joint_id = m->id;
+      |                                  ~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:436:57: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  436 |                     const auto encoded = p65::Encode(m->id, 1, {0, 0, c.kp, c.kd, 0}).value();
+      |                                                      ~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp: In member function ‘int km3::lift_bench::{anonymous}::MultiRuntime::Acquire(uint64_t, unsigned int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:808:48: warning: conversion from ‘std::vector<std::unique_ptr<km3::lift_bench::{anonymous}::Member> >::size_type’ {aka ‘long unsigned int’} to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  808 |         g.cache.selected_count = g.members.size();
+      |                                  ~~~~~~~~~~~~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp: In member function ‘km3::Status km3::lift_bench::{anonymous}::MultiRuntime::Perform(km3::lift_bench::{anonymous}::Group&, km3::lift_bench::{anonymous}::Member&, const km3::lift_bench::{anonymous}::Command&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:1277:41: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+ 1277 |             g.wire->Mock()->DelayNode(m.id, static_cast<std::uint64_t>(c.value));
+      |                                       ~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:1283:41: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+ 1283 |             g.wire->Mock()->FaultNode(m.id, !g.model && c.value == 1);
+      |                                       ~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp: In member function ‘void km3::lift_bench::{anonymous}::MultiRuntime::Publish(km3::lift_bench::{anonymous}::Group&, km3::lift_bench::{anonymous}::Member&, km3::Status, km3::lift_bench::{anonymous}::Command)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:1404:46: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+ 1404 |                     g.node_bus->Quarantine(m.id);
+      |                                            ~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/multi_runtime.cpp:1501:52: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+ 1501 |                 const auto encoded = p65::Encode(m.id, 1, {0, 0, cfg.kp, cfg.kd, 0});
+      |                                                  ~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp: In function ‘km3::lift_bench::MultiP65Candidate {anonymous}::Normal(unsigned int, unsigned int, double)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp:23:18: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+   23 |     c.joint_id = joint;
+      |                  ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp:25:27: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+   25 |     c.frame = p65::Encode(joint, mid, {position, 0, 3, 1, 0}).value();
+      |                           ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp:25:34: warning: conversion from ‘unsigned int’ to ‘uint16_t’ {aka ‘short unsigned int’} may change value [-Wconversion]
+   25 |     c.frame = p65::Encode(joint, mid, {position, 0, 3, 1, 0}).value();
+      |                                  ^~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp: In function ‘km3::drivers::p65max_s::CarryPermit {anonymous}::OwnerPermit(unsigned int, double, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp:34:23: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+   34 |     config.joint_id = joint;
+      |                       ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp: In function ‘void eight_nodes_reuse_linear_sessions_without_cross_talk_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp:70:39: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+   70 |         endpoints[i] = bus.Endpoint(i + 1);
+      |                                     ~~^~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp:72:28: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+   72 |         config.node_id = i + 1;
+      |                          ~~^~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp:5:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_transport.cpp:91:38: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+   91 |         KM3_CHECK(!bus.Quarantined(i + 1));
+      |                                    ~~^~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_harness.hpp:68:15: note: in definition of macro ‘KM3_CHECK’
+   68 |         if (!(cond)) {                                                         \
+      |               ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_bench.cpp: In lambda function:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_bench.cpp:546:79: warning: conversion from ‘std::vector<long unsigned int>::size_type’ {aka ‘long unsigned int’} to ‘double’ may change value [-Wconversion]
+  546 |         return intervals[static_cast<std::size_t>(std::ceil(p * intervals.size())) - 1];
+      |                                                                 ~~~~~~~~~~~~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_p65.cpp: In constructor ‘{anonymous}::Rig::Rig(const std::array<long unsigned int, 6>&, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_p65.cpp:26:43: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+   26 |             endpoints[i] = bus.Endpoint(i + 1);
+      |                                         ~~^~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_p65.cpp:28:33: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+   28 |             config.joint_id = i + 1;
+      |                               ~~^~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_p65.cpp: In function ‘void p65_tuning_new_gains_revalidate_existing_hold_residual_and_measured_torque_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_p65.cpp:513:32: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  513 |         feedback.data[0] = mid & 0xFF;
+      |                            ~~~~^~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_p65.cpp:514:32: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  514 |         feedback.data[1] = mid >> 8;
+      |                            ~~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp: In member function ‘virtual km3::Status {anonymous}::ScriptedCan::Send(const km3::CanFrame&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp:119:31: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+  119 |             peer_.DropReplies(id, silent_neutral ||
+      |                               ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp: In member function ‘virtual km3::Result<km3::CanFrame> {anonymous}::ScriptedCan::Receive(int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp:200:32: warning: conversion from ‘unsigned int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} changes the value of ‘4294967294’ [-Wconversion]
+  200 |                 unsafe.data[9] &= ~1u;
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp:314:34: warning: conversion from ‘unsigned int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  314 |             frame.data[5] = code >> 8;
+      |                             ~~~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp: In constructor ‘{anonymous}::Fixture::Fixture(unsigned int, unsigned int, bool, std::shared_ptr<km3::lift_bench::MultiRuntimeTestHooks>, const std::vector<unsigned char>&, const std::vector<unsigned char>&, uint32_t, const Km3LiftMultiInitialOptions*, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp:413:40: warning: conversion from ‘uint32_t’ {aka ‘unsigned int’} to ‘std::vector<unsigned char>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  413 |             aids.push_back(config.a[i].id);
+      |                            ~~~~~~~~~~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp:419:40: warning: conversion from ‘uint32_t’ {aka ‘unsigned int’} to ‘std::vector<unsigned char>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  419 |             bids.push_back(config.b[i].id);
+      |                            ~~~~~~~~~~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp: In lambda function:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp:657:45: warning: declaration of ‘f’ shadows a previous local [-Wshadow]
+  657 |                              [](const auto& f) { return f.id >= 0x600 && f.data[0] != 0x40; });
+      |                                 ~~~~~~~~~~~~^
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp:616:13: note: shadowed declaration is here
+  616 |     Fixture f(members, 0, true);
+      |             ^
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp: In function ‘km3::CanFrame {anonymous}::Reply(uint16_t, double, uint8_t, double, double)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:115:23: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  115 |     f.data[0] = msgid & 0xFF;
+      |                 ~~~~~~^~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:116:23: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  116 |     f.data[1] = msgid >> 8;
+      |                 ~~~~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp: In function ‘void native_position_arrival_requires_new_matched_final_near_zero_feedback_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:702:33: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  702 |         feedback.data[4] = code & 255;
+      |                            ~~~~~^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:703:33: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  703 |         feedback.data[5] = code >> 8;
+      |                            ~~~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:708:39: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  708 |         wrong_position.data[4] = code & 255;
+      |                                  ~~~~~^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:709:39: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  709 |         wrong_position.data[5] = code >> 8;
+      |                                  ~~~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:714:52: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  714 |             feedback.data[0] = Id(bus.sent.back()) & 255;
+      |                                ~~~~~~~~~~~~~~~~~~~~^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:715:52: warning: conversion from ‘int’ to ‘std::array<unsigned char, 64>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  715 |             feedback.data[1] = Id(bus.sent.back()) >> 8;
+      |                                ~~~~~~~~~~~~~~~~~~~~^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp: In function ‘void zero_capture_fd_safety_stays_strict_when_feedback_speed_guard_is_off_body()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/drivers/p65max_s/tests/test_driver.cpp:1646:57: warning: conversion from ‘int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+ 1646 |         bus.rx.push_back(Reply(Id(bus.sent.back()), .5, status, velocity, torque));
+      |                                                         ^~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp:4:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp: In lambda function:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tools/lift_bench/tests/test_multi_runtime.cpp:2711:29: warning: conversion from ‘unsigned int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+ 2711 |                             id, 1,
+      |                             ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_harness.hpp:79:15: note: in definition of macro ‘KM3_REQUIRE’
+   79 |         if (!(cond)) {                                                         \
+      |               ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘void km3::lift::p3g::{anonymous}::Context::AfterSubmit(const km3::lift::p3g::Observation&, const km3::lift::IpcGeneration&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:216:41: warning: declaration of ‘observed’ shadows a member of ‘km3::lift::p3g::{anonymous}::Context’ [-Wshadow]
+  216 |     void AfterSubmit(const Observation& observed, const IpcGeneration& generation) {
+      |                      ~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:289:34: note: shadowed declaration is here
+  289 |     SpscRing<Observation, 32768> observed;
+      |                                  ^~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘void km3::lift::p3g::{anonymous}::Context::AfterStop(const km3::lift::p3g::Observation&, const km3::lift::IpcGeneration&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:244:39: warning: declaration of ‘observed’ shadows a member of ‘km3::lift::p3g::{anonymous}::Context’ [-Wshadow]
+  244 |     void AfterStop(const Observation& observed, const IpcGeneration& generation) {
+      |                    ~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:289:34: note: shadowed declaration is here
+  289 |     SpscRing<Observation, 32768> observed;
+      |                                  ^~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In constructor ‘km3::lift::p3g::Fixture::Impl::Impl(std::string, std::string, std::string, km3::lift::p3g::Options)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:537:59: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+  537 |                 auto member=prototype; member.instance_id=joint; member.address=joint;
+      |                                                           ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:544:97: warning: conversion from ‘unsigned int’ to ‘std::vector<unsigned char>::value_type’ {aka ‘unsigned char’} may change value [-Wconversion]
+  544 |                 for (unsigned joint=1;joint<=count;++joint) bus.lys.powered_joint_ids.push_back(joint);
+      |                                                                                                 ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:586:47: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  586 |             std::unique_ptr<EC_KEY, decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);
+      |                                               ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:586:47: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  586 |             std::unique_ptr<EC_KEY, decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);
+      |                                               ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:586:88: warning: ‘EC_KEY* EC_KEY_new_by_curve_name(int)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  586 |             std::unique_ptr<EC_KEY, decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);
+      |                                                                ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:998:31: note: declared here
+  998 | OSSL_DEPRECATEDIN_3_0 EC_KEY *EC_KEY_new_by_curve_name(int nid);
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:586:112: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  586 |             std::unique_ptr<EC_KEY, decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);
+      |                                                                                                                ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:586:123: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  586 |             std::unique_ptr<EC_KEY, decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);
+      |                                                                                                                           ^
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:587:46: warning: ‘int EC_KEY_generate_key(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  587 |             Require(ec && EC_KEY_generate_key(ec.get()) == 1, "P256 generate"); key.reset(EVP_PKEY_new());
+      |                           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1101:27: note: declared here
+ 1101 | OSSL_DEPRECATEDIN_3_0 int EC_KEY_generate_key(EC_KEY *key);
+      |                           ^~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:588:48: warning: ‘int EVP_PKEY_set1_EC_KEY(EVP_PKEY*, ec_key_st*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  588 |             Require(key && EVP_PKEY_set1_EC_KEY(key.get(), ec.get()) == 1, "P256 key");
+      |                            ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:22:
+/usr/include/openssl/evp.h:1370:5: note: declared here
+ 1370 | int EVP_PKEY_set1_EC_KEY(EVP_PKEY *pkey, struct ec_key_st *key);
+      |     ^~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘void km3::lift::p3g::Fixture::Impl::BoundaryP65()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:720:67: warning: conversion from ‘long unsigned int’ to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  720 |                         if (bytes<=copy.data.size()) { copy.bytes=bytes;reply.state().SerializeToArray(copy.data.data(),bytes);
+      |                                                                   ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:720:121: warning: conversion from ‘long unsigned int’ to ‘int’ may change value [-Wconversion]
+  720 |                         if (bytes<=copy.data.size()) { copy.bytes=bytes;reply.state().SerializeToArray(copy.data.data(),bytes);
+      |                                                                                                                         ^~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘km3::driver::DriverCommand km3::lift::p3g::Fixture::Impl::ProbeCommand(unsigned int, km3::driver::BootId)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:736:49: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+  736 |         driver::DriverCommand c{};c.instance_id=id;
+      |                                                 ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘void km3::lift::p3g::Fixture::Impl::ProbeBindings(const std::array<km3::lift::Binding*, 3>&, bool, bool, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:745:69: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+  745 |             driver::DriverSnapshot snapshot{};(void)b->ReadSnapshot(id,snapshot);
+      |                                                                     ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘void km3::lift::p3g::Fixture::Impl::BoundarySdk()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:825:60: warning: conversion from ‘long unsigned int’ to ‘uint32_t’ {aka ‘unsigned int’} may change value [-Wconversion]
+  825 |                     if(size<=copy.data.size()) {copy.bytes=size;reply.state().SerializeToArray(copy.data.data(),size);if(!context->states.Push(copy))++context->drops;} else ++context->drops;
+      |                                                            ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:825:113: warning: conversion from ‘long unsigned int’ to ‘int’ may change value [-Wconversion]
+  825 |                     if(size<=copy.data.size()) {copy.bytes=size;reply.state().SerializeToArray(copy.data.data(),size);if(!context->states.Push(copy))++context->drops;} else ++context->drops;
+      |                                                                                                                 ^~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘void km3::lift::p3g::Fixture::Impl::CloseSdk()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1252:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 1252 |         if(closed)return;closed=true;const auto start=MonotonicUs();
+      |         ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1252:26: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+ 1252 |         if(closed)return;closed=true;const auto start=MonotonicUs();
+      |                          ^~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘km3::protocol::Message km3::lift::p3g::Fixture::Resign(km3::protocol::Message, bool)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1783:42: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+ 1783 |         std::unique_ptr<EC_KEY,decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1),EC_KEY_free);
+      |                                          ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1783:42: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+ 1783 |         std::unique_ptr<EC_KEY,decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1),EC_KEY_free);
+      |                                          ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1783:83: warning: ‘EC_KEY* EC_KEY_new_by_curve_name(int)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+ 1783 |         std::unique_ptr<EC_KEY,decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1),EC_KEY_free);
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:998:31: note: declared here
+  998 | OSSL_DEPRECATEDIN_3_0 EC_KEY *EC_KEY_new_by_curve_name(int nid);
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1783:106: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+ 1783 |         std::unique_ptr<EC_KEY,decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1),EC_KEY_free);
+      |                                                                                                          ^~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1783:117: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+ 1783 |         std::unique_ptr<EC_KEY,decltype(&EC_KEY_free)> ec(EC_KEY_new_by_curve_name(NID_X9_62_prime256v1),EC_KEY_free);
+      |                                                                                                                     ^
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1003:28: note: declared here
+ 1003 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1784:40: warning: ‘int EC_KEY_generate_key(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+ 1784 |         Require(ec&&EC_KEY_generate_key(ec.get())==1,"unknown key generate");other.reset(EVP_PKEY_new());
+      |                     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:21:
+/usr/include/openssl/ec.h:1101:27: note: declared here
+ 1101 | OSSL_DEPRECATEDIN_3_0 int EC_KEY_generate_key(EC_KEY *key);
+      |                           ^~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1785:44: warning: ‘int EVP_PKEY_set1_EC_KEY(EVP_PKEY*, ec_key_st*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+ 1785 |         Require(other&&EVP_PKEY_set1_EC_KEY(other.get(),ec.get())==1,"unknown key");signing=other.get();
+      |                        ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:22:
+/usr/include/openssl/evp.h:1370:5: note: declared here
+ 1370 | int EVP_PKEY_set1_EC_KEY(EVP_PKEY *pkey, struct ec_key_st *key);
+      |     ^~~~~~~~~~~~~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In function ‘void km3::lift::p3g::RunPositive(const string&, const string&, const string&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2110:25: warning: conversion from ‘std::vector<const km3::lift::pipeline_test::Event*>::size_type’ {aka ‘long unsigned int’} to ‘unsigned int’ may change value [-Wconversion]
+ 2110 |         samples=pre.size();
+      |                 ~~~~~~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In function ‘const km3::lift::p3g::SdkEvent* km3::lift::p3g::{anonymous}::FaultEvent(const km3::lift::p3g::Fixture&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2523:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 2523 |     for(const auto& e:f.SdkEvents())if(e.phase==SdkPhase::FaultHit)return &e;return nullptr;
+      |     ^~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2523:78: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 2523 |     for(const auto& e:f.SdkEvents())if(e.phase==SdkPhase::FaultHit)return &e;return nullptr;
+      |                                                                              ^~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In function ‘void km3::lift::p3g::{anonymous}::SdkCase(const string&, const string&, const string&)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2709:64: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 2709 |         bool disconnected=false;for(const auto&e:f.SdkEvents())if(e.call_id==fault.call_id&&e.phase==SdkPhase::Return)
+      |                                                                ^~
+In file included from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.hpp:6,
+                 from /home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:1:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/test_harness.hpp:66:5: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   66 |     do {                                                                       \
+      |     ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2710:61: note: in expansion of macro ‘KM3_CHECK’
+ 2710 |             disconnected=e.result==0&&e.saved_errno==ENODEV;KM3_CHECK(disconnected);
+      |                                                             ^~~~~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In member function ‘void km3::lift::p3g::{anonymous}::MappingRun::Close()’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2839:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 2839 |         if(closed)return;closed=true;
+      |         ^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2839:26: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+ 2839 |         if(closed)return;closed=true;
+      |                          ^~~~~~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In function ‘void km3::lift::p3g::{anonymous}::MappingOne(const string&, const string&, unsigned int, unsigned int, unsigned int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2917:41: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+ 2917 |         auto i=prototype;i.instance_id=m+1;i.runtime_id="lift.map"+std::to_string(m);i.inventory_id="MAP"+std::to_string(m);
+      |                                        ~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2944:50: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+ 2944 |     auto borrowed=delegated->BorrowBinding(module+1);MappingRequire(borrowed.ok(),"D17 exact active module binding");run.binding=borrowed.value();
+      |                                            ~~~~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In lambda function:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2954:67: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+ 2954 |     MappingRequire(wait([&]{(void)run.binding->ReadSnapshot(module+1,snapshot);return delegated->Readiness().owner_ready && snapshot.sample_seq && snapshot.validity==driver::Validity::Valid;},2500000),"D17 real calibration_or_MID0 readiness");
+      |                                                             ~~~~~~^~
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp: In function ‘void km3::lift::p3g::{anonymous}::MappingOne(const string&, const string&, unsigned int, unsigned int, unsigned int)’:
+/home/zakiu/km3-worktrees/ts5009-lift/device/tests/lift_p3g_fixture.cpp:2955:63: warning: conversion from ‘unsigned int’ to ‘km3::driver::InstanceId’ {aka ‘short unsigned int’} may change value [-Wconversion]
+ 2955 |     driver::DriverCommand command{};command.instance_id=module+1;
+      |                                                         ~~~~~~^~

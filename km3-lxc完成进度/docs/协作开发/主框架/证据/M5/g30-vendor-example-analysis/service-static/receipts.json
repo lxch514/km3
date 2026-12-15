@@ -1,0 +1,139 @@
+[
+  {
+    "label": "00-listener",
+    "argv": [
+      "ss",
+      "-H",
+      "-ltn",
+      "sport = :5037"
+    ],
+    "returncode": 0,
+    "start_utc": "2026-11-06T15:28:24.722424+00:00",
+    "end_utc": "2026-11-06T15:28:24.730775+00:00"
+  },
+  {
+    "label": "01-state",
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-s",
+      "192.168.0.199:1234",
+      "get-state"
+    ],
+    "returncode": 0,
+    "start_utc": "2026-11-06T15:28:24.742810+00:00",
+    "end_utc": "2026-11-06T15:28:24.744418+00:00"
+  },
+  {
+    "label": "02-identity-ro.product.model",
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-s",
+      "192.168.0.199:1234",
+      "shell",
+      "getprop",
+      "ro.product.model"
+    ],
+    "returncode": 0,
+    "start_utc": "2026-11-06T15:28:24.757428+00:00",
+    "end_utc": "2026-11-06T15:28:24.905664+00:00"
+  },
+  {
+    "label": "03-identity-ro.product.manufacturer",
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-s",
+      "192.168.0.199:1234",
+      "shell",
+      "getprop",
+      "ro.product.manufacturer"
+    ],
+    "returncode": 0,
+    "start_utc": "2026-11-06T15:28:24.921955+00:00",
+    "end_utc": "2026-11-06T15:28:24.970425+00:00"
+  },
+  {
+    "label": "04-identity-ro.build.version.sdk",
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-s",
+      "192.168.0.199:1234",
+      "shell",
+      "getprop",
+      "ro.build.version.sdk"
+    ],
+    "returncode": 0,
+    "start_utc": "2026-11-06T15:28:24.988351+00:00",
+    "end_utc": "2026-11-06T15:28:25.035637+00:00"
+  },
+  {
+    "label": "05-identity-ro.product.cpu.abi",
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-s",
+      "192.168.0.199:1234",
+      "shell",
+      "getprop",
+      "ro.product.cpu.abi"
+    ],
+    "returncode": 0,
+    "start_utc": "2026-11-06T15:28:25.052730+00:00",
+    "end_utc": "2026-11-06T15:28:25.159204+00:00"
+  },
+  {
+    "label": "06-identity-ro.build.fingerprint",
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-s",
+      "192.168.0.199:1234",
+      "shell",
+      "getprop",
+      "ro.build.fingerprint"
+    ],
+    "returncode": 0,
+    "start_utc": "2026-11-06T15:28:25.177340+00:00",
+    "end_utc": "2026-11-06T15:28:25.226020+00:00"
+  },
+  {
+    "label": "07-package-path",
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-s",
+      "192.168.0.199:1234",
+      "shell",
+      "pm",
+      "path",
+      "com.skydroid.rcservice"
+    ],
+    "returncode": 0,
+    "start_utc": "2026-11-06T15:28:25.243293+00:00",
+    "end_utc": "2026-11-06T15:28:25.323907+00:00"
+  },
+  {
+    "label": "08-remote-sha256",
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-s",
+      "192.168.0.199:1234",
+      "shell",
+      "sha256sum",
+      "/system/app/rcserivce/rcserivce.apk"
+    ],
+    "returncode": 0,
+    "start_utc": "2026-11-06T15:28:25.341359+00:00",
+    "end_utc": "2026-11-06T15:28:25.374414+00:00"
+  },
+  {
+    "label": "09-pull",
+    "argv": [
+      "/home/zakiu/Android/Sdk/platform-tools/adb",
+      "-s",
+      "192.168.0.199:1234",
+      "pull",
+      "/system/app/rcserivce/rcserivce.apk",
+      "/home/zakiu/km3/docs/协作开发/主框架/证据/M5/g30-vendor-example-analysis/service-static/com.skydroid.rcservice.apk"
+    ],
+    "returncode": 0,
+    "start_utc": "2026-11-06T15:28:25.400082+00:00",
+    "end_utc": "2026-11-06T15:28:25.469699+00:00"
+  }
+]

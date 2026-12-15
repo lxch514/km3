@@ -1,0 +1,25 @@
+{
+  "time": "2026-11-18T09:20:57.265056+08:00",
+  "approved_for_real_run": true,
+  "source_sha": "d58bd4cecd8095bbd56c9d5c830e7124d7809877",
+  "script_sha256": "0137416d2d67d6bccbedd8c10d1fc7165b62e07d3482c21199b210bac091ea42",
+  "test_sha256": "422a1b95c9c7e6feb7d81b94e5f90ada29e144cbfd3b169bc07fd4820a2aaa71",
+  "offline_tests": 87,
+  "rc": 0,
+  "pins": {
+    "source_sha": "d58bd4cecd8095bbd56c9d5c830e7124d7809877",
+    "library_sha256": "8c43979b42afc5a0a87f870c3845d2b4d626faeca1e9f8f742792dce81f2f9cd",
+    "manifest_sha256": "84d2cdfc2252ce8ccfd3ed6b219fd137c350f744f97f55d0b60a332c8ddc1681",
+    "config_sha256": "6f778b97f4aafbe6725adf597ab267cdf4a1126c4eebb7ae28ae05128ef1ee27",
+    "install": "/data/km3/hwtools/ts5009-bench-d58bd4cecd80",
+    "boot": "44c7e872-7254-494c-af3e-4f8b8bdc6eb1"
+  },
+  "rationale": "First attempt J2/J3 passed. J4 high-speed inertia overshoot exceeded temporary envelope by733raw with driver/motor error0. Fresh readonly confirms both speed0/error0, node1Released -29709, node3Applied204274. Separate lower-speed follow-on observes convergence within wider temporary36000raw envelope, at most3 bounded settled return segments; no power cycle or failed transaction retried. Full controls tested from fresh captured start, previous attempt original-40053 not claimed restored.",
+  "excluded_claims": [
+    "absolute mechanical stillness",
+    "full trajectory peak speed",
+    "hard realtime emergency stop",
+    "rated brake force",
+    "acoustic normality"
+  ]
+}

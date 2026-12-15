@@ -1,0 +1,63 @@
+{
+  "_note": [
+    "仅用于校验/合并的只读配置片段，不能部署；默认 device.json 不启用这三类硬件。",
+    "替换物理库存 ID、FTDI 序列号和通道并核对半双工换向方式。TS 节点、零点、方向、和数值是语法示例，必须现场核定。",
+    "合并时保留唯一 CAN-2 条目（主板 can1，1 Mbps）；不可同时启用 SYNC。",
+    "两个 usb 串口都必须写 direction_mode=transceiver_auto（FTDI 转换器自己换向），否则配置校验直接拒。"
+  ],
+  "bus": {
+    "can": [
+      {"logical": "can-2", "iface": "can1", "bitrate": 1000000, "protocol": "canopen"}
+    ],
+    "rs485_usb": [
+      {
+        "logical": "lift.brush.encoder",
+        "device": "/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_REPLACEENCODER-if00-port0",
+        "direction_mode": "transceiver_auto", "protocol": "raw", "baudrate": 2500000,
+        "data_bits": 8, "stop_bits": 1, "parity": "N", "read_timeout_ms": 30, "direction_delay_us": 0
+      },
+      {
+        "logical": "imu.attitude.port",
+        "device": "/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_REPLACEIMU-if01-port0",
+        "direction_mode": "transceiver_auto", "protocol": "modbus", "baudrate": 9600,
+        "data_bits": 8, "stop_bits": 1, "parity": "N", "read_timeout_ms": 100, "direction_delay_us": 0
+      }
+    ]
+  },
+  "instances": [
+    {
+      "instance_id": 21, "runtime_id": "lift.brush", "inventory_id": "REPLACE-BRUSH",
+      "model": "ts5009_36b", "bus": "can-2", "address": 1, "max_age_ms": 250,
+      "limits": {"max_percent": 0, "max_climb_speed_mps": 0},
+      "completion_basis": "unconfirmed", "stop_policy_approved": false,
+      "model_options": {
+        "lift": {
+          "reduction_ratio": 36, "direction": 1,
+          "mm": {"range_min": -10, "range_max": 10, "tolerance": 0.1},
+          "runtime": {
+            "enable_policy": "disabled",
+            "ts5009": {
+              "encoder_bus": "lift.brush.encoder", "encoder_zero_count": 0, "encoder_direction": 1,
+              "encoder_counts_per_output_rev": 131072, "travel_mm_per_output_rev": 8, "speed_mm_s": 1,
+              "encoder_max_age_ms": 200, "reply_timeout_ms": 25,
+              "response_policy": "same_id", "motor_state_profile": "pdf_00_10"
+            }
+          }
+        }
+      }
+    },
+    {
+      "instance_id": 22, "runtime_id": "suspension.main", "inventory_id": "REPLACE-IM57",
+      "model": "im57ec20", "bus": "can-2", "address": 22, "max_age_ms": 250,
+      "limits": {"max_percent": 0, "max_climb_speed_mps": 0},
+      "completion_basis": "unconfirmed", "stop_policy_approved": false,
+      "model_options": {"suspension": {"motion_enabled": false, "reply_timeout_ms": 50}}
+    },
+    {
+      "instance_id": 23, "runtime_id": "imu.attitude", "inventory_id": "REPLACE-IMU",
+      "model": "wtgahrs02a", "bus": "imu.attitude.port", "address": 101, "max_age_ms": 350,
+      "limits": {"max_percent": 0, "max_climb_speed_mps": 0},
+      "completion_basis": "unconfirmed", "stop_policy_approved": false
+    }
+  ]
+}

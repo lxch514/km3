@@ -1,0 +1,158 @@
+test_B1_apply_failure_no_second_node_no_automatic_release (test_physical_acceptance.AcceptanceTests) ... ok
+test_TX_echo_never_substitutes_physical_RX (test_physical_acceptance.AcceptanceTests) ... FAIL
+test_brake_ack_not_confirmed_stop_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_brake_write_failure_no_restore (test_physical_acceptance.AcceptanceTests) ... ok
+test_complete_two_nodes_order_midway_stop_and_exact_restoration (test_physical_acceptance.AcceptanceTests) ... FAIL
+test_cpp_node_budget_before_A4 (test_physical_acceptance.AcceptanceTests) ... ok
+test_cumulative_node_budget_before_A4 (test_physical_acceptance.AcceptanceTests) ... ok
+test_direction_capture_matches_six_distinct_readonly_samples (test_physical_acceptance.AcceptanceTests) ... ok
+test_direction_capture_requires_separate_brake_ACK_and_read (test_physical_acceptance.AcceptanceTests) ... ERROR
+test_disabled_skip_readonly_end_no88_no_control_session (test_physical_acceptance.AcceptanceTests) ... ok
+test_emergency_stop_even_when_pure_snapshot_fails (test_physical_acceptance.AcceptanceTests) ... ok
+test_explicit_real_gate_before_any_OS_command (test_physical_acceptance.AcceptanceTests) ... ok
+test_external_deadline_stop_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_first_emergency_STOP_failure_still_attempts_second_node (test_physical_acceptance.AcceptanceTests) ... ok
+test_forbidden_tx_audit_rejected (test_physical_acceptance.AcceptanceTests) ... ok
+test_initial_error_whole_round_zero_writes_no_control_session (test_physical_acceptance.AcceptanceTests) ... ok
+test_initial_nonzero_speed_whole_round_zero_writes (test_physical_acceptance.AcceptanceTests) ... ok
+test_initial_refresh_timeout_zero_write_close_and_no_reopen (test_physical_acceptance.AcceptanceTests) ... ok
+test_initial_unknown_without_other_fault_skips_whole_control (test_physical_acceptance.AcceptanceTests) ... ok
+test_j6_first_fresh_at_target_is_failure_no_slow_retry (test_physical_acceptance.AcceptanceTests) ... ok
+test_negative_two_segment_return (test_physical_acceptance.AcceptanceTests) ... FAIL
+test_release_drift_stop_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_return18000_uses_cpp_return (test_physical_acceptance.AcceptanceTests) ... FAIL
+test_return_above21600_rejected_no_move (test_physical_acceptance.AcceptanceTests) ... ok
+test_return_tolerance100_has_no_extra_movement (test_physical_acceptance.AcceptanceTests) ... ok
+test_sampling_requires_distinct_two_observations_and_cpp_inactive (test_physical_acceptance.AcceptanceTests) ... ok
+test_second_return_segment3601_rejected_no_second_A4 (test_physical_acceptance.AcceptanceTests) ... FAIL
+test_second_return_segment_exact3600 (test_physical_acceptance.AcceptanceTests) ... ERROR
+test_signal_stop_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_single_limit_rejected_before_A4 (test_physical_acceptance.AcceptanceTests) ... ok
+test_single_refresh_timeout_stops_both_no_close_no_second_node (test_physical_acceptance.AcceptanceTests) ... ok
+test_speed_greater_than105_percent_stop_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_speed_limit_rejected_before_A4 (test_physical_acceptance.AcceptanceTests) ... ok
+test_stale_sample_stop_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_temperature80_stop_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_temperature_jump11_stop_only (test_physical_acceptance.AcceptanceTests) ... ok
+test_total_budget_before_A4 (test_physical_acceptance.AcceptanceTests) ... ok
+test_two_segment_return_max_first_second_under3600 (test_physical_acceptance.AcceptanceTests) ... FAIL
+
+======================================================================
+ERROR: test_direction_capture_requires_separate_brake_ACK_and_read (test_physical_acceptance.AcceptanceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PHYSICAL-R1/test_physical_acceptance.py", line 549, in test_direction_capture_requires_separate_brake_ACK_and_read
+    matched=p.capture_matches([event],self.rx_text(event))
+  File "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PHYSICAL-R1/physical_acceptance.py", line 785, in capture_matches
+    require(chosen in candidates, 'fresh independent brake sample timestamp not bound to last RX')
+  File "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PHYSICAL-R1/physical_acceptance.py", line 49, in require
+    raise AcceptanceError(message)
+physical_acceptance.AcceptanceError: fresh independent brake sample timestamp not bound to last RX
+
+======================================================================
+ERROR: test_second_return_segment_exact3600 (test_physical_acceptance.AcceptanceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PHYSICAL-R1/test_physical_acceptance.py", line 483, in test_second_return_segment_exact3600
+    row=runner.return_origin(1,'bounded return')
+  File "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PHYSICAL-R1/physical_acceptance.py", line 489, in return_origin
+    require(abs(delta) <= 21500, 'planned return exceeds two bounded segments with100raw margin')
+  File "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PHYSICAL-R1/physical_acceptance.py", line 49, in require
+    raise AcceptanceError(message)
+physical_acceptance.AcceptanceError: planned return exceeds two bounded segments with100raw margin
+
+======================================================================
+FAIL: test_TX_echo_never_substitutes_physical_RX (test_physical_acceptance.AcceptanceTests)
+----------------------------------------------------------------------
+physical_acceptance.AcceptanceError: no time-bound physical RX for initial Full node1 0x9A
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PHYSICAL-R1/test_physical_acceptance.py", line 559, in test_TX_echo_never_substitutes_physical_RX
+    with self.assertRaisesRegex(p.AcceptanceError,'no physical RX'):
+AssertionError: "no physical RX" does not match "no time-bound physical RX for initial Full node1 0x9A"
+
+======================================================================
+FAIL: test_complete_two_nodes_order_midway_stop_and_exact_restoration (test_physical_acceptance.AcceptanceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PHYSICAL-R1/test_physical_acceptance.py", line 299, in test_complete_two_nodes_order_midway_stop_and_exact_restoration
+    self.assertEqual(actions, expected)
+AssertionError: Lists differ: [(1, [84 chars] (1, 5, -17900, 3600, 0), (1, 5, 18000, 3600, [288 chars], 1)] != [(1, [84 chars] (1, 6, -18000, 3600, 0), (1, 5, 18000, 3600, [288 chars], 1)]
+
+First differing element 4:
+(1, 5, -17900, 3600, 0)
+(1, 6, -18000, 3600, 0)
+
+Diff is 728 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_negative_two_segment_return (test_physical_acceptance.AcceptanceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PHYSICAL-R1/test_physical_acceptance.py", line 499, in test_negative_two_segment_return
+    self.assertEqual([item[2:] for item in world.log if item[0]=='action'],
+AssertionError: Lists differ: [(1, 5, -17900, 3600, 0), (1, 6, -2100, 3600, 0)] != [(1, 5, -18000, 3600, 0), (1, 6, -2000, 3600, 0)]
+
+First differing element 0:
+(1, 5, -17900, 3600, 0)
+(1, 5, -18000, 3600, 0)
+
+- [(1, 5, -17900, 3600, 0), (1, 6, -2100, 3600, 0)]
+?           ^^                       ^
+
++ [(1, 5, -18000, 3600, 0), (1, 6, -2000, 3600, 0)]
+?           ^^                       ^
+
+
+======================================================================
+FAIL: test_return18000_uses_cpp_return (test_physical_acceptance.AcceptanceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PHYSICAL-R1/test_physical_acceptance.py", line 439, in test_return18000_uses_cpp_return
+    self.assertEqual([row[3] for row in world.log if row[0]=='action'],[p.RETURN_ORIGIN])
+AssertionError: Lists differ: [5] != [6]
+
+First differing element 0:
+5
+6
+
+- [5]
++ [6]
+
+======================================================================
+FAIL: test_second_return_segment3601_rejected_no_second_A4 (test_physical_acceptance.AcceptanceTests)
+----------------------------------------------------------------------
+physical_acceptance.AcceptanceError: planned return exceeds two bounded segments with100raw margin
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PHYSICAL-R1/test_physical_acceptance.py", line 491, in test_second_return_segment3601_rejected_no_second_A4
+    with self.assertRaisesRegex(p.AcceptanceError,'second segment exceeds3600'):
+AssertionError: "second segment exceeds3600" does not match "planned return exceeds two bounded segments with100raw margin"
+
+======================================================================
+FAIL: test_two_segment_return_max_first_second_under3600 (test_physical_acceptance.AcceptanceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/PHYSICAL-R1/test_physical_acceptance.py", line 433, in test_two_segment_return_max_first_second_under3600
+    self.assertEqual(actions,[(1,p.JOG,18000,3600,0),(1,p.RETURN_ORIGIN,2000,3600,0)])
+AssertionError: Lists differ: [(1, 5, 17900, 3600, 0), (1, 6, 2100, 3600, 0)] != [(1, 5, 18000, 3600, 0), (1, 6, 2000, 3600, 0)]
+
+First differing element 0:
+(1, 5, 17900, 3600, 0)
+(1, 5, 18000, 3600, 0)
+
+- [(1, 5, 17900, 3600, 0), (1, 6, 2100, 3600, 0)]
+?          ^^                      ^
+
++ [(1, 5, 18000, 3600, 0), (1, 6, 2000, 3600, 0)]
+?          ^^                      ^
+
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.966s
+
+FAILED (failures=6, errors=2)

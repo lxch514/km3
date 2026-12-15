@@ -1,0 +1,8 @@
+{
+  "step": "15-tsan-ctest",
+  "command": "setarch x86_64 -R ctest --test-dir build-tsan --output-on-failure",
+  "environment": {},
+  "rc": 8,
+  "stdout": "15-tsan-ctest.stdout",
+  "stderr": "15-tsan-ctest.stderr"
+}

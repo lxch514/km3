@@ -1,0 +1,17 @@
+{
+  "command": [
+    "build-host/km3-rt-controller",
+    "--config",
+    "/tmp/km3-p1-default-notice-irbpl_t8/device.json",
+    "--require-config",
+    "--validate-config-only"
+  ],
+  "rc": 3,
+  "assertions": {
+    "runtime.rt_priority 缺失，使用 90": false,
+    "runtime.rt_cpus 缺失，使用 CPUs=4,5,6,7": false,
+    "runtime.boundary_cpus 缺失，使用 CPUs=0,1,2,3": false,
+    "configuration valid (no threads or hardware opened)": false
+  },
+  "cleanup": "temporary config directory removed after subprocess; no threads or hardware opened"
+}

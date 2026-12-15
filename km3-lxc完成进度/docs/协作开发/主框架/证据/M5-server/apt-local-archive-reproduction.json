@@ -1,0 +1,58 @@
+[
+  {
+    "name": "original",
+    "argv": [
+      "apt-get",
+      "--yes",
+      "--download-only",
+      "--no-download",
+      "--no-remove",
+      "--no-install-recommends",
+      "-o",
+      "Debug::NoLocking=1",
+      "-o",
+      "Dir::State::status=/tmp/km3-m5-vps-dpkg-status",
+      "install",
+      "/tmp/km3-m5-provision-bundle/packages/libjson-perl_4.04000-1_all.deb",
+      "/tmp/km3-m5-provision-bundle/packages/libllvm15_1%3a15.0.7-0ubuntu0.22.04.3_amd64.deb",
+      "/tmp/km3-m5-provision-bundle/packages/libpq5_16.15-1.pgdg22.04+2_amd64.deb",
+      "/tmp/km3-m5-provision-bundle/packages/postgresql-16_16.15-1.pgdg22.04+2_amd64.deb",
+      "/tmp/km3-m5-provision-bundle/packages/postgresql-client-16_16.15-1.pgdg22.04+2_amd64.deb",
+      "/tmp/km3-m5-provision-bundle/packages/postgresql-client-common_293.pgdg22.04+1_all.deb",
+      "/tmp/km3-m5-provision-bundle/packages/postgresql-common_293.pgdg22.04+1_all.deb",
+      "/tmp/km3-m5-provision-bundle/packages/ssl-cert_1.1.2_all.deb"
+    ],
+    "rc": 100,
+    "stdout": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nThe following packages were automatically installed and are no longer required:\n  python3-xkit ubuntu-drivers-common\nUse 'apt autoremove' to remove them.\nSuggested packages:\n  postgresql-doc-16\nRecommended packages:\n  libjson-xs-perl\n",
+    "stderr": "E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?\n"
+  },
+  {
+    "name": "explicit-private-cache",
+    "argv": [
+      "apt-get",
+      "--yes",
+      "--download-only",
+      "--no-download",
+      "--no-remove",
+      "--no-install-recommends",
+      "-o",
+      "Debug::NoLocking=1",
+      "-o",
+      "Dir::State::status=/tmp/km3-m5-vps-dpkg-status",
+      "-o",
+      "Dir::Cache::archives=/tmp/km3-m5-provision-bundle/packages",
+      "install",
+      "/tmp/km3-m5-provision-bundle/packages/libjson-perl_4.04000-1_all.deb",
+      "/tmp/km3-m5-provision-bundle/packages/libllvm15_1%3a15.0.7-0ubuntu0.22.04.3_amd64.deb",
+      "/tmp/km3-m5-provision-bundle/packages/libpq5_16.15-1.pgdg22.04+2_amd64.deb",
+      "/tmp/km3-m5-provision-bundle/packages/postgresql-16_16.15-1.pgdg22.04+2_amd64.deb",
+      "/tmp/km3-m5-provision-bundle/packages/postgresql-client-16_16.15-1.pgdg22.04+2_amd64.deb",
+      "/tmp/km3-m5-provision-bundle/packages/postgresql-client-common_293.pgdg22.04+1_all.deb",
+      "/tmp/km3-m5-provision-bundle/packages/postgresql-common_293.pgdg22.04+1_all.deb",
+      "/tmp/km3-m5-provision-bundle/packages/ssl-cert_1.1.2_all.deb"
+    ],
+    "rc": 0,
+    "stdout": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nThe following packages were automatically installed and are no longer required:\n  python3-xkit ubuntu-drivers-common\nUse 'apt autoremove' to remove them.\nSuggested packages:\n  postgresql-doc-16\nRecommended packages:\n  libjson-xs-perl\nThe following NEW packages will be installed:\n  libjson-perl libllvm15 postgresql-16 postgresql-client-16\n  postgresql-client-common postgresql-common ssl-cert\nThe following packages will be upgraded:\n  libpq5\n1 upgraded, 7 newly installed, 0 to remove and 41 not upgraded.\nAfter this operation, 188 MB of additional disk space will be used.\nDownload complete and in download only mode\n",
+    "stderr": ""
+  }
+]

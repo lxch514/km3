@@ -1,0 +1,13 @@
+test_poll_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) ... ok
+test_getch_input_batch_boundaries_never_submit_ahead_of_later_stop (test_ui.UiTests) ... ok
+test_full_input_batch_without_stop_cancels_pending_before_dispatch (test_ui.UiTests) ... ok
+test_poll_prioritizes_queued_stop_over_enter_and_refresh (test_ui.UiTests) ... ok
+test_getch_enter_dispatch_checks_stop_queued_behind_it (test_ui.UiTests) ... ok
+test_poll_drains_long_key_queue_before_refresh (test_ui.UiTests) ... ok
+test_queued_quit_does_not_process_later_input_before_shared_loop_ends (test_ui.UiTests) ... ok
+test_stop_cancels_every_pending_action_before_enter (test_ui.UiTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.006s
+
+OK

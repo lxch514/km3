@@ -1,0 +1,17 @@
+{
+  "label": "server-none-config",
+  "command": [
+    "cmake",
+    "-S",
+    "server",
+    "-B",
+    "/tmp/km3-mainframework-m0-server-none",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DKM3_SANITIZER=none"
+  ],
+  "display": "cmake -S server -B /tmp/km3-mainframework-m0-server-none -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=none",
+  "cwd": "/home/zakiu/km3",
+  "start_utc": "2026-11-06T02:51:02.386270+00:00",
+  "duration_seconds": 0.316,
+  "exit_code": 0
+}

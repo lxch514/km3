@@ -1,0 +1,341 @@
+{
+  "date": "2026-11-17T12:11:35+08:00",
+  "source_sha": "91241e5ac2021035c1fd4cb43c79c9cb539a37f7",
+  "code_diff_command": [
+    "git",
+    "diff",
+    "--name-only",
+    "91241e5ac2021035c1fd4cb43c79c9cb539a37f7",
+    "--",
+    "device",
+    "common",
+    "tools"
+  ],
+  "code_diff_stdout": "",
+  "baseline_raw_counts": {
+    "06-host-ctest.txt": {
+      "total": 100,
+      "passed": 100,
+      "rc": 0
+    },
+    "09-tsan-ctest.txt": {
+      "total": 100,
+      "passed": 63,
+      "rc": 8
+    },
+    "22-tsan-fixed-ctest.txt": {
+      "total": 100,
+      "passed": 100,
+      "rc": 0
+    }
+  },
+  "facts": {
+    "entries": 38,
+    "real_manual_cites": 35,
+    "unknown_cite_null": [
+      "model",
+      "physical",
+      "torque_extra_semantics"
+    ],
+    "observed_with_real_field_cites": 12
+  },
+  "git_audit": {
+    "changed_path_count": 394,
+    "protected_filenames_changed": [],
+    "architecture_files_changed": [],
+    "new_tracked_PDFs": [],
+    "baseline_PDFs": [
+      "docs/硬件手册/PMP4010/协议/LMS-C12-19011  一体化低压伺服电机CANopen通信用户手册-E06.pdf",
+      "docs/硬件手册/PMP4010/协议/LMS-C12-21060 PMMP系列EtherCAT&CANopen&RS485通信一体化伺服电机使用说明书-D01.pdf",
+      "docs/硬件手册/六叶树USBCANFD-2/六叶树USBCANFD2产品用户手册.pdf",
+      "docs/硬件手册/六叶树USBCANFD-2/六叶树USBCAN_FD二次开发函数接口使用手册.V1.0.1.pdf"
+    ],
+    "current_PDFs_equal_baseline": true,
+    "TS5009_PDFs_tracked": [],
+    "registration_equals_baseline": true,
+    "branch": "feat/ts5009-lift-drivers",
+    "main_worktree": "No write/access outside task/PDF inputs in task action audit; not scanned",
+    "pushes": "None in executed task actions; no remote command invoked"
+  },
+  "actual_CAN_audit": {
+    "total_sends": 30,
+    "kernel_final_tx_packets": 30,
+    "all_read_whitelisted": true,
+    "control_sends": 0,
+    "rate_changes": 0,
+    "power_actions": 0,
+    "actual_sends": [
+      {
+        "phase": "P4",
+        "command": [
+          "cansend",
+          "can1",
+          "141#9A00000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P4",
+        "command": [
+          "cansend",
+          "can1",
+          "141#9A00000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P4",
+        "command": [
+          "cansend",
+          "can1",
+          "141#9A00000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P4",
+        "command": [
+          "cansend",
+          "can1",
+          "143#9A00000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P4",
+        "command": [
+          "cansend",
+          "can1",
+          "143#9A00000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P4",
+        "command": [
+          "cansend",
+          "can1",
+          "143#9A00000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5",
+        "command": [
+          "cansend",
+          "can1",
+          "141#9A00000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5",
+        "command": [
+          "cansend",
+          "can1",
+          "141#9C00000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5",
+        "command": [
+          "cansend",
+          "can1",
+          "141#9000000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5",
+        "command": [
+          "cansend",
+          "can1",
+          "141#9200000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5",
+        "command": [
+          "cansend",
+          "can1",
+          "141#9400000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5",
+        "command": [
+          "cansend",
+          "can1",
+          "141#8C10000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5",
+        "command": [
+          "cansend",
+          "can1",
+          "141#3000000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5",
+        "command": [
+          "cansend",
+          "can1",
+          "141#3300000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5-R1",
+        "command": [
+          "cansend",
+          "can1",
+          "141#9A00000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5-R1",
+        "command": [
+          "cansend",
+          "can1",
+          "141#9C00000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5-R1",
+        "command": [
+          "cansend",
+          "can1",
+          "141#9000000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5-R1",
+        "command": [
+          "cansend",
+          "can1",
+          "141#9200000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5-R1",
+        "command": [
+          "cansend",
+          "can1",
+          "141#9400000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5-R1",
+        "command": [
+          "cansend",
+          "can1",
+          "141#8C10000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5-R1",
+        "command": [
+          "cansend",
+          "can1",
+          "141#3000000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5-R1",
+        "command": [
+          "cansend",
+          "can1",
+          "141#3300000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5-R1",
+        "command": [
+          "cansend",
+          "can1",
+          "141#3700000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5-R1",
+        "command": [
+          "cansend",
+          "can1",
+          "143#9A00000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5-R1",
+        "command": [
+          "cansend",
+          "can1",
+          "143#9C00000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5-R1",
+        "command": [
+          "cansend",
+          "can1",
+          "143#9000000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5-R1",
+        "command": [
+          "cansend",
+          "can1",
+          "143#9200000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5-R1",
+        "command": [
+          "cansend",
+          "can1",
+          "143#9400000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5-R1",
+        "command": [
+          "cansend",
+          "can1",
+          "143#8C10000000000000"
+        ],
+        "rc": 0
+      },
+      {
+        "phase": "P5-R1",
+        "command": [
+          "cansend",
+          "can1",
+          "143#3000000000000000"
+        ],
+        "rc": 0
+      }
+    ]
+  },
+  "audit_correction": "First audit assumed task statement zero PDFs globally; actual baseline already has four unrelated PDFs. Correct criterion is no newly tracked PDF; baseline/current sets match. No PDF was removed or read for this audit."
+}

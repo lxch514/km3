@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "root@192.168.0.246",
+    "python3 - lift-bench-9f2a57f94a86 ts5009-bench-1aa68eb7b2ff filesystem-only"
+  ],
+  "exit_code": 0,
+  "unchanged_keys": [
+    "can0",
+    "can1",
+    "protected",
+    "state",
+    "listeners",
+    "tool_processes",
+    "services",
+    "boot_id"
+  ],
+  "zero_added_can0_can1_frames": true,
+  "both_ARM_libs_unchanged": true,
+  "active_target": "lift-bench-9f2a57f94a86",
+  "config_sha256": "18dcf4b4c6a10f9293be2e07f87639b9a1ec59d656346fa4ef2fa4880d4b7bf1"
+}

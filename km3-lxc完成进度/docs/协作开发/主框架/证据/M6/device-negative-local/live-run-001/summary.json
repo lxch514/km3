@@ -1,0 +1,144 @@
+{
+  "utc": "2026-11-08T01:36:46.267175+00:00",
+  "stage": "exactly one device-local bridge run; two negative requests",
+  "receipts_rc": {
+    "before-vps.json": 0,
+    "before-board.json": 0,
+    "prepare.json": 0,
+    "after-board.json": 0,
+    "after-ipc-metadata.json": 0,
+    "after-vps.json": 0,
+    "before-ipc-metadata.json": 0,
+    "bridge.json": 0,
+    "host-validate.json": 0
+  },
+  "postcondition_checks": "board identity/OSboot/PIDs/ELFs/config/trust/mock/SYNC/CANTX unchanged; IPC endpoint metadata unchanged; VPS services/containers/TLS/config identities unchanged",
+  "device_online": {
+    "device_id": "km3-test-17362708709642891524",
+    "status": "online",
+    "last_seen_at": "2026-11-08T09:36:12.494+08:00",
+    "server_now": "2026-11-08T09:36:13.189589+08:00",
+    "age_seconds": 0.695589
+  },
+  "pending_command_count": 0,
+  "os_boot_id": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3",
+  "ipc_epoch": "7f964b4d-1a6e-4f2c-ba39-d0b1efefa4e6",
+  "sequence_groups": [
+    [
+      "3659",
+      "3661",
+      "3663"
+    ],
+    [
+      "3665",
+      "3667",
+      "3669"
+    ],
+    [
+      "3671",
+      "3673",
+      "3675"
+    ]
+  ],
+  "observed_counters": [
+    {
+      "sequence": "3659",
+      "driver_submit_count": "0",
+      "driver_dispatch_count": "0",
+      "stop_request_count": "0"
+    },
+    {
+      "sequence": "3661",
+      "driver_submit_count": "0",
+      "driver_dispatch_count": "0",
+      "stop_request_count": "0"
+    },
+    {
+      "sequence": "3663",
+      "driver_submit_count": "0",
+      "driver_dispatch_count": "0",
+      "stop_request_count": "0"
+    },
+    {
+      "sequence": "3665",
+      "driver_submit_count": "0",
+      "driver_dispatch_count": "0",
+      "stop_request_count": "0"
+    },
+    {
+      "sequence": "3667",
+      "driver_submit_count": "0",
+      "driver_dispatch_count": "0",
+      "stop_request_count": "0"
+    },
+    {
+      "sequence": "3669",
+      "driver_submit_count": "0",
+      "driver_dispatch_count": "0",
+      "stop_request_count": "0"
+    },
+    {
+      "sequence": "3671",
+      "driver_submit_count": "0",
+      "driver_dispatch_count": "0",
+      "stop_request_count": "0"
+    },
+    {
+      "sequence": "3673",
+      "driver_submit_count": "0",
+      "driver_dispatch_count": "0",
+      "stop_request_count": "0"
+    },
+    {
+      "sequence": "3675",
+      "driver_submit_count": "0",
+      "driver_dispatch_count": "0",
+      "stop_request_count": "0"
+    }
+  ],
+  "rejection_results": [
+    {
+      "name": "unsigned",
+      "ack_error": "EINVALID_REQUEST",
+      "delta": {
+        "driver_submit_count": 0,
+        "driver_dispatch_count": 0,
+        "stop_request_count": 0
+      }
+    },
+    {
+      "name": "host-p256-untrusted",
+      "ack_error": "EUNAUTHORIZED",
+      "delta": {
+        "driver_submit_count": 0,
+        "driver_dispatch_count": 0,
+        "stop_request_count": 0
+      }
+    }
+  ],
+  "authority_events": {
+    "unsigned": [
+      "2026-11-08T01:35:51.133531Z direct_online",
+      "2026-11-08T01:35:51.135943Z direct_offline"
+    ],
+    "host-p256-untrusted": [
+      "2026-11-08T01:35:54.129436Z direct_online",
+      "2026-11-08T01:35:54.132124Z direct_offline"
+    ]
+  },
+  "listener_from_config": [
+    "192.168.10.1",
+    8888
+  ],
+  "formal_B4": "PENDING field14 counter-presence/provenance positive proof",
+  "scope_exclusions": [
+    "formal G30",
+    "B/C path",
+    "physical A/fiber",
+    "signature tamper",
+    "replay",
+    "expiry"
+  ],
+  "no_retry": true,
+  "cleanup": "SSH stdin only, no persistent bridge/private key install; no temporary local stub remains"
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "scp",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "build-ts5009-bench/unified-release/lift-bench-ee6120c2bbd7.tar.gz",
+    "root@192.168.0.246:/data/km3/hwtools/.m14-upload-6b4e9ca810cc4b3d84d51f0165dd5d3d.tar.gz"
+  ],
+  "exit_code": 0
+}

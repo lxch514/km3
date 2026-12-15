@@ -1,0 +1,14 @@
+{
+  "command": [
+    "scp",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/m37-package-79e0ef972bc7-parameters-optional/ts5009-bench-79e0ef972bc7.tar.gz",
+    "root@192.168.0.246:/data/km3/hwtools/.ts5009-upload-5f4a2ef8799c4c9aa8d37a198c09f395.tar.gz"
+  ],
+  "exit_code": 0
+}

@@ -1,0 +1,30 @@
+{
+  "source_sha": "1aa68eb7b2ff4d994a900a1520e705a067215fd9",
+  "nodes": [
+    1,
+    3
+  ],
+  "historical_targets": {
+    "1": [
+      -40053,
+      "释放"
+    ],
+    "3": [
+      204274,
+      "刹住"
+    ]
+  },
+  "sequence": "readonly Full both/zero-write Close; bounded historical JOG; explicit STOP; historical brake restore; both final proof; OS exit without control Close",
+  "max_step_seconds": 5,
+  "max_node_seconds": 20,
+  "max_segments": 3,
+  "max_segment_raw": 17900,
+  "speed_dps": 3600,
+  "arrival_tolerance_raw": 100,
+  "observation_envelope_raw": 36000,
+  "per_node_raw": 100000,
+  "total_raw": 200000,
+  "restoration_reference": "fixed historical physical raw targets; never native RETURN_ORIGIN",
+  "session_exit": "intentional no control Close/Destroy; OS closes descriptor only",
+  "failure": "STOP both before diagnostics; pure snapshots; no control Close/Destroy"
+}

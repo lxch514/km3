@@ -1,0 +1,299 @@
+[
+  {
+    "session": "20261118T094917.251959Z-4042",
+    "node": 1,
+    "result": {
+      "action": "group_mechanical_zero",
+      "action_seq": 2,
+      "confirmation": 1,
+      "error": 2004,
+      "failed_node": 1,
+      "members": [
+        {
+          "encoder_offset": null,
+          "error": 2004,
+          "node_id": 1,
+          "pending_repower": false,
+          "reply_confirmed": false,
+          "sent": true,
+          "write_attempted": true
+        },
+        {
+          "encoder_offset": null,
+          "error": 0,
+          "node_id": 3,
+          "pending_repower": false,
+          "reply_confirmed": false,
+          "sent": false,
+          "write_attempted": false
+        },
+        {
+          "encoder_offset": null,
+          "error": 0,
+          "node_id": 4,
+          "pending_repower": false,
+          "reply_confirmed": false,
+          "sent": false,
+          "write_attempted": false
+        }
+      ],
+      "node_mask": 13,
+      "phase": "write",
+      "source": "用户界面输入"
+    },
+    "before": [
+      {
+        "node_id": 1,
+        "physical_position_mm": 12.000033333333334,
+        "multi_angle_raw": 137580,
+        "encoder": {
+          "offset": 0,
+          "position": 46550,
+          "raw": 46550
+        },
+        "brake": "刹住",
+        "raw": {
+          "0x90": "90 00 D6 B5 D6 B5 00 00",
+          "0x92": "92 6C 19 02 00 00 00 00",
+          "0x94": "94 00 00 00 6C 19 02 00"
+        }
+      },
+      {
+        "node_id": 3,
+        "physical_position_mm": 12.000033333333334,
+        "multi_angle_raw": 137580,
+        "encoder": {
+          "offset": 65021,
+          "position": 0,
+          "raw": 64934
+        },
+        "brake": "刹住",
+        "raw": {
+          "0x90": "90 00 00 00 A6 FD FD FD",
+          "0x92": "92 6C 19 02 00 00 00 00",
+          "0x94": "94 00 00 00 6C 19 02 00"
+        }
+      },
+      {
+        "node_id": 4,
+        "physical_position_mm": 11.999946111111111,
+        "multi_angle_raw": 137579,
+        "encoder": {
+          "offset": 4112,
+          "position": 0,
+          "raw": 4235
+        },
+        "brake": "刹住",
+        "raw": {
+          "0x90": "90 00 00 00 8B 10 10 10",
+          "0x92": "92 6B 19 02 00 00 00 00",
+          "0x94": "94 00 00 00 6B 19 02 00"
+        }
+      }
+    ],
+    "tx_delta": 25,
+    "rx_delta": 25,
+    "write": {
+      "dlc": 8,
+      "extended": false,
+      "fd": false,
+      "hal_accepted": true,
+      "hal_error": 0,
+      "hex": "19 00 00 00 00 00 00 00",
+      "id": 321,
+      "id_hex": "0x141",
+      "mono_us": 2249500522,
+      "receive_sequence": 2355,
+      "received_mono_us": 0,
+      "remote": false,
+      "retained_raw_is_current": true,
+      "send_attempted": true,
+      "valid": true
+    },
+    "abort_reason": 1
+  },
+  {
+    "session": "20261118T095357.963362Z-2363",
+    "node": 1,
+    "result": {
+      "action": 8,
+      "action_seq": 1,
+      "confirmation": 1,
+      "encoder_offset": null,
+      "error": 2004,
+      "fault_readback_error": null,
+      "node_id": 1,
+      "observation_confirmed": false,
+      "pending_repower": false,
+      "readback_confirmed": false,
+      "reply_confirmed": false,
+      "requested_delta_raw": 0,
+      "sent": true,
+      "source": "用户界面输入",
+      "speed_dps": 0,
+      "write_attempted": true
+    },
+    "before": [
+      {
+        "node_id": 1,
+        "physical_position_mm": 2.0022733333333336,
+        "multi_angle_raw": 22956,
+        "encoder": {
+          "offset": 0,
+          "position": 46503,
+          "raw": 46503
+        },
+        "brake": "刹住",
+        "raw": {
+          "0x90": "90 00 A7 B5 A7 B5 00 00",
+          "0x92": "92 AC 59 00 00 00 00 00",
+          "0x94": "94 00 00 00 AC 59 00 00"
+        }
+      },
+      {
+        "node_id": 3,
+        "physical_position_mm": 11.996282777777779,
+        "multi_angle_raw": 137537,
+        "encoder": {
+          "offset": 65021,
+          "position": 0,
+          "raw": 64855
+        },
+        "brake": "刹住",
+        "raw": {
+          "0x90": "90 00 00 00 57 FD FD FD",
+          "0x92": "92 41 19 02 00 00 00 00",
+          "0x94": "94 00 00 00 41 19 02 00"
+        }
+      },
+      {
+        "node_id": 4,
+        "physical_position_mm": 11.998463333333333,
+        "multi_angle_raw": 137562,
+        "encoder": {
+          "offset": 4112,
+          "position": 0,
+          "raw": 4204
+        },
+        "brake": "刹住",
+        "raw": {
+          "0x90": "90 00 00 00 6C 10 10 10",
+          "0x92": "92 5A 19 02 00 00 00 00",
+          "0x94": "94 00 00 00 5A 19 02 00"
+        }
+      }
+    ],
+    "tx_delta": 9,
+    "rx_delta": 9,
+    "write": {
+      "dlc": 8,
+      "extended": false,
+      "fd": false,
+      "hal_accepted": true,
+      "hal_error": 0,
+      "hex": "19 00 00 00 00 00 00 00",
+      "id": 321,
+      "id_hex": "0x141",
+      "mono_us": 33661552,
+      "receive_sequence": 1322,
+      "received_mono_us": 0,
+      "remote": false,
+      "retained_raw_is_current": true,
+      "send_attempted": true,
+      "valid": true
+    },
+    "abort_reason": 1
+  },
+  {
+    "session": "20261118T095427.742691Z-2534",
+    "node": 3,
+    "result": {
+      "action": 8,
+      "action_seq": 1,
+      "confirmation": 1,
+      "encoder_offset": null,
+      "error": 2003,
+      "fault_readback_error": null,
+      "node_id": 3,
+      "observation_confirmed": false,
+      "pending_repower": false,
+      "readback_confirmed": false,
+      "reply_confirmed": false,
+      "requested_delta_raw": 0,
+      "sent": true,
+      "source": "用户界面输入",
+      "speed_dps": 0,
+      "write_attempted": true
+    },
+    "before": [
+      {
+        "node_id": 1,
+        "physical_position_mm": 2.002186111111111,
+        "multi_angle_raw": 22955,
+        "encoder": {
+          "offset": 0,
+          "position": 46501,
+          "raw": 46501
+        },
+        "brake": "刹住",
+        "raw": {
+          "0x90": "90 00 A5 B5 A5 B5 00 00",
+          "0x92": "92 AB 59 00 00 00 00 00",
+          "0x94": "94 00 00 00 AB 59 00 00"
+        }
+      },
+      {
+        "node_id": 3,
+        "physical_position_mm": 11.996282777777779,
+        "multi_angle_raw": 137537,
+        "encoder": {
+          "offset": 65021,
+          "position": 0,
+          "raw": 64855
+        },
+        "brake": "刹住",
+        "raw": {
+          "0x90": "90 00 00 00 57 FD FD FD",
+          "0x92": "92 41 19 02 00 00 00 00",
+          "0x94": "94 00 00 00 41 19 02 00"
+        }
+      },
+      {
+        "node_id": 4,
+        "physical_position_mm": 11.998463333333333,
+        "multi_angle_raw": 137562,
+        "encoder": {
+          "offset": 4112,
+          "position": 0,
+          "raw": 4204
+        },
+        "brake": "刹住",
+        "raw": {
+          "0x90": "90 00 00 00 6C 10 10 10",
+          "0x92": "92 5A 19 02 00 00 00 00",
+          "0x94": "94 00 00 00 5A 19 02 00"
+        }
+      }
+    ],
+    "tx_delta": 9,
+    "rx_delta": 9,
+    "write": {
+      "dlc": 8,
+      "extended": false,
+      "fd": false,
+      "hal_accepted": true,
+      "hal_error": 0,
+      "hex": "19 00 00 00 00 00 00 00",
+      "id": 323,
+      "id_hex": "0x143",
+      "mono_us": 56482574,
+      "receive_sequence": 440,
+      "received_mono_us": 0,
+      "remote": false,
+      "retained_raw_is_current": true,
+      "send_attempted": true,
+      "valid": true
+    },
+    "abort_reason": 2
+  }
+]

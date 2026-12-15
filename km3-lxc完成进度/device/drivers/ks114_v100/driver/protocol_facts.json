@@ -1,0 +1,37 @@
+{
+  "model": "ks114_v100",
+  "status": "unverified",
+  "production_factory": "blocked_EInvalidConfig",
+  "facts": [
+    {
+      "key": "身份差异",
+      "candidate": "源只实现 FD07-3/C18R，分别用FC03/FC04，不能外推KS114",
+      "status": "unverified",
+      "cite": null,
+      "manual_page": null,
+      "source": {
+        "repository": "/home/zakiu/km2-x/cleaning-robot",
+        "head": "47507f360ddce542ea66eb14825de549cd720ba3",
+        "file": "drivers/ultrasonic/src/ultrasonic.cpp",
+        "line_start": 5,
+        "line_end": 14,
+        "sha256": "8a7b8fc6ea2d1a9d66d0234842c8f016a9139e54a3dd28d84430343e06a4b86d"
+      }
+    },
+    {
+      "key": "写入经验",
+      "candidate": "FD07波特率变更后host须重开；C18R独立参数流程；不向KS114移植地址/编码",
+      "status": "unverified",
+      "cite": null,
+      "manual_page": null,
+      "source": {
+        "repository": "/home/zakiu/km2-x/cleaning-robot",
+        "head": "47507f360ddce542ea66eb14825de549cd720ba3",
+        "file": "drivers/ultrasonic/src/ultrasonic.cpp",
+        "line_start": 297,
+        "line_end": 390,
+        "sha256": "8a7b8fc6ea2d1a9d66d0234842c8f016a9139e54a3dd28d84430343e06a4b86d"
+      }
+    }
+  ]
+}

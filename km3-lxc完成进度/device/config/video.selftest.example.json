@@ -1,0 +1,87 @@
+{
+  "_note": "T03 单模块自测配置：六路全部走测试图源，不需要接摄像头。用于验证 RTSP 推流、会话端点、并发准入、首帧与释放，不构成实机画面证据。启动方式：km3-video --config <本文件> --standalone；拉流用 gst-launch-1.0 rtspsrc location=rtsp://127.0.0.1:8554/live/<session_id> protocols=tcp",
+  "device": {
+    "id": "km3-video-selftest"
+  },
+  "video": {
+    "stream": {
+      "rtsp_port": 8554,
+      "listen_port": 8096,
+      "bind_address": "",
+      "max_total_sessions": 6,
+      "max_sessions_per_camera": 1,
+      "session_ttl_ms": 60000,
+      "first_frame_timeout_ms": 5000,
+      "queue_capacity": 24,
+      "catalog_valid_for_ms": 5000
+    },
+    "cameras": [
+      {
+        "id": "cam0",
+        "label": "前视",
+        "position": "front",
+        "index": 0,
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "test"
+      },
+      {
+        "id": "cam1",
+        "label": "后视",
+        "position": "rear",
+        "index": 1,
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "test"
+      },
+      {
+        "id": "cam2",
+        "label": "左视",
+        "position": "left",
+        "index": 2,
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "test"
+      },
+      {
+        "id": "cam3",
+        "label": "右视",
+        "position": "right",
+        "index": 3,
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "test"
+      },
+      {
+        "id": "cam4",
+        "label": "上视",
+        "position": "up",
+        "index": 4,
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "test"
+      },
+      {
+        "id": "cam5",
+        "label": "下视",
+        "position": "down",
+        "index": 5,
+        "resolution": "1280x720",
+        "fps": 30,
+        "pixel_format": "MJPG",
+        "bitrate_kbps": 2000,
+        "source": "test"
+      }
+    ]
+  }
+}

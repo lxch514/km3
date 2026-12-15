@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+get_filename_component(KM3_DRV_MODEL "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
+add_library(km3_drv_${KM3_DRV_MODEL} driver/${KM3_DRV_MODEL}_driver.cpp)
+target_include_directories(km3_drv_${KM3_DRV_MODEL} PUBLIC driver)
+target_link_libraries(km3_drv_${KM3_DRV_MODEL} PUBLIC km3_driver_api)

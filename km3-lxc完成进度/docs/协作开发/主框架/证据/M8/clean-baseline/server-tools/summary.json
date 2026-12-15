@@ -1,0 +1,279 @@
+[
+  {
+    "name": "before-head",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:12:04.318507+00:00",
+    "seconds": 0.001,
+    "rc": 0
+  },
+  {
+    "name": "before-diff",
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:12:04.320017+00:00",
+    "seconds": 0.006,
+    "rc": 0
+  },
+  {
+    "name": "before-index",
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:12:04.326223+00:00",
+    "seconds": 0.002,
+    "rc": 0
+  },
+  {
+    "name": "tools-tests",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/tests",
+      "-v"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:12:04.328824+00:00",
+    "seconds": 21.781,
+    "rc": 0
+  },
+  {
+    "name": "check-deps",
+    "argv": [
+      "bash",
+      "tools/check-deps.sh"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:12:26.109818+00:00",
+    "seconds": 0.023,
+    "rc": 0
+  },
+  {
+    "name": "check-docs",
+    "argv": [
+      "bash",
+      "tools/check-docs.sh"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:12:26.132572+00:00",
+    "seconds": 0.553,
+    "rc": 0
+  },
+  {
+    "name": "check-drivers",
+    "argv": [
+      "bash",
+      "tools/check-drivers.sh"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:12:26.686226+00:00",
+    "seconds": 0.269,
+    "rc": 0
+  },
+  {
+    "name": "check-manual-citations",
+    "argv": [
+      "bash",
+      "tools/check-manual-citations.sh"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:12:26.955393+00:00",
+    "seconds": 0.218,
+    "rc": 0
+  },
+  {
+    "name": "gen-canopen",
+    "argv": [
+      "python3",
+      "tools/hwdriver/gen-canopen.py",
+      "--check"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:12:27.173684+00:00",
+    "seconds": 0.029,
+    "rc": 0
+  },
+  {
+    "name": "gen-pmp4010-access",
+    "argv": [
+      "python3",
+      "tools/hwdriver/gen-pmp4010-access.py",
+      "--check"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:12:27.204023+00:00",
+    "seconds": 0.035,
+    "rc": 0
+  },
+  {
+    "name": "gen-od",
+    "argv": [
+      "python3",
+      "tools/hwdriver/gen-od.py",
+      "--model",
+      "pmp4010",
+      "--check"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:12:27.239675+00:00",
+    "seconds": 0.034,
+    "rc": 0
+  },
+  {
+    "name": "configure",
+    "argv": [
+      "cmake",
+      "-S",
+      "server",
+      "-B",
+      "/tmp/km3-clean-20261110T010916Z/build-server",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DKM3_SANITIZER=none",
+      "-DKM3_BUILD_TESTS=ON",
+      "-DKM3_TEST_POSTGRES=ON",
+      "-DKM3_PQXX_PREFIX=/tmp/km3-m3-pqxx-native/prefix",
+      "-DKM3_TEST_DEVICE_BUILD_DIR=/tmp/km3-clean-20261110T010916Z/build-host"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:12:27.274367+00:00",
+    "seconds": 2.365,
+    "rc": 0
+  },
+  {
+    "name": "build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/tmp/km3-clean-20261110T010916Z/build-server",
+      "-j2"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:12:29.640132+00:00",
+    "seconds": 39.997,
+    "rc": 0
+  },
+  {
+    "name": "after-head",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:13:09.637422+00:00",
+    "seconds": 0.001,
+    "rc": 0
+  },
+  {
+    "name": "after-diff",
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:13:09.639045+00:00",
+    "seconds": 0.007,
+    "rc": 0
+  },
+  {
+    "name": "after-index",
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:13:09.646091+00:00",
+    "seconds": 0.004,
+    "rc": 0
+  },
+  {
+    "name": "ctest-full",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/tmp/km3-clean-20261110T010916Z/build-server",
+      "--output-on-failure",
+      "-V"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:13:32.401351+00:00",
+    "seconds": 24.727,
+    "rc": 0
+  },
+  {
+    "name": "final-head",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:13:57.129068+00:00",
+    "seconds": 0.002,
+    "rc": 0
+  },
+  {
+    "name": "final-diff",
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:13:57.130944+00:00",
+    "seconds": 0.007,
+    "rc": 0
+  },
+  {
+    "name": "final-index",
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code"
+    ],
+    "cwd": "/tmp/km3-clean-20261110T010916Z",
+    "environment_overrides": {},
+    "started_utc": "2026-11-10T01:13:57.138139+00:00",
+    "seconds": 0.004,
+    "rc": 0
+  }
+]

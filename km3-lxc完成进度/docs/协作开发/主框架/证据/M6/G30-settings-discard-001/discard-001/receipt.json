@@ -1,0 +1,160 @@
+{
+  "status": "STOPPED",
+  "commands": [
+    {
+      "phase": "public_ui",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-08T18:53:48.162453+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:53:50.521216+00:00"
+    },
+    {
+      "phase": "foreground",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-08T18:53:50.528537+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:53:50.595404+00:00"
+    },
+    {
+      "phase": "ime_visibility",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "input_method"
+      ],
+      "started_utc": "2026-11-08T18:53:50.600797+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:53:50.665391+00:00"
+    },
+    {
+      "phase": "hide_measured_ime",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "input",
+        "keyevent",
+        "4"
+      ],
+      "started_utc": "2026-11-08T18:53:50.680726+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:53:50.807867+00:00"
+    },
+    {
+      "phase": "public_ui",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "-tt",
+        "uiautomator",
+        "dump",
+        "/dev/tty"
+      ],
+      "started_utc": "2026-11-08T18:53:50.813132+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:53:53.125527+00:00"
+    },
+    {
+      "phase": "foreground",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "started_utc": "2026-11-08T18:53:53.132656+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:53:53.195266+00:00"
+    },
+    {
+      "phase": "ime_visibility_after_back",
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "dumpsys",
+        "input_method"
+      ],
+      "started_utc": "2026-11-08T18:53:53.201222+00:00",
+      "retention": "MEMORY_ONLY",
+      "rc": 0,
+      "finished_utc": "2026-11-08T18:53:53.290633+00:00"
+    }
+  ],
+  "rollback": "NOT_NEEDED",
+  "raw_ui_or_dumpsys_saved": false,
+  "screenshots": 0,
+  "test_installs": 0,
+  "cleanup": "NO_INSTALL",
+  "tool_sha256": "20a032ff4664a1f562d0ba76c470d762bb6b3e5c30e2c71eee477912c666e57e",
+  "plan_sha256": "62c37f61412ecdb43cad45e473c5e441f6e758b3f7d7fc8bbfdf098aa4cb003a",
+  "gate_sha256": "b0385ae8e438e090ef9caf77f2cc6b53c125073390d06ee843e28c09e5c583c8",
+  "nav_actions": 0,
+  "scroll_actions": 0,
+  "save_actions": 0,
+  "sign_actions": 0,
+  "back_actions": 1,
+  "ime_queries": 1,
+  "reason": "ValueError"
+}

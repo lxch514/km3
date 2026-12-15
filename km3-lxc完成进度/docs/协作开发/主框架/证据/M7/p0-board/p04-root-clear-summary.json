@@ -1,0 +1,149 @@
+{
+  "root_clear_invocations": 1,
+  "root_clear_rc": 0,
+  "root_clear_retried": false,
+  "audit": {
+    "start_us": 1794228034711624,
+    "end_us": 1794228034792921,
+    "timestamp_us": 1794228034767764,
+    "uid": 0,
+    "action": "clear_estop_latch",
+    "original_reasons": [
+      "missing_or_invalid_state",
+      "signed_estop",
+      "shutdown",
+      "persistent_latch"
+    ],
+    "prior_reasons_all_retained": true,
+    "record_count_before": 0,
+    "record_count_after": 1,
+    "audit_record_sha256": "fcce3587f128ad03253b866aa63088cc46273a231d673860f0ddbdef41378063",
+    "audit_file_sha256": "ca6c4eedebf6479e3bc6e44b122a6fbd04ea55138761c3dcf5fab4bd25504787",
+    "file_uid": 0,
+    "file_mode": "0600",
+    "helper_rc": 0
+  },
+  "post_public": {
+    "RT_PROCESS": {
+      "pid": "15986",
+      "threads": [
+        {
+          "tid": 15986,
+          "policy": 1,
+          "priority": 90,
+          "cpus": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "tid": 15991,
+          "policy": 0,
+          "priority": 0,
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "tid": 15993,
+          "policy": 0,
+          "priority": 0,
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "tid": 15994,
+          "policy": 0,
+          "priority": 0,
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "LATCH": {
+      "path": "/data/km3/state/estop-latch.json",
+      "sha256": "1566980c2a414152afc20bf7d8ab8f63973876d3c455efa2a1f3d147267b628a",
+      "state": "running",
+      "updated_us": 1794228034843123,
+      "reasons": [],
+      "uid": 999,
+      "gid": 999,
+      "mode": "0600"
+    },
+    "AUDIT_BASELINE": {
+      "exists": true,
+      "sha256": "ca6c4eedebf6479e3bc6e44b122a6fbd04ea55138761c3dcf5fab4bd25504787",
+      "record_count": 1,
+      "uid": 0,
+      "mode": "0600"
+    },
+    "FRESH_PASSIVE_STATE": [
+      {
+        "device_id": "km3-test-17362708709642891524",
+        "mode": "mock",
+        "boot_id": "930cbb50-2916-4ffe-95a3-fd679f2be9fc",
+        "sequence": 57,
+        "sample_seq": 57,
+        "sample_mono_us": 128155790636,
+        "received_mono_us": 128155790636,
+        "driver_submit_count": 0,
+        "driver_dispatch_count": 0,
+        "stop_request_count": 0
+      },
+      {
+        "device_id": "km3-test-17362708709642891524",
+        "mode": "mock",
+        "boot_id": "930cbb50-2916-4ffe-95a3-fd679f2be9fc",
+        "sequence": 59,
+        "sample_seq": 59,
+        "sample_mono_us": 128156790873,
+        "received_mono_us": 128156790873,
+        "driver_submit_count": 0,
+        "driver_dispatch_count": 0,
+        "stop_request_count": 0
+      },
+      {
+        "device_id": "km3-test-17362708709642891524",
+        "mode": "mock",
+        "boot_id": "930cbb50-2916-4ffe-95a3-fd679f2be9fc",
+        "sequence": 61,
+        "sample_seq": 61,
+        "sample_mono_us": 128157790877,
+        "received_mono_us": 128157790877,
+        "driver_submit_count": 0,
+        "driver_dispatch_count": 0,
+        "stop_request_count": 0
+      }
+    ]
+  },
+  "core_pid_unchanged": "15516",
+  "video_pid_unchanged": "15517",
+  "all_four_services_active_enabled": true,
+  "guard_timer_cancelled": true,
+  "guard_timer_waiting_for_parent_review": false,
+  "manual_config_trust_replay_network_changes": false,
+  "syscall_trace_or_power_cut_test_performed": false,
+  "fsync_evidence": "helper rc0 after audited mandatory audit/file/directory fsync implementation; field audit readback; no independent syscall trace",
+  "timer_cancel_rc": {
+    "stop": 0,
+    "is_active": 3,
+    "list_timers": 0,
+    "ssh": 0
+  },
+  "timer_queued_count_after_cancel": 0,
+  "RT_pid_after_cancel": "15986",
+  "audit_records_after_cancel": 1
+}

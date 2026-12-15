@@ -1,0 +1,19 @@
+DATE: 2026-11-17T11:52:03+08:00
+COMMAND: git diff --exit-code 91241e5ac2021035c1fd4cb43c79c9cb539a37f7 -- device common tools
+RC: 0
+COMMAND: python3 tools/testing/ts5009-bench-delivery/package_release.py --source-sha 91241e5ac2021035c1fd4cb43c79c9cb539a37f7 --build /home/zakiu/km3-worktrees/ts5009-lift/build-arm64 --build-receipt /home/zakiu/km3-worktrees/ts5009-lift/docs/协作开发/主框架/证据/M37/P3-R1/BUILD-RECEIPT.json --output /home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/m37-package-91241e5ac202
+{
+  "bundle": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/m37-package-91241e5ac202/ts5009-bench-91241e5ac202",
+  "archive": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/m37-package-91241e5ac202/ts5009-bench-91241e5ac202.tar.gz",
+  "archive_sha256": "f8de6617dce704133fd8aad150b7126b331ba8dc2e318be8a3c5469316653216",
+  "source_sha": "91241e5ac2021035c1fd4cb43c79c9cb539a37f7",
+  "manifest_sha256": "2ac3e56c31043cb60505f8a9e5c499fe75ef3ccceb8a81d82a5c439360420c7a"
+}
+RC: 0
+
+DATE: 2026-11-17T11:52:16+08:00
+COMMAND: python3 verify candidate archive members, hashes, pending receipt
+archive_sha256 f8de6617dce704133fd8aad150b7126b331ba8dc2e318be8a3c5469316653216 files 15 manifest 13 checksums 14
+tsan_acceptance pending: first full 102/103 rc8; S06 diagnostic ongoing
+entry ts5009-bench-91241e5ac202/run.sh
+RC: 0

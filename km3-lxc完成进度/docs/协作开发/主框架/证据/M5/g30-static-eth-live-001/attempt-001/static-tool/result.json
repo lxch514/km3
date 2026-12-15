@@ -1,0 +1,133 @@
+{
+  "result": "DIAGNOSTIC_ONLY",
+  "rollback": "RESTORED_VISIBLE_VALUES",
+  "touched": [
+    {
+      "key": "persist.rc_service.is_eth_static_address",
+      "before": "",
+      "requested": "192.168.10.2"
+    },
+    {
+      "key": "persist.rc_service.is_eth_static_open",
+      "before": "",
+      "requested": "1"
+    },
+    {
+      "key": "persist.rc_service.is_eth_static_open",
+      "before": "1",
+      "requested": ""
+    },
+    {
+      "key": "persist.rc_service.is_eth_static_address",
+      "before": "192.168.10.2",
+      "requested": ""
+    }
+  ],
+  "errors": [],
+  "mutation_completion_unknown": [],
+  "configuration": "STATIC",
+  "address_ready": "UNPROVEN",
+  "observer": {
+    "schema": "km3-static-ethernet-link-v1",
+    "package": "com.km3.console",
+    "process_uid": 10140,
+    "target_uid": 10140,
+    "app_id_sha256": "b5fda5758c9e9dc2362f990ed213ad6deaecd6563028953a760bce211e2bd194",
+    "build_fingerprint": "qti/lahaina/lahaina:14/UKQ1.230924.001/eng.sdroid.20260403.002005:user/test-keys",
+    "api": 34,
+    "expected_interface": "eth0",
+    "client_ip": "192.168.10.2",
+    "client_prefix": 24,
+    "board_ip": "192.168.10.1",
+    "board_port": 8888,
+    "request_count": 1,
+    "callback_events": [
+      {
+        "type": "available",
+        "elapsed_ms": 16
+      },
+      {
+        "ethernet": true,
+        "type": "capabilities",
+        "elapsed_ms": 17
+      },
+      {
+        "interface": "eth0",
+        "addresses": [
+          {
+            "address": "192.168.10.2",
+            "prefix": 24
+          }
+        ],
+        "routes": [
+          {
+            "destination": "fe80::/64",
+            "gateway": "::",
+            "default": false
+          },
+          {
+            "destination": "192.168.10.0/24",
+            "gateway": "0.0.0.0",
+            "default": false
+          }
+        ],
+        "dns": [],
+        "type": "link_properties",
+        "elapsed_ms": 21
+      },
+      {
+        "ethernet": true,
+        "type": "capabilities",
+        "elapsed_ms": 26
+      },
+      {
+        "interface": "eth0",
+        "addresses": [
+          {
+            "address": "192.168.10.2",
+            "prefix": 24
+          },
+          {
+            "address": "fe80::31c6:3c21:64d8:5b3d",
+            "prefix": 64
+          }
+        ],
+        "routes": [
+          {
+            "destination": "fe80::/64",
+            "gateway": "::",
+            "default": false
+          },
+          {
+            "destination": "192.168.10.0/24",
+            "gateway": "0.0.0.0",
+            "default": false
+          }
+        ],
+        "dns": [],
+        "type": "link_properties",
+        "elapsed_ms": 712
+      }
+    ],
+    "events_dropped": 0,
+    "network_available": true,
+    "expected_link_properties_verified": true,
+    "tcp_connect_attempts": 1,
+    "tcp_connected": false,
+    "tcp_network_bound": true,
+    "application_bytes_sent": 0,
+    "application_bytes_read": 0,
+    "keys_accessed": false,
+    "configuration_written": false,
+    "control_commands_sent": 0,
+    "own_callback_unregistered": true,
+    "handler_thread_stopped": true,
+    "socket_closed": true,
+    "elapsed_ms": 2352,
+    "diagnostic_complete": true,
+    "outcome_success": false,
+    "outcome_error_type": "tcp_ConnectException",
+    "fatal_error_type": null,
+    "fulfills_m5_acceptance": false
+  }
+}

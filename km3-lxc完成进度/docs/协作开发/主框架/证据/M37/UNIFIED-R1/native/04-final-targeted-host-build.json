@@ -1,0 +1,20 @@
+{
+  "command": [
+    "cmake",
+    "--build",
+    "build-host",
+    "--target",
+    "test_ts5009_36b_controller",
+    "test_ts5009_bench",
+    "km3_ts5009_bench",
+    "-j8"
+  ],
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "start": "2026-11-18T02:01:28.441134+00:00",
+  "end": "2026-11-18T02:01:34.764628+00:00",
+  "rc": 0,
+  "environment": {
+    "PYTHONPATH": "/home/zakiu/km3-worktrees/ts5009-lift/tools",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

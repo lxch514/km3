@@ -1,0 +1,51 @@
+{
+  "command": [
+    "ssh",
+    "-F",
+    "/dev/null",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "UserKnownHostsFile=/home/zakiu/km3/docs/协作开发/主框架/证据/M6/B4-live-prep-015/root-known-hosts-001",
+    "-o",
+    "GlobalKnownHostsFile=/dev/null",
+    "-o",
+    "UpdateHostKeys=no",
+    "-o",
+    "ConnectTimeout=3",
+    "-o",
+    "ConnectionAttempts=1",
+    "-o",
+    "ControlMaster=no",
+    "-o",
+    "ControlPath=none",
+    "root@192.168.0.246",
+    "python3",
+    "-"
+  ],
+  "started_epoch": 1794211833.7532225,
+  "ended_epoch": 1794211834.135321,
+  "exit_code": 0,
+  "source": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/final-estop-B087/actual001/can-down-source.py",
+    "sha256": "ef06732f40d88e6625f975e28909ec5a88de931a0d3ea453a448a01a75e5d633"
+  },
+  "result": {
+    "interfaces": {
+      "can0": {
+        "administratively_down": true,
+        "flags": 262272,
+        "operstate": "down"
+      },
+      "can1": {
+        "administratively_down": true,
+        "flags": 262272,
+        "operstate": "down"
+      }
+    },
+    "schema": "km3-readonly-can-down-v1"
+  }
+}

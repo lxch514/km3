@@ -1,0 +1,422 @@
+{
+  "xml_files": 19,
+  "tests_discovered": 144,
+  "tests_executed": 143,
+  "skipped": 1,
+  "failures": 0,
+  "errors": 0,
+  "classes": {
+    "com.km3.console.data.CommandHistoryTest": {
+      "tests_discovered": 3,
+      "tests_executed": 3,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.108",
+      "test_names": [
+        "repositoryLoadsHistoryWithoutResendingAndRetainsLateResultResolution",
+        "restartKeepsFullResultAndAckEvidenceAndMarksUnfinishedUnknown",
+        "historyWriteFailureIsVisibleAndStopRemainsAvailable"
+      ]
+    },
+    "com.km3.console.data.LocalStoreTest": {
+      "tests_discovered": 3,
+      "tests_executed": 3,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.214",
+      "test_names": [
+        "persistedCounterSettingsSelectionAndEncryptedBearerSurviveRestart",
+        "unreadableDataStoreIsNotReset",
+        "uint64MaxMissingAndCorruptCountersFailClosed"
+      ]
+    },
+    "com.km3.console.data.RepositoryTest": {
+      "tests_discovered": 6,
+      "tests_executed": 6,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.041",
+      "test_names": [
+        "revocationClearsBearerCapabilitiesAndInflightWhileExportNeverDispatches",
+        "unknownSequenceMaxAgeAndAlreadyOldSourceCannotBecomeFresh",
+        "missingMetadataIsUnknownAndRelayNeverOverridesDirectStatus",
+        "statusAgingDuringSigningPreventsOrdinaryDispatch",
+        "freshnessSequenceBootSwitchAndDeviceSelectionPreserveFacts",
+        "publicControlChecksRolesFreshnessAndCapabilitiesWithStopException"
+      ]
+    },
+    "com.km3.console.data.SessionRestoreTest": {
+      "tests_discovered": 16,
+      "tests_executed": 16,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.541",
+      "test_names": [
+        "corruptEncryptedSessionRequiresLoginWithoutResettingSettingsOrCounters",
+        "server503DuringBootstrapPreservesBundleAndCanRecoverOnNextRestart",
+        "unknownServerRoleOrChangedIdentityCannotRestoreCachedPrivileges",
+        "serverDemotionReplacesCachedAdminAndViewerCannotControlOrExport",
+        "transientDeviceListFailureDoesNotPublishPartiallyBootstrappedIdentity",
+        "removedDeviceSelectionIsClearedUsingCurrentAuthorizedList",
+        "alteredServerOriginClearsBundleWithoutSendingOldTicket",
+        "revoked401DuringIdentityBootstrapClearsAllRestartMaterial",
+        "legacyTokenWithoutMetadataMigratesByRequiringFreshLogin",
+        "expiredBundleClearsBeforeAnyAuthenticatedRequest",
+        "revoked401DuringDeviceBootstrapNeverPublishesSession",
+        "transientIdentityNetworkFailurePreservesBundleWithoutAuthenticatedUiOrControl",
+        "malformedMissingOrOverflowExpiryRejectsLoginAndClearsAllRestartMaterial",
+        "freshRepositoryAndFreshDataStoreRestoreLiveIdentityDevicesSettingsAndSelection",
+        "logoutErasesBearerAndMetadataDurablyEvenWhenServerUnavailable",
+        "savingUnauthenticatedSettingsNeverConnectsDirectAndChangingOriginRevokesOldLogin"
+      ]
+    },
+    "com.km3.console.diagnostics.StatusTraceTest": {
+      "tests_discovered": 17,
+      "tests_executed": 17,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.112",
+      "test_names": [
+        "jitterStatisticsUseNearestRankP95WithoutHidingSlowIntervals",
+        "duplicateOutOfOrderAndSourceDeltaAreDistinct",
+        "reconnectionBootAndProcessIdentityRemainExplicit",
+        "composeMayRaceRepositoryObservationWithoutLoss",
+        "oneHzWindowAndThreeDistinctStages",
+        "oldAcceptedAndNewPendingSameKeyAcrossReconnectPreservePastTruth",
+        "exportPolicyRequiresEveryGuard",
+        "emptyAndSingleSampleHaveNoInventedRate",
+        "boundedReportsEventsAndSegmentsExposeLoss",
+        "closedWindowFailureCountIsNotContaminatedByLaterCollectionFailure",
+        "concurrentCollectionAndExportStayBounded",
+        "rtSequenceStepTwoDoesNotMeanMissingReport",
+        "hugeSourceAdvanceExposesCounterSaturation",
+        "failuresAreContainedAndDoNotStoreExceptionText",
+        "sameMillisecondDuplicatesNeverGuessRepositoryOrComposeAttribution",
+        "invalidAndUnknownStringsNeverEscape",
+        "stageCorrelationAndUiConflationStayVisible"
+      ]
+    },
+    "com.km3.console.link.AndroidLinksIntegrationTest": {
+      "tests_discovered": 1,
+      "tests_executed": 0,
+      "skipped": 1,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.002",
+      "test_names": [
+        "realM3HttpsWssLifecycle"
+      ]
+    },
+    "com.km3.console.link.DeviceLinkTest": {
+      "tests_discovered": 4,
+      "tests_executed": 4,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.795",
+      "test_names": [
+        "blockedWriteHasFiniteBudgetClosesStreamAndNeverReplaysQueuedFrames",
+        "heartbeatTimeoutClosesBlockedReadWithinConfiguredBudget",
+        "malformedFrameClosesSessionAndNoCommandIsResent",
+        "identityStatusRequiredBeforeReadyAndDisconnectClosesIo"
+      ]
+    },
+    "com.km3.console.link.DirectFrameSequenceTest": {
+      "tests_discovered": 6,
+      "tests_executed": 6,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.981",
+      "test_names": [
+        "automaticReconnectKeepsSequenceWithoutResettingOrResendingOldFrames",
+        "explicitReconnectFirstHeartbeatUsesContinuingTransportSequence",
+        "commandAndEstopPreserveCanonicalSignatureKeyIdAndCommandSequence",
+        "secondHeartbeatMatchesHeaderAndKeepsIndependentInnerHeartbeatCounter",
+        "sixteenBitWraparoundUpdatesBothHeaderAndOuterMessage",
+        "simultaneousOrdinaryAndUrgentWritesHaveOneAtomicWireSequenceOrder"
+      ]
+    },
+    "com.km3.console.link.FrameCodecTest": {
+      "tests_discovered": 8,
+      "tests_executed": 8,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.002",
+      "test_names": [
+        "round trip preserves every field",
+        "crc16 matches the standard check value",
+        "length prefix is big endian for a 300 byte payload",
+        "out of range length is rejected",
+        "golden command frame is byte identical to the device",
+        "golden heartbeat frame is byte identical to the device",
+        "golden estop frame is byte identical to the device",
+        "corrupted payload is rejected by crc"
+      ]
+    },
+    "com.km3.console.link.LinkProtocolTest": {
+      "tests_discovered": 11,
+      "tests_executed": 11,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.007",
+      "test_names": [
+        "truncatedFramesAndInvalidEncoderBoundsAreRejected",
+        "ackFalseAndFullResultRemainDistinct",
+        "identityAndUnknownSchemaCannotBecomeUsable",
+        "signedFieldsSurviveMaximumUnsignedSequenceAndOriginalTimestamp",
+        "modifiedEnvelopeDoesNotReachTransport",
+        "strictJsonRejectsDuplicateKeysAndKeepsExactUnsignedStrings",
+        "serverSentAckedCompletedSequenceRetainsActualStatusAndResult",
+        "estopCarriesFullSignedCommandAndPriorityOne",
+        "mismatchedTypeAndOneofAreRejected",
+        "aAndM2JsonStatusShareFullCapabilitiesWithoutDefaultMeasurements",
+        "serverQueueNeverFabricatesAckAndUnknownResultPreservesError"
+      ]
+    },
+    "com.km3.console.link.ServerLinkTest": {
+      "tests_discovered": 7,
+      "tests_executed": 7,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "1.857",
+      "test_names": [
+        "reconnectRestoresSubscriptionWithoutResendingCommand",
+        "validCommandStateProducesServerStateWithoutFabricatedDeviceAck",
+        "signedEnvelopeUnchangedAndEstopUsesIndependentPrioritySocket",
+        "http401DeletesTicketAndEmitsSessionExpiration",
+        "productionSettingsRejectCleartextAndEmbeddedCredentials",
+        "nativeRestContractUsesBearerAndCorrectUnifiedEnvelope",
+        "ws4001ClearsTicketAndNeverReconnectsOrResends"
+      ]
+    },
+    "com.km3.console.modules.ConsoleModuleTest": {
+      "tests_discovered": 5,
+      "tests_executed": 5,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.002",
+      "test_names": [
+        "unknownOrEmptyCapabilitiesOnlyShowUnconditionalModules",
+        "duplicateRouteIsRejectedEvenForUnavailableModules",
+        "partialCapabilitiesDoNotSatisfyRequirements",
+        "selectsModulesWhenAllRequirementsArePresent",
+        "duplicateIdIsRejectedEvenForUnavailableModules"
+      ]
+    },
+    "com.km3.console.router.CommandRouterServerStateTest": {
+      "tests_discovered": 10,
+      "tests_executed": 10,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.09",
+      "test_names": [
+        "disconnectKeepsUnknownThroughLatePlaceholderAndAckThenLateConfirmedResolvesWithoutRetry",
+        "nonterminalPlaceholderDoesNotBypassFifteenSecondTimeoutOrResolveLateAck",
+        "terminalInvalidCompletionBasisRemainsUnknownUntilValidConfirmation",
+        "terminalFailedExecutionAndRejectedStatusesRemainTerminal",
+        "unrecognizedServerStatusCannotPromoteEmbeddedResult",
+        "trueTerminalUnknownRetainsRawResultAndCanLaterResolve",
+        "everyNonterminalStatusIgnoresBothUnknownAndConfirmedEmbeddedResults",
+        "wrongLinkCannotSupplyAckOrResultForRelayCommand",
+        "emergencyPendingPlaceholderThenAckedThenCompletedPreservesAckAndSendsExactlyOnce",
+        "completedBeforeLatePendingAckedAndDuplicateResultsCannotRegressAcrossEitherLink"
+      ]
+    },
+    "com.km3.console.router.CommandRouterTest": {
+      "tests_discovered": 12,
+      "tests_executed": 12,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.072",
+      "test_names": [
+        "preparationPermitCannotCrossSwitchDuringSigning",
+        "switchMarksUnknownNeverResendsAndLateResultResolves",
+        "serverQueuedIsNotAckAndAckRejectionIsTerminal",
+        "ackAndResultSameTickPreserveOrderedTimelineAndRawUnknown",
+        "contradictoryResultNeverPromotesToKnownOutcomeAndProperResultCanResolve",
+        "queueRevalidatesImmediatelyBeforeDispatchAndHistoryPrecedesWrite",
+        "resultDeadlineIsFifteenSecondsAndOfflineStopFailsTruthfully",
+        "realRelaySentAckedAndCompletedSameFramePreserveAck",
+        "lateAcceptedAndRejectedAckRemainEvidenceWithoutClearingUnknown",
+        "queuedWriteIsCancelledOnDeviceOrAuthorityChange",
+        "stopBypassesNormalWriteQueueAndRetainsSignedObject",
+        "emergencyStopDoesNotWaitForOptionalHistoryJournal"
+      ]
+    },
+    "com.km3.console.security.CommandFactoryTest": {
+      "tests_discovered": 3,
+      "tests_executed": 3,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.006",
+      "test_names": [
+        "uuidV7Preserves48BitTimestampAndIsMonotonicOnRollback",
+        "failedSigningConsumesSequenceAndHasNoFallback",
+        "factoryDurablyAllocatesBeforeSigningAndPreservesSignedFields"
+      ]
+    },
+    "com.km3.console.security.CommandSecurityTest": {
+      "tests_discovered": 4,
+      "tests_executed": 4,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.046",
+      "test_names": [
+        "strictPublicKeyAndUnicodeBoundaries",
+        "sharedInvalidSchemaVectors",
+        "sharedAuthenticationKnownAnswer",
+        "sharedCanonicalAndP256Vectors"
+      ]
+    },
+    "com.km3.console.security.PolicyEnforcedSignerTest": {
+      "tests_discovered": 13,
+      "tests_executed": 13,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.067",
+      "test_names": [
+        "malformedOrMismatchedPolicyPreventsEvenGeneration",
+        "existingAliasNeverRegistersRepairsOrDeletesCounter",
+        "strictWithChainPreservesChallengeAndOriginalPolicy",
+        "existingLeafRejectedByStrictIdentityAndSignWithoutDeletion",
+        "registrationFailureRemovesOnlyNewKeyAndDoesNotResetStore",
+        "exactWaiverOmitsChallengeAndHonestlyLabelsCertificateOnly",
+        "softwareStrongboxUnknownExportableWrongSizeAlgorithmCurveAndMissingCertificateRejectBeforeSigning",
+        "generationFailureHasNoImplicitRetryOrChallengeDrop",
+        "policyChangedDuringSignNeverReturnsSignature",
+        "policyChangedDuringGenerationDeletesOnlyNewKeyAndNeverRegistersCounter",
+        "policyRemovedOrReplacedBeforeSignStopsAndLatches",
+        "strictRequestsChallengeAndRejectsLeafOnlyWithoutRetry",
+        "existingAliasWithRealMissingOrCorruptDataStoreCounterStillFailsClosed"
+      ]
+    },
+    "com.km3.console.security.SigningPolicyTest": {
+      "tests_discovered": 7,
+      "tests_executed": 7,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.004",
+      "test_names": [
+        "wrongUnitBuildOrMissingAppIdentifierReject",
+        "onlyExactOwnerOnlyRegularSingleLinkBoundedFilesAccepted",
+        "malformedPartialGlobalAndAmbiguousConfigurationsReject",
+        "missingPolicyKeepsStrictWithoutRequiringAnIdentifier",
+        "observedMutationIsLatchedEvenIfPolicyRestored",
+        "observedReadErrorIsLatchedAndNeverBecomesStrictFallback",
+        "exactUnitAndBuildEnableOnlyExplicitWaiver"
+      ]
+    },
+    "com.km3.console.ui.UiPolicyTest": {
+      "tests_discovered": 8,
+      "tests_executed": 8,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "time_seconds": "0.004",
+      "test_names": [
+        "receiptAgeUsesRenderTimeAndPreservesUnknownBoundaries",
+        "serverMustBeHttpsAndCannotEmbedCredentials",
+        "staleOfflineUnknownAndReadOnlyCannotControl",
+        "emergencyStopIsIndependentOfFreshnessKeyAndOrdinaryAdmission",
+        "receiptAndResultRemainTwoSeparateTimelineLabels",
+        "unknownAlwaysUsesExactOperatorMessage",
+        "decimalRangeFailsClosedAndPreservesBounds",
+        "writeAckCannotClaimPhysicalConfirmation"
+      ]
+    }
+  },
+  "xml_pins": {
+    "TEST-com.km3.console.data.CommandHistoryTest.xml": {
+      "sha256": "f54b8b9868d57a774d906d36b7c3c82e661cce97938b00e381c97f4c193bebb4",
+      "bytes": 760
+    },
+    "TEST-com.km3.console.data.LocalStoreTest.xml": {
+      "sha256": "1cef685a79c964589a59ea702e0dead9f81287da269955ca15d9b0d729587e32",
+      "bytes": 702
+    },
+    "TEST-com.km3.console.data.RepositoryTest.xml": {
+      "sha256": "d8c2f19bc9e2a5930216209ca3bf3671d1619c95551456de328cf02c94780578",
+      "bytes": 1170
+    },
+    "TEST-com.km3.console.data.SessionRestoreTest.xml": {
+      "sha256": "9520b9d3ae266bcdd3d48c9fafe5a1f9dc29b501d288eed15bec32a358c28c08",
+      "bytes": 2732
+    },
+    "TEST-com.km3.console.diagnostics.StatusTraceTest.xml": {
+      "sha256": "b09894bb0718e59d675a30fe49f8cf008f58d5ceae3157d299fa5a3a0d38ff54",
+      "bytes": 10216
+    },
+    "TEST-com.km3.console.link.AndroidLinksIntegrationTest.xml": {
+      "sha256": "e915c9abd9f6fc375e5b3dcf4510c7cd42f5ce531c9313d280ce175262144cca",
+      "bytes": 475
+    },
+    "TEST-com.km3.console.link.DeviceLinkTest.xml": {
+      "sha256": "e71bed767a705d960c36c1afa4b076580c775da79fcc9fd0f66e93f43bc6081a",
+      "bytes": 869
+    },
+    "TEST-com.km3.console.link.DirectFrameSequenceTest.xml": {
+      "sha256": "ac8a0c7bbbe0558a2cab00206dfb7cb35059187fc13fcc7fa3c22ae46551ffca",
+      "bytes": 1254
+    },
+    "TEST-com.km3.console.link.FrameCodecTest.xml": {
+      "sha256": "ab0daa409dfaf2778753d971c340203dff0880dd948ae9a930fc68c3c5d9a5a5",
+      "bytes": 1310
+    },
+    "TEST-com.km3.console.link.LinkProtocolTest.xml": {
+      "sha256": "747b5ed7c7d70a0ae5667e58ba7a694ba121c6b9470e3c0e7a59927c67af137b",
+      "bytes": 1782
+    },
+    "TEST-com.km3.console.link.ServerLinkTest.xml": {
+      "sha256": "357250fcaae55a78d2ed62ccea7985fc103a2cf910b7761a8ab3504d3a6cbf11",
+      "bytes": 1266
+    },
+    "TEST-com.km3.console.modules.ConsoleModuleTest.xml": {
+      "sha256": "58286a21ddf3f8b975fbdf302ed2fa70b9d32cd50173320a6236a240f1133036",
+      "bytes": 993
+    },
+    "TEST-com.km3.console.router.CommandRouterServerStateTest.xml": {
+      "sha256": "3fae70a81c6b710a7ff05b55d68b410d0241fdd93004c017522ce0b9cde737ac",
+      "bytes": 1978
+    },
+    "TEST-com.km3.console.router.CommandRouterTest.xml": {
+      "sha256": "0476793bfa5f8e0ebffa93f1e6f0c7c03e8b7fbd737e254638e55208a61e9d69",
+      "bytes": 2028
+    },
+    "TEST-com.km3.console.security.CommandFactoryTest.xml": {
+      "sha256": "f6adfb2932fd1960d2c490e466380602ffe22c75e8a9cb87dd0237b69f7e89d5",
+      "bytes": 754
+    },
+    "TEST-com.km3.console.security.CommandSecurityTest.xml": {
+      "sha256": "18b3d1e99f00678a6212a825a05b6a02e5a4143e1362c94c0957ee569000ff46",
+      "bytes": 812
+    },
+    "TEST-com.km3.console.security.PolicyEnforcedSignerTest.xml": {
+      "sha256": "428d4b522cdbc2989d7513151c0ec00d8c46a0378c335280b2502f391e04e0f1",
+      "bytes": 2341
+    },
+    "TEST-com.km3.console.security.SigningPolicyTest.xml": {
+      "sha256": "8eb9ce07861e5f9265b60e6dd22f9fdfe7e6d39cc1c5a9db608586a1d35ce762",
+      "bytes": 1286
+    },
+    "TEST-com.km3.console.ui.UiPolicyTest.xml": {
+      "sha256": "0e173a0f56db92db73c3e8478edcf84fe08b8de5085cf2542bdb9408a5cc1d47",
+      "bytes": 1295
+    }
+  }
+}

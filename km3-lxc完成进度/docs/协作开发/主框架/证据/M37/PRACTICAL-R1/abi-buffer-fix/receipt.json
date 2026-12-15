@@ -1,0 +1,56 @@
+{
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "environment": {
+    "PYTHONPATH": "tools",
+    "KM3_TS5009_TEST_LIBRARY": "/home/zakiu/km3-worktrees/ts5009-lift/build-ts5009-bench/libkm3_ts5009_bench.so.1.0.0",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "before_command": "PYTHONPATH=tools python3 -m unittest discover -s tools/ts5009_bench/tests -p test_abi.py",
+  "before_rc": 1,
+  "results": {
+    "adapter": {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/ts5009_bench/tests",
+        "-p",
+        "test_abi.py",
+        "-v"
+      ],
+      "returncode": 0
+    },
+    "native": {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/ts5009_bench/tests",
+        "-p",
+        "test_native.py",
+        "-v"
+      ],
+      "returncode": 0
+    },
+    "diff-check": {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "tools/ts5009_bench/abi.py",
+        "tools/ts5009_bench/tests/test_abi.py"
+      ],
+      "returncode": 0
+    }
+  },
+  "sha256": {
+    "tools/ts5009_bench/abi.py": "0101a06cdfbe84072813c31d6ac4b07d1ace0aba9651743f9da18140a1f666f5",
+    "tools/ts5009_bench/tests/test_abi.py": "575505abaf58a042b263a4de71373842cb6bdc032070a034d5f07f2b3c4ccb2e",
+    "build-ts5009-bench/libkm3_ts5009_bench.so.1.0.0": "aa5f1d6d9349c5625ed409e87c5bd06cfa05acb8bc22c9868c7a55baa3feac8c"
+  }
+}

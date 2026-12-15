@@ -1,0 +1,14 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "root@192.168.0.246",
+    "python3 - /data/km3/hwtools/.ts5009-upload-69c5bc2cc64a4757a75d7cd7526695d8.tar.gz ec9cff38beef10144e0ae07654123cb71cd64104352ea985053028e07ecf5613 d0d58565ca40067a57abba1c1978c58e04cd0286 '{\"bitrate\": 1000000, \"bitrate_source\": \"docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M37/COMPLETE-R1/preflight/summary.json\uff1a\u672c\u8f6e\u51c6\u786e\u677f\u8eab\u4efd/boot\uff0ccan1 UP\u30011Mbps/.75\u3001ERROR-ACTIVE\u3001berr tx/rx=0\uff0c\u65e0\u672a\u77e5can1/any\u76d1\u542c\uff1b\u4ec5OS\u5143\u6570\u636e\uff0c\u65e0CAN socket\u3002\", \"response_policy\": \"verified_same_id\", \"response_evidence\": \"docs/\u534f\u4f5c\u5f00\u53d1/\u4e3b\u6846\u67b6/\u8bc1\u636e/M37/SAME-ID-R1/native/remote-evidence/candump.stdout.raw\uff1a141/143\u516d\u9879\u5404\u6709\u72ec\u7acb\u660e\u786eRX\uff0c\u540cID\uff1bROOT-native-independent-review.json\u9010\u5e27\u6838\u5bf912\u9879\u3002\", \"nodes\": {\"1\": {\"motor_state_profile\": \"pdf_00_10\", \"state_profile_evidence\": \"PDF\u9ed8\u8ba400\u5f00\u542f/10\u5173\u95ed\uff0c\u5f53\u524d\u8bfb00\uff1b\u672c\u8282\u70b9\u72b6\u6001\u5207\u6362\u672a\u5b9e\u6d4b\u3002\", \"allow_identical_read_responses\": true, \"rx_origin_evidence\": \"SAME-ID-R1/native\u4e0etui\u65b9\u5411\u660e\u786e\u7684\u7269\u7406RX\uff0c\u5df2\u72ec\u7acb12\u9879\u5339\u914d\uff1b\u771f\u5b9e\u53f0\u67b6HAL SocketCanDevice\u5173\u95edCAN_RAW_LOOPBACK\uff0c\u4e0d\u5c06\u672c\u5730TX\u5f53\u56de\u5305\u3002\", \"brake_ack_contract_verified\": false, \"brake_ack_evidence\": \"\"}, \"3\": {\"motor_state_profile\": \"firmware_20_30\", \"state_profile_evidence\": \"\u7528\u6237\u63d0\u4f9b20\u5173\u95ed/30\u5f00\u542f\u56fa\u4ef6\u5dee\u5f02\u7ebf\u7d22\uff0c\u5f53\u524d\u53ea\u8bfb30\uff1b\u5b9e\u9645\u7248\u672c\u4e0e\u72b6\u6001\u8fc1\u79fb\u672a\u5b9e\u6d4b\u3002\", \"allow_identical_read_responses\": true, \"rx_origin_evidence\": \"SAME-ID-R1/native\u4e0etui\u65b9\u5411\u660e\u786e\u7684\u7269\u7406RX\uff0c\u5df2\u72ec\u7acb12\u9879\u5339\u914d\uff1b\u771f\u5b9e\u53f0\u67b6HAL SocketCanDevice\u5173\u95edCAN_RAW_LOOPBACK\uff0c\u4e0d\u5c06\u672c\u5730TX\u5f53\u56de\u5305\u3002\", \"brake_ack_contract_verified\": false, \"brake_ack_evidence\": \"\"}}}'"
+  ],
+  "exit_code": 0
+}

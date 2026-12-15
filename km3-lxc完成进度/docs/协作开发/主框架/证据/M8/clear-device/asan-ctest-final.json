@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "ctest",
+    "--test-dir",
+    "/home/zakiu/km3-artifacts/M8/clear-device/build-asan",
+    "--output-on-failure",
+    "-V"
+  ],
+  "cwd": "/home/zakiu/km3",
+  "env_overrides": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1"
+  },
+  "rc": 8,
+  "start": 1794282897.1793008,
+  "end": 1794282965.4057057,
+  "duration": 68.22640490531921
+}

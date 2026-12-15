@@ -1,0 +1,33 @@
+{
+  "schema": "km3-c6-008-root-composite-acceptance-v1",
+  "accepted": true,
+  "verified_utc": "2026-11-08T17:13:28.024742+00:00",
+  "proofs": {
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/C6-current008/root-artifact-review001.json": "c89d75f21f99bf7176e4fd9463085e8df78bead2ab47b3d665274b810beb1fd6",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/C6-current008/root-baseline-runtime-acceptance001.json": "35ef169ea647bda564fd83dc9e83adbbb64fce8833d2a46e4ee7d45e5028fb43",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/C6-current008/root-candidate-runtime-acceptance001.json": "b59e9f83578131450e7d13d1a0314e052c10cd37bd7c5ebb7058ad73833b9ec0",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/C6-current008/root-module-inspection-acceptance001.json": "62f74f3e1c0eea30971be0d7faca69d46bbae484fb55cd649ed3a65b2291f76e",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/C6-current008/root-restored-runtime-acceptance001.json": "e68e540db6d3ba75067aaccb803732fb13ce2ebc0f2d7d7551b6a6f9501165b1"
+  },
+  "module_receipt": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/C6-public-ui-004/inspect-module/receipt.json",
+    "sha256": "e0d1ffc5183b7daec68209c38d80da60d317d2fce74d00d23f176d1fa267464d"
+  },
+  "removal_receipt": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/C6-public-ui-004/observe-removal/receipt.json",
+    "sha256": "98ffe4e27cada699944c9aad02050edb5bbd7c1f7d11a65b10484f06b3ff4efe"
+  },
+  "conclusions": [
+    "Fixed-baseline source/ELF provenance and native RT timing verified in separate root proof",
+    "Candidate third software mock and valid fresh three-target telemetry verified independently on board/server",
+    "Actual G30 UI showed added target available/mock and actual C6 module observed valid, fresh, feedback_reached, measured output zero",
+    "After exact original two-mock config and fixed-baseline RT restoration, automatic C6-to-status redirect and C6 navigation absence observed with increasing same-boot source sequences",
+    "No physical CAN frames or normal command dispatch; non-RT service identities and protected files preserved during C6 activation/restoration"
+  ],
+  "limitations": [
+    "Earlier UI002 phase2 and UI003 scanner failures retained as failures; no promotion to scanner pass",
+    "UI004 removal does not assert full status-body target absence or full capability-card scanner pass",
+    "Physical fiber A acceptance deferred by user",
+    "Historical original ELF source cause not established; original pre-fix source attestation unavailable"
+  ]
+}

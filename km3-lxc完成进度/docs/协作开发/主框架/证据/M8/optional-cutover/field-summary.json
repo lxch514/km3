@@ -1,0 +1,184 @@
+{
+  "optional_cutover_pass": false,
+  "backup_transport_observed": false,
+  "public_edge_address_change": "UNPROVEN",
+  "route_metric_after": 103,
+  "route_metric_before": 100,
+  "profile_route_metric_setting": -1,
+  "explanation": "NM auto metric setting observed; no configuration changed to normalize it",
+  "collector_rows": 240,
+  "collector_span_seconds": 239.00091733,
+  "collector_sha256": "3a8465971136a707ebc5d12e229271054be2a4f92a2699db0be365da271b0bfb",
+  "collector_result": {
+    "Result": "timeout",
+    "ExecMainStartTimestampMonotonic": "182703310119",
+    "ExecMainStatus": "15",
+    "ActiveState": "failed",
+    "SubState": "failed"
+  },
+  "collector_errors": [],
+  "all_sample_safety_true": true,
+  "sole_usb0_default_samples": 180,
+  "sole_usb0_default_first": "2026-11-10T03:50:15.471042+00:00",
+  "sole_usb0_default_last": "2026-11-10T03:53:14.471031+00:00",
+  "core_usb0_established_sample_count": 0,
+  "observer_rows": 120,
+  "observer_exit": 124,
+  "observer_all_ready200": true,
+  "observer_db_all_rc0": true,
+  "first_db_advance_after_cut": {
+    "sample": 108,
+    "utc": "2026-11-10T03:53:45.496160+00:00",
+    "epoch": 1794282825.496189,
+    "monotonic_ns": 18473021371571796,
+    "ready_rc": 0,
+    "ready_status": "200",
+    "db_rc": 0,
+    "device": {
+      "device_id": "km3-test-17362708709642891524",
+      "status": "online",
+      "last_seen_epoch": 1794282825.5,
+      "age_seconds": 0.045117
+    },
+    "server_pid_rc": 0,
+    "server_pid": 1556355
+  },
+  "first_offline_observed": {
+    "sample": 18,
+    "utc": "2026-11-10T03:50:45.496009+00:00",
+    "epoch": 1794282645.496039,
+    "monotonic_ns": 18472841371421539,
+    "ready_rc": 0,
+    "ready_status": "200",
+    "db_rc": 0,
+    "device": {
+      "device_id": "km3-test-17362708709642891524",
+      "status": "offline",
+      "last_seen_epoch": 1794282615.306,
+      "age_seconds": 30.234982
+    },
+    "server_pid_rc": 0,
+    "server_pid": 1556355
+  },
+  "last_offline_observed": {
+    "sample": 107,
+    "utc": "2026-11-10T03:53:43.497107+00:00",
+    "epoch": 1794282823.4971323,
+    "monotonic_ns": 18473019372515012,
+    "ready_rc": 0,
+    "ready_status": "200",
+    "db_rc": 0,
+    "device": {
+      "device_id": "km3-test-17362708709642891524",
+      "status": "offline",
+      "last_seen_epoch": 1794282615.306,
+      "age_seconds": 208.238112
+    },
+    "server_pid_rc": 0,
+    "server_pid": 1556355
+  },
+  "network_transitions": [
+    {
+      "sample": 0,
+      "utc": "2026-11-10T03:50:10.470096+00:00",
+      "routes": [
+        [
+          "eth0",
+          100
+        ],
+        [
+          "usb0",
+          700
+        ]
+      ],
+      "core443": [
+        {
+          "pid": 16975,
+          "local": "192.168.0.246",
+          "local_port": 51614,
+          "peer": "47.102.210.95",
+          "peer_port": 443,
+          "state": "ESTABLISHED"
+        }
+      ]
+    },
+    {
+      "sample": 5,
+      "utc": "2026-11-10T03:50:15.471042+00:00",
+      "routes": [
+        [
+          "usb0",
+          700
+        ]
+      ],
+      "core443": [
+        {
+          "pid": 16975,
+          "local": "192.168.0.246",
+          "local_port": 51614,
+          "peer": "47.102.210.95",
+          "peer_port": 443,
+          "state": "ESTABLISHED"
+        }
+      ]
+    },
+    {
+      "sample": 32,
+      "utc": "2026-11-10T03:50:42.471055+00:00",
+      "routes": [
+        [
+          "usb0",
+          700
+        ]
+      ],
+      "core443": []
+    },
+    {
+      "sample": 185,
+      "utc": "2026-11-10T03:53:15.471051+00:00",
+      "routes": [
+        [
+          "eth0",
+          103
+        ],
+        [
+          "usb0",
+          700
+        ]
+      ],
+      "core443": []
+    },
+    {
+      "sample": 213,
+      "utc": "2026-11-10T03:53:43.471027+00:00",
+      "routes": [
+        [
+          "eth0",
+          103
+        ],
+        [
+          "usb0",
+          700
+        ]
+      ],
+      "core443": [
+        {
+          "pid": 16975,
+          "local": "192.168.0.246",
+          "local_port": 34956,
+          "peer": "47.102.210.95",
+          "peer_port": 443,
+          "state": "ESTABLISHED"
+        }
+      ]
+    }
+  ],
+  "coordinator_exit": 130,
+  "arm_ssh_exit": 124,
+  "local_intentional_stop_reason": "SSH returned; strict default metric drift detected, preserve evidence without normalizing",
+  "cleanup_before_root_go": "HOLD; root independent acceptance required; no timer canceled",
+  "cleanup": "COMPLETE after root independent acceptance: exact owned collector stop/reset-failed rc0; all owned units absent/inactive/no jobs/timers/cgroups; recovery units absent skipped",
+  "exclusive_board_network_owner": "RELEASED",
+  "diagnosis": "Reconnect backoff callbacks continued; failure stage DNS/connect/TLS/WS not distinguishable from current logs and ESTABLISHED-only collector",
+  "raw_original_refs": "raw_originals_external_refs.json"
+}

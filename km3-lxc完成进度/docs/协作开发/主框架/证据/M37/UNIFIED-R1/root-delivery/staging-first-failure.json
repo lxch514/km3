@@ -1,0 +1,7 @@
+{
+  "exit_code": 1,
+  "error": "AssertionError at source symlink equality audit, line14, before package/build/deploy; initial stage retained",
+  "stage": "build-ts5009-bench/unified-arm-stage-ee6120c2bbd7",
+  "scope": "exact copy staging; no compiler; no hardware",
+  "correction": "All source aliases matched. First staging attempt validated the unversioned alias before creating its SONAME target alias; second attempt creates all aliases then validates the complete chain. No artifact bytes changed."
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "km3-upgrade063-root-local-review-v1",
+  "accepted": true,
+  "scope": "one-main-only-upgrade-with-data-and-key-preservation",
+  "utc": "2026-11-09T05:37:16.733459+00:00",
+  "pins": {
+    "/home/zakiu/km3/tools/testing/g30-upgrade063/upgrade.py": "71c5f44dbf0f6c2866ab1a2b42da90b10f7589c1806b78cc45f5bb381049a1d1",
+    "/home/zakiu/km3/tools/testing/g30-upgrade063/public_ui.py": "6216986660fab22f3b6f4c1dd49b6fc188bbca07ffa67b21e058275bd36fff93",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-upgrade063/plan.json": "86061f4bde2a715a488a09f355e215b94a312012925308c9d1a8b2e90e007203"
+  },
+  "reviewed_full_runner": true,
+  "reviewed_pure_ui_extraction_diff": true,
+  "reviewed_source_format_finalization_diff": true,
+  "root_independent_tests": {
+    "tests": 26,
+    "exit_code": 0,
+    "log": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-upgrade063/root-local-tests001.log",
+    "sha256": "65cdba38358610bc3b52b5ef785893e2d2cd3ec376d0700700445979bd72fb3f"
+  },
+  "root_complete_check": {
+    "exit_code": 0,
+    "source_inputs": 81,
+    "signers": 3,
+    "remote_calls": 0,
+    "log": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/g30-upgrade063/root-check-complete001.log",
+    "sha256": "93b31053455c4fd06c02f2043e92e56937cc8c77985627d05409eaca457042b3"
+  },
+  "integration_proof": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/app-status-trace056/integrated-v3-001/root-integration-acceptance001.json",
+    "sha256": "e18e16fd70feeaca82ae8a00d353e9c9b3c95b17ffc1c6bfd8cd65d86f2dafac"
+  },
+  "execution_go_issued": false,
+  "pending": "fresh prerequisite VPS timestamp probe correction and root acceptance",
+  "limits": [
+    "Upgrade success does not establish stable A, seq3 or 1Hz",
+    "No control, ESTOP, trace activation or settings save in upgrade scope",
+    "No automatic rollback after privacy or unknown UI latch"
+  ]
+}

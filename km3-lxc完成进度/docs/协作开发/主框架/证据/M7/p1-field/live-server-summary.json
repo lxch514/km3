@@ -1,0 +1,34 @@
+{
+  "deployment_rc": 0,
+  "independent_new_SSH_rc": 0,
+  "version": "m7-p1-20261109",
+  "previous": "releases/m5-20261106",
+  "release_and_process_sha256": "694fd69b688ceaf1a84535cbe3541f7dd9a640a3e78265fe3ed340c78a7dba45",
+  "native_User": "km3",
+  "native_listen": "172.17.0.1:18080",
+  "unit": "active/enabled",
+  "config_SHA256_preserved": "e4a9ce936ea078562fcf8a4079d8ae64db941172251bc93463712cff1842fe49",
+  "environment": "test",
+  "limits_defaults": {
+    "timeout_max_ms": 60000,
+    "future_skew_ms": 30000
+  },
+  "private_rollback_stage_retained_on_VPS": "/var/lib/km3-server-deploy/20261109T151835Z-deploy",
+  "database_bytes_exported_or_inspected": false,
+  "native_readyz": 200,
+  "public_readyz_TLS1_3_proxy_off": 200,
+  "public_monitored_codes": {
+    "dev": 200,
+    "staging": 200,
+    "prod": 200,
+    "admin": 302,
+    "km3": 200
+  },
+  "device_online_last_seen_at": "2026-11-09 23:21:06.212+08",
+  "device_online_age_seconds": 0.26869,
+  "existing_deployer_KM2_snapshot_comparison_passed": true,
+  "no_maintenance_unit_or_nginx_KM2_mutation": true,
+  "local_CMake_drift_guard_before_uploads": true,
+  "local_guard_removed": true,
+  "owned_processes_remaining": 0
+}

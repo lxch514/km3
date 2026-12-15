@@ -1,0 +1,15 @@
+{
+  "old_test_methods_ast_unchanged": 30,
+  "old_v1_method_count_retained_through_v2": 21,
+  "new_test_methods": 14,
+  "total_test_methods": 44,
+  "old_test_assertion_call_sites": 71,
+  "final_test_assertion_call_sites": 113,
+  "runtime_ast_assert_statements": {
+    "nm_restore_design.py": 0,
+    "nm_restore_apply.py": 0,
+    "nm_restore_rollback.py": 0
+  },
+  "fixture_only_changes": "FakeIO adds destination-preflight event; rollback fixture explicitly chmods generated fake files0600 and reports emulated root GID0 in addition to UID0; all 30 test method ASTs identical",
+  "root_uid_gid_emulation": "TemporaryDirectory path mapping uses real files and directory modes; lstat UID/GID overridden to0 only in fakefilesystem; individual unsafe metadata injected; no sudo/chown/host system calls"
+}

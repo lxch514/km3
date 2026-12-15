@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_reposition"
+  ],
+  "cwd": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/independent/G30-post-export-geometry-008",
+  "returncode": 0,
+  "stdout_sha256": "83601f35fe04fd478d6535a3bee93b1d8a55cb35eef9229df672be430d5181d4",
+  "stderr_sha256": "ea78a226eaa51839d2de29b577c14a8c801007db568ada815fc2ddd7b408d535",
+  "stdout": "CLOSED_LOCAL_ONLY_NO_AUTHORIZATION\n",
+  "stderr": "test_bad_gate_never_reads_future_inputs (test_reposition.Gates) ... ok\ntest_default_closed_never_reads_future_inputs (test_reposition.Gates) ... ok\ntest_every_input_drift_and_latch_before_call (test_reposition.Gates) ... ok\ntest_expired_gate_and_fresh_gate_cannot_refresh_receipt (test_reposition.Gates) ... ok\ntest_forbidden_inputs_and_budgets (test_reposition.Gates) ... ok\ntest_hold_source_helper_proof_drift (test_reposition.Gates) ... ok\ntest_listener_guard_before_subprocess (test_reposition.Gates) ... ok\ntest_once_and_existing_output (test_reposition.Gates) ... ok\ntest_valid_eight_source_guard (test_reposition.Gates) ... ok\ntest_fallback_scope_up_group_align_reject (test_reposition.Geometry) ... ok\ntest_final_ready_explicit_prior_supported (test_reposition.Geometry) ... ok\ntest_formal_true_nonzero_never_edited (test_reposition.Geometry) ... ok\ntest_gap_original_rejects_then_down_restore_coarse_align_ready (test_reposition.Geometry) ... ok\ntest_initial_xml_pid_foreground_ime_without_navigation (test_reposition.Geometry) ... ok\ntest_missing_public_gap_rejected (test_reposition.Geometry) ... ok\ntest_password_foreign_unknown_frame_nav_ime_stop_initial (test_reposition.Geometry) ... ok\ntest_real_p256_rejects_bad_signature (test_reposition.Geometry) ... ok\ntest_receipt_bytes_review_version_source_and_geometry_binding (test_reposition.Geometry) ... ok\ntest_receipt_expiry_not_refreshed (test_reposition.Geometry) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 1.188s\n\nOK\n"
+}

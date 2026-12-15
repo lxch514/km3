@@ -1,0 +1,855 @@
+{
+  "projection": "Fixed public fields captured onboard. Non-usb modem journal lines and unrelated vendor udev rules omitted in this local evidence projection. Complete sanitized command output remains in external artifact directory. No network mutations.",
+  "rows": [
+    {
+      "kind": "identity",
+      "data": {
+        "serial": "f0f4bb9470d87104",
+        "boot_id": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3",
+        "current": "releases/m7-p1-20261109",
+        "config_sha256": "44aaeaa2d7c7f3728cb2d93d18ce4f888dcaace73a0ebebfc89da4360f1f50c6"
+      }
+    },
+    {
+      "kind": "sysfs",
+      "data": {
+        "name": "usb0",
+        "path": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3/5-1.3:1.0/net/usb0",
+        "ifindex": "9",
+        "operstate": "unknown",
+        "carrier": "1",
+        "flags": "0x1003",
+        "statistics/tx_packets": "2169",
+        "device_path": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3/5-1.3:1.0",
+        "driver": "/sys/bus/usb/drivers/cdc_ether",
+        "USB": {
+          "idVendor": "2c7c",
+          "idProduct": "6005",
+          "manufacturer": "Android",
+          "product": "Android",
+          "bDeviceClass": "ef",
+          "bDeviceSubClass": "02",
+          "path": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3"
+        }
+      }
+    },
+    {
+      "kind": "udev",
+      "data": {
+        "name": "usb0",
+        "rc": 0,
+        "selected": {
+          "DEVPATH": "/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3/5-1.3:1.0/net/usb0",
+          "INTERFACE": "usb0",
+          "ID_VENDOR": "Android",
+          "ID_VENDOR_ID": "2c7c",
+          "ID_MODEL": "Android",
+          "ID_MODEL_ID": "6005",
+          "ID_BUS": "usb",
+          "ID_USB_DRIVER": "cdc_ether",
+          "ID_MM_CANDIDATE": "1",
+          "ID_NET_DRIVER": "cdc_ether"
+        }
+      }
+    },
+    {
+      "kind": "sysfs",
+      "data": {
+        "name": "eth0",
+        "path": "/sys/devices/platform/fe1b0000.ethernet/net/eth0",
+        "ifindex": "4",
+        "operstate": "up",
+        "carrier": "1",
+        "flags": "0x1003",
+        "statistics/tx_packets": "379641",
+        "device_path": "/sys/devices/platform/fe1b0000.ethernet",
+        "driver": "/sys/bus/platform/drivers/rk_gmac-dwmac"
+      }
+    },
+    {
+      "kind": "udev",
+      "data": {
+        "name": "eth0",
+        "rc": 0,
+        "selected": {
+          "DEVPATH": "/devices/platform/fe1b0000.ethernet/net/eth0",
+          "INTERFACE": "eth0",
+          "ID_MM_CANDIDATE": "1"
+        }
+      }
+    },
+    {
+      "kind": "sysfs",
+      "data": {
+        "name": "eth1",
+        "path": "/sys/devices/platform/fe1c0000.ethernet/net/eth1",
+        "ifindex": "5",
+        "operstate": "up",
+        "carrier": "1",
+        "flags": "0x1003",
+        "statistics/tx_packets": "157055",
+        "device_path": "/sys/devices/platform/fe1c0000.ethernet",
+        "driver": "/sys/bus/platform/drivers/rk_gmac-dwmac"
+      }
+    },
+    {
+      "kind": "udev",
+      "data": {
+        "name": "eth1",
+        "rc": 0,
+        "selected": {
+          "DEVPATH": "/devices/platform/fe1c0000.ethernet/net/eth1",
+          "INTERFACE": "eth1",
+          "ID_MM_CANDIDATE": "1"
+        }
+      }
+    },
+    {
+      "kind": "sysfs",
+      "data": {
+        "name": "can0",
+        "path": "/sys/devices/platform/feb00000.spi/spi_master/spi0/spi0.0/net/can0",
+        "ifindex": "2",
+        "operstate": "down",
+        "flags": "0x40080",
+        "statistics/tx_packets": "0",
+        "device_path": "/sys/devices/platform/feb00000.spi/spi_master/spi0/spi0.0",
+        "driver": "/sys/bus/spi/drivers/mcp251xfd"
+      }
+    },
+    {
+      "kind": "udev",
+      "data": {
+        "name": "can0",
+        "rc": 0,
+        "selected": {
+          "DEVPATH": "/devices/platform/feb00000.spi/spi_master/spi0/spi0.0/net/can0",
+          "INTERFACE": "can0",
+          "ID_MM_CANDIDATE": "1",
+          "ID_NET_DRIVER": "mcp251xfd"
+        }
+      }
+    },
+    {
+      "kind": "sysfs",
+      "data": {
+        "name": "can1",
+        "path": "/sys/devices/platform/feb00000.spi/spi_master/spi0/spi0.1/net/can1",
+        "ifindex": "3",
+        "operstate": "down",
+        "flags": "0x40080",
+        "statistics/tx_packets": "0",
+        "device_path": "/sys/devices/platform/feb00000.spi/spi_master/spi0/spi0.1",
+        "driver": "/sys/bus/spi/drivers/mcp251xfd"
+      }
+    },
+    {
+      "kind": "udev",
+      "data": {
+        "name": "can1",
+        "rc": 0,
+        "selected": {
+          "DEVPATH": "/devices/platform/feb00000.spi/spi_master/spi0/spi0.1/net/can1",
+          "INTERFACE": "can1",
+          "ID_MM_CANDIDATE": "1",
+          "ID_NET_DRIVER": "mcp251xfd"
+        }
+      }
+    },
+    {
+      "kind": "sysfs",
+      "data": {
+        "name": "ttyUSB2",
+        "path": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3/5-1.3:1.4/ttyUSB2/tty/ttyUSB2",
+        "device_path": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3/5-1.3:1.4/ttyUSB2",
+        "driver": "/sys/bus/usb-serial/drivers/option1",
+        "USB": {
+          "idVendor": "2c7c",
+          "idProduct": "6005",
+          "manufacturer": "Android",
+          "product": "Android",
+          "bDeviceClass": "ef",
+          "bDeviceSubClass": "02",
+          "path": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3"
+        }
+      }
+    },
+    {
+      "kind": "udev",
+      "data": {
+        "name": "ttyUSB2",
+        "rc": 0,
+        "selected": {
+          "DEVPATH": "/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3/5-1.3:1.4/ttyUSB2/tty/ttyUSB2",
+          "ID_VENDOR": "Android",
+          "ID_VENDOR_ID": "2c7c",
+          "ID_MODEL": "Android",
+          "ID_MODEL_ID": "6005",
+          "ID_BUS": "usb",
+          "ID_USB_DRIVER": "option",
+          "ID_MM_CANDIDATE": "1"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "data": {
+        "argv": [
+          "date",
+          "--iso-8601=seconds"
+        ],
+        "rc": 0,
+        "stdout": {
+          "lines": [
+            "2026-11-10T09:24:35+08:00"
+          ],
+          "suppressed_sensitive_lines": 0
+        },
+        "stderr": {
+          "lines": [],
+          "suppressed_sensitive_lines": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "data": {
+        "argv": [
+          "uname",
+          "-r"
+        ],
+        "rc": 0,
+        "stdout": {
+          "lines": [
+            "6.1.141-rt36-ge46357c08ad5-dirty"
+          ],
+          "suppressed_sensitive_lines": 0
+        },
+        "stderr": {
+          "lines": [],
+          "suppressed_sensitive_lines": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "data": {
+        "argv": [
+          "nmcli",
+          "-t",
+          "-f",
+          "DEVICE,TYPE,STATE,CONNECTION",
+          "device",
+          "status"
+        ],
+        "rc": 0,
+        "stdout": {
+          "lines": [
+            "eth0:ethernet:connected:Wired connection 1",
+            "eth1:ethernet:connected:km3-direct",
+            "ttyUSB2:gsm:disconnected:",
+            "wlan0:wifi:disconnected:",
+            "p2p-dev-wlan0:wifi-p2p:disconnected:",
+            "Featureid0:ethernet:unavailable:",
+            "can0:can:unmanaged:",
+            "can1:can:unmanaged:",
+            "lo:loopback:unmanaged:"
+          ],
+          "suppressed_sensitive_lines": 0
+        },
+        "stderr": {
+          "lines": [],
+          "suppressed_sensitive_lines": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "data": {
+        "argv": [
+          "nmcli",
+          "-f",
+          "GENERAL.DEVICE,GENERAL.TYPE,GENERAL.STATE,GENERAL.NM-MANAGED,GENERAL.CONNECTION,IP4.ADDRESS,IP4.GATEWAY,IP4.ROUTE",
+          "device",
+          "show",
+          "usb0"
+        ],
+        "rc": 10,
+        "stdout": {
+          "lines": [],
+          "suppressed_sensitive_lines": 0
+        },
+        "stderr": {
+          "lines": [
+            "Error: Device 'usb0' not found."
+          ],
+          "suppressed_sensitive_lines": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "data": {
+        "argv": [
+          "ip",
+          "-j",
+          "-4",
+          "addr",
+          "show"
+        ],
+        "rc": 0,
+        "stdout": {
+          "lines": [
+            "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"127.0.0.1\",\"prefixlen\":8,\"scope\":\"host\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":4,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.0.246\",\"prefixlen\":23,\"broadcast\":\"192.168.1.255\",\"scope\":\"global\",\"dynamic\":true,\"noprefixroute\":true,\"label\":\"eth0\",\"valid_life_time\":214841,\"preferred_life_time\":214841}]},{\"ifindex\":5,\"ifname\":\"eth1\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.144.10\",\"prefixlen\":24,\"broadcast\":\"192.168.144.255\",\"scope\":\"global\",\"noprefixroute\":true,\"label\":\"eth1\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]"
+          ],
+          "suppressed_sensitive_lines": 0
+        },
+        "stderr": {
+          "lines": [],
+          "suppressed_sensitive_lines": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "data": {
+        "argv": [
+          "ip",
+          "-j",
+          "-4",
+          "route",
+          "show",
+          "table",
+          "main"
+        ],
+        "rc": 0,
+        "stdout": {
+          "lines": [
+            "[{\"dst\":\"default\",\"gateway\":\"192.168.1.1\",\"dev\":\"eth0\",\"protocol\":\"dhcp\",\"metric\":100,\"flags\":[]},{\"dst\":\"192.168.0.0/23\",\"dev\":\"eth0\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"192.168.0.246\",\"metric\":100,\"flags\":[]},{\"dst\":\"192.168.144.0/24\",\"dev\":\"eth1\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"192.168.144.10\",\"metric\":101,\"flags\":[]}]"
+          ],
+          "suppressed_sensitive_lines": 0
+        },
+        "stderr": {
+          "lines": [],
+          "suppressed_sensitive_lines": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "data": {
+        "argv": [
+          "ip",
+          "-j",
+          "route",
+          "get",
+          "192.168.0.1"
+        ],
+        "rc": 0,
+        "stdout": {
+          "lines": [
+            "[{\"dst\":\"192.168.0.1\",\"dev\":\"eth0\",\"prefsrc\":\"192.168.0.246\",\"flags\":[],\"uid\":0,\"cache\":[]}]"
+          ],
+          "suppressed_sensitive_lines": 0
+        },
+        "stderr": {
+          "lines": [],
+          "suppressed_sensitive_lines": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "data": {
+        "argv": [
+          "ip",
+          "-j",
+          "link",
+          "show",
+          "dev",
+          "usb0"
+        ],
+        "rc": 0,
+        "stdout": {
+          "lines": [
+            "[{\"ifindex\":9,\"ifname\":\"usb0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"pfifo_fast\",\"operstate\":\"UNKNOWN\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"02:0c:29:a3:9b:6d\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\"}]"
+          ],
+          "suppressed_sensitive_lines": 0
+        },
+        "stderr": {
+          "lines": [],
+          "suppressed_sensitive_lines": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "data": {
+        "argv": [
+          "ethtool",
+          "-i",
+          "usb0"
+        ],
+        "rc": 0,
+        "stdout": {
+          "lines": [
+            "driver: cdc_ether",
+            "version: 6.1.141-rt36-ge46357c08ad5-dirt",
+            "firmware-version: CDC Ethernet Device",
+            "expansion-rom-version: ",
+            "bus-info: usb-xhci-hcd.4.auto-1.3",
+            "supports-statistics: no",
+            "supports-test: no",
+            "supports-eeprom-access: no",
+            "supports-register-dump: no",
+            "supports-priv-flags: no"
+          ],
+          "suppressed_sensitive_lines": 0
+        },
+        "stderr": {
+          "lines": [],
+          "suppressed_sensitive_lines": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "data": {
+        "argv": [
+          "systemctl",
+          "show",
+          "NetworkManager",
+          "ModemManager",
+          "-p",
+          "Id",
+          "-p",
+          "ActiveState",
+          "-p",
+          "SubState"
+        ],
+        "rc": 0,
+        "stdout": {
+          "lines": [
+            "Id=NetworkManager.service",
+            "ActiveState=active",
+            "SubState=running",
+            "",
+            "Id=ModemManager.service",
+            "ActiveState=active",
+            "SubState=running"
+          ],
+          "suppressed_sensitive_lines": 0
+        },
+        "stderr": {
+          "lines": [],
+          "suppressed_sensitive_lines": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "data": {
+        "argv": [
+          "systemctl",
+          "show",
+          "km3-rt-controller",
+          "km3-core",
+          "km3-video",
+          "km3-can",
+          "-p",
+          "Id",
+          "-p",
+          "ActiveState",
+          "-p",
+          "SubState"
+        ],
+        "rc": 0,
+        "stdout": {
+          "lines": [
+            "Id=km3-rt-controller.service",
+            "ActiveState=active",
+            "SubState=running",
+            "",
+            "Id=km3-core.service",
+            "ActiveState=active",
+            "SubState=running",
+            "",
+            "Id=km3-video.service",
+            "ActiveState=active",
+            "SubState=running",
+            "",
+            "Id=km3-can.service",
+            "ActiveState=active",
+            "SubState=exited"
+          ],
+          "suppressed_sensitive_lines": 0
+        },
+        "stderr": {
+          "lines": [],
+          "suppressed_sensitive_lines": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "data": {
+        "argv": [
+          "pgrep",
+          "-a",
+          "dhclient"
+        ],
+        "rc": 1,
+        "stdout": {
+          "lines": [],
+          "suppressed_sensitive_lines": 0
+        },
+        "stderr": {
+          "lines": [],
+          "suppressed_sensitive_lines": 0
+        }
+      }
+    },
+    {
+      "kind": "modem_indices",
+      "data": {
+        "rc": 0,
+        "indices": [
+          "0"
+        ]
+      }
+    },
+    {
+      "kind": "modem_selected",
+      "data": {
+        "index": "0",
+        "rc": 0,
+        "fields": {
+          "generic": {
+            "manufacturer": "Quectel",
+            "model": "EC200A",
+            "revision": "EC200ACNHAR01A13M16",
+            "device": "/sys/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.4.auto/usb5/5-1/5-1.3",
+            "drivers": [
+              "cdc_ether",
+              "option"
+            ],
+            "plugin": "quectel",
+            "primary-port": "ttyUSB2",
+            "ports": [
+              "ttyUSB1 (at)",
+              "ttyUSB2 (at)",
+              "usb0 (net)"
+            ],
+            "state": "registered",
+            "state-failed-reason": "--",
+            "power-state": "on",
+            "access-technologies": [
+              "lte"
+            ],
+            "supported-modes": [
+              "allowed: any; preferred: none"
+            ],
+            "current-modes": "allowed: any; preferred: none",
+            "supported-bands": [],
+            "current-bands": []
+          },
+          "3gpp": {
+            "registration-state": "home"
+          },
+          "3gpp-eps": {}
+        }
+      }
+    },
+    {
+      "kind": "NM_config_whitelist",
+      "data": {
+        "path": "/etc/NetworkManager/NetworkManager.conf",
+        "selected": [
+          {
+            "section": "[main]",
+            "key": "plugins",
+            "value": "ifupdown,keyfile"
+          },
+          {
+            "section": "[ifupdown]",
+            "key": "managed",
+            "value": "false"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "NM_config_whitelist",
+      "data": {
+        "path": "/etc/NetworkManager/conf.d/10-ubuntu-fan.conf",
+        "selected": []
+      }
+    },
+    {
+      "kind": "NM_config_whitelist",
+      "data": {
+        "path": "/etc/NetworkManager/conf.d/default-wifi-powersave-on.conf",
+        "selected": []
+      }
+    },
+    {
+      "kind": "NM_config_whitelist",
+      "data": {
+        "path": "/run/NetworkManager/conf.d/10-globally-managed-devices.conf",
+        "selected": []
+      }
+    },
+    {
+      "kind": "NM_config_whitelist",
+      "data": {
+        "path": "/usr/lib/NetworkManager/conf.d/10-default-firewall-use-iptables.conf",
+        "selected": []
+      }
+    },
+    {
+      "kind": "NM_config_whitelist",
+      "data": {
+        "path": "/usr/lib/NetworkManager/conf.d/10-dns-resolved.conf",
+        "selected": [
+          {
+            "section": "[main]",
+            "key": "dns",
+            "value": "systemd-resolved"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "NM_config_whitelist",
+      "data": {
+        "path": "/usr/lib/NetworkManager/conf.d/10-globally-managed-devices.conf",
+        "selected": [
+          {
+            "section": "[keyfile]",
+            "key": "unmanaged-devices",
+            "value": "*,except:type:wifi,except:type:gsm,except:type:cdma"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "NM_config_whitelist",
+      "data": {
+        "path": "/usr/lib/NetworkManager/conf.d/no-mac-addr-change.conf",
+        "selected": [
+          {
+            "section": "[device-31-mac-addr-change]",
+            "key": "match-device",
+            "value": "driver:eagle_sdio,driver:wl"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "state_or_lease_selected",
+      "data": {
+        "path": "/run/NetworkManager/devices/4",
+        "size": 110,
+        "mtime": 1794099915.8050275,
+        "selected_lines": [
+          "managed=true",
+          "connection-uuid=dd5206f4-843a-358a-8794-8a26b7268285",
+          "route-metric-default-effective=100"
+        ]
+      }
+    },
+    {
+      "kind": "state_or_lease_selected",
+      "data": {
+        "path": "/run/NetworkManager/devices/5",
+        "size": 143,
+        "mtime": 1794211420.5657053,
+        "selected_lines": [
+          "managed=true",
+          "connection-uuid=c9dc9dbe-39e4-5e50-b8bf-b083708c7b32",
+          "route-metric-default-effective=101",
+          "route-metric-default-aspired=100"
+        ]
+      }
+    },
+    {
+      "kind": "state_or_lease_selected",
+      "data": {
+        "path": "/run/NetworkManager/devices/7",
+        "size": 58,
+        "mtime": 1794219169.1030617,
+        "selected_lines": [
+          "managed=true"
+        ]
+      }
+    },
+    {
+      "kind": "state_or_lease_selected",
+      "data": {
+        "path": "/run/NetworkManager/devices/9",
+        "size": 0,
+        "mtime": 1794099944.144253,
+        "selected_lines": []
+      }
+    },
+    {
+      "kind": "state_or_lease_selected",
+      "data": {
+        "path": "/var/lib/NetworkManager/internal-0a061dec-a85a-3f99-9801-799cd87ec19c-eth0.lease",
+        "size": 60,
+        "mtime": 1793667629.1440303,
+        "selected_lines": [
+          "ADDRESS=192.168.0.246"
+        ]
+      }
+    },
+    {
+      "kind": "state_or_lease_selected",
+      "data": {
+        "path": "/var/lib/NetworkManager/internal-2d03e5d0-c0ea-317a-889a-993e8f92ac0c-usb0.lease",
+        "size": 61,
+        "mtime": 1794099927.536121,
+        "selected_lines": [
+          "ADDRESS=192.168.43.100"
+        ]
+      }
+    },
+    {
+      "kind": "state_or_lease_selected",
+      "data": {
+        "path": "/var/lib/NetworkManager/internal-dd5206f4-843a-358a-8794-8a26b7268285-eth0.lease",
+        "size": 60,
+        "mtime": 1794229516.126345,
+        "selected_lines": [
+          "ADDRESS=192.168.0.246"
+        ]
+      }
+    },
+    {
+      "kind": "NM_device_timeline",
+      "data": {
+        "rc": 0,
+        "selected": {
+          "lines": [
+            "2026-11-05T08:38:06+0800 SBC3588 NetworkManager[794]: <info>  [1793839086.0638] NetworkManager (version 1.36.6) is starting... (for the first time)",
+            "2026-11-05T08:38:16+0800 SBC3588 NetworkManager[794]: <info>  [1793839096.9175] manager: (usb0): new Ethernet device (/org/freedesktop/NetworkManager/Devices/9)",
+            "2026-11-05T08:38:16+0800 SBC3588 NetworkManager[794]: <info>  [1793839096.9876] device (usb0): state change: unmanaged -> unavailable (reason 'managed', sys-iface-state: 'external')",
+            "2026-11-05T08:38:16+0800 SBC3588 NetworkManager[794]: <info>  [1793839096.9910] device (usb0): carrier: link connected",
+            "2026-11-05T08:38:16+0800 SBC3588 NetworkManager[794]: <info>  [1793839096.9958] settings: (usb0): created default wired connection 'Wired connection 4'",
+            "2026-11-05T08:38:16+0800 SBC3588 NetworkManager[794]: <info>  [1793839096.9977] device (usb0): state change: unavailable -> disconnected (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-05T08:38:17+0800 SBC3588 NetworkManager[794]: <info>  [1793839097.0024] device (usb0): Activation: starting connection 'Wired connection 4' (2d03e5d0-c0ea-317a-889a-993e8f92ac0c)",
+            "2026-11-05T08:38:17+0800 SBC3588 NetworkManager[794]: <info>  [1793839097.0033] device (usb0): state change: disconnected -> prepare (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-05T08:38:17+0800 SBC3588 NetworkManager[794]: <info>  [1793839097.0047] device (usb0): state change: prepare -> config (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-05T08:38:17+0800 SBC3588 NetworkManager[794]: <info>  [1793839097.0058] device (usb0): state change: config -> ip-config (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-05T08:38:17+0800 SBC3588 NetworkManager[794]: <info>  [1793839097.0075] dhcp4 (usb0): activation: beginning transaction (timeout in 45 seconds)",
+            "2026-11-05T08:38:21+0800 SBC3588 NetworkManager[794]: <info>  [1793839101.7030] dhcp4 (usb0): state changed new lease, address=192.168.43.100",
+            "2026-11-05T08:38:21+0800 SBC3588 NetworkManager[794]: <info>  [1793839101.7075] device (usb0): state change: ip-config -> ip-check (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-05T08:38:21+0800 SBC3588 NetworkManager[794]: <info>  [1793839101.7128] device (usb0): state change: ip-check -> secondaries (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-05T08:38:21+0800 SBC3588 NetworkManager[794]: <info>  [1793839101.7134] device (usb0): state change: secondaries -> activated (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-05T08:38:21+0800 SBC3588 NetworkManager[794]: <info>  [1793839101.7189] device (usb0): Activation: successful, device activated.",
+            "2026-11-05T08:38:37+0800 SBC3588 NetworkManager[794]: <info>  [1793839117.7405] device (usb0): state change: activated -> unmanaged (reason 'removed', sys-iface-state: 'removed')",
+            "2026-11-05T08:38:37+0800 SBC3588 NetworkManager[794]: <info>  [1793839117.7490] dhcp4 (usb0): canceled DHCP transaction",
+            "2026-11-05T08:38:37+0800 SBC3588 NetworkManager[794]: <info>  [1793839117.7490] dhcp4 (usb0): activation: beginning transaction (timeout in 45 seconds)",
+            "2026-11-05T08:38:37+0800 SBC3588 NetworkManager[794]: <info>  [1793839117.7490] dhcp4 (usb0): state changed no lease",
+            "2026-11-05T08:38:37+0800 SBC3588 NetworkManager[794]: <info>  [1793839117.7515] manager: (ttyUSB2): new Broadband device (/org/freedesktop/NetworkManager/Devices/10)",
+            "2026-11-05T08:38:37+0800 SBC3588 NetworkManager[794]: <info>  [1793839117.7518] device (ttyUSB2): state change: unmanaged -> unavailable (reason 'managed', sys-iface-state: 'external')",
+            "2026-11-05T08:38:37+0800 SBC3588 NetworkManager[794]: <info>  [1793839117.7520] device (ttyUSB2): modem state 'enabling'",
+            "2026-11-05T08:38:37+0800 SBC3588 NetworkManager[794]: <info>  [1793839117.7602] device (ttyUSB2): state change: unavailable -> disconnected (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-05T15:24:47+0800 SBC3588 NetworkManager[767]: <info>  [1793863487.9957] NetworkManager (version 1.36.6) is starting... (for the first time)",
+            "2026-11-05T15:24:58+0800 SBC3588 NetworkManager[767]: <info>  [1793863498.9142] manager: (usb0): new Ethernet device (/org/freedesktop/NetworkManager/Devices/9)",
+            "2026-11-05T15:24:58+0800 SBC3588 NetworkManager[767]: <info>  [1793863498.9754] device (usb0): state change: unmanaged -> unavailable (reason 'managed', sys-iface-state: 'external')",
+            "2026-11-05T15:24:58+0800 SBC3588 NetworkManager[767]: <info>  [1793863498.9763] device (usb0): carrier: link connected",
+            "2026-11-05T15:24:58+0800 SBC3588 NetworkManager[767]: <info>  [1793863498.9779] settings: (usb0): created default wired connection 'Wired connection 4'",
+            "2026-11-05T15:24:58+0800 SBC3588 NetworkManager[767]: <info>  [1793863498.9783] device (usb0): state change: unavailable -> disconnected (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-05T15:24:58+0800 SBC3588 NetworkManager[767]: <info>  [1793863498.9794] device (usb0): Activation: starting connection 'Wired connection 4' (2d03e5d0-c0ea-317a-889a-993e8f92ac0c)",
+            "2026-11-05T15:24:58+0800 SBC3588 NetworkManager[767]: <info>  [1793863498.9797] device (usb0): state change: disconnected -> prepare (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-05T15:24:58+0800 SBC3588 NetworkManager[767]: <info>  [1793863498.9799] device (usb0): state change: prepare -> config (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-05T15:24:58+0800 SBC3588 NetworkManager[767]: <info>  [1793863498.9804] device (usb0): state change: config -> ip-config (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-05T15:24:58+0800 SBC3588 NetworkManager[767]: <info>  [1793863498.9813] dhcp4 (usb0): activation: beginning transaction (timeout in 45 seconds)",
+            "2026-11-05T15:25:03+0800 SBC3588 NetworkManager[767]: <info>  [1793863503.3211] dhcp4 (usb0): state changed new lease, address=192.168.43.100",
+            "2026-11-05T15:25:03+0800 SBC3588 NetworkManager[767]: <info>  [1793863503.3228] device (usb0): state change: ip-config -> ip-check (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-05T15:25:03+0800 SBC3588 NetworkManager[767]: <info>  [1793863503.3291] device (usb0): state change: ip-check -> secondaries (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-05T15:25:03+0800 SBC3588 NetworkManager[767]: <info>  [1793863503.3294] device (usb0): state change: secondaries -> activated (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-05T15:25:03+0800 SBC3588 NetworkManager[767]: <info>  [1793863503.3310] device (usb0): Activation: successful, device activated.",
+            "2026-11-05T15:25:19+0800 SBC3588 NetworkManager[767]: <info>  [1793863519.9405] device (usb0): state change: activated -> unmanaged (reason 'removed', sys-iface-state: 'removed')",
+            "2026-11-05T15:25:19+0800 SBC3588 NetworkManager[767]: <info>  [1793863519.9505] dhcp4 (usb0): canceled DHCP transaction",
+            "2026-11-05T15:25:19+0800 SBC3588 NetworkManager[767]: <info>  [1793863519.9505] dhcp4 (usb0): activation: beginning transaction (timeout in 45 seconds)",
+            "2026-11-05T15:25:19+0800 SBC3588 NetworkManager[767]: <info>  [1793863519.9505] dhcp4 (usb0): state changed no lease",
+            "2026-11-05T15:25:19+0800 SBC3588 NetworkManager[767]: <info>  [1793863519.9531] manager: (ttyUSB2): new Broadband device (/org/freedesktop/NetworkManager/Devices/10)",
+            "2026-11-05T15:25:19+0800 SBC3588 NetworkManager[767]: <info>  [1793863519.9534] device (ttyUSB2): state change: unmanaged -> unavailable (reason 'managed', sys-iface-state: 'external')",
+            "2026-11-05T15:25:19+0800 SBC3588 NetworkManager[767]: <info>  [1793863519.9536] device (ttyUSB2): modem state 'enabling'",
+            "2026-11-05T15:25:19+0800 SBC3588 NetworkManager[767]: <info>  [1793863519.9628] device (ttyUSB2): state change: unavailable -> disconnected (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-05T16:23:01+0800 SBC3588 NetworkManager[767]: <info>  [1793866981.4453] device (ttyUSB2): state change: disconnected -> unmanaged (reason 'unmanaged', sys-iface-state: 'managed')",
+            "2026-11-06T10:49:59+0800 SBC3588 NetworkManager[7847]: <info>  [1793933399.4731] NetworkManager (version 1.36.6) is starting... (after a restart)",
+            "2026-11-06T10:49:59+0800 SBC3588 NetworkManager[7847]: <info>  [1793933399.7046] device (usb0): carrier: link connected",
+            "2026-11-06T10:49:59+0800 SBC3588 NetworkManager[7847]: <info>  [1793933399.7052] manager: (usb0): new Ethernet device (/org/freedesktop/NetworkManager/Devices/7)",
+            "2026-11-06T10:49:59+0800 SBC3588 NetworkManager[7847]: <info>  [1793933399.7066] settings: (usb0): created default wired connection 'Wired connection 4'",
+            "2026-11-06T10:49:59+0800 SBC3588 NetworkManager[7847]: <info>  [1793933399.7075] device (usb0): state change: unmanaged -> unavailable (reason 'connection-assumed', sys-iface-state: 'external')",
+            "2026-11-06T10:49:59+0800 SBC3588 NetworkManager[7847]: <info>  [1793933399.7080] device (usb0): state change: unavailable -> disconnected (reason 'connection-assumed', sys-iface-state: 'external')",
+            "2026-11-06T10:49:59+0800 SBC3588 NetworkManager[7847]: <info>  [1793933399.7087] device (usb0): Activation: starting connection 'usb0' (2846f02f-aa92-46ac-a54f-4d653250c5eb)",
+            "2026-11-06T10:49:59+0800 SBC3588 NetworkManager[7847]: <info>  [1793933399.8233] device (usb0): state change: disconnected -> prepare (reason 'none', sys-iface-state: 'external')",
+            "2026-11-06T10:49:59+0800 SBC3588 NetworkManager[7847]: <info>  [1793933399.8235] device (usb0): state change: prepare -> config (reason 'none', sys-iface-state: 'external')",
+            "2026-11-06T10:49:59+0800 SBC3588 NetworkManager[7847]: <info>  [1793933399.8237] device (usb0): state change: config -> ip-config (reason 'none', sys-iface-state: 'external')",
+            "2026-11-06T10:49:59+0800 SBC3588 NetworkManager[7847]: <info>  [1793933399.8254] device (usb0): state change: ip-config -> ip-check (reason 'none', sys-iface-state: 'external')",
+            "2026-11-06T10:49:59+0800 SBC3588 NetworkManager[7847]: <info>  [1793933399.8287] device (usb0): state change: ip-check -> secondaries (reason 'none', sys-iface-state: 'external')",
+            "2026-11-06T10:49:59+0800 SBC3588 NetworkManager[7847]: <info>  [1793933399.8299] device (usb0): state change: secondaries -> activated (reason 'none', sys-iface-state: 'external')",
+            "2026-11-06T10:49:59+0800 SBC3588 NetworkManager[7847]: <info>  [1793933399.8303] device (usb0): Activation: successful, device activated.",
+            "2026-11-08T09:05:12+0800 SBC3588 NetworkManager[1009]: <info>  [1794099912.0468] NetworkManager (version 1.36.6) is starting... (for the first time)",
+            "2026-11-08T09:05:22+0800 SBC3588 NetworkManager[1009]: <info>  [1794099922.9405] manager: (usb0): new Ethernet device (/org/freedesktop/NetworkManager/Devices/9)",
+            "2026-11-08T09:05:22+0800 SBC3588 NetworkManager[1009]: <info>  [1794099922.9894] device (usb0): state change: unmanaged -> unavailable (reason 'managed', sys-iface-state: 'external')",
+            "2026-11-08T09:05:22+0800 SBC3588 NetworkManager[1009]: <info>  [1794099922.9903] device (usb0): carrier: link connected",
+            "2026-11-08T09:05:22+0800 SBC3588 NetworkManager[1009]: <info>  [1794099922.9917] settings: (usb0): created default wired connection 'Wired connection 4'",
+            "2026-11-08T09:05:22+0800 SBC3588 NetworkManager[1009]: <info>  [1794099922.9921] device (usb0): state change: unavailable -> disconnected (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-08T09:05:22+0800 SBC3588 NetworkManager[1009]: <info>  [1794099922.9973] device (usb0): Activation: starting connection 'Wired connection 4' (2d03e5d0-c0ea-317a-889a-993e8f92ac0c)",
+            "2026-11-08T09:05:22+0800 SBC3588 NetworkManager[1009]: <info>  [1794099922.9975] device (usb0): state change: disconnected -> prepare (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-08T09:05:22+0800 SBC3588 NetworkManager[1009]: <info>  [1794099922.9979] device (usb0): state change: prepare -> config (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-08T09:05:23+0800 SBC3588 NetworkManager[1009]: <info>  [1794099923.0006] device (usb0): state change: config -> ip-config (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-08T09:05:23+0800 SBC3588 NetworkManager[1009]: <info>  [1794099923.0026] dhcp4 (usb0): activation: beginning transaction (timeout in 45 seconds)",
+            "2026-11-08T09:05:27+0800 SBC3588 NetworkManager[1009]: <info>  [1794099927.5424] dhcp4 (usb0): state changed new lease, address=192.168.43.100",
+            "2026-11-08T09:05:27+0800 SBC3588 NetworkManager[1009]: <info>  [1794099927.5441] device (usb0): state change: ip-config -> ip-check (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-08T09:05:27+0800 SBC3588 NetworkManager[1009]: <info>  [1794099927.5504] device (usb0): state change: ip-check -> secondaries (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-08T09:05:27+0800 SBC3588 NetworkManager[1009]: <info>  [1794099927.5506] device (usb0): state change: secondaries -> activated (reason 'none', sys-iface-state: 'managed')",
+            "2026-11-08T09:05:27+0800 SBC3588 NetworkManager[1009]: <info>  [1794099927.5525] device (usb0): Activation: successful, device activated.",
+            "2026-11-08T09:05:44+0800 SBC3588 NetworkManager[1009]: <info>  [1794099944.1367] device (usb0): state change: activated -> unmanaged (reason 'removed', sys-iface-state: 'removed')",
+            "2026-11-08T09:05:44+0800 SBC3588 NetworkManager[1009]: <info>  [1794099944.1441] dhcp4 (usb0): canceled DHCP transaction",
+            "2026-11-08T09:05:44+0800 SBC3588 NetworkManager[1009]: <info>  [1794099944.1441] dhcp4 (usb0): activation: beginning transaction (timeout in 45 seconds)",
+            "2026-11-08T09:05:44+0800 SBC3588 NetworkManager[1009]: <info>  [1794099944.1442] dhcp4 (usb0): state changed no lease",
+            "2026-11-08T09:05:44+0800 SBC3588 NetworkManager[1009]: <info>  [1794099944.1521] manager: (ttyUSB2): new Broadband device (/org/freedesktop/NetworkManager/Devices/10)",
+            "2026-11-08T09:05:44+0800 SBC3588 NetworkManager[1009]: <info>  [1794099944.1533] device (ttyUSB2): state change: unmanaged -> unavailable (reason 'managed', sys-iface-state: 'external')",
+            "2026-11-08T09:05:44+0800 SBC3588 NetworkManager[1009]: <info>  [1794099944.1541] device (ttyUSB2): modem state 'enabling'",
+            "2026-11-08T09:05:44+0800 SBC3588 NetworkManager[1009]: <info>  [1794099944.1626] device (ttyUSB2): state change: unavailable -> disconnected (reason 'none', sys-iface-state: 'managed')"
+          ],
+          "suppressed_sensitive_lines": 0
+        },
+        "total_input_lines": 922,
+        "selected_input_lines": 129
+      }
+    },
+    {
+      "kind": "udev_rules_selected",
+      "data": {
+        "path": "/lib/udev/rules.d/85-nm-unmanaged.rules",
+        "lines": [
+          "ENV{INTERFACE}==\"vboxnet[0-9]*\", ENV{NM_UNMANAGED}=\"1\"",
+          "ATTR{address}==\"00:50:56:*\", ENV{INTERFACE}==\"vmnet[0-9]*\", ENV{NM_UNMANAGED}=\"1\"",
+          "ATTR{address}==\"00:1c:42:*\", ENV{INTERFACE}==\"vnic[0-9]*\", ENV{NM_UNMANAGED}=\"1\"",
+          "ENV{ID_NET_DRIVER}==\"veth\", ENV{NM_UNMANAGED}=\"1\"",
+          "ENV{DEVTYPE}==\"gadget\", ENV{NM_UNMANAGED}=\"1\""
+        ]
+      }
+    },
+    {
+      "kind": "udev_rules_selected",
+      "data": {
+        "path": "/usr/lib/udev/rules.d/85-nm-unmanaged.rules",
+        "lines": [
+          "ENV{INTERFACE}==\"vboxnet[0-9]*\", ENV{NM_UNMANAGED}=\"1\"",
+          "ATTR{address}==\"00:50:56:*\", ENV{INTERFACE}==\"vmnet[0-9]*\", ENV{NM_UNMANAGED}=\"1\"",
+          "ATTR{address}==\"00:1c:42:*\", ENV{INTERFACE}==\"vnic[0-9]*\", ENV{NM_UNMANAGED}=\"1\"",
+          "ENV{ID_NET_DRIVER}==\"veth\", ENV{NM_UNMANAGED}=\"1\"",
+          "ENV{DEVTYPE}==\"gadget\", ENV{NM_UNMANAGED}=\"1\""
+        ]
+      }
+    }
+  ]
+}

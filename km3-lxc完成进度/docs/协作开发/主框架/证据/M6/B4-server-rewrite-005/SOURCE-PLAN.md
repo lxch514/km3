@@ -1,0 +1,9 @@
+# Review scope005
+
+Review `metadata-correction-lineage.json` for the complete002→003 and004→005 runtime/test allowlist byte and AST comparisons. `correction_lineage.py` stores the parser as an explicit transformation literal rather than trusting the implementation under comparison. Its original-input index is checked against original stage bytes. Review the three identical `postgres_metadata_us` functions and four changed result-evidence call sites; signed protocol parsers remain unchanged.
+
+`algorithm-lineage.json` independently keeps original `../B4-server-rewrite-003` as baseline. Its allowlist includes only previously accepted004 schema/audit/marker names, fixed008 release/RT/video pins, repeated per-query VPS memory>=307200KiB guards, new005 names and the separate metadata-only parser. Transaction bytes/SQL shape, one core cycle and guarded original-core recovery, signature/deadline/capture budgets, native ACK false/EUNAUTHORIZED, no RESULT and six passive samples with strict submit/dispatch/stop delta0 remain unchanged.
+
+005 `PREP` points to new `B4-live-prep-003`; `OLD` still points to `B4-server-rewrite-003`. New outer schemas, provenance schema, audit action, remote/local once paths, algorithm/status names and previous-preparation constraint labels consistently use005/003. No old markers are reset or reused. Neither original source77 files nor installed APK pins were changed. B5 is outside this correction.
+
+Default closed contract/freeze and all hashes are regenerated locally. Root must provide new exact source/input approval after independent review, including existing trusted hosts and original proof provenance. This task issues no actual authorization. All runtime fields remain measured-only future values, and old failure timestamps remain original evidence.

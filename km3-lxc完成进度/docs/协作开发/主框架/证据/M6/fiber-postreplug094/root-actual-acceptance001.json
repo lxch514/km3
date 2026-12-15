@@ -1,0 +1,64 @@
+{
+  "schema": "km3-root-physical-replug094-composite-v1",
+  "root_accepted": true,
+  "accepted": true,
+  "measured_epoch": 1794211576.152365,
+  "scope": "USER_CONFIRMED_REPLUG_B_BEFORE_A_AFTER_COMPOSITE",
+  "user_confirmation": "已插回",
+  "physical_event_time_measured": false,
+  "transition_latency": "NOT_MEASURED;081 timedout before reply;failure and gap preserved",
+  "before_B": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-unplug081/replug-receipt.json",
+    "sha256": "181b9a9d97fc8119d294634d4684e5016ce3acc875f6a1d58e7fe8c90a764dad"
+  },
+  "actual094": {
+    "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-postreplug094/receipt.json",
+    "sha256": "f67020a6b102802177897274676baa5ee12bf6a33fa2bea690f7aee92cd25b2f"
+  },
+  "samples_a": [
+    {
+      "channel": "A",
+      "freshness": "FRESH",
+      "age_seconds": 0,
+      "age_kind": "SECONDS",
+      "observed_utc": "2026-11-09T08:06:19.685305+00:00",
+      "observed_monotonic": 1835943.748349901,
+      "task_id": 74,
+      "pid": 28215
+    },
+    {
+      "channel": "A",
+      "freshness": "FRESH",
+      "age_seconds": 0,
+      "age_kind": "SECONDS",
+      "observed_utc": "2026-11-09T08:06:26.439898+00:00",
+      "observed_monotonic": 1835950.502941652,
+      "task_id": 74,
+      "pid": 28215
+    },
+    {
+      "channel": "A",
+      "freshness": "FRESH",
+      "age_seconds": 0,
+      "age_kind": "SECONDS",
+      "observed_utc": "2026-11-09T08:06:34.561016+00:00",
+      "observed_monotonic": 1835958.624060229,
+      "task_id": 74,
+      "pid": 28215
+    }
+  ],
+  "final_confirmation": {
+    "channel": "A",
+    "freshness": "FRESH",
+    "age_seconds": 0,
+    "age_kind": "SECONDS",
+    "observed_utc": "2026-11-09T08:06:40.970930+00:00",
+    "observed_monotonic": 1835965.033981152,
+    "task_id": 74,
+    "pid": 28215
+  },
+  "post_identity_verified": true,
+  "source_sequence": "not extracted; no increasing sequence claim",
+  "no_control_commands": true,
+  "inflight_unknown": "onlythisround composite approved083;literalphysicalinflightNOTTESTED"
+}

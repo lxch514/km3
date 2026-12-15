@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-17T15:16:35+08:00",
+  "user_report": "can1 accidentally unplugged; reconnected for retry, exact prior affected period unknown",
+  "same_script_and_command": true,
+  "request_id": "0x241",
+  "sender_rc": 0,
+  "acceptance_rc": 1,
+  "communication_success": false,
+  "application_send_calls": 1,
+  "capture_rx_lines": 0,
+  "capture_tx_lines": [
+    " (000.000000)  can1  TX - -  241   [8]  9A 00 00 00 00 00 00 00"
+  ],
+  "receive_window_seconds": 1,
+  "can1_after_state": "ERROR-ACTIVE",
+  "can1_after_berr": {
+    "tx": 0,
+    "rx": 0
+  },
+  "can1_before_successful_tx_rx": [
+    46,
+    89
+  ],
+  "can1_after_successful_tx_rx": [
+    47,
+    90
+  ],
+  "network_rx_counter_note": "RX netdevice statistic increased by1 but capture has only TX; no motor RX or source inferred from counter",
+  "can0_full_unchanged": true,
+  "protected_unchanged": true,
+  "can1_static_unchanged": true,
+  "no_listener_after": true,
+  "node1_reply": "not observed",
+  "addresses_141_143_243": "not queried in this round",
+  "controls_parameters_motion_power_cycle": "none",
+  "scope": "repeat241 only after user-reported physical change; no further CAN after no response",
+  "interpretation": "controller transmission errors did not recur and successful TX rose1; no qualifying motor response, request241 support not established"
+}

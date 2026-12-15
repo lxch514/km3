@@ -1,0 +1,40 @@
+{
+  "status": "CLOSED_AWAITING_FINAL81_AND_APK_AND_ROOT_GO",
+  "requested_route": {
+    "role": "laborer",
+    "model": "gpt-6.1-sol",
+    "effort": "medium",
+    "last_token_usage.input_tokens": "unknown",
+    "input_estimate": 23000,
+    "estimate_source": "delegator focused task packet",
+    "resolved_runtime_metadata": "unavailable; not claimed"
+  },
+  "verification": [
+    {
+      "command": "python3 -m unittest discover -s tools/testing/g30-upgrade063 -p test_upgrade.py -v",
+      "exit_code": 0,
+      "result": "14 tests OK; synthetic process/XML only"
+    },
+    {
+      "command": "python3 tools/testing/g30-upgrade063/upgrade.py",
+      "exit_code": 0,
+      "result": "LOCAL_ONLY_NO_ADB; old78 and two same-signer APKs; new_pins_present=false"
+    },
+    {
+      "command": "python3 tools/testing/g30-upgrade063/upgrade.py --check-complete",
+      "exit_code": 1,
+      "result": "STOPPED PLAN_CLOSED; expected"
+    }
+  ],
+  "device_operations": 0,
+  "network_operations": 0,
+  "upgrades": 0,
+  "cleanup": "fixture temp dirs removed; frozen old APKs intentionally retained; __pycache__ removed before handoff",
+  "limits": [
+    "final81 manifest/frozen source/new APK not provided",
+    "UI helper extraction/new source semantic acceptance required from root",
+    "fresh root GO required",
+    "seq3 and 1Hz excluded; assigned to064/065",
+    "no device/hardware acceptance claimed"
+  ]
+}

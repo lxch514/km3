@@ -1,0 +1,976 @@
+--- before/server/deploy/systemd/km3-server-acme-renew.service
++++ after/server/deploy/systemd/km3-server-acme-renew.service
+@@ -7,7 +7,7 @@
+ Type=oneshot
+ User=root
+ Group=root
+-ExecStart=/usr/bin/python3 /opt/km3-server/maintenance/server_acme_renew.py --apply
++ExecStart=/usr/bin/python3 /opt/km3-server/maintenance/server_acme_renew.py --apply --site /etc/km3-server/maintenance-site.json
+ Environment=PYTHONDONTWRITEBYTECODE=1
+ UMask=0077
+ RuntimeDirectory=km3-server-acme
+@@ -24,7 +24,9 @@
+ RestrictSUIDSGID=true
+ RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_FOWNER
+-ReadWritePaths=/var/lib/km3-server/acme /root/rtmp/certs/api.km3.robot.klnzz.com /root/rtmp/well-known/api.km3.robot.klnzz.com /run/km3-server-acme
++# Required site drop-in adds ONLY its exact certificate and challenge directories.
++# See tools/server-maintenance-site.example.json; no site-specific defaults here.
++ReadWritePaths=/var/lib/km3-server/acme /run/km3-server-acme
+ MemoryMax=128M
+ TasksMax=64
+ TimeoutStartSec=15min
+--- before/tools/deploy_board.py
++++ after/tools/deploy_board.py
+@@ -224,6 +224,7 @@
+     result.add_argument('--data-source', default='/mnt/ssd', help='已挂载可写数据盘根（默认 /mnt/ssd），创建 km3-data bind 到 /data')
+     result.add_argument('--activate', action='store_true', help='显式停止/替换单元/启用启动四服务；失败恢复原服务状态，要求已完成字段置备')
+     result.add_argument('--preserve-can-state', action='store_true', help='M7升级：要求CAN DOWN/TX0且CAN服务active/exited；不改动CAN单元，失败回滚保守保持旧RT停止')
++    result.add_argument('--initialize-security-state', action='store_true', help='仅首次置备：允许缺失replay初始化；历史command_seq高水位永久丢失，旧签名命令可能重受理，要求--activate')
+     result.add_argument('--with-manual-tool', action='store_true', help='同时重建并打包独立 C++ PMP4010 手动工具')
+     return result
+ 
+@@ -234,6 +235,10 @@
+     ssh = None
+     receipt = {'exit_code': 1, 'events': [], 'limitations': LIMITATIONS}
+     try:
++        require(not args.initialize_security_state or args.activate, '--initialize-security-state要求--activate')
++        if args.initialize_security_state:
++            receipt['security_state_initialization_risk'] = '历史command_seq高水位永久丢失，旧签名命令可能重新被受理；回滚不得恢复或删除replay/latch/trust'
++            print('风险：' + receipt['security_state_initialization_risk'], flush=True)
+         safe_path(args.data_source)
+         if args.version:
+             token(args.version)
+@@ -274,6 +279,8 @@
+                 apply_cmd.append('--activate')
+             if args.preserve_can_state:
+                 apply_cmd.append('--preserve-can-state')
++            if args.initialize_security_state:
++                apply_cmd.append('--initialize-security-state')
+             if args.with_manual_tool:
+                 apply_cmd.append('--with-manual-tool')
+             print('只读检查结束；未构建、未上传或写入设备。安装命令：' + shlex.join(apply_cmd))
+@@ -299,7 +306,7 @@
+         print('[4/4] 上传新版本 {}，板端校验、安装并原子切换 …'.format(version), flush=True)
+         result = ssh.call(['--data-source', args.data_source, '--apply', '--package-sha256', digest(blob),
+                            '--device-id', args.device_id, '--expected-serial', status['serial'],
+-                           '--expected-boot-id', status['boot_id']] + (['--activate'] if args.activate else []) + (['--preserve-can-state'] if args.preserve_can_state else []), blob)
++                           '--expected-boot-id', status['boot_id']] + (['--activate'] if args.activate else []) + (['--preserve-can-state'] if args.preserve_can_state else []) + (['--initialize-security-state'] if args.initialize_security_state else []), blob)
+         receipt['remote_receipt'] = result
+         receipt['exit_code'] = 0
+         print('安装完成：{}；启动状态详见远端 receipt。'.format(version))
+--- before/tools/deploy_board_remote.py
++++ after/tools/deploy_board_remote.py
+@@ -472,7 +472,8 @@
+                 '数据源 km3-data 已有未接管数据，拒绝覆盖')
+         return {'kind': 'bind', 'source': source, 'directory': source + '/km3-data', 'target': '/data', 'uuid': source_uuid}
+ 
+-    def apply(self, source, blob, package_hash, device_id='', expected_identity=None, activate=False, preserve_can_state=False):
++    def apply(self, source, blob, package_hash, device_id='', expected_identity=None, activate=False, preserve_can_state=False, initialize_security_state=False):
++        require(not initialize_security_state or activate, '--initialize-security-state要求--activate')
+         if device_id:
+             validate_device_id(device_id)
+         manifest, files = unpack(blob, package_hash)
+@@ -501,9 +502,9 @@
+             require((locked['serial'], locked['boot_id']) == (before['serial'], before['boot_id']), '锁内目标身份变化，停止安装')
+             require(locked['ready'], '锁内预检拒绝：' + '；'.join(locked['blockers']))
+             require(not os.path.lexists(release), '锁内同名版本已存在，禁止覆盖：' + version)
+-            return self.install(locked, source, manifest, files, package_hash, device_id, activate, preserve_can_state)
+-
+-    def install(self, before, source, manifest, files, package_hash, device_id, activate=False, preserve_can_state=False):
++            return self.install(locked, source, manifest, files, package_hash, device_id, activate, preserve_can_state, initialize_security_state)
++
++    def install(self, before, source, manifest, files, package_hash, device_id, activate=False, preserve_can_state=False, initialize_security_state=False):
+         version = manifest['version']
+         managed_units = tuple(u for u in UNITS if not preserve_can_state or u != 'km3-can.service')
+         stop_units = [u for u in ('km3-video.service', 'km3-core.service', 'km3-rt-controller.service', 'km3-can.service') if u in managed_units]
+@@ -618,6 +619,9 @@
+                 require(state_path.startswith('/data/') and '..' not in state_path.split('/'), '持久state必须在/data')
+                 self.no_links(state_path)
+                 if not self.p(state_path).exists():
++                    require(initialize_security_state, '防重放状态缺失，拒绝部署；仅首次置备时显式传入--initialize-security-state。风险：历史command_seq高水位永久丢失，旧签名命令可能重新被受理，不能通过回滚恢复')
++                    receipt['security_state_initialization_risk'] = '显式初始化：历史command_seq高水位永久丢失，旧签名命令可能重新被受理；回滚不得恢复或删除replay/latch/trust'
++                    write_journal()
+                     self.s.run(['runuser', '-u', 'km3', '--', str(stage / 'km3-core'), '--config', str(candidate), '--initialize-security-state'])
+                     require(self.p(state_path).is_file(), '安全state初始化未生成文件；拒绝启动')
+                     receipt['security_state_initialized'] = state_path
+@@ -919,6 +923,7 @@
+     parser.add_argument('--apply', action='store_true')
+     parser.add_argument('--activate', action='store_true')
+     parser.add_argument('--preserve-can-state', action='store_true')
++    parser.add_argument('--initialize-security-state', action='store_true')
+     parser.add_argument('--package-sha256')
+     parser.add_argument('--device-id', default='')
+     parser.add_argument('--expected-serial')
+@@ -929,7 +934,7 @@
+         if args.apply:
+             require(args.expected_serial is not None and args.expected_boot_id is not None, '安装缺构建前目标身份约束')
+             result = board.apply(args.data_source, sys.stdin.buffer.read(LIMIT + 1),
+-                                 args.package_sha256, args.device_id, (args.expected_serial, args.expected_boot_id), args.activate, args.preserve_can_state)
++                                 args.package_sha256, args.device_id, (args.expected_serial, args.expected_boot_id), args.activate, args.preserve_can_state, args.initialize_security_state)
+         else:
+             result = board.snapshot(args.data_source, args.activate, args.preserve_can_state)
+         print(json.dumps(result, ensure_ascii=False))
+--- before/tools/install_server_renewal.py
++++ after/tools/install_server_renewal.py
+@@ -65,7 +65,7 @@
+     return p.stdout
+ 
+ 
+-def remote_install(stage):
++def remote_install(stage, site):
+     if os.geteuid()!=0:raise RuntimeError('remote root required')
+     os.umask(0o077)
+     manifest=json.loads((stage/'manifest.json').read_text())
+@@ -75,7 +75,8 @@
+         p=stage/name
+         if p.is_symlink() or not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=digest:raise RuntimeError('renewal helper hash mismatch')
+     spec=importlib.util.spec_from_file_location('controlled_remote',stage/'server_deploy_remote.py')
+-    remote=importlib.util.module_from_spec(spec);spec.loader.exec_module(remote);remote.RESOURCE_CHECKS=True
++    remote=importlib.util.module_from_spec(spec);spec.loader.exec_module(remote)
++    remote.configure_site(site);remote.RESOURCE_CHECKS=True
+     before=remote.snapshot()
+     original_core=core_state(remote)
+     original_ingress=ingress_state(remote)
+@@ -86,7 +87,7 @@
+     old_service=Path('/etc/systemd/system/km3-driver-dashboard-renew.service')
+     old_hash={str(p):remote.sha(p) for p in [old_timer,old_service]}
+     original_timer=remote.run(['systemctl','show','km3-driver-dashboard-renew.timer','--property=ActiveState,UnitFileState']).stdout
+-    certificate=Path('/root/rtmp/certs/api.km3.robot.klnzz.com/current')
++    certificate=Path('/root/rtmp/certs')/remote.DOMAIN/'current'
+     previous_cert=os.readlink(certificate)
+     # This acceptance run must not contact CA; refuse install if certificate is already due.
+     remote.run(['openssl','x509','-in',str(certificate/'fullchain.pem'),'-checkend','2592000','-noout'])
+@@ -126,24 +127,32 @@
+     parser.add_argument('--host')
+     parser.add_argument('--apply',action='store_true')
+     parser.add_argument('--remote-stage',type=Path,help=argparse.SUPPRESS)
++    site_args=parser.add_mutually_exclusive_group(required=True)
++    site_args.add_argument('--site',type=Path,help='external public maintenance site JSON')
++    site_args.add_argument('--site-json',help=argparse.SUPPRESS)
+     args=parser.parse_args()
++    public_site=json.loads(args.site.read_text() if args.site else args.site_json)
+     if args.remote_stage:
+         if not args.apply:parser.error('remote install requires --apply')
+-        remote_install(args.remote_stage);return
++        # remote_install verifies the entire staged manifest before importing helpers.
++        remote_install(args.remote_stage,public_site);return
++    spec=importlib.util.spec_from_file_location('renewal_site',Path(__file__).with_name('server_deploy_remote.py'))
++    site_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(site_module)
++    site=site_module.configure_site(public_site)
+     if not args.host or not re.fullmatch(r'(?:root@)?[A-Za-z0-9][A-Za-z0-9.-]*',args.host):parser.error('valid --host required')
+     host=args.host if '@' in args.host else 'root@'+args.host
+     files=sources();manifest={n:hashlib.sha256(p.read_bytes()).hexdigest() for n,p in files.items()}
+     print(json.dumps({'mode':'APPLY' if args.apply else 'DRY RUN','stable_helpers':str(MAINT),'own_state':str(STATE),'schedule':'05,17:40 + 0..10min; persistent','CA_acceptance':'existing certificate not due; no request','sha256':manifest}),flush=True)
+     ssh=['ssh','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=8',host]
+     source=(REPO/'tools/server_deploy_remote.py').read_text()
+-    check='import types,pathlib,json,subprocess\nm=types.ModuleType("reviewed_snapshot");exec('+repr(source)+',m.__dict__);m.snapshot()\n'
++    check='import types,pathlib,json,subprocess\nm=types.ModuleType("reviewed_snapshot");exec('+repr(source)+',m.__dict__);m.configure_site('+repr(site)+');m.snapshot()\n'
+     check+="for name in ['/opt/km3-server/maintenance','/var/lib/km3-server/acme/maintenance','/etc/systemd/system/km3-server-acme-renew.service','/etc/systemd/system/km3-server-acme-renew.timer']:\n p=pathlib.Path(name); print(json.dumps({'path':name,'exists':p.exists()}))\n if p.exists() or p.is_symlink():raise RuntimeError('renewal path already exists')\n"
+     check+="p=subprocess.run(['systemctl','cat','km3-driver-dashboard-renew.timer'],capture_output=True,text=True);print(json.dumps({'old_timer_rc':p.returncode,'old_timer':p.stdout}))\n"
+     check+="m.run(['systemctl','show','km3-driver-dashboard-renew.timer','--property=ActiveState,UnitFileState,NextElapseUSecRealtime,LastTriggerUSec'])\n"
+     check+="for name in ['km3-server.service','postgresql@16-main.service']:\n m.run(['systemctl','show',name,'--property=ActiveState,SubState,MainPID,ExecMainStartTimestampMonotonic,NRestarts'])\n"
+     check+="for name in ['km3-driver-dashboard-renew.timer','km3-driver-dashboard-renew.service']:\n print(json.dumps({'old_unit':name,'sha256':m.sha(pathlib.Path('/etc/systemd/system')/name)}))\n"
+-    check+="cert=pathlib.Path('/root/rtmp/certs/api.km3.robot.klnzz.com/current');print(json.dumps({'api_certificate_pointer':str(cert.readlink())}));m.run(['openssl','x509','-in',str(cert/'fullchain.pem'),'-checkend','2592000','-noout']);m.run(['openssl','x509','-in',str(cert/'fullchain.pem'),'-noout','-enddate','-fingerprint','-sha256','-ext','subjectAltName'])\n"
+-    check+="for name in ['/var/lib/km3-server/acme','/root/rtmp/certs/api.km3.robot.klnzz.com','/root/rtmp/well-known/api.km3.robot.klnzz.com']:\n p=pathlib.Path(name);i=p.stat();print(json.dumps({'write_whitelist_path':name,'directory':p.is_dir(),'symlink':p.is_symlink(),'mode':oct(i.st_mode&0o777),'uid':i.st_uid}));assert p.is_dir() and not p.is_symlink()\n"
++    check+="cert=pathlib.Path('/root/rtmp/certs')/m.DOMAIN/'current';print(json.dumps({'api_certificate_pointer':str(cert.readlink())}));m.run(['openssl','x509','-in',str(cert/'fullchain.pem'),'-checkend','2592000','-noout']);m.run(['openssl','x509','-in',str(cert/'fullchain.pem'),'-noout','-enddate','-fingerprint','-sha256','-ext','subjectAltName'])\n"
++    check+="for name in ['/var/lib/km3-server/acme','/root/rtmp/certs/'+m.DOMAIN,'/root/rtmp/well-known/'+m.DOMAIN]:\n p=pathlib.Path(name);i=p.stat();print(json.dumps({'write_whitelist_path':name,'directory':p.is_dir(),'symlink':p.is_symlink(),'mode':oct(i.st_mode&0o777),'uid':i.st_uid}));assert p.is_dir() and not p.is_symlink()\n"
+     check+="m.run(['docker','exec','rtmp-server','nginx','-t']);m.run(['ss','-lntp']);print(json.dumps({'api_fragment_sha256':m.sha('/root/rtmp/certs/km3-server-ingress/api.conf')}))\n"
+     run(ssh+['python3 -'],data=check)
+     if not args.apply:
+@@ -154,7 +163,7 @@
+     stage='/var/lib/km3-server-deploy/'+time.strftime('%Y%m%dT%H%M%SZ',time.gmtime())+'-renewal-'+str(time.time_ns()%1000000)
+     run(ssh+[shlex.join(['mkdir','--mode=0700',stage])])
+     run(['scp',*ssh[1:-1],*sorted(work.iterdir()),host+':'+stage+'/'])
+-    run(ssh+[shlex.join(['python3',stage+'/install_server_renewal.py','--remote-stage',stage,'--apply'])])
++    run(ssh+[shlex.join(['python3',stage+'/install_server_renewal.py','--remote-stage',stage,'--apply','--site-json',json.dumps(site,separators=(',',':'))])])
+     print(json.dumps({'local_retained_bundle':str(work),'remote_backup_stage':stage}),flush=True)
+ 
+ if __name__=='__main__':
+--- before/tools/provision_user_key.py
++++ after/tools/provision_user_key.py
+@@ -72,7 +72,7 @@
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--host', default='192.168.0.246')
++    parser.add_argument('--host', required=True, help='explicit board SSH address; no site default')
+     parser.add_argument('--user', default='root')
+     parser.add_argument('--port', type=int, default=22)
+     parser.add_argument('--public-key', type=Path, required=True, help='G30 导出的公开 SPKI DER；不接受私钥')
+--- before/tools/server_acme_renew.py
++++ after/tools/server_acme_renew.py
+@@ -80,7 +80,7 @@
+             print(json.dumps({'renewal':'not due','certificate_sha256':fingerprint,'certbot_started':False,'nginx_reloaded':False}),flush=True)
+             return False
+         if check_only:raise RuntimeError('certificate due; check-only prohibits CA request')
+-        for ns in ['ns1.alidns.com','ns2.alidns.com']:ingress.authoritative_a(ns)
++        for ns in ingress.remote.require_site()['authoritative_nameservers']:ingress.authoritative_a(ns)
+         acme.disk_gate();acme.prepare();acme.certbot(configuration,'renew')
+         files=acme.certificate_files();fingerprint=acme.validate_certificate(files)
+         changed=acme.publish(files,fingerprint,True)
+@@ -107,8 +107,10 @@
+ def main():
+     parser=argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--apply',action='store_true')
++    parser.add_argument('--site',type=Path,required=True,help='external public maintenance site JSON')
+     parser.add_argument('--check-only',action='store_true',help='never request CA even when due')
+     args=parser.parse_args()
++    ingress.configure_site(json.loads(args.site.read_text()))
+     if not args.apply:
+         print(json.dumps({'mode':'DRY RUN','config':str(CONFIG),'stage':str(STAGE),'lock':str(RUNTIME/'operation.lock'),'CA':'only when <=30 days; never force','writes':False}));return
+     if os.geteuid()!=0:raise RuntimeError('root renewal maintenance identity required')
+--- before/tools/server_deploy.py
++++ after/tools/server_deploy.py
+@@ -2,6 +2,7 @@
+ """Host-side native server build/manifest and SSH runner; default read-only VPS."""
+ import argparse
+ import hashlib
++import importlib.util
+ import json
+ from pathlib import Path
+ import re
+@@ -35,6 +36,7 @@
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('operation',choices=['provision','deploy'])
+     parser.add_argument('--host',required=True)
++    parser.add_argument('--site',type=Path,required=True,help='external public maintenance site JSON; no credentials')
+     parser.add_argument('--listen',required=True,help='VPS inspected Docker bridge gateway; never 0.0.0.0')
+     parser.add_argument('--port',type=int,required=True)
+     parser.add_argument('--version')
+@@ -51,7 +53,11 @@
+         parser.error('deploy requires a safe --version')
+     if args.apply and args.dry_run: parser.error('--apply and --dry-run conflict')
+     helper = REPO/'tools/server_deploy_remote.py'
+-    common = ['--listen',args.listen,'--port',str(args.port),'--environment',args.environment]
++    spec = importlib.util.spec_from_file_location('reviewed_site', helper)
++    site_module = importlib.util.module_from_spec(spec); spec.loader.exec_module(site_module)
++    site = site_module.configure_site(json.loads(args.site.read_text()))
++    common = ['--listen',args.listen,'--port',str(args.port),'--environment',args.environment,
++              '--site-json',json.dumps(site, separators=(',', ':'))]
+     print(json.dumps({'mode':'APPLY' if args.apply else 'DRY RUN','target':remote,'operation':args.operation,'environment':args.environment,
+         'plan':['native Release/none + reviewed static pqxx','hash-verified release and SQL upload','peer km3 role / Unix socket PostgreSQL16','logical DB backup before --migrate-only','atomic current switch; only km3-server restart','/readyz wait with release+DB rollback including first deployment','existing KM2 and dashboard HTTPS/cert/container-state comparison']}),flush=True)
+     if not args.apply:
+--- before/tools/server_deploy_remote.py
++++ after/tools/server_deploy_remote.py
+@@ -21,8 +21,10 @@
+ CONFIG = Path('/etc/km3-server')
+ DATA = Path('/var/lib/km3-server')
+ NGINX = Path('/root/rtmp/nginx.conf')
+-DOMAIN = 'api.km3.robot.klnzz.com'
+-DOMAINS = ['dev.robot.klnzz.com', 'staging.robot.klnzz.com', 'prod.robot.klnzz.com', 'admin.robot.klnzz.com', 'km3.robot.klnzz.com']
++# Public site parameters are supplied explicitly; never infer an installed site.
++SITE = None
++DOMAIN = None
++DOMAINS = {}
+ PG_KEY = 'B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'
+ 
+ class DeploymentError(RuntimeError):
+@@ -30,6 +32,46 @@
+ 
+ 
+ RESOURCE_CHECKS = False
++
++
++def configure_site(value):
++    """Validate public deployment metadata before any network or mutation."""
++    global SITE, DOMAIN, DOMAINS
++    keys = {'api_domain', 'monitored_sites', 'expected_public_ipv4', 'authoritative_nameservers'}
++    if not isinstance(value, dict) or set(value) != keys:
++        raise DeploymentError('site requires exactly public fields: ' + ', '.join(sorted(keys)))
++    def domain(name):
++        if not isinstance(name, str) or len(name) > 253 or not re.fullmatch(
++                r'(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,62}', name):
++            raise DeploymentError('invalid site domain')
++    domain(value['api_domain'])
++    sites = value['monitored_sites']
++    if not isinstance(sites, dict) or not sites or value['api_domain'] in sites:
++        raise DeploymentError('nonempty independent baseline sites required')
++    for name, status in sites.items():
++        domain(name)
++        if type(status) is not int or not 100 <= status <= 599:
++            raise DeploymentError('invalid monitored site HTTP status')
++    try:
++        ip = ipaddress.IPv4Address(value['expected_public_ipv4'])
++    except (ValueError, TypeError):
++        raise DeploymentError('invalid expected public IPv4') from None
++    if ip.is_unspecified or ip.is_loopback or ip.is_multicast or ip.is_link_local:
++        raise DeploymentError('invalid expected public IPv4')
++    nameservers = value['authoritative_nameservers']
++    if not isinstance(nameservers, list) or not nameservers or len(set(nameservers)) != len(nameservers):
++        raise DeploymentError('explicit authoritative nameservers required')
++    for name in nameservers: domain(name)
++    # Copy through JSON so callers cannot mutate accepted configuration afterwards.
++    SITE = json.loads(json.dumps(value))
++    DOMAIN, DOMAINS = SITE['api_domain'], SITE['monitored_sites']
++    return SITE
++
++
++def require_site():
++    if SITE is None:
++        raise DeploymentError('explicit public site configuration required (--site/--site-json)')
++    return SITE
+ 
+ 
+ def memory_available():
+@@ -105,10 +147,11 @@
+ 
+ 
+ def snapshot():
++    require_site()
+     memory_gate()
+     sites = {domain: site_probe(domain) for domain in DOMAINS}
+     for domain in DOMAINS:
+-        expected = 302 if domain == 'admin.robot.klnzz.com' else 200
++        expected = DOMAINS[domain]
+         if sites[domain]['status'] != expected:
+             raise DeploymentError('STOP: existing site status baseline mismatch ' + domain)
+     names = run(['docker','ps','--format','{{.Names}}']).stdout.splitlines()
+@@ -386,7 +429,11 @@
+     parser.add_argument('--version')
+     parser.add_argument('--environment',choices=['test','demo','prod'],required=True)
+     parser.add_argument('--fresh-provision',action='store_true')
++    site = parser.add_mutually_exclusive_group(required=True)
++    site.add_argument('--site', type=Path, help='external public maintenance site JSON')
++    site.add_argument('--site-json', help='public site JSON propagated by host CLI')
+     args = parser.parse_args()
++    configure_site(json.loads(args.site.read_text() if args.site else args.site_json))
+     if not 1024 <= args.port <= 65535: parser.error('port must be 1024..65535')
+     if args.version and not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,79}',args.version): parser.error('invalid version')
+     if not args.apply or args.operation == 'preflight': preflight(args.listen,args.port,fresh_provision=args.fresh_provision or args.operation=='provision');return
+--- before/tools/server_ingress.py
++++ after/tools/server_ingress.py
+@@ -16,14 +16,24 @@
+ 
+ spec = importlib.util.spec_from_file_location('server_remote',Path(__file__).with_name('server_deploy_remote.py'))
+ remote = importlib.util.module_from_spec(spec);spec.loader.exec_module(remote)
+-DOMAIN = remote.DOMAIN
+-CERTROOT = Path('/root/rtmp/certs')/DOMAIN
+-WEBROOT = Path('/root/rtmp/well-known')/DOMAIN
++DOMAIN = None
++CERTROOT = None
++WEBROOT = None
+ INCLUDE = '    include /certs/km3-server-ingress/api.conf;\n'
+ FRAGMENT = Path('/root/rtmp/certs/km3-server-ingress/api.conf')
+ 
+ 
++def configure_site(value):
++    global DOMAIN, CERTROOT, WEBROOT
++    site = remote.configure_site(value)
++    DOMAIN = site['api_domain']
++    CERTROOT = Path('/root/rtmp/certs') / DOMAIN
++    WEBROOT = Path('/root/rtmp/well-known') / DOMAIN
++    return site
++
++
+ def authoritative_a(ns):
++    site = remote.require_site()
+     token = secrets.randbits(16)
+     question = b''.join(bytes([len(part)])+part.encode() for part in DOMAIN.split('.'))+b'\0'+struct.pack('!HH',1,1)
+     query = struct.pack('!HHHHHH',token,0,1,0,0,0)+question
+@@ -44,11 +54,12 @@
+         kind,cls,ttl,length=struct.unpack('!HHIH',data[offset:offset+10]);offset+=10
+         if kind==1 and cls==1 and length==4: result.append(socket.inet_ntoa(data[offset:offset+4]))
+         offset+=length
+-    if result != ['47.102.210.95']: raise RuntimeError('STOP: authoritative A mismatch '+ns)
++    if result != [site['expected_public_ipv4']]: raise RuntimeError('STOP: authoritative A mismatch '+ns)
+     print(json.dumps({'authoritative':ns,'A':result}),flush=True)
+ 
+ 
+ def vhost(address,port,https=False):
++    remote.require_site()
+     text = f'''server {{
+     listen 80;
+     server_name {DOMAIN};
+@@ -222,11 +233,13 @@
+     parser=argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('operation',choices=['http','issue','https','renew'])
+     parser.add_argument('--apply',action='store_true')
++    parser.add_argument('--site',type=Path,required=True,help='external public maintenance site JSON')
+     parser.add_argument('--stage',type=Path,required=True)
+     parser.add_argument('--listen',required=True)
+     parser.add_argument('--port',type=int,required=True)
+     parser.add_argument('--acme-library',type=Path)
+     args=parser.parse_args()
++    configure_site(json.loads(args.site.read_text()))
+     # Validate rendering parameters before root actions.
+     import ipaddress
+     if not ipaddress.ip_address(args.listen).is_private or not 1024 <= args.port <=65535: parser.error('invalid backend endpoint')
+@@ -237,7 +250,7 @@
+     if args.operation in ['http','https']:
+         nginx_transaction(vhost(args.listen,args.port,args.operation=='https'),args.stage,https=args.operation=='https');return
+     before=remote.snapshot()
+-    for ns in ['ns1.alidns.com','ns2.alidns.com']: authoritative_a(ns)
++    for ns in remote.require_site()['authoritative_nameservers']: authoritative_a(ns)
+     if not args.acme_library: raise RuntimeError('reviewed ACME library required')
+     acme=acme_module(args.acme_library)
+     def guarded_acme_run(arguments,data=None):
+--- before/tools/testing/admin-password-reset/README.md
++++ after/tools/testing/admin-password-reset/README.md
+@@ -7,14 +7,14 @@
+ ```bash
+ cmake -S tools/testing/admin-password-reset -B /tmp/km3-admin-password-reset-build-v3 -DCMAKE_BUILD_TYPE=Release -DKM3_SANITIZER=none -DKM3_PQXX_PREFIX=/tmp/km3-m3-pqxx-native/prefix
+ cmake --build /tmp/km3-admin-password-reset-build-v3 --target km3-admin-password-reset km3-admin-password-reset-fixture -j2
+-python3 tools/testing/admin-password-reset/admin_password_reset.py
++python3 tools/testing/admin-password-reset/admin_password_reset.py --site /仓库外路径/site.json
+ ```
+ 
+ 最后一行只在新的 `/tmp/km3-admin-password-reset-plan-<随机attempt>` 生成冻结计划和工具副本，不 SSH、不 scp、不输入密码、不访问数据库、不动作服务。输出中给出实际计划位置、SHA256、目标站点和后续显式执行命令；显示该命令不等于批准执行。再次生成会使用新 attempt；指定的输出目录已存在时拒绝覆盖。
+ 
+ 计划绑定 binary SHA256、编译时源码 manifest SHA256、launcher SHA256、主机入口自身 SHA256、全部公开站点参数、随机 attempt 和 reset/rollback 阶段。manifest 记录 server/common 的实际构建输入、隔离工具 C++/CMake 和已审阅 pqxx manifest。host 在生成计划前核对源码仍匹配编译 manifest。修改相关源码后需要重新 configure/build；已冻结计划继续指向原来的工具副本。工具不能证明供应链、编译器或管理员本身没有受到破坏。
+ 
+-公开 `site.json` 绑定：`root@47.102.210.95`、hostname `iZuf6blyuuekyivahbj131Z`、`/etc/km3-server/config.json` 及其 SHA256 `e4a9ce936ea078562fcf8a4079d8ae64db941172251bc93463712cff1842fe49`、zakiu/id1、superadmin/active、数据库 km3/oid16385/schema public、Linux km3/uid998、`km3-server.service`，以及既有 unit 文件/运行 ELF 的准确 SHA256（见 site）。这些值来自主会话已授权的只读取证；本工具准备期间没有另行 SSH 验证。程序使用既有 `Config::Load` 解析配置，不把顶层 JSON 探针结果当成数据库配置。
++站点配置必须通过 `--site /仓库外路径/site.json` 显式提供；仓库仅提供 `site.example.json`，不附带可执行的现场默认值。配置绑定目标 hostname、SSH 地址、config/unit/ELF SHA256、管理员与数据库身份；这些值必须来自当前只读取证。新建离线计划前会验证公开字段，配置中不得包含密码或私钥。程序使用既有 `Config::Load` 解析配置，不把顶层 JSON 探针结果当成数据库配置。
+ 
+ ## 用户批准后的实际流程（本次未运行）
+ 
+@@ -34,7 +34,7 @@
+ ## 显式独立 rollback
+ 
+ ```bash
+-python3 tools/testing/admin-password-reset/admin_password_reset.py --rollback-plan /tmp/<原冻结目录>/plan.json
++python3 tools/testing/admin-password-reset/admin_password_reset.py --site /仓库外路径/site.json --rollback-plan /tmp/<原冻结目录>/plan.json
+ ```
+ 
+ 这也只生成新 attempt 的离线 rollback 计划。审核后用户用新计划的 SHA 独立执行；同样短暂停目标服务。原 VPS 私密 backup 必须仍在且 owner/0600 正确；数据库配置/实例/用户绑定必须完全一致，目标当前 hash 必须仍等于原操作的新 hash，否则拒绝，防止覆盖后续密码更改。rollback 也撤销目标 sessions 并审计，无法恢复会话。没有导出旧 hash 的接口。回滚计划本身不需要新密码输入，仍要求用户本人交互终端。
+@@ -58,3 +58,5 @@
+ 曾出现测试准备错误：第一轮 fixture 错把 postgres 字段放在 database 顶层；第二轮设备公钥哨兵不是32字节；随后一轮子孙脚本嵌套换行转义、只读测试计划修改和一个测试断言分组错误。均为本目录测试问题，修复后重跑；不抹掉失败记录、不据失败轮宣称通过。
+ 
+ Python/C++ 的显式 sodium_memzero 只尽力清理持有的字符串；标准库、JSON、libpq/pqxx、系统终端和加密函数内部可能有副本，不能承诺内存全部清零。禁用 core dump；不增加新依赖，不新增通用账号管理功能。
++
++修订记录 2026-11-09：移除现场 site.json，新增计划必须显式提供仓库外站点配置。历史冻结计划和旧源码的 SHA256 绑定保持原样，禁止用改后的工具执行旧计划；旧版本已存档到 ~/km3-artifacts/M7/p1-tools-before/。密码隐藏输入、人工审批与计划不可复用规则不变。
+--- before/tools/testing/admin-password-reset/admin_password_reset.py
++++ after/tools/testing/admin-password-reset/admin_password_reset.py
+@@ -34,13 +34,37 @@
+         require(sha(path) == digest)
+ 
+ 
++def validate_site(site):
++    fields = {'hostname', 'ssh_target', 'config_path', 'config_sha256', 'username',
++              'required_user_id', 'database_name', 'database_oid', 'database_schema',
++              'runtime_uid', 'role', 'status', 'runtime_user', 'unit', 'unit_file_sha256',
++              'server_elf_sha256', 'maintenance_root', 'minimum_mem_available_kib',
++              'operation_timeout_seconds', 'recovery_after_seconds'}
++    require(isinstance(site, dict) and set(site) == fields)
++    require(site['role'] == 'superadmin' and site['status'] == 'active')
++    require(site['runtime_user'] == 'km3' and site['unit'] == 'km3-server.service')
++    require(site['maintenance_root'] == '/opt/km3-server/operator-password-recovery')
++    require(re.fullmatch(r'root@[0-9]{1,3}(?:\.[0-9]{1,3}){3}', site['ssh_target']) is not None)
++    require(re.fullmatch(r'[A-Za-z0-9-]+', site['hostname']) is not None)
++    for name in ('config_sha256', 'unit_file_sha256', 'server_elf_sha256'):
++        require(isinstance(site[name], str) and re.fullmatch(r'[a-f0-9]{64}', site[name]) is not None)
++    for name in ('required_user_id', 'database_oid', 'runtime_uid'):
++        require(type(site[name]) is int and site[name] > 0)
++    require(type(site['minimum_mem_available_kib']) is int and site['minimum_mem_available_kib'] >= 307200)
++    require(type(site['operation_timeout_seconds']) is int and 0 < site['operation_timeout_seconds'] <= 90)
++    require(type(site['recovery_after_seconds']) is int and 110 <= site['recovery_after_seconds'] <= 150)
++    return site
++
++
+ def make_plan(args):
++    # Missing site fails before reading/building artifacts or creating a plan.
++    require(args.site is not None)
++    site = validate_site(json.loads(Path(args.site).read_text()))
+     binary = Path(args.binary).resolve()
+     manifest = binary.parent / 'build-source-manifest.txt'
+     sources_match(manifest)
+     build_sha = command([str(binary), '--build-info'], capture_output=True, text=True).stdout.strip()
+     require(build_sha == sha(manifest))
+-    site = json.loads(Path(args.site).read_text())
+     attempt = secrets.token_hex(16)
+     destination = Path(args.output or '/tmp/km3-admin-password-reset-plan-' + attempt).absolute()
+     # Exclusive directory: never replace a reviewed plan or reuse its attempt.
+@@ -51,7 +75,7 @@
+         shutil.copyfile(source, destination / name)
+         (destination / name).chmod(0o500 if name != 'build-source-manifest.txt' else 0o400)
+     plan = {'schema': 1, 'tool_revision': 3, 'attempt': attempt, 'phase': 'rollback' if args.rollback_plan else 'reset',
+-            'site': site, 'binary_sha256': sha(destination / 'km3-admin-password-reset'),
++            'site': site, 'site_config_sha256': sha(args.site), 'binary_sha256': sha(destination / 'km3-admin-password-reset'),
+             'launcher_sha256': sha(destination / 'launcher.py'), 'host_sha256': sha(HERE / 'admin_password_reset.py'),
+             'build_manifest_sha256': build_sha,
+             'interruption': 'Only km3-server.service is briefly stopped; independent recovery timer and finally restore it.',
+@@ -61,7 +85,7 @@
+                         'private VPS-only old/new hash backup and durable exclusive claim'],
+             'unknown_policy': 'Never retry; preserve private backup and public receipt; inspect before any new plan.'}
+     plan['tool_source_sha256'] = {str(path.relative_to(HERE)): sha(path) for path in [
+-        HERE / 'CMakeLists.txt', HERE / 'src/admin_password_reset.cpp', HERE / 'site.json',
++        HERE / 'CMakeLists.txt', HERE / 'src/admin_password_reset.cpp', HERE / 'site.example.json',
+         HERE / 'launcher.py', HERE / 'admin_password_reset.py', HERE / 'README.md',
+         HERE / 'tests/fixture.cpp', HERE / 'tests/test_recovery.py']}
+     if args.rollback_plan:
+@@ -85,10 +109,10 @@
+     require(args.approved_plan_sha256 and sha(plan_path) == args.approved_plan_sha256)
+     plan = json.loads(plan_path.read_text())
+     require(plan['host_sha256'] == sha(HERE / 'admin_password_reset.py'))
+-    site = plan['site']
++    site = validate_site(plan['site'])
+     require(plan['schema'] == 1 and plan['phase'] in ('reset', 'rollback'))
+     require(re.fullmatch('[a-f0-9]{32}', plan['attempt']) is not None)
+-    require(re.fullmatch('root@[0-9]{1,3}(?:\.[0-9]{1,3}){3}', site['ssh_target']) is not None)
++    require(re.fullmatch(r'root@[0-9]{1,3}(?:\.[0-9]{1,3}){3}', site['ssh_target']) is not None)
+     require(re.fullmatch('[A-Za-z0-9-]+', site['hostname']) is not None)
+     require(site['maintenance_root'] == '/opt/km3-server/operator-password-recovery')
+     require(site['unit'] == 'km3-server.service')
+@@ -146,7 +170,7 @@
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--binary', default='/tmp/km3-admin-password-reset-build-v3/km3-admin-password-reset')
+-    parser.add_argument('--site', default=str(HERE / 'site.json'))
++    parser.add_argument('--site', help='required for a new plan: external public site JSON; copy site.example.json')
+     parser.add_argument('--output')
+     parser.add_argument('--rollback-plan', help='original local frozen reset plan (no remote access)')
+     parser.add_argument('--execute', action='store_true')
+@@ -157,6 +181,8 @@
+         if args.execute:
+             require(args.plan is not None)
+             return execute(args)
++        if args.site is None:
++            parser.error('new offline plan requires --site; copy site.example.json outside the repository')
+         require(args.plan is None and args.approved_plan_sha256 is None)
+         make_plan(args)
+         return 0
+--- before/tools/testing/admin-password-reset/site.json
++++ /dev/null
+@@ -1,22 +0,0 @@
+-{
+-  "hostname": "iZuf6blyuuekyivahbj131Z",
+-  "ssh_target": "root@47.102.210.95",
+-  "config_path": "/etc/km3-server/config.json",
+-  "config_sha256": "e4a9ce936ea078562fcf8a4079d8ae64db941172251bc93463712cff1842fe49",
+-  "username": "zakiu",
+-  "required_user_id": 1,
+-  "database_name": "km3",
+-  "database_oid": 16385,
+-  "database_schema": "public",
+-  "runtime_uid": 998,
+-  "role": "superadmin",
+-  "status": "active",
+-  "runtime_user": "km3",
+-  "unit": "km3-server.service",
+-  "unit_file_sha256": "33be5597c305da6bfcfe463bb1a20a44e6c99f24456f8d2b5c2381ff97332b49",
+-  "server_elf_sha256": "9d55e3371078c8f4d8448423ea3101c4b8ed7ad037a50426c1b26595ec64fb5a",
+-  "maintenance_root": "/opt/km3-server/operator-password-recovery",
+-  "minimum_mem_available_kib": 307200,
+-  "operation_timeout_seconds": 90,
+-  "recovery_after_seconds": 110
+-}
+--- before/tools/testing/admin-password-reset/tests/test_recovery.py
++++ after/tools/testing/admin-password-reset/tests/test_recovery.py
+@@ -528,7 +528,7 @@
+ class HostTests(unittest.TestCase):
+     def test_offline_plan_no_ssh_and_freezes_exact_artifacts(self):
+         destination = Path(ARGS.output) / ('offline-' + secrets.token_hex(4))
+-        args = argparse.Namespace(binary=ARGS.binary, site=str(HERE / 'site.json'), output=str(destination), rollback_plan=None)
++        args = argparse.Namespace(binary=ARGS.binary, site=str(HERE / 'tests/site.fixture.json'), output=str(destination), rollback_plan=None)
+         with mock.patch.object(host, 'command', wraps=host.command) as commands:
+             with open(os.devnull, 'w') as sink, contextlib.redirect_stdout(sink):
+                 host.make_plan(args)
+@@ -551,7 +551,7 @@
+ 
+     def test_explicit_execute_staging_uses_fake_ssh_only(self):
+         destination = Path(ARGS.output) / ('fake-ssh-' + secrets.token_hex(4))
+-        args = argparse.Namespace(binary=ARGS.binary, site=str(HERE / 'site.json'), output=str(destination), rollback_plan=None)
++        args = argparse.Namespace(binary=ARGS.binary, site=str(HERE / 'tests/site.fixture.json'), output=str(destination), rollback_plan=None)
+         with open(os.devnull, 'w') as sink, contextlib.redirect_stdout(sink):
+             host.make_plan(args)
+         execution = argparse.Namespace(plan=str(destination / 'plan.json'), approved_plan_sha256=sha(destination / 'plan.json'))
+--- before/tools/tests/test_deploy_board.py
++++ after/tools/tests/test_deploy_board.py
+@@ -654,6 +654,79 @@
+         self.assertEqual(self.apply(board)['exit_code'],0)
+         self.assertEqual(len(starts),1)
+         self.assertFalse(any('km3-can.service' in c for c in system.commands))
++
++    def test_missing_replay_refuses_activation_without_initialization_optin(self):
++        system, board = self.fixture()
++        state = system.p('/data/km3/state/replay.json'); state.unlink()
++        with self.assertRaisesRegex(remote.DeployError, '高水位永久丢失'):
++            self.apply(board)
++        self.assertFalse(state.exists())
++        self.assertFalse(any('--initialize-security-state' in c for c in system.commands))
++        self.assertFalse(any(c[:2] in (['systemctl', 'stop'], ['systemctl', 'start']) for c in system.commands))
++        self.assertEqual(os.readlink(system.p('/opt/km3/current')), 'releases/v1')
++        self.assertEqual(system.p('/data/km3/state/estop-latch.json').read_bytes(), b'persisted estop')
++
++    def test_explicit_initialization_records_risk_and_keeps_state_on_rollback(self):
++        system, board = self.fixture()
++        state = system.p('/data/km3/state/replay.json'); state.unlink()
++        original = system.run
++        def run(args, allowed=(0,), **kwargs):
++            if '--initialize-security-state' in args:
++                system.commands.append(args)
++                state.write_bytes(b'new replay highwater')
++                return subprocess.CompletedProcess(args, 0, '', '')
++            return original(args, allowed, **kwargs)
++        system.run = run
++        system.fail = '数据挂载已就绪'
++        blob = make_blob('v2')
++        with self.assertRaises(remote.DeployError) as caught:
++            board.apply('/mnt/ssd', blob, remote.digest(blob), activate=True,
++                        preserve_can_state=True, initialize_security_state=True)
++        receipt = json.loads(str(caught.exception))
++        self.assertIn('高水位永久丢失', receipt['security_state_initialization_risk'])
++        self.assertEqual(receipt['security_state_initialized'], '/data/km3/state/replay.json')
++        self.assertEqual(state.read_bytes(), b'new replay highwater')
++        self.assertEqual(sum('--initialize-security-state' in c for c in system.commands), 1)
++        self.assertEqual(system.p('/data/km3/state/estop-latch.json').read_bytes(), b'persisted estop')
++
++    def test_optin_never_overwrites_existing_replay(self):
++        system, board = self.fixture(); blob = make_blob('v2')
++        with patch.object(remote.time, 'sleep'):
++            receipt = board.apply('/mnt/ssd', blob, remote.digest(blob), activate=True,
++                                  preserve_can_state=True, initialize_security_state=True)
++        self.assertNotIn('security_state_initialized', receipt)
++        self.assertEqual(receipt['security_state_preserved_sha256'], remote.digest(b'preserved replay journal'))
++        self.assertEqual(system.p('/data/km3/state/replay.json').read_bytes(), b'preserved replay journal')
++        self.assertFalse(any('--initialize-security-state' in c for c in system.commands))
++
++    def test_initialization_cli_propagates_only_explicit_optin_and_records_risk(self):
++        system, board = self.fixture(); calls = []
++        class SSH:
++            def __init__(self, args): self.records = []
++            def call(self, args, blob=b''):
++                calls.append(args)
++                if '--apply' not in args:
++                    return board.snapshot('/mnt/ssd', activate=True, preserve_can_state=True)
++                return {'exit_code': 0}
++        evidence = system.p('/client-evidence'); evidence.mkdir()
++        with patch.object(local.tempfile, 'mkdtemp', return_value=str(evidence)), \
++             patch.object(local, 'build'), patch.object(local, 'package', return_value=({}, b'package')), \
++             patch.object(local, 'source_identity', return_value={'git_head': 'a'*40}), \
++             contextlib.redirect_stdout(io.StringIO()) as output:
++            rc = local.main(['--apply', '--activate', '--preserve-can-state', '--initialize-security-state',
++                             '--version', 'optin-v2'], ssh_class=SSH)
++        self.assertEqual(rc, 0)
++        self.assertNotIn('--initialize-security-state', calls[0])
++        self.assertIn('--initialize-security-state', calls[1])
++        self.assertIn('高水位永久丢失', output.getvalue())
++        self.assertIn('security_state_initialization_risk', json.loads((evidence/'receipt.json').read_text()))
++        self.assertEqual(system.commands, [])
++
++    def test_initialization_without_activation_rejected_before_ssh(self):
++        with patch.object(local, 'SSH', side_effect=AssertionError('no SSH')) as ssh, \
++             contextlib.redirect_stderr(io.StringIO()):
++            self.assertEqual(local.main(['--initialize-security-state']), 1)
++        ssh.assert_not_called()
+ 
+     def test_mode_requires_activation_and_cli_propagates_to_readonly_preflight(self):
+         system, board = self.fixture()
+--- before/tools/tests/test_deploy_server.py
++++ after/tools/tests/test_deploy_server.py
+@@ -1,6 +1,10 @@
+ #!/usr/bin/env python3
+ """Offline safety checks; never connect to a VPS or invoke systemd."""
+ import importlib.util
++import argparse
++import contextlib
++import io
++import sys
+ import json
+ from pathlib import Path
+ import subprocess
+@@ -9,13 +13,18 @@
+ from unittest.mock import patch
+ 
+ ROOT=Path(__file__).resolve().parents[2]
++sys.path.insert(0,str(ROOT/'tools'))
+ def load(name):
+     spec=importlib.util.spec_from_file_location(name,ROOT/'tools'/f'{name}.py')
+     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+ remote=load('server_deploy_remote')
+ ingress=load('server_ingress')
++SITE=json.loads((ROOT/'tools/server-maintenance-site.example.json').read_text())
+ 
+ class DeploymentTests(unittest.TestCase):
++    def setUp(self):
++        remote.configure_site(SITE)
++        ingress.configure_site(SITE)
+     def test_package_removal_rejected(self):
+         with self.assertRaises(remote.DeploymentError):remote.package_changes('Remv nginx [1.0]')
+     def test_unrelated_upgrade_rejected(self):
+@@ -201,13 +210,13 @@
+             with self.assertRaisesRegex(RuntimeError,'TLS1.2'):ingress.api_gate()
+     def test_vhost_exact_domain_and_upgrade(self):
+         text=ingress.vhost('172.17.0.1',18080,True)
+-        self.assertEqual(text.count('server_name api.km3.robot.klnzz.com;'),2)
++        self.assertEqual(text.count('server_name api.example.invalid;'),2)
+         self.assertIn('proxy_pass http://172.17.0.1:18080;',text)
+         self.assertIn('ssl_protocols TLSv1.3;',text);self.assertIn('return 426;',text)
+         self.assertIn('proxy_set_header Upgrade $http_upgrade;',text)
+         self.assertNotIn('default_server',text)
+     def test_cli_bad_version_rejected_before_ssh(self):
+-        p=subprocess.run(['python3',str(ROOT/'tools/server_deploy.py'),'deploy','--host','47.102.210.95','--listen','172.17.0.1','--port','18080','--environment','test','--version','../escape'],capture_output=True,text=True)
++        p=subprocess.run(['python3',str(ROOT/'tools/server_deploy.py'),'deploy','--host','192.0.2.10','--site',str(ROOT/'tools/server-maintenance-site.example.json'),'--listen','172.17.0.1','--port','18080','--environment','test','--version','../escape'],capture_output=True,text=True)
+         self.assertEqual(p.returncode,2);self.assertNotIn('ARGV ssh',p.stdout)
+     def test_cli_default_apply_is_false(self):
+         text=(ROOT/'tools/server_deploy.py').read_text()
+@@ -219,4 +228,136 @@
+         self.assertIn('ReadWritePaths=/var/lib/km3-server',text);self.assertNotIn('/data',text)
+         self.assertIn('--migrations-dir /opt/km3-server/current/migrations',text)
+ 
++class SiteConfigurationTests(unittest.TestCase):
++    def test_missing_configuration_refuses_before_network_or_commands(self):
++        with patch.object(remote, 'SITE', None), patch.object(remote, 'memory_gate') as budget, \
++             patch.object(remote, 'site_probe') as probe, patch.object(remote, 'run') as command:
++            with self.assertRaisesRegex(remote.DeploymentError, 'configuration required'):
++                remote.snapshot()
++        budget.assert_not_called(); probe.assert_not_called(); command.assert_not_called()
++
++    def test_site_schema_rejects_missing_fields_and_private_fields_without_effects(self):
++        for value in ({}, {**SITE, 'password': 'PUBLIC_SENTINEL'},
++                      {**SITE, 'api_domain': 'bad;example.invalid'},
++                      {**SITE, 'monitored_sites': {}},
++                      {**SITE, 'expected_public_ipv4': '127.0.0.1'},
++                      {**SITE, 'authoritative_nameservers': []}):
++            with self.subTest(value=value), patch.object(remote, 'run') as command:
++                with self.assertRaises(remote.DeploymentError): remote.configure_site(value)
++                command.assert_not_called()
++
++    def test_explicit_site_changes_exact_domain_and_dns_expectation(self):
++        site = {**SITE, 'api_domain': 'alternate.example.invalid', 'expected_public_ipv4': '192.0.2.20'}
++        ingress.configure_site(site)
++        try:
++            text = ingress.vhost('172.17.0.1', 18080, True)
++            self.assertEqual(text.count('server_name alternate.example.invalid;'), 2)
++            self.assertEqual(ingress.CERTROOT, Path('/root/rtmp/certs/alternate.example.invalid'))
++            self.assertEqual(ingress.remote.require_site()['expected_public_ipv4'], '192.0.2.20')
++        finally: ingress.configure_site(SITE)
++
++    def test_ingress_dry_run_zero_network_and_zero_writes(self):
++        argv = ['server_ingress.py', 'https', '--site', str(ROOT/'tools/server-maintenance-site.example.json'),
++                '--stage', '/uncreated-public-stage', '--listen', '172.17.0.1', '--port', '18080']
++        with patch.object(sys, 'argv', argv), patch.object(ingress.remote, 'snapshot') as snapshot, \
++             patch.object(ingress.remote, 'run') as command, patch.object(ingress, 'nginx_transaction') as transaction, \
++             contextlib.redirect_stdout(io.StringIO()) as output:
++            ingress.main()
++        self.assertIn('DRY RUN', output.getvalue())
++        snapshot.assert_not_called(); command.assert_not_called(); transaction.assert_not_called()
++
++    def test_missing_site_cli_refuses_zero_network(self):
++        for module, argv in ((remote, ['server_deploy_remote.py', 'deploy', '--listen', '172.17.0.1', '--port', '18080', '--environment', 'test']),
++                             (ingress, ['server_ingress.py', 'https', '--stage', '/uncreated', '--listen', '172.17.0.1', '--port', '18080'])):
++            with self.subTest(module=module.__name__), patch.object(sys, 'argv', argv), \
++                 patch.object(module, 'snapshot' if module is remote else 'nginx_transaction') as action, \
++                 contextlib.redirect_stderr(io.StringIO()):
++                with self.assertRaises(SystemExit) as rejected: module.main()
++                self.assertEqual(rejected.exception.code, 2)
++                action.assert_not_called()
++
++    def test_host_deploy_cli_propagates_public_site_to_readonly_preflight(self):
++        host = load('server_deploy')
++        argv = ['server_deploy.py', 'deploy', '--host', '192.0.2.10', '--listen', '172.17.0.1',
++                '--port', '18080', '--environment', 'test', '--version', 'public-v1',
++                '--site', str(ROOT/'tools/server-maintenance-site.example.json')]
++        with patch.object(sys, 'argv', argv), patch.object(host, 'run', return_value='') as command, \
++             contextlib.redirect_stdout(io.StringIO()): host.main()
++        self.assertEqual(command.call_count, 1)
++        args = command.call_args.args[0]
++        self.assertEqual(args[0], 'ssh')
++        self.assertIn('preflight', args[-1]); self.assertIn('--site-json', args[-1])
++        self.assertIn('api.example.invalid', args[-1]); self.assertNotIn('--apply', args[-1])
++
++    def test_public_key_provision_requires_explicit_host_before_key_or_ssh(self):
++        provision = load('provision_user_key')
++        with patch.object(sys, 'argv', ['provision_user_key.py', '--public-key', '/unread-key']), \
++             patch.object(provision, 'public_entry') as key, patch.object(provision.subprocess, 'run') as command, \
++             contextlib.redirect_stderr(io.StringIO()):
++            with self.assertRaises(SystemExit) as rejected: provision.main()
++        self.assertEqual(rejected.exception.code, 2)
++        key.assert_not_called(); command.assert_not_called()
++
++    def test_public_key_apply_still_requires_manual_exact_fingerprint(self):
++        provision=load('provision_user_key')
++        args=['provision_user_key.py','--host','192.0.2.10','--public-key','/public-fixture.der',
++              '--apply','--confirm-fingerprint','b'*64]
++        with patch.object(sys,'argv',args), patch.object(provision,'public_entry',return_value={'key_id':'a'*64}), \
++             patch.object(provision.subprocess,'run') as command, contextlib.redirect_stderr(io.StringIO()):
++            with self.assertRaisesRegex(ValueError, 'confirm-fingerprint'): provision.main()
++        command.assert_not_called()
++
++    def test_dns_a_record_must_match_explicit_site_exactly(self):
++        import struct
++        ingress.configure_site(SITE)
++        class Socket:
++            def __init__(self, address):self.address=address
++            def __enter__(self):return self
++            def __exit__(self,*args):pass
++            def settimeout(self,value):pass
++            def sendto(self,query,endpoint):self.query=query
++            def recvfrom(self,length):
++                token=struct.unpack('!H',self.query[:2])[0]
++                packet=struct.pack('!HHHHHH',token,0x8400,1,1,0,0)+self.query[12:]
++                packet+=b'\xc0\x0c'+struct.pack('!HHIH',1,1,60,4)+bytes(map(int,self.address.split('.')))
++                return packet,('192.0.2.53',53)
++        for address,accepted in [('192.0.2.10',True),('192.0.2.11',False)]:
++            with self.subTest(address=address), patch.object(ingress.socket,'socket',return_value=Socket(address)), \
++                 patch.object(ingress.socket,'gethostbyname',return_value='192.0.2.53'), \
++                 contextlib.redirect_stdout(io.StringIO()):
++                if accepted:ingress.authoritative_a('ns1.example.invalid')
++                else:
++                    with self.assertRaisesRegex(RuntimeError,'A mismatch'):ingress.authoritative_a('ns1.example.invalid')
++
++    def test_reset_requires_site_before_build_manifest_or_plan_writes(self):
++        spec=importlib.util.spec_from_file_location('reset_host_site', ROOT/'tools/testing/admin-password-reset/admin_password_reset.py')
++        reset=importlib.util.module_from_spec(spec);spec.loader.exec_module(reset)
++        with patch.object(reset, 'sources_match') as sources, patch.object(reset, 'command') as command:
++            with self.assertRaises(ValueError):
++                reset.make_plan(argparse.Namespace(site=None, binary='/unread-binary'))
++        sources.assert_not_called(); command.assert_not_called()
++        with patch.object(sys, 'argv', ['admin_password_reset.py']), patch.object(reset, 'command') as command, \
++             contextlib.redirect_stderr(io.StringIO()):
++            self.assertEqual(reset.main(), 2)
++        command.assert_not_called()
++
++    def test_reset_external_site_and_source_freeze_without_real_binary_or_ssh(self):
++        spec=importlib.util.spec_from_file_location('reset_host_plan', ROOT/'tools/testing/admin-password-reset/admin_password_reset.py')
++        reset=importlib.util.module_from_spec(spec);spec.loader.exec_module(reset)
++        with tempfile.TemporaryDirectory() as directory:
++            base=Path(directory);binary=base/'km3-admin-password-reset';binary.write_bytes(b'public fixture')
++            manifest=base/'build-source-manifest.txt';manifest.write_text('')
++            site=base/'site.json';site.write_text((ROOT/'tools/testing/admin-password-reset/tests/site.fixture.json').read_text())
++            output=base/'plan'
++            args=argparse.Namespace(site=str(site),binary=str(binary),output=str(output),rollback_plan=None)
++            with patch.object(reset, 'command', return_value=subprocess.CompletedProcess([],0,reset.sha(manifest),'public')) as command, \
++                 contextlib.redirect_stdout(io.StringIO()):reset.make_plan(args)
++            self.assertEqual(command.call_args.args[0], [str(binary), '--build-info'])
++            plan=json.loads((output/'plan.json').read_text())
++            self.assertEqual(plan['site_config_sha256'],reset.sha(site))
++            self.assertEqual(plan['site']['ssh_target'],'root@192.0.2.10')
++            self.assertIn('site.example.json',plan['tool_source_sha256'])
++            self.assertNotIn('site.json',plan['tool_source_sha256'])
++            self.assertFalse((ROOT/'tools/testing/admin-password-reset/site.json').exists())
++
+ if __name__=='__main__':unittest.main()
+--- before/tools/tests/test_server_acme_renew.py
++++ after/tools/tests/test_server_acme_renew.py
+@@ -15,6 +15,8 @@
+ install=importlib.util.module_from_spec(spec);spec.loader.exec_module(install)
+ 
+ class RenewalTests(unittest.TestCase):
++    def setUp(self):
++        renew.ingress.configure_site(json.loads((ROOT/'tools/server-maintenance-site.example.json').read_text()))
+     def acme(self,root):
+         old='releases/'+'a'*64;new='releases/'+'b'*64
+         (root/'current').symlink_to(old)
+@@ -62,6 +64,53 @@
+         with patch.object(renew.ingress.remote,'run',return_value=subprocess.CompletedProcess([],0,'notAfter=Feb  4 06:58:29 2027 GMT\n','')):
+             self.assertFalse(renew.due(acme,datetime(2026,11,6,tzinfo=timezone.utc)))
+             self.assertTrue(renew.due(acme,datetime(2027,1,6,tzinfo=timezone.utc)))
++    def test_renewal_dry_run_with_explicit_site_zero_network_and_writes(self):
++        import contextlib, io, sys
++        with patch.object(sys, 'argv', ['server_acme_renew.py', '--site', str(ROOT/'tools/server-maintenance-site.example.json')]), \
++             patch.object(renew.ingress.remote, 'snapshot') as snapshot, patch.object(renew, 'operation_lock') as lock, \
++             patch.object(renew, 'endpoint') as endpoint, contextlib.redirect_stdout(io.StringIO()) as output:
++            renew.main()
++        self.assertIn('DRY RUN', output.getvalue()); snapshot.assert_not_called(); lock.assert_not_called(); endpoint.assert_not_called()
++
++    def test_unit_requires_external_site_and_does_not_embed_live_site(self):
++        service=(ROOT/'server/deploy/systemd/km3-server-acme-renew.service').read_text()
++        self.assertIn('--site /etc/km3-server/maintenance-site.json', service)
++        self.assertIn('Required site drop-in', service)
++        self.assertNotIn('robot.klnzz.com', service)
++        self.assertNotIn('/root/rtmp/certs ', service)
++        self.assertNotIn('/root/rtmp/well-known ', service)
++
++    def test_installer_site_propagation_keeps_default_readonly_preflight(self):
++        import contextlib, io, sys
++        argv=['install_server_renewal.py', '--host', '192.0.2.10', '--site', str(ROOT/'tools/server-maintenance-site.example.json')]
++        with patch.object(sys, 'argv', argv), patch.object(install, 'run', return_value='') as command, \
++             patch.object(install, 'remote_install') as apply, contextlib.redirect_stdout(io.StringIO()):
++            install.main()
++        self.assertEqual(command.call_count, 1); apply.assert_not_called()
++        self.assertEqual(command.call_args.args[0][-1], 'python3 -')
++        script=command.call_args.kwargs['data']
++        self.assertIn('m.configure_site(', script); self.assertIn('api.example.invalid', script)
++        self.assertIn('m.DOMAIN', script)
++        compile(script, '<read-only-preflight>', 'exec')
++        self.assertNotIn('robot.klnzz.com', script)
++
++    def test_installer_missing_site_does_not_start_preflight_or_apply(self):
++        import contextlib, io, sys
++        with patch.object(sys, 'argv', ['install_server_renewal.py', '--host', '192.0.2.10']), \
++             patch.object(install, 'run') as command, patch.object(install, 'remote_install') as apply, \
++             contextlib.redirect_stderr(io.StringIO()):
++            with self.assertRaises(SystemExit) as rejected: install.main()
++        self.assertEqual(rejected.exception.code, 2); command.assert_not_called(); apply.assert_not_called()
++
++    def test_remote_installer_verifies_manifest_before_importing_site_helper(self):
++        with tempfile.TemporaryDirectory() as directory:
++            stage=Path(directory); (stage/'manifest.json').write_text('{}')
++            with patch.object(install.os,'geteuid',return_value=0), patch.object(install.os,'umask'), \
++                 patch.object(install.importlib.util,'spec_from_file_location') as helper:
++                with self.assertRaisesRegex(RuntimeError, 'manifest coverage'):
++                    install.remote_install(stage,{})
++            helper.assert_not_called()
++
+     def test_unit_uses_stable_helper_and_independent_paths(self):
+         service=(ROOT/'server/deploy/systemd/km3-server-acme-renew.service').read_text()
+         timer=(ROOT/'server/deploy/systemd/km3-server-acme-renew.timer').read_text()
+--- /dev/null
++++ after/tools/server-maintenance-site.example.json
+@@ -0,0 +1,15 @@
++{
++  "api_domain": "api.example.invalid",
++  "monitored_sites": {
++    "dev.example.invalid": 200,
++    "staging.example.invalid": 200,
++    "prod.example.invalid": 200,
++    "admin.example.invalid": 302,
++    "dashboard.example.invalid": 200
++  },
++  "expected_public_ipv4": "192.0.2.10",
++  "authoritative_nameservers": [
++    "ns1.example.invalid",
++    "ns2.example.invalid"
++  ]
++}
+--- /dev/null
++++ after/tools/testing/admin-password-reset/site.example.json
+@@ -0,0 +1,22 @@
++{
++  "hostname": "example-vps",
++  "ssh_target": "root@192.0.2.10",
++  "config_path": "/etc/km3-server/config.json",
++  "config_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
++  "username": "admin_fixture",
++  "required_user_id": 1,
++  "database_name": "km3",
++  "database_oid": 12345,
++  "database_schema": "public",
++  "runtime_uid": 1001,
++  "role": "superadmin",
++  "status": "active",
++  "runtime_user": "km3",
++  "unit": "km3-server.service",
++  "unit_file_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
++  "server_elf_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
++  "maintenance_root": "/opt/km3-server/operator-password-recovery",
++  "minimum_mem_available_kib": 307200,
++  "operation_timeout_seconds": 90,
++  "recovery_after_seconds": 110
++}
+--- /dev/null
++++ after/tools/testing/admin-password-reset/tests/site.fixture.json
+@@ -0,0 +1,22 @@
++{
++  "hostname": "example-vps",
++  "ssh_target": "root@192.0.2.10",
++  "config_path": "/etc/km3-server/config.json",
++  "config_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
++  "username": "zakiu",
++  "required_user_id": 1,
++  "database_name": "km3",
++  "database_oid": 12345,
++  "database_schema": "public",
++  "runtime_uid": 1001,
++  "role": "superadmin",
++  "status": "active",
++  "runtime_user": "km3",
++  "unit": "km3-server.service",
++  "unit_file_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
++  "server_elf_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
++  "maintenance_root": "/opt/km3-server/operator-password-recovery",
++  "minimum_mem_available_kib": 307200,
++  "operation_timeout_seconds": 90,
++  "recovery_after_seconds": 110
++}

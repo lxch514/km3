@@ -1,0 +1,80 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "root@192.168.0.246",
+    "tar -czf - -C /data/km3/lift-bench-verification/unified-readonly-20261118T032029.525396Z-4927 ."
+  ],
+  "exit_code": 0,
+  "files": [
+    {
+      "path": "artifacts/can1-before.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/capture-audit.json",
+      "sha256": "dbcd3872e126a895361f31f41239e6614119bac79c05bb438e7b7c8911d3c459"
+    },
+    {
+      "path": "artifacts/listeners-after.json",
+      "sha256": "8c1098620600d52eafdba1c99ba5dc199f2061e56bd9807762064392680effae"
+    },
+    {
+      "path": "artifacts/can1-before.stdout.raw",
+      "sha256": "b454859e81a4fb0bfb7629f105b5bcd824d28e3743977102f22b159617b1024d"
+    },
+    {
+      "path": "artifacts/readonly.stdout.raw",
+      "sha256": "2d45fe7a012fe57543cddb97944b135804213402e9f20b23f4d1562c80333015"
+    },
+    {
+      "path": "artifacts/process-inventory-before.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "artifacts/can1-after.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/rx-sample-matches.json",
+      "sha256": "f50a20f662071b7e36f54e808813fa2b2208f63d5ccfafdffc0d48d1bf10016b"
+    },
+    {
+      "path": "artifacts/can1-after.stdout.raw",
+      "sha256": "55da7b0e6497c755a9e28b7227db03ce6fa8a07e8542a9b29fb374d8f613091f"
+    },
+    {
+      "path": "artifacts/candump.stdout.raw",
+      "sha256": "98ad96e6303702e8bf5f0aa479ac6594eb3d51d052a747b2da162396f3844f5a"
+    },
+    {
+      "path": "artifacts/receipt.json",
+      "sha256": "7ac9bf7a77c35eefb2ee8d365b75fc2b5291628ae793e908b0d03fbed2b1a817"
+    },
+    {
+      "path": "artifacts/listeners-before.json",
+      "sha256": "8c1098620600d52eafdba1c99ba5dc199f2061e56bd9807762064392680effae"
+    },
+    {
+      "path": "artifacts/candump.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/readonly.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/listeners-owned-capture.json",
+      "sha256": "86a95fcbe20effa370b370682de7233a043a2954411296b2506cba42b23a98e8"
+    },
+    {
+      "path": "artifacts/native-last-call-audit.json",
+      "sha256": "c3f1e5441dbee97eaa4852bf96f3f11d00db75a118ccaaeddbb0e3788fbc592a"
+    }
+  ]
+}

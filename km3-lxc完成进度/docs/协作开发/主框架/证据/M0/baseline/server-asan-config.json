@@ -1,0 +1,17 @@
+{
+  "label": "server-asan-config",
+  "command": [
+    "cmake",
+    "-S",
+    "server",
+    "-B",
+    "/tmp/km3-mainframework-m0-server-asan",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DKM3_SANITIZER=address"
+  ],
+  "display": "cmake -S server -B /tmp/km3-mainframework-m0-server-asan -DCMAKE_BUILD_TYPE=Debug -DKM3_SANITIZER=address",
+  "cwd": "/home/zakiu/km3",
+  "start_utc": "2026-11-06T02:51:54.715330+00:00",
+  "duration_seconds": 0.384,
+  "exit_code": 0
+}

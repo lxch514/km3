@@ -1,0 +1,924 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "km3 设备层 · 46 项硬件明细",
+    "output": "km3-device-layer.html",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "external": {
+          "label": "not_started（45 项）"
+        },
+        "backend": {
+          "label": "partial（1 项：L7P）"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "g30-optical-link",
+      "type": "external",
+      "label": "图传接收机",
+      "sublabel": "云卓G30光纤",
+      "pos": [
+        54,
+        64
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "recording-ssd",
+      "type": "external",
+      "label": "录像固态盘",
+      "sublabel": "256 GB",
+      "pos": [
+        288,
+        64
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "esc-thruster-left",
+      "type": "external",
+      "label": "推进风扇电调_1",
+      "sublabel": "ESC，驱控一体",
+      "pos": [
+        522,
+        64
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "esc-thruster-right",
+      "type": "external",
+      "label": "推进风扇电调_2",
+      "sublabel": "ESC，驱控一体",
+      "pos": [
+        728,
+        64
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "suspension-stepper-can2",
+      "type": "external",
+      "label": "吊点位置电机",
+      "sublabel": "闭环步进",
+      "pos": [
+        54,
+        162
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "rs10p-brush-lift-left",
+      "type": "external",
+      "label": "毛刷抬降电机_1",
+      "sublabel": "慕纬度-TS5009-36",
+      "pos": [
+        260,
+        162
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "rs10p-brush-lift-right",
+      "type": "external",
+      "label": "毛刷抬降电机_2",
+      "sublabel": "慕纬度-TS5009-36",
+      "pos": [
+        466,
+        162
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "rs10p-scraper-lift-left",
+      "type": "external",
+      "label": "刮条抬降电机_1",
+      "sublabel": "慕纬度-TS5009-36",
+      "pos": [
+        54,
+        218
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "rs10p-scraper-lift-right",
+      "type": "external",
+      "label": "刮条抬降电机_2",
+      "sublabel": "慕纬度-TS5009-36",
+      "pos": [
+        260,
+        218
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "p65max-body-lift-front-left",
+      "type": "external",
+      "label": "机身抬降电机B_1",
+      "sublabel": "智身科技-P65MAX-S",
+      "pos": [
+        700,
+        162
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "p65max-body-lift-front-right",
+      "type": "external",
+      "label": "机身抬降电机B_2",
+      "sublabel": "智身科技-P65MAX-S",
+      "pos": [
+        906,
+        162
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "p65max-body-lift-rear-left",
+      "type": "external",
+      "label": "机身抬降电机B_3",
+      "sublabel": "智身科技-P65MAX-S",
+      "pos": [
+        700,
+        218
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "p65max-body-lift-rear-right",
+      "type": "external",
+      "label": "机身抬降电机B_4",
+      "sublabel": "智身科技-P65MAX-S",
+      "pos": [
+        906,
+        218
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "pmmp4010b-body-lift-front-left",
+      "type": "external",
+      "label": "机身抬降电机A_1",
+      "sublabel": "立迈胜-PMMP4010B",
+      "pos": [
+        54,
+        316
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "pmmp4010b-body-lift-front-right",
+      "type": "external",
+      "label": "机身抬降电机A_2",
+      "sublabel": "立迈胜-PMMP4010B",
+      "pos": [
+        260,
+        316
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "pmmp4010b-body-lift-rear-left",
+      "type": "external",
+      "label": "机身抬降电机A_3",
+      "sublabel": "立迈胜-PMMP4010B",
+      "pos": [
+        54,
+        372
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "pmmp4010b-body-lift-rear-right",
+      "type": "external",
+      "label": "机身抬降电机A_4",
+      "sublabel": "立迈胜-PMMP4010B",
+      "pos": [
+        260,
+        372
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "l7p-climb-driver",
+      "type": "backend",
+      "label": "爬绳器伺服驱动器",
+      "sublabel": "雷赛 L7P",
+      "pos": [
+        494,
+        316
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "relay-direct-rs485-1",
+      "type": "external",
+      "label": "继电器",
+      "sublabel": "ZS-DI0-R-10A-10-R-485…",
+      "pos": [
+        700,
+        316
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "p560-suction-front",
+      "type": "external",
+      "label": "吸盘鼓风机_1",
+      "sublabel": "P560",
+      "pos": [
+        54,
+        470
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "p560-suction-middle",
+      "type": "external",
+      "label": "吸盘鼓风机_2",
+      "sublabel": "P560",
+      "pos": [
+        260,
+        470
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "p560-suction-rear",
+      "type": "external",
+      "label": "吸盘鼓风机_3",
+      "sublabel": "P560",
+      "pos": [
+        466,
+        470
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "lwk7575-airknife-outlet-1",
+      "type": "external",
+      "label": "风刀鼓风机_1",
+      "sublabel": "LWK7575",
+      "pos": [
+        54,
+        526
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "lwk7575-airknife-outlet-2",
+      "type": "external",
+      "label": "风刀鼓风机_2",
+      "sublabel": "LWK7575",
+      "pos": [
+        260,
+        526
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "ks114-distance-front",
+      "type": "external",
+      "label": "超声波测距传感器_1",
+      "sublabel": "KS114-V100",
+      "pos": [
+        700,
+        470
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "ks114-distance-rear",
+      "type": "external",
+      "label": "超声波测距传感器_2",
+      "sublabel": "KS114-V100",
+      "pos": [
+        906,
+        470
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "wtgahrs02a-imu",
+      "type": "external",
+      "label": "姿态传感器／IMU",
+      "sublabel": "WTGAHRS02A",
+      "pos": [
+        700,
+        526
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "water-pressure-transmitter",
+      "type": "external",
+      "label": "液压／水压传感器",
+      "sublabel": "RS485 Modbus RTU 变送器…",
+      "pos": [
+        906,
+        526
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "sht30-temperature-humidity",
+      "type": "external",
+      "label": "温湿度传感器",
+      "sublabel": "SHT30 RS485 模块",
+      "pos": [
+        54,
+        624
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "nvvv-24v-supply",
+      "type": "external",
+      "label": "24V电源",
+      "sublabel": "NVVV-RS485开关电源",
+      "pos": [
+        260,
+        624
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "nvvv-48v-supply",
+      "type": "external",
+      "label": "48V电源",
+      "sublabel": "NVVV-RS485开关电源",
+      "pos": [
+        54,
+        680
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "jc102-pressure-front",
+      "type": "external",
+      "label": "吸盘气压传感器_1",
+      "sublabel": "JC-102-RS485",
+      "pos": [
+        494,
+        624
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "jc102-pressure-middle",
+      "type": "external",
+      "label": "吸盘气压传感器_2",
+      "sublabel": "JC-102-RS485",
+      "pos": [
+        700,
+        624
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "jc102-pressure-rear",
+      "type": "external",
+      "label": "吸盘气压传感器_3",
+      "sublabel": "JC-102-RS485",
+      "pos": [
+        494,
+        680
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "oid-encoder-scraper-front-left",
+      "type": "external",
+      "label": "多圈编码器_1",
+      "sublabel": "OID-HRZH3506-17M65536-D315VW",
+      "pos": [
+        54,
+        778
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "oid-encoder-scraper-front-right",
+      "type": "external",
+      "label": "多圈编码器_2",
+      "sublabel": "OID-HRZH3506-17M65536-D315VW",
+      "pos": [
+        288,
+        778
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "oid-encoder-brush-rear-left",
+      "type": "external",
+      "label": "多圈编码器_3",
+      "sublabel": "OID-HRZH3506-17M65536-D315VW",
+      "pos": [
+        522,
+        778
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "oid-encoder-brush-rear-right",
+      "type": "external",
+      "label": "多圈编码器_4",
+      "sublabel": "OID-HRZH3506-17M65536-D315VW",
+      "pos": [
+        756,
+        778
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "usb-camera-typec1-port1",
+      "type": "external",
+      "label": "USB 摄像头_1",
+      "sublabel": "型号未注明",
+      "pos": [
+        54,
+        876
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "usb-camera-typec1-port2",
+      "type": "external",
+      "label": "USB 摄像头_2",
+      "sublabel": "型号未注明",
+      "pos": [
+        288,
+        876
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "usb-camera-typec1-port3",
+      "type": "external",
+      "label": "USB 摄像头_3",
+      "sublabel": "型号未注明",
+      "pos": [
+        522,
+        876
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "usb-camera-typec2-port1",
+      "type": "external",
+      "label": "USB 摄像头_4",
+      "sublabel": "型号未注明",
+      "pos": [
+        756,
+        876
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "usb-camera-typec2-port2",
+      "type": "external",
+      "label": "USB 摄像头_5",
+      "sublabel": "型号未注明",
+      "pos": [
+        54,
+        974
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "usb-camera-typec2-port3",
+      "type": "external",
+      "label": "USB 摄像头_6",
+      "sublabel": "型号未注明",
+      "pos": [
+        288,
+        974
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "climb-drive-motor",
+      "type": "external",
+      "label": "爬绳器配套电机（由驱动器控制）",
+      "sublabel": "型号未注明",
+      "pos": [
+        522,
+        974
+      ],
+      "size": [
+        192,
+        46
+      ]
+    },
+    {
+      "id": "brush-spin-parallel-pair",
+      "type": "external",
+      "label": "毛刷旋转电机",
+      "sublabel": "直流有刷，型号未注明",
+      "pos": [
+        756,
+        974
+      ],
+      "size": [
+        192,
+        46
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "eth1 · 以太网（G30 对接待核）",
+      "wraps": [
+        "g30-optical-link"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "pcie · 块存储（身份待核）",
+      "wraps": [
+        "recording-ssd"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "CAN-1 · 主板 CAN 2.0B",
+      "wraps": [
+        "esc-thruster-left",
+        "esc-thruster-right"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "CAN-2 · 主板 CAN 2.0B",
+      "wraps": [
+        "suspension-stepper-can2",
+        "rs10p-brush-lift-left",
+        "rs10p-brush-lift-right",
+        "rs10p-scraper-lift-left",
+        "rs10p-scraper-lift-right"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "usb转can模块-1 · CANfd",
+      "wraps": [
+        "p65max-body-lift-front-left",
+        "p65max-body-lift-front-right",
+        "p65max-body-lift-rear-left",
+        "p65max-body-lift-rear-right"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "usb转can模块-2 · CANopen（清单声明，待核）",
+      "wraps": [
+        "pmmp4010b-body-lift-front-left",
+        "pmmp4010b-body-lift-front-right",
+        "pmmp4010b-body-lift-rear-left",
+        "pmmp4010b-body-lift-rear-right"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "RS485-1 · Modbus RTU 待核",
+      "wraps": [
+        "l7p-climb-driver",
+        "relay-direct-rs485-1"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "RS485-2 · Modbus RTU 待核",
+      "wraps": [
+        "p560-suction-front",
+        "p560-suction-middle",
+        "p560-suction-rear",
+        "lwk7575-airknife-outlet-1",
+        "lwk7575-airknife-outlet-2"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "RS485模块1-1 · RS485",
+      "wraps": [
+        "ks114-distance-front",
+        "ks114-distance-rear",
+        "wtgahrs02a-imu",
+        "water-pressure-transmitter"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "RS485模块1-2 · RS485",
+      "wraps": [
+        "sht30-temperature-humidity",
+        "nvvv-24v-supply",
+        "nvvv-48v-supply"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "RS485模块1-3 · RS485",
+      "wraps": [
+        "jc102-pressure-front",
+        "jc102-pressure-middle",
+        "jc102-pressure-rear"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "RS485模块2-1 · 多圈编码器",
+      "wraps": [
+        "oid-encoder-scraper-front-left"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "RS485模块2-2 · 多圈编码器",
+      "wraps": [
+        "oid-encoder-scraper-front-right"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "RS485模块2-3 · 多圈编码器",
+      "wraps": [
+        "oid-encoder-brush-rear-left"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "RS485模块2-4 · 多圈编码器",
+      "wraps": [
+        "oid-encoder-brush-rear-right"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "typec 扩展坞-1 · USB 视频",
+      "wraps": [
+        "usb-camera-typec1-port1"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "typec 扩展坞-2 · USB 视频",
+      "wraps": [
+        "usb-camera-typec1-port2"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "typec 扩展坞-3 · USB 视频",
+      "wraps": [
+        "usb-camera-typec1-port3"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "USB 扩展坞1-1 · USB 视频",
+      "wraps": [
+        "usb-camera-typec2-port1"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "USB 扩展坞1-2 · USB 视频",
+      "wraps": [
+        "usb-camera-typec2-port2"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "USB 扩展坞1-3 · USB 视频",
+      "wraps": [
+        "usb-camera-typec2-port3"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "爬绳器伺服驱动器 · 配套电机，非端口",
+      "wraps": [
+        "climb-drive-motor"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "继电器模块 · 毛刷旋转，非端口",
+      "wraps": [
+        "brush-spin-parallel-pair"
+      ],
+      "pad": 14
+    }
+  ],
+  "connections": [],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "状态口径：实现 / 单机 / 多机是三个独立状态",
+      "items": [
+        "实现 implementation：45 项 not_started，仅 l7p-climb-driver（爬绳器伺服驱动器 · 雷赛 L7P）为 partial",
+        "单机 singleTest：46 项全部 not_tested",
+        "多机 multiTest：46 项全部 not_tested",
+        "partial 只表示有限编排，不等于单机通过；任一状态都不能由另一个状态推断",
+        "图上唯一着色的节点就是 partial 项，其余 45 项为 not_started（见下方图例）"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "数据来源与 revision",
+      "items": [
+        "唯一数据源：docs/研发看板/硬件基线.json，snapshot.revision = 5",
+        "snapshot.reviewedAt = 2026-11-04T07:45:51.775Z；审阅时间不是现场时间，未 SSH、未联网硬件",
+        "范围：直连 16 项 + 未直连 30 项 = 46 项用途；接口模块 5 项只读参考，不计驱动阶段",
+        "节点 id 与基线 items[].id 逐一对应；label = name 原文，sublabel = model 原文，型号未注明照写",
+        "超长型号在 sublabel 截断为「…」，完整原文以硬件基线.json 为准"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "待核项（分组标题已带待核口径）",
+      "items": [
+        "CANopen 仅为清单声明：usb转can模块-2（立迈胜 PMMP4010B）的 PDO / NMT 未上机核对",
+        "吊点 CANopen 为清单声明：CAN-2 上的吊点位置电机（闭环步进）厂家及实机待核",
+        "usb-can-2 内核接口名待核；板端 can2 是 USB 转 CAN 模块的第一个口，与总线 CAN-2 索引错位",
+        "USB 摄像头 6 路的视频能力与参数待核；RS485 各端口协议普遍待核",
+        "ZS-DI0 继电器、水压变送器、直流有刷毛刷电机等型号未注明"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "分组口径：21 个端口 + 2 个从属分组",
+      "items": [
+        "USB 拓扑：typec 转 4 路 USB3.0 扩展坞 → 3 路 USB 摄像头；USB 转 4 路 USB3.0 扩展坞 1 → 3 路 USB 摄像头；USB 转 4 路 USB3.0 扩展坞 2 → USB-RS485 模块 1/2（各 4 路）+ USB 转 CAN（2 路）",
+        "23 个分组 = 21 个物理端口 + 2 个从属分组，46 项全部落在其中",
+        "端口：CAN-1 / CAN-2、usb转can模块-1/2、RS485-1/2、RS485模块1-1…1-3、RS485模块2-1…2-4、1/2 号 typec 集线器各 3 口、eth1、pcie",
+        "非端口分组：爬绳器伺服驱动器（配套电机，由驱动器控制）、继电器模块（毛刷旋转电机，仅通断无调速反馈）",
+        "CAN-1 / CAN-2 是板载 CAN 2.0B；CANfd 设备必须走 USB 转 CAN 模块",
+        "分组标题里的「待核」「清单声明」「非端口」是总线口径原文，不是通过结论"
+      ]
+    }
+  ]
+}

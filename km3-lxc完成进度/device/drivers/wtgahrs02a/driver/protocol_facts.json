@@ -1,0 +1,25 @@
+{
+  "model": "wtgahrs02a",
+  "protocol": "modbus_rtu",
+  "source": "docs/硬件手册/WTGAHRS02A/协议/KM3本机与实物核验-2026-11-20.md",
+  "facts": [
+    {
+      "key": "observed_usb_peer",
+      "value": "USB RS485，0x65，9600 8N1。",
+      "status": "verified",
+      "cite": "docs/硬件手册/WTGAHRS02A/协议/KM3本机与实物核验-2026-11-20.md"
+    },
+    {
+      "key": "attitude",
+      "value": "FC03 003D..003F，三个有符号 16 位原始字，依序为 Roll/Pitch/Yaw，乘 π/32768 换算弧度。",
+      "status": "verified",
+      "cite": "docs/硬件手册/WTGAHRS02A/协议/KM3本机与实物核验-2026-11-20.md"
+    },
+    {
+      "key": "installed_reference_and_accuracy",
+      "value": "装机坐标变换、标定精度和设备内部采样时间未验证。",
+      "status": "unverified",
+      "cite": null
+    }
+  ]
+}

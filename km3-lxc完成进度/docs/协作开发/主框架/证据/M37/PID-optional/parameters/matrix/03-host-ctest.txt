@@ -1,0 +1,7 @@
+{
+  "name": "03-host-ctest",
+  "command": "ctest --test-dir build-host -R '^(ts5009_36b_(semantics|golden|controller)|ts5009_bench_abi)$' --output-on-failure -V",
+  "environment": {},
+  "cwd": "/home/zakiu/km3-worktrees/ts5009-lift",
+  "rc": 0
+}

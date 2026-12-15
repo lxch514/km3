@@ -1,0 +1,39 @@
+{
+  "schema": "km3-fiber-app030-executor-local-summary-v1",
+  "command": [
+    "python3",
+    "-B",
+    "/home/zakiu/km3/tools/testing/fiber-app030/actual.py",
+    "--execute-gate",
+    "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/fiber-app030/root-gate001.json"
+  ],
+  "rc": 2,
+  "gate_sha256": "bbbfff70710332c3f9b3ab88a5e443b382936de7888567d0f0703842056db973",
+  "pre_execution_frozen_files_verified": 5,
+  "receipt_sha256": "a84887ed87ea74530a2d26c107110154456afafd932a95a7fdd65555edcd2efc",
+  "status": "STOPPED_NO_RETRY_NO_DEVICE_CLEANUP",
+  "counts": {
+    "navigation": 1,
+    "scroll": 8,
+    "save": 0,
+    "edit": 1,
+    "back": 1,
+    "start": 1,
+    "calls": 84
+  },
+  "failure_code": null,
+  "source_order_reconstruction": {
+    "events_74_78": "host focus tap, password-first focus XML, foreground, known IME metadata, BACK",
+    "events_79_84": "post-BACK normal tree XML+foreground, hidden-IME metadata, fixed host input text, subsequent tree XML+foreground",
+    "limit": "event kind public-read groups both reads and fixed text; this phase reconstruction uses frozen source call order, not raw values or a fresh device measurement",
+    "stop_boundary": "first host post-input tree validation; exact failed predicate unavailable in sanitized receipt"
+  },
+  "saved": false,
+  "new_settings": "UNKNOWN_NO_AFTER_SETTINGS_RECEIPT",
+  "path_a_three_samples": "NOT_REACHED",
+  "progression": "NOT_REACHED",
+  "last_page": "UNKNOWN_NOT_EXPLICITLY_RECORDED",
+  "device_operations_after_stop": 0,
+  "retry": false,
+  "device_cleanup_or_rollback": false
+}

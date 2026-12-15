@@ -1,0 +1,90 @@
+{
+  "status": "C6_ACTUAL_MODULE_FACTS_INDEPENDENTLY_ACCEPTED_REMOVAL_PENDING",
+  "utc": "2026-11-08T17:01:31.169658+00:00",
+  "module_receipt_sha256": "e0d1ffc5183b7daec68209c38d80da60d317d2fce74d00d23f176d1fa267464d",
+  "module_facts_sha256": "6b39fb4c320ff1bb851e955c55e034ec8743f7c2ea88459f9baeadad813f13e9",
+  "actual_ui_capability_viewport_refs": {
+    "thruster.left": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/C6-public-ui-002/phase2/status-viewport-2-public.json",
+      "sha256": "5abb64714ecea6c9a77877e8af44fedb1a212df7aefe95f3fa8634b4dbafd568",
+      "historical_observed_fact": {
+        "kind": "thruster",
+        "availability": "可用 · mock"
+      },
+      "limit": "Historical actual UI002 viewport only; no successful full-scan/phase2/current-observer card claim"
+    },
+    "climb.main": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/C6-public-ui-002/phase2/status-viewport-3-public.json",
+      "sha256": "c42fe11d021cbdd034f20ac11631a4dbb5b05c7631557b156b82b1c34d78a3b8",
+      "historical_observed_fact": {
+        "kind": "climber",
+        "availability": "可用 · mock"
+      },
+      "limit": "Historical actual UI002 viewport only; no successful full-scan/phase2/current-observer card claim"
+    },
+    "c6.probe": {
+      "path": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/C6-public-ui-002/phase2/status-viewport-4-public.json",
+      "sha256": "972d3be61fbb45100cdd700643e740a70981b6f80b1e2a6b25ac02fd8008bd12",
+      "historical_observed_fact": {
+        "kind": "c6_probe",
+        "availability": "可用 · mock"
+      },
+      "limit": "Historical actual UI002 viewport only; no successful full-scan/phase2/current-observer card claim"
+    }
+  },
+  "root_candidate_proof_sha256": "b59e9f83578131450e7d13d1a0314e052c10cd37bd7c5ebb7058ad73833b9ec0",
+  "limits": "Composite evidence; failed002/003 status scans remainfailed; new observer asserts module facts only. Removalnotyetobserved.",
+  "actual_module_facts": {
+    "required_public_literals_present": [
+      "上报来源 / 原因：mock",
+      "有效性：VALIDITY_VALID",
+      "目标：c6.probe",
+      "确认依据：feedback_reached",
+      "能力可用：是",
+      "能力：c6_probe",
+      "设备状态：新鲜"
+    ],
+    "valid_measured_fields": [
+      "模拟反馈 · output_percent：0.000000"
+    ],
+    "target_sample_diagnostics": [
+      "目标样本：新鲜（上报时 1 ms）"
+    ],
+    "missing_public_facts": [],
+    "UI_infers_clock_domain": false,
+    "limits": "Only fields explicitly displayed by the frozen module are asserted. Raw target clock_domain/valid_fields, RT instance and server payload require independent root evidence.",
+    "source_samples": [
+      {
+        "boot_id": "79b3c033-1bf9-41f6-a19c-f0da07e703cf",
+        "sequence": 3263815,
+        "observed_utc": "2026-11-08T16:50:26.144003+00:00"
+      },
+      {
+        "boot_id": "79b3c033-1bf9-41f6-a19c-f0da07e703cf",
+        "sequence": 3269365,
+        "observed_utc": "2026-11-08T16:50:31.919579+00:00"
+      },
+      {
+        "boot_id": "79b3c033-1bf9-41f6-a19c-f0da07e703cf",
+        "sequence": 3273991,
+        "observed_utc": "2026-11-08T16:50:37.695749+00:00"
+      },
+      {
+        "boot_id": "79b3c033-1bf9-41f6-a19c-f0da07e703cf",
+        "sequence": 3289720,
+        "observed_utc": "2026-11-08T16:50:53.966459+00:00"
+      },
+      {
+        "boot_id": "79b3c033-1bf9-41f6-a19c-f0da07e703cf",
+        "sequence": 3294343,
+        "observed_utc": "2026-11-08T16:50:59.848653+00:00"
+      },
+      {
+        "boot_id": "79b3c033-1bf9-41f6-a19c-f0da07e703cf",
+        "sequence": 3299896,
+        "observed_utc": "2026-11-08T16:51:05.652426+00:00"
+      }
+    ],
+    "strict_1Hz_proof": false
+  }
+}

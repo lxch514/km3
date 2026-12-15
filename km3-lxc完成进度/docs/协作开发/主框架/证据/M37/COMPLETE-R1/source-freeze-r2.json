@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-11-17T16:22:30+08:00",
+  "source_sha": "d0d58565ca40067a57abba1c1978c58e04cd0286",
+  "parent": "0799754d929d4d4e0135f312816318376a7bec9f",
+  "commit_argv": [
+    "git",
+    "commit",
+    "--only",
+    "-m",
+    "fix(ts5009): stop ordinary reads after session faults",
+    "--",
+    "device/drivers/ts5009_36b/CONTRACT.md",
+    "device/tools/ts5009_bench/ts5009_bench.cpp",
+    "device/tools/ts5009_bench/tests/test_bench.cpp"
+  ],
+  "commit_rc": 0,
+  "source_diff_rc": 0,
+  "paths": [
+    "device/drivers/ts5009_36b/CONTRACT.md",
+    "device/tools/ts5009_bench/ts5009_bench.cpp",
+    "device/tools/ts5009_bench/tests/test_bench.cpp"
+  ],
+  "development_abi_assertions": 571,
+  "prior_r1_matrix": "all passed; superseded by new fault gate"
+}

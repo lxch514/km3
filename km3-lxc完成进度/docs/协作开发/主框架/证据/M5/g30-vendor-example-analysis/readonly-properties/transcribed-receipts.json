@@ -1,0 +1,187 @@
+{
+  "source": "Exact prior exec_command tool merged-output transcript forwarded by /root/g30_example_properties; no commands rerun by parent",
+  "separate_stdout_stderr": "not available from original exec tool, do not infer empty stderr",
+  "exact_collection_timestamps": "not provided; unknown",
+  "records": [
+    {
+      "shell_cmd": "ss -ltn 'sport = :5037'",
+      "rc": 0,
+      "combined_output": "State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\nLISTEN 0      128        127.0.0.1:5037      0.0.0.0:*          \n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "8",
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-s",
+        "192.168.0.199:1234",
+        "get-state"
+      ],
+      "rc": 0,
+      "combined_output": "device\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "8",
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.product.model"
+      ],
+      "rc": 0,
+      "combined_output": "Lahaina for arm64\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "8",
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.product.manufacturer"
+      ],
+      "rc": 0,
+      "combined_output": "QUALCOMM\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "8",
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "rc": 0,
+      "combined_output": "34\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "8",
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.product.cpu.abi"
+      ],
+      "rc": 0,
+      "combined_output": "arm64-v8a\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "8",
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.build.fingerprint"
+      ],
+      "rc": 0,
+      "combined_output": "qti/lahaina/lahaina:14/UKQ1.230924.001/eng.sdroid.20260403.002005:user/test-keys\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "8",
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "persist.vendor.ip_set"
+      ],
+      "rc": 0,
+      "combined_output": "192.168.144.11\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "8",
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "persist.vendor.mask_set"
+      ],
+      "rc": 0,
+      "combined_output": "\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "8",
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "persist.vendor.gt_set"
+      ],
+      "rc": 0,
+      "combined_output": "\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "8",
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "getprop",
+        "ro.boot.Board"
+      ],
+      "rc": 0,
+      "combined_output": "0\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "8",
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "ip",
+        "addr",
+        "show",
+        "dev",
+        "ar_net0"
+      ],
+      "rc": 0,
+      "combined_output": "27: ar_net0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN group default qlen 1000\n    link/ether 00:5c:58:30:7d:92 brd ff:ff:ff:ff:ff:ff\n    inet 192.168.144.11/24 brd 192.168.144.255 scope global ar_net0\n       valid_lft forever preferred_lft forever\n    inet6 fe80::25c:58ff:fe30:7d92/64 scope link \n       valid_lft forever preferred_lft forever\n"
+    },
+    {
+      "argv": [
+        "timeout",
+        "8",
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "ip",
+        "addr",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "rc": 0,
+      "combined_output": "12: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000\n    link/ether 82:76:14:40:87:fe brd ff:ff:ff:ff:ff:ff\n    inet6 fe80::31c6:3c21:64d8:5b3d/64 scope link stable-privacy \n       valid_lft forever preferred_lft forever\n"
+    }
+  ],
+  "mutations": 0,
+  "SDK_calls": 0,
+  "Board0_G30_classification": "inference using reviewed SDK static branch, not runtime SDK call"
+}

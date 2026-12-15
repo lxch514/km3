@@ -1,0 +1,14 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "root@192.168.0.246",
+    "mountpoint -q /data && python3 -c '\nimport pathlib, stat\ndata = pathlib.Path('\"'\"'/data'\"'\"')\nassert stat.S_ISDIR(data.lstat().st_mode) and not data.is_symlink()\nfor path in (data / '\"'\"'km3'\"'\"', data / '\"'\"'km3/hwtools'\"'\"'):\n    parent = path.parent\n    assert stat.S_ISDIR(parent.lstat().st_mode) and not parent.is_symlink()\n    if not path.exists() and not path.is_symlink():\n        path.mkdir(mode=0o755)\n    assert stat.S_ISDIR(path.lstat().st_mode) and not path.is_symlink()\n    assert path.resolve().is_relative_to(data.resolve())\n'"
+  ],
+  "exit_code": 0
+}

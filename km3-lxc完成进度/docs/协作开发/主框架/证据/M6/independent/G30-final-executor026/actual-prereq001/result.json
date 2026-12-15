@@ -1,0 +1,85 @@
+{
+  "schema": "km3-prerequisite026-current-result-v1",
+  "status": "FRESH_TWO_READONLY_PREREQUISITES_MEASURED_ROOT_ACCEPTANCE_REQUIRED",
+  "started_utc": "2026-11-09T02:24:42.497505Z",
+  "gate_sha256": "467f599036cc0f380c7e68b7360a64b741dc3ec64b79e507f58972117f896328",
+  "source78": {
+    "inputs": 78,
+    "regular_checks_both_roots": 154,
+    "semantic_sha256": "be0f21e8b8ae56022cb2e1a040017fc40c9ae0f050c2a7baf48b9cee272b12c3",
+    "integrated": true
+  },
+  "counts": {
+    "ssh": 2,
+    "board_ssh": 1,
+    "vps_ssh": 1,
+    "adb": 0,
+    "mutations": 0,
+    "retry": 0
+  },
+  "upgrade005": "CLOSED",
+  "estop004": "CLOSED",
+  "board_receipt_utc": "2026-11-09T02:24:45.362463Z",
+  "runtime_measured": {
+    "os_boot_id": "cc2ae7fd-f426-4b7c-9c2a-5648bfd8cec3",
+    "ipc_boot_id": "2d1a2731-38b2-4516-a7be-92267c45057c",
+    "core": {
+      "elf_sha256": "b0d446ba0be5564877ef1e3bffa1f712cdc0745b6b84ba452af733569120d3c5",
+      "exe_link": "/opt/km3/releases/rt-report-time-baseline-008-20261108/km3-core",
+      "pid": 11116,
+      "starttime_ticks": 8735846,
+      "unit_start_monotonic": 87358471337,
+      "nrestarts": 0
+    },
+    "rt": {
+      "elf_sha256": "cd8d63581e65a4f5f2c30ea4e050b75d81b76ec3b86837387e95311d46edaf32",
+      "exe_link": "/opt/km3/releases/rt-report-time-baseline-008-20261108/km3-rt-controller",
+      "pid": 9878,
+      "starttime_ticks": 7535049,
+      "unit_start_monotonic": 75350504178,
+      "nrestarts": 0
+    },
+    "video": {
+      "elf_sha256": "b16c14d0f97c9c498ef3ee989a867137792c890bfeabdc5dfbb4f4a310a9833f",
+      "exe_link": "/opt/km3/releases/m5-framework-20261106/km3-video",
+      "pid": 2221,
+      "starttime_ticks": 1087,
+      "unit_start_monotonic": 10873399,
+      "nrestarts": 0
+    }
+  },
+  "observer_counts": [
+    1,
+    1,
+    2
+  ],
+  "vps_receipt_utc": "2026-11-09T02:24:46.246868Z",
+  "vps_runtime_measured": {
+    "ActiveState": "active",
+    "ExecMainStartTimestampMonotonic": "18321172548686",
+    "MainPID": "1274335",
+    "NRestarts": "0",
+    "SubState": "running",
+    "UnitFileState": "enabled",
+    "elf_sha256": "9d55e3371078c8f4d8448423ea3101c4b8ed7ad037a50426c1b26595ec64fb5a",
+    "exe_link": "/opt/km3-server/releases/m5-20261106/km3-server",
+    "starttime_ticks": 1832117254
+  },
+  "pending": 0,
+  "ended_utc": "2026-11-09T02:24:46.280885Z",
+  "evidence_sha256": {
+    "vps-validation.json": "24222a83c35774d36937aea7b4bedee336079cc747bc0fbf8c4b959c19d5ac59",
+    "board.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vps.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "board-command.json": "63a181e045abb7c852f62d6a3923b47e97efaf0847ffdcb103f1b23fec172a3a",
+    "vps-command.json": "e5c01b887849ead580385eb9d41f7508b52393281d2d752cda5114ed9dfd0d38",
+    "vps-invocation.json": "3105247baef255e7d63e41261a8c6e1d382282e4a8e211480cf976550d1dd8af",
+    "board.stdout": "c52b48e07cd6460f5bf69a266c5a4fbcf8bdb29323375b3a87ccd56d9ba4ebd7",
+    "vps-measured.json": "2a4dadafc44e62f8eb18f577288c7f4af0b3c5409b00517b658d4c7fb596238f",
+    "vps.stdout": "194027204a0668af93d26c2360d9cabe8cde66bdd16209b848431b3a518c4499",
+    "board-measured.json": "c76acef59345a49626c8e8f3fe613a3153b89d505ea662b4e86f59a18abccac3",
+    "board-invocation.json": "416eda64b76cd3cda440762ec64665355acf6e6d680ceaa53443aa184b14980d",
+    "board-validation.json": "a68d4a0d04c57e3682d77822c6574309a22a63561b99676134d40b7cfc1c0ece",
+    "once-claim.json": "95a7b876b5e9177eb6d381a28ff505e703e5c8e608e93b566332e0cc3c2ed8bb"
+  }
+}

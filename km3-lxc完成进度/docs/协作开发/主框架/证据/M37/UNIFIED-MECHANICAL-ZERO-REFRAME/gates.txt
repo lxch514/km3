@@ -1,0 +1,55 @@
+M37 TS5009 mechanical zero with existing numeric travel limits — 2026-11-18T17:48:31+08:00
+
+Host CTest (rc=0), final:
+71: 1052 check(s), 0 failure(s)
+72: 76 check(s), 0 failure(s)
+73:   group_mechanical_zero_checks_both_safety_samples_against_group_clock ok
+73:   group_mechanical_zero_hal_reject_still_interlocks_attempted_member ok
+73: 5325 check(s), 0 failure(s)
+88: TS5009 C ABI assertions=2138
+100% tests passed, 0 tests failed out of 4
+
+First Host CTest (rc=8) contained old range-block assertions, corrected fixtures:
+88: 889: RangeError().find("机械零点") != std::string::npos
+50% tests passed, 2 tests failed out of 4
+The following tests FAILED:
+
+TSan (rc=0):
+100% tests passed, 0 tests failed out of 2
+
+ARM build (rc=0):
+[ 50%] Linking CXX shared library ../libkm3_ts5009_bench.so
+[100%] Built target km3_ts5009_bench
+
+lift-python (rc=0):
+Ran 512 tests in 32.874s
+OK
+
+ts-python (rc=0):
+Ran 65 tests in 0.401s
+OK
+
+lift-delivery (rc=0):
+Ran 46 tests in 0.653s
+OK
+
+ts-delivery (rc=0):
+Ran 29 tests in 0.023s
+OK
+
+narrow-confirmation (rc=0):
+Ran 38 tests in 0.133s
+OK
+
+Board rollout and mock-only acceptance (rc=0):
+old installation and board protection rechecked []
+/data/km3/hwtools/lift-bench-33fdbb5dd37b 33fdbb5dd37bfe130ef4916c55a0f25021d286d2 db82833fcc6168bbc00ef4eb419cb6b0c48f7b9f3f9c69c93b25694e6bcdd1b9
+preflight 0
+guard 0
+can0 same full state: True
+can0 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+can1 same full state: True
+can1 CAN controller state ERROR-ACTIVE -> ERROR-ACTIVE
+ARM TS-only speed persistence sessions: 2
+ARM group mechanical zero PTY: 2 sessions; same numeric ranges retained, selected-subset verified
+spaced sections at [7, 14, 19, 22, 25] old running PID(s) before/after [] []

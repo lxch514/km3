@@ -1,0 +1,24 @@
+{
+  "provenance": "Already executed read-only exec tool merged output relayed by /root/g30_example_properties; no rerun by parent",
+  "separate_stdout_stderr": "not provided; unknown",
+  "exact_collection_timestamp": "not provided; unknown",
+  "identity_checks": "existing127.0.0.1:5037 + get-state/model/manufacturer/API/ABI/fullBuild matched, all rc0",
+  "mutations": 0,
+  "records": [
+    {
+      "cmd": "timeout 8 /home/zakiu/Android/Sdk/platform-tools/adb -s 192.168.0.199:1234 shell getprop persist.rc_service.is_eth_static_open",
+      "rc": 0,
+      "combined_output": "\n"
+    },
+    {
+      "cmd": "timeout 8 /home/zakiu/Android/Sdk/platform-tools/adb -s 192.168.0.199:1234 shell cat /sys/bus/platform/devices/soc:gpio-ctl/fiber_status",
+      "rc": 0,
+      "combined_output": "1\n"
+    },
+    {
+      "cmd": "timeout 8 /home/zakiu/Android/Sdk/platform-tools/adb -s 192.168.0.199:1234 shell id",
+      "rc": 0,
+      "combined_output": "uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0\n"
+    }
+  ]
+}

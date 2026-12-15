@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "docs/协作开发/主框架/证据/M37/UNIFIED-R1/acceptance/test_unified_readonly_remote.py",
+    "-v"
+  ],
+  "rc": 0,
+  "stdout": "readonly-offline.stdout.raw",
+  "stderr": "readonly-offline.stderr.raw",
+  "scope": "offline fake/parser/boundary only; no hardware, SSH, native library, product edits, compilation or commit",
+  "syntax_check": "ast.parse2 scripts success",
+  "last_token_usage_input_tokens": "unknown; runtime unavailable",
+  "context_estimate_upper_bound": 185000,
+  "estimate_source": "Root focused reuse packet, estimate only not actual",
+  "sha256": {
+    "unified_readonly_remote.py": "e4ec35b8243644cfc438e7f90c72ff3dcf9d5d5c239e03987384d2ed0a6bbeff",
+    "test_unified_readonly_remote.py": "ff596182f7770659039ea198f2738928ea3362c655ac3721d417a468d2d6f27b"
+  }
+}

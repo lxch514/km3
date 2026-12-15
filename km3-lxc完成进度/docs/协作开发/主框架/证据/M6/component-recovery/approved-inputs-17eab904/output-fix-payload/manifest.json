@@ -1,0 +1,126 @@
+{
+  "status": "REVIEW ONLY; six source parity files finalized and independently reviewed by main session; current exact hashes bound by apply_output_fix.py canonical plan",
+  "target": "root@192.168.0.246",
+  "board_serial": "f0f4bb9470d87104",
+  "device_config_sha256": "054564a1c8e6799457e0039ce7c950d4cb37dcb6f35573aaa53476dd90120503",
+  "trust_sha256": "5cff4fb016c787cc89814c735ca9bd93eba3882a8c25af9040122eabf1f9b93d",
+  "dropins": {
+    "km3-can": {
+      "payload": "output-fix-payload/km3-can.conf",
+      "sha256": "e9d7ba400f749061a05ba460f35b521760ffee7e08cb67e6a97a80f2e553e744",
+      "target": "/etc/systemd/system/km3-can.service.d/20-data-output.conf",
+      "precondition_target_absent": true,
+      "existing_base_unit": {
+        "path": "/etc/systemd/system/km3-can.service",
+        "sha256": "6ead1debe9fd050f8258712a5ffa5be4bbdd11f8adba16c01d68cc46157fb0dc"
+      }
+    },
+    "km3-rt-controller": {
+      "payload": "output-fix-payload/km3-rt-controller.conf",
+      "sha256": "9ba6be4297a028b17f83f55d3baff4910e468480fc761529cd8294e738fc0e2c",
+      "target": "/etc/systemd/system/km3-rt-controller.service.d/20-data-output.conf",
+      "precondition_target_absent": true,
+      "existing_base_unit": {
+        "path": "/etc/systemd/system/km3-rt-controller.service",
+        "sha256": "9985399c72568fc56598d25be4e385699035fc9763cb5cc1659d2f9e8f0b53d1"
+      }
+    },
+    "km3-core": {
+      "payload": "output-fix-payload/km3-core.conf",
+      "sha256": "980b4a126e69974033492987167ad5322b0bdee738b9e1dc0c0b72535f63a9cd",
+      "target": "/etc/systemd/system/km3-core.service.d/20-data-output.conf",
+      "precondition_target_absent": true,
+      "existing_base_unit": {
+        "path": "/etc/systemd/system/km3-core.service",
+        "sha256": "c36bb024c823b1e56bea132b000b0c9a267373909468635f34e0a5cb2ef765e9"
+      }
+    },
+    "km3-video": {
+      "payload": "output-fix-payload/km3-video.conf",
+      "sha256": "b515d20490b527fe548f1b3e13d246da7ad0dbc9501c5266f3de52f10ddf4318",
+      "target": "/etc/systemd/system/km3-video.service.d/20-data-output.conf",
+      "precondition_target_absent": true,
+      "existing_base_unit": {
+        "path": "/etc/systemd/system/km3-video.service",
+        "sha256": "b2cf3dc2f0b30d6a37d25d41dffd502e7c9a9df6ef6eaf8f51ec68fe3f7a68cf"
+      }
+    }
+  },
+  "path_metadata_preflight": {
+    "/data": {
+      "mode": 493,
+      "uid": 0,
+      "gid": 0,
+      "size": 4096,
+      "symlink": false,
+      "directory": true,
+      "regular": false
+    },
+    "/data/km3": {
+      "mode": 488,
+      "uid": 999,
+      "gid": 999,
+      "size": 4096,
+      "symlink": false,
+      "directory": true,
+      "regular": false
+    },
+    "/data/km3/logs": {
+      "mode": 488,
+      "uid": 999,
+      "gid": 999,
+      "size": 4096,
+      "symlink": false,
+      "directory": true,
+      "regular": false
+    },
+    "/data/km3/backups": {
+      "exists": false
+    },
+    "/data/km3/logs/km3-can.log": {
+      "exists": false
+    },
+    "/data/km3/logs/km3-rt-controller.log": {
+      "exists": false
+    },
+    "/data/km3/logs/km3-core.log": {
+      "exists": false
+    },
+    "/data/km3/logs/km3-video.log": {
+      "exists": false
+    },
+    "/etc/systemd/system/km3-can.service.d": {
+      "exists": false
+    },
+    "/etc/systemd/system/km3-rt-controller.service.d": {
+      "exists": false
+    },
+    "/etc/systemd/system/km3-core.service.d": {
+      "exists": false
+    },
+    "/etc/systemd/system/km3-video.service.d": {
+      "exists": false
+    },
+    "/etc/systemd/system/km3-can.service.d/20-data-output.conf": {
+      "exists": false
+    },
+    "/etc/systemd/system/km3-rt-controller.service.d/20-data-output.conf": {
+      "exists": false
+    },
+    "/etc/systemd/system/km3-core.service.d/20-data-output.conf": {
+      "exists": false
+    },
+    "/etc/systemd/system/km3-video.service.d/20-data-output.conf": {
+      "exists": false
+    }
+  },
+  "backup_template": "/data/km3/backups/m6-data-output-<UTC-tag>",
+  "backup_policy": "create new exclusive directory; copy four public base unit bytes; record preexisting directory/file lstat metadata; SHA256 all backup files+manifest; never copy privatekeys/envfiles",
+  "commands_after_install": [
+    "systemctl daemon-reload",
+    "systemctl show km3-can.service km3-rt-controller.service km3-core.service km3-video.service --property=StandardOutput,StandardError,RequiresMountsFor,DropInPaths"
+  ],
+  "rollback_before_reboot": "remove only four newly created dropins after verifying exact payload hashes; restore preexisting path uid/gid/mode; daemon-reload; never truncate logs; remove newly created logs/directories only if still empty",
+  "activation": "one board OS reboot only after root reviewed refreshed baseline+recover canonical SHA; daemon-reload alone does not redirect live FDs",
+  "post_vps_failure_policy": "After rc0 and exact confirmed successful apply receipt only: verify backup/dropin/original metadata hashes, perform once-only scoped --rollback preserving all logs, verify receipt, then STOP. Never rollback/retry unknown apply outcomes."
+}

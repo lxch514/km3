@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "ast_parses": true,
+    "fixed_input_once": true,
+    "valid_rx_and_matching_vendor_status": true,
+    "tx_rejected": true,
+    "no_rx_rc0_fails": true,
+    "candidate_wrong_bytes_fails": true,
+    "candidate_missing_temperature_fails": true,
+    "candidate_wrong_vendor_id_fails": true,
+    "temperature_without_rx_fails": true,
+    "finally_closes_capture_on_vendor_spawn_failure": true
+  },
+  "method": "Python AST parse, pure parsers, fake subprocess; no device interaction",
+  "rc": 0
+}

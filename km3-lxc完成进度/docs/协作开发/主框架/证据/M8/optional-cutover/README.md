@@ -1,0 +1,9 @@
+# Optional cutover evidence
+
+`FIELD-RESULT.md` records the one executed cutover and its failed/TODO acceptance. `field-summary.json` is derived measured metadata, not a substitute for raw evidence. `source/` copies exactly the frozen public scripts/tests and matches `frozen-manifest.json`.
+
+Full original receipts were copied to `/home/zakiu/km3-artifacts/M8/optional-cutover/raw-originals/`, SHA256 verified byte-for-byte, chmod0400, and only then removed from this new untracked evidence directory. No pre-existing/tracked files were removed. `raw_originals_external_refs.json` records every original name, external path, full SHA256 and byte count. No original raw receipt was silently rewritten. Initial and final snapshot files each encoded the same collector; drift receipt encoded those copies again. External `collector-canonical.jsonl` is the single609386-byte raw collector with SHA2563a8465971136a707ebc5d12e229271054be2a4f92a2699db0be365da271b0bfb.
+
+`drift-selected-raw.jsonl` and `cleanup-triage-selected-raw.jsonl` are explicitly named derivatives retaining actual selected public command outputs and rc values while excluding duplicated collector encodings/inline source. `live-coordinator-selected.jsonl` preserves all failure outputs/rc and hashes long inline-code command text; the exact full original argv remains external. `vps-observer.jsonl` remains here as the small fixed-device120-row original; hard-cap observer exit124 is preserved in coordinator receipts. Empty observerstderr remains empty.
+
+Root approved cleanup ONLYafter independent recovery acceptance. `cleanup-triage-selected-raw.jsonl` proves exact collector stop0/reset-failed0, all3ownedunitsnot-found/inactive/MainPID0, no owned cgroups/jobs/timers. Recoveryunits alreadyabsent and skipped. No network changes or second cutover occurred. Exclusive boardnetwork ownership released to root.

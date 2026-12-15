@@ -1,0 +1,379 @@
+{
+  "utc": "2026-11-10T03:50:23.910875+00:00",
+  "base_head": "d1027211a5aa023da0dc06e8a484209f96610368",
+  "owned_files": [
+    {
+      "path": "android/README.md",
+      "sha256": "be52687d3c3420917121ba8de1bfb6b695a0d3f860e28695e39f854f4eb35c21"
+    },
+    {
+      "path": "android/app/src/main/java/com/km3/console/data/ConsoleContracts.kt",
+      "sha256": "c4f9e78d5651073cbd6d0a2b9a01bc3f426fb897f313163ee21f16ddf9f62fac"
+    },
+    {
+      "path": "android/app/src/main/java/com/km3/console/data/DefaultConsoleRepository.kt",
+      "sha256": "7ee671baecce485a0203519e988c5a639c1c98635e22672f3a2232f5fc17f17f"
+    },
+    {
+      "path": "android/app/src/main/java/com/km3/console/link/LinkProtocol.kt",
+      "sha256": "acd03f00ef935421518331120bb78a99144952841d800b47515ef98b1eb02d36"
+    },
+    {
+      "path": "android/app/src/main/java/com/km3/console/router/CommandRouter.kt",
+      "sha256": "9b8a3df620721926012c62b9a7625ef762d27decda7de054cdf6a9658cfefc8b"
+    },
+    {
+      "path": "android/app/src/main/java/com/km3/console/security/CommandSecurity.kt",
+      "sha256": "c2d3f26f4239cbdc69fb1dc209d72d741c6d342e3dab6465326eea62a9d68d89"
+    },
+    {
+      "path": "android/app/src/main/java/com/km3/console/ui/ConsoleApp.kt",
+      "sha256": "b46da794f5808d209e175bef8c749030326b17d6171749387565518e3b93e5d1"
+    },
+    {
+      "path": "android/app/src/main/java/com/km3/console/ui/ConsoleViewModel.kt",
+      "sha256": "0d830de80bc2f700325aba718b79f2ed5e3023d104ce6eebdf313cb26b7463f1"
+    },
+    {
+      "path": "android/app/src/main/java/com/km3/console/ui/UiPolicy.kt",
+      "sha256": "a7bca05f08cf996c26474fb4c1a933f08905491c6adc18896434c48e981023ba"
+    },
+    {
+      "path": "android/app/src/test/java/com/km3/console/data/EstopClearTest.kt",
+      "sha256": "0c2422e52035d65cce010c073c60e19df18069b981e6b05bfde766379fa80e73"
+    },
+    {
+      "path": "android/app/src/test/java/com/km3/console/router/EstopClearRouterTest.kt",
+      "sha256": "5d6f943ee160c327fb06d0b48a9cfb883f4de686b418e3ff928b61224a0ab61c"
+    },
+    {
+      "path": "android/app/src/test/java/com/km3/console/ui/EstopClearConfirmationTest.kt",
+      "sha256": "3c3540b572648475e4e0a9f515469db125602d25d9673570a4ae0d06a8b6ea34"
+    },
+    {
+      "path": "android/app/src/test/java/com/km3/console/link/LinkProtocolTest.kt",
+      "sha256": "3f3555871792dd4efd44f7053f8c3a0dd0dcce815d4319a9a09874bc77fa9734"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/km3/console/ui/ConsoleNavigationTest.kt",
+      "sha256": "7f3903f51539d999ac0663f48ed1908d78539ef1389b538a53eef9bd88e5066a"
+    },
+    {
+      "path": "docs/架构设计/前端程序架构.md",
+      "sha256": "99c8d634d1c8ccc0a1e1cd00679f111f4dfe75f36b8b93a37d12e3d54c3ecdac"
+    }
+  ],
+  "preserved_existing_session_fix_files": [
+    {
+      "path": "android/app/src/main/java/com/km3/console/data/LocalStore.kt",
+      "sha256": "f5b7670def573276cda64f50cf139dc0e045a2d8aef6cee6e74f2672925213f8"
+    },
+    {
+      "path": "android/app/src/main/java/com/km3/console/link/ServerLink.kt",
+      "sha256": "7b4065f3ace51e62054f3b7aeb8a1ede85a3b39748314d165bf4ac82cfbb8a81"
+    },
+    {
+      "path": "android/app/src/test/java/com/km3/console/data/AtomicSessionStoreTest.kt",
+      "sha256": "faf7a28b8842e168b90350b098f547cd3b01f4342e2497647089b834e09327ed"
+    },
+    {
+      "path": "android/app/src/test/java/com/km3/console/data/ProxySessionRecoveryTest.kt",
+      "sha256": "30a16c12a9e2838f89b874bc7f5276593dc87a7ee6a195dcdd819f09ead1c3c8"
+    }
+  ],
+  "shared_proto_owned_by_device": {
+    "path": "device/proto/km3.proto",
+    "sha256": "ab4b2edaf902e8d843222767ca3c038c861e9ff48d68af394736874ac92ce33f"
+  },
+  "counts": {
+    "tests": 192,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "executed": 191
+  },
+  "suites": [
+    {
+      "suite": "com.km3.console.data.AtomicSessionStoreTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.data.CommandHistoryTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.data.EstopClearTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.data.LocalStoreTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.data.OfflineEmergencyTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.data.OfflineGrantTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.data.ProxySessionRecoveryTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.data.RepositoryTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.data.SessionRecoveryTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.data.SessionRestoreTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.diagnostics.EmergencyStopTraceTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.diagnostics.StatusTraceTest",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.link.AndroidLinksIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "suite": "com.km3.console.link.DeviceLinkTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.link.DirectFrameSequenceTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.link.FrameCodecTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.link.LinkProtocolTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.link.ServerLinkTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.modules.ConsoleModuleTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.router.CommandRouterServerStateTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.router.CommandRouterTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.router.EmergencyRerouteTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.router.EstopClearRouterTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.security.CommandFactoryTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.security.CommandSecurityTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.security.PolicyEnforcedSignerTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.security.SigningPolicyTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.ui.EstopClearConfirmationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.km3.console.ui.UiPolicyTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/home/zakiu/km3-artifacts/M8/clear-android/km3-console-clear-debug.apk",
+      "sha256": "4723a8911ed2c0498e3d9987c454c9cd71c74e2b8a23f5902afc2649946e8799",
+      "bytes": 20395414
+    },
+    {
+      "path": "/home/zakiu/km3-artifacts/M8/clear-android/km3-console-clear-debug-androidTest.apk",
+      "sha256": "7f795d648edcd171c85a92029ab70f0020e50d7f2ca34799a42ac6517be8c3cc",
+      "bytes": 1114045
+    }
+  ],
+  "commands": [
+    {
+      "command": "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 android/gradlew -p android --offline --no-daemon --no-build-cache --max-workers=2 :app:compileDebugKotlin",
+      "rc": 1,
+      "log": "compile-initial.log",
+      "reason": "Kotlin nullable snapshot compilation error; corrected with requireNotNull"
+    },
+    {
+      "command": "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 android/gradlew -p android --offline --no-daemon --no-build-cache --max-workers=2 :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest",
+      "rc": 1,
+      "log": "test-build-initial.log",
+      "reason": "Initial run started before nullable correction; same compile error"
+    },
+    {
+      "command": "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 android/gradlew -p android --offline --no-daemon --no-build-cache --max-workers=2 :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest",
+      "rc": 0,
+      "log": "test-build-second.log",
+      "tests": 190,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "command": "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 android/gradlew -p android --offline --no-daemon --no-build-cache --max-workers=2 :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest",
+      "rc": 0,
+      "log": "test-build-final.log",
+      "tests": 192,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "executed": 191
+    },
+    {
+      "command": "git diff --check -- android docs/架构设计/前端程序架构.md",
+      "rc": 0
+    },
+    {
+      "command": "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 android/gradlew -p android --offline --no-daemon --no-build-cache --max-workers=2 :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest",
+      "rc": 0,
+      "log": "test-build-notice-final.log",
+      "tests": 192,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "executed": 191
+    }
+  ],
+  "limits": [
+    "No ADB/SSH/deployment/live device actions",
+    "Compose instrumentation test compiled only, not executed",
+    "No local visual screenshot acceptance",
+    "Device capability permission / persistence / wall clock behavior require parent device acceptance"
+  ],
+  "cleanup": "No temporary checkout or service created; build outputs ignored, frozen artifacts retained externally; no repository binaries",
+  "certificate_check": {
+    "command": "/home/zakiu/Android/Sdk/build-tools/34.0.0/apksigner verify --print-certs <new.apk|session-fix-final.apk>",
+    "new_rc": 0,
+    "previous_session_fix_rc": 0,
+    "same_certificate": true,
+    "certificate_sha256": "9e76304b1179aefc9f81ad46dc8e4be1e7d05bab93c01b4312f5597f8605612b",
+    "compared_previous_apk": "/home/zakiu/km3-artifacts/M8/session-fix/km3-console-session-fix-final-debug.apk"
+  },
+  "superseded_artifact": {
+    "path": "/home/zakiu/km3-artifacts/M8/clear-android/superseded-before-notice-0f423d.apk",
+    "sha256": "0f423db341f506894680df096dbc78badec4b5ecb585688fc2c2fcb7dfd86d09",
+    "reason": "Offline notice corrected to describe independently authorized direct clear"
+  }
+}

@@ -1,0 +1,8 @@
+time: 2026-11-17T10:59:16+08:00
+Root static integration review (not hardware acceptance)
+Source commit: 20029581b913a6b78bae8a29724ff43d308a057d
+Reviewed Controller transport, fixed noexcept stop, budget reservation, two-stage preflight; C ABI TraceCan, Session action/close/exception and C exports; Python binding and entrypoint finalization; delivery package and probe source.
+Closed findings: explicit endpoint.baudrate; Receive exceptions after A4/88 isolate and attempt independent81; close first attempts81 for every configured node using fixed arrays before JSON; exception cleanup does not skip unknown/false active snapshots; readonly cleanup zero control writes; original failure separate from stop disposition; ctypes explicit integer width checks prevent narrowing; failed snapshot close still destroys once and repeated close preserves original error.
+Actual Send audit captures fixed frame/monotonic/HAL rc without JSON in Send, bounded128 slots with8 reserved for stop, no unaudited send on overflow. This is HAL acceptance evidence, not electrical delivery or physical stopping.
+No runtime/DriverHost/frozen API integration. Motion is single-node, limits reserve budget before uncertain send; timeout isolates session node with raw retained but sample.valid withdrawn. Initial-off motion skipped in unattended field default.
+All dynamic claims depend on raw P3 tests; this static receipt alone is not a pass.

@@ -1,0 +1,386 @@
+
+DATE: 2026-11-17T11:03:28+08:00
+COMMAND: readelf -d build-tsan/drivers/ts5009_36b/tests/test_ts5009_36b
+
+Dynamic section at offset 0x1ac48 contains 34 entries:
+  标记        类型                         名称/值
+ 0x0000000000000001 (NEEDED)             共享库：[libtsan.so.2]
+ 0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libm.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             共享库：[libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib]
+ 0x000000000000000c (INIT)               0x2000
+ 0x000000000000000d (FINI)               0x16b3c
+ 0x0000000000000020 (PREINIT_ARRAY)      0x1bb68
+ 0x0000000000000021 (PREINIT_ARRAYSZ)    8 (bytes)
+ 0x0000000000000019 (INIT_ARRAY)         0x1bb70
+ 0x000000000000001b (INIT_ARRAYSZ)       40 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x1bb98
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x3b0
+ 0x0000000000000005 (STRTAB)             0x848
+ 0x0000000000000006 (SYMTAB)             0x3e0
+ 0x000000000000000a (STRSZ)              1322 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0x1bea8
+ 0x0000000000000002 (PLTRELSZ)           840 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x11f0
+ 0x0000000000000007 (RELA)               0xec0
+ 0x0000000000000008 (RELASZ)             816 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            标志： NOW PIE
+ 0x000000006ffffffe (VERNEED)            0xdd0
+ 0x000000006fffffff (VERNEEDNUM)         4
+ 0x000000006ffffff0 (VERSYM)             0xd72
+ 0x000000006ffffff9 (RELACOUNT)          22
+ 0x0000000000000000 (NULL)               0x0
+RC: 0
+COMMAND: ldd build-tsan/drivers/ts5009_36b/tests/test_ts5009_36b
+	linux-vdso.so.1 (0x00007ffef099a000)
+	libtsan.so.2 => /lib/x86_64-linux-gnu/libtsan.so.2 (0x000071af64072000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000071af63e46000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000071af63d5f000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000071af63d3f000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000071af63b16000)
+	/lib64/ld-linux-x86-64.so.2 (0x000071af67135000)
+RC: 0
+
+DATE: 2026-11-17T11:03:28+08:00
+COMMAND: readelf -d build-tsan/drivers/ts5009_36b/tests/test_ts5009_36b_controller
+
+Dynamic section at offset 0x2ac10 contains 34 entries:
+  标记        类型                         名称/值
+ 0x0000000000000001 (NEEDED)             共享库：[libtsan.so.2]
+ 0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libm.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             共享库：[libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib]
+ 0x000000000000000c (INIT)               0x2000
+ 0x000000000000000d (FINI)               0x24950
+ 0x0000000000000020 (PREINIT_ARRAY)      0x2ba60
+ 0x0000000000000021 (PREINIT_ARRAYSZ)    8 (bytes)
+ 0x0000000000000019 (INIT_ARRAY)         0x2ba68
+ 0x000000000000001b (INIT_ARRAYSZ)       40 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x2ba90
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x3e8
+ 0x0000000000000005 (STRTAB)             0x948
+ 0x0000000000000006 (SYMTAB)             0x420
+ 0x000000000000000a (STRSZ)              1603 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0x2be70
+ 0x0000000000000002 (PLTRELSZ)           1008 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x16a0
+ 0x0000000000000007 (RELA)               0x1100
+ 0x0000000000000008 (RELASZ)             1440 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            标志： NOW PIE
+ 0x000000006ffffffe (VERNEED)            0x1000
+ 0x000000006fffffff (VERNEEDNUM)         4
+ 0x000000006ffffff0 (VERSYM)             0xf8c
+ 0x000000006ffffff9 (RELACOUNT)          39
+ 0x0000000000000000 (NULL)               0x0
+RC: 0
+COMMAND: ldd build-tsan/drivers/ts5009_36b/tests/test_ts5009_36b_controller
+	linux-vdso.so.1 (0x00007ffd441a9000)
+	libtsan.so.2 => /lib/x86_64-linux-gnu/libtsan.so.2 (0x000078e9b6a8b000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000078e9b685f000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000078e9b6778000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000078e9b6758000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000078e9b652f000)
+	/lib64/ld-linux-x86-64.so.2 (0x000078e9b9b5e000)
+RC: 0
+
+DATE: 2026-11-17T11:03:28+08:00
+COMMAND: readelf -d build-tsan/drivers/ts5009_36b/tests/test_ts5009_36b_golden
+
+Dynamic section at offset 0x8ca8 contains 34 entries:
+  标记        类型                         名称/值
+ 0x0000000000000001 (NEEDED)             共享库：[libtsan.so.2]
+ 0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libm.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             共享库：[libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib]
+ 0x000000000000000c (INIT)               0x1000
+ 0x000000000000000d (FINI)               0x635c
+ 0x0000000000000020 (PREINIT_ARRAY)      0x9c78
+ 0x0000000000000021 (PREINIT_ARRAYSZ)    8 (bytes)
+ 0x0000000000000019 (INIT_ARRAY)         0x9c80
+ 0x000000000000001b (INIT_ARRAYSZ)       32 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x9ca0
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x3b0
+ 0x0000000000000005 (STRTAB)             0x6e0
+ 0x0000000000000006 (SYMTAB)             0x3e0
+ 0x000000000000000a (STRSZ)              893 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0x9f08
+ 0x0000000000000002 (PLTRELSZ)           552 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0xcc0
+ 0x0000000000000007 (RELA)               0xb70
+ 0x0000000000000008 (RELASZ)             336 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            标志： NOW PIE
+ 0x000000006ffffffe (VERNEED)            0xaa0
+ 0x000000006fffffff (VERNEEDNUM)         4
+ 0x000000006ffffff0 (VERSYM)             0xa5e
+ 0x000000006ffffff9 (RELACOUNT)          6
+ 0x0000000000000000 (NULL)               0x0
+RC: 0
+COMMAND: ldd build-tsan/drivers/ts5009_36b/tests/test_ts5009_36b_golden
+	linux-vdso.so.1 (0x00007ffee8733000)
+	libtsan.so.2 => /lib/x86_64-linux-gnu/libtsan.so.2 (0x00007b22b0749000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007b22b051d000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007b22b0436000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007b22b0416000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007b22b01ed000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007b22b37fa000)
+RC: 0
+
+DATE: 2026-11-17T11:03:28+08:00
+COMMAND: readelf -d build-tsan/tools/ts5009_bench/test_ts5009_bench
+
+Dynamic section at offset 0x638e8 contains 34 entries:
+  标记        类型                         名称/值
+ 0x0000000000000001 (NEEDED)             共享库：[libtsan.so.2]
+ 0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libm.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             共享库：[libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib]
+ 0x000000000000000c (INIT)               0x5000
+ 0x000000000000000d (FINI)               0x522c0
+ 0x0000000000000020 (PREINIT_ARRAY)      0x63fc8
+ 0x0000000000000021 (PREINIT_ARRAYSZ)    8 (bytes)
+ 0x0000000000000019 (INIT_ARRAY)         0x63fd0
+ 0x000000000000001b (INIT_ARRAYSZ)       72 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x64018
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x3e8
+ 0x0000000000000005 (STRTAB)             0x1528
+ 0x0000000000000006 (SYMTAB)             0x4c0
+ 0x000000000000000a (STRSZ)              6130 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0x64b48
+ 0x0000000000000002 (PLTRELSZ)           3240 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x4170
+ 0x0000000000000007 (RELA)               0x2fe8
+ 0x0000000000000008 (RELASZ)             4488 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            标志： NOW PIE
+ 0x000000006ffffffe (VERNEED)            0x2e78
+ 0x000000006fffffff (VERNEEDNUM)         4
+ 0x000000006ffffff0 (VERSYM)             0x2d1a
+ 0x000000006ffffff9 (RELACOUNT)          135
+ 0x0000000000000000 (NULL)               0x0
+RC: 0
+COMMAND: ldd build-tsan/tools/ts5009_bench/test_ts5009_bench
+	linux-vdso.so.1 (0x00007ffdfed03000)
+	libtsan.so.2 => /lib/x86_64-linux-gnu/libtsan.so.2 (0x00007f0452b85000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f0452959000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f0452872000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f0452852000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f0452629000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f0455c8f000)
+RC: 0
+
+DATE: 2026-11-17T11:03:28+08:00
+COMMAND: readelf -d build-tsan/tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0
+
+Dynamic section at offset 0x70c38 contains 30 entries:
+  标记        类型                         名称/值
+ 0x0000000000000001 (NEEDED)             共享库：[libtsan.so.2]
+ 0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libm.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             共享库：[libc.so.6]
+ 0x000000000000000e (SONAME)             Library soname: [libkm3_ts5009_bench.so.1]
+ 0x000000000000001d (RUNPATH)            Library runpath: [/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib:]
+ 0x000000000000000c (INIT)               0x15000
+ 0x000000000000000d (FINI)               0x614ac
+ 0x0000000000000019 (INIT_ARRAY)         0x71760
+ 0x000000000000001b (INIT_ARRAYSZ)       56 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x71798
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x328
+ 0x0000000000000005 (STRTAB)             0x43c0
+ 0x0000000000000006 (SYMTAB)             0xfa0
+ 0x000000000000000a (STRSZ)              52182 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x72000
+ 0x0000000000000002 (PLTRELSZ)           9336 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x12808
+ 0x0000000000000007 (RELA)               0x11530
+ 0x0000000000000008 (RELASZ)             4824 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffe (VERNEED)            0x113f0
+ 0x000000006fffffff (VERNEEDNUM)         4
+ 0x000000006ffffff0 (VERSYM)             0x10f96
+ 0x000000006ffffff9 (RELACOUNT)          42
+ 0x0000000000000000 (NULL)               0x0
+RC: 0
+COMMAND: ldd build-tsan/tools/ts5009_bench/libkm3_ts5009_bench.so.1.0.0
+	linux-vdso.so.1 (0x00007ffe70424000)
+	libtsan.so.2 => /lib/x86_64-linux-gnu/libtsan.so.2 (0x000076feb379d000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000076feb3571000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000076feb348a000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000076feb346a000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000076feb3241000)
+	/lib64/ld-linux-x86-64.so.2 (0x000076feb68b4000)
+RC: 0
+COMMAND: sha256sum dependency runtime
+0a0284eee1c49874da296349e03184b959c56d3aef771c8c2a7d14a6c939b5b5  build-tsan/m37-deps/zmq-prefix/lib/libzmq.so.5.2.4
+799ef930fae2168efc20041c9b2f9ac9e730101fe35fdcecbd2da622d3a0d16f  /usr/lib/x86_64-linux-gnu/libtsan.so.2.0.0
+RC: 0
+COMMAND: nm -D instrumented ZMQ tsan symbols
+                 U __tsan_atomic32_fetch_add
+                 U __tsan_atomic32_fetch_sub
+                 U __tsan_atomic32_load
+                 U __tsan_atomic32_store
+                 U __tsan_atomic64_compare_exchange_strong
+                 U __tsan_atomic64_exchange
+                 U __tsan_atomic64_store
+                 U __tsan_read1
+                 U __tsan_read16
+                 U __tsan_read2
+                 U __tsan_read4
+                 U __tsan_read8
+                 U __tsan_read_range
+                 U __tsan_write1
+                 U __tsan_write16
+                 U __tsan_write2
+                 U __tsan_write4
+                 U __tsan_write8
+                 U __tsan_write_range
+RC: 0
+
+DATE: 2026-11-17T11:03:47+08:00
+COMMAND: readelf -d build-tsan/test_driver_host
+
+Dynamic section at offset 0xcd948 contains 35 entries:
+  标记        类型                         名称/值
+ 0x0000000000000001 (NEEDED)             共享库：[libtsan.so.2]
+ 0x0000000000000001 (NEEDED)             共享库：[libpmp4010_velocity.so.1]
+ 0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libm.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             共享库：[libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib:/home/zakiu/km3-worktrees/ts5009-lift/build-tsan]
+ 0x000000000000000c (INIT)               0x6000
+ 0x000000000000000d (FINI)               0xb1ff8
+ 0x0000000000000020 (PREINIT_ARRAY)      0xcda58
+ 0x0000000000000021 (PREINIT_ARRAYSZ)    8 (bytes)
+ 0x0000000000000019 (INIT_ARRAY)         0xcda60
+ 0x000000000000001b (INIT_ARRAYSZ)       216 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0xcdb38
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x3b0
+ 0x0000000000000005 (STRTAB)             0x12e8
+ 0x0000000000000006 (SYMTAB)             0x460
+ 0x000000000000000a (STRSZ)              5585 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0xcebb8
+ 0x0000000000000002 (PLTRELSZ)           2976 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x4e60
+ 0x0000000000000007 (RELA)               0x2b20
+ 0x0000000000000008 (RELASZ)             9024 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            标志： NOW PIE
+ 0x000000006ffffffe (VERNEED)            0x29f0
+ 0x000000006fffffff (VERNEEDNUM)         4
+ 0x000000006ffffff0 (VERSYM)             0x28ba
+ 0x000000006ffffff9 (RELACOUNT)          316
+ 0x0000000000000000 (NULL)               0x0
+RC: 0
+COMMAND: ldd build-tsan/test_driver_host
+	linux-vdso.so.1 (0x00007ffdc8bc8000)
+	libtsan.so.2 => /lib/x86_64-linux-gnu/libtsan.so.2 (0x00007915d7081000)
+	libpmp4010_velocity.so.1 => /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/libpmp4010_velocity.so.1 (0x00007915d707b000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007915d6e4f000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007915d6d68000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007915d6d48000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007915d6b1d000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007915da1f7000)
+RC: 0
+
+DATE: 2026-11-17T11:04:32+08:00
+COMMAND: readelf -d build-tsan/km3-rt-controller
+
+Dynamic section at offset 0x21e070 contains 39 entries:
+  标记        类型                         名称/值
+ 0x0000000000000001 (NEEDED)             共享库：[libtsan.so.2]
+ 0x0000000000000001 (NEEDED)             共享库：[libprotobuf.so.23]
+ 0x0000000000000001 (NEEDED)             共享库：[libzmq.so.5]
+ 0x0000000000000001 (NEEDED)             共享库：[libcrypto.so.3]
+ 0x0000000000000001 (NEEDED)             共享库：[libsodium.so.23]
+ 0x0000000000000001 (NEEDED)             共享库：[libpmp4010_velocity.so.1]
+ 0x0000000000000001 (NEEDED)             共享库：[libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libm.so.6]
+ 0x0000000000000001 (NEEDED)             共享库：[libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             共享库：[libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [/home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib:/home/zakiu/km3-worktrees/ts5009-lift/build-tsan]
+ 0x000000000000000c (INIT)               0x1b000
+ 0x000000000000000d (FINI)               0x1cd5c4
+ 0x0000000000000020 (PREINIT_ARRAY)      0x2190b8
+ 0x0000000000000021 (PREINIT_ARRAYSZ)    8 (bytes)
+ 0x0000000000000019 (INIT_ARRAY)         0x2190c0
+ 0x000000000000001b (INIT_ARRAYSZ)       440 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x219278
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x3b0
+ 0x0000000000000005 (STRTAB)             0x31f8
+ 0x0000000000000006 (SYMTAB)             0x588
+ 0x000000000000000a (STRSZ)              19253 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0x21f320
+ 0x0000000000000002 (PLTRELSZ)           9120 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x17dd8
+ 0x0000000000000007 (RELA)               0x82c8
+ 0x0000000000000008 (RELASZ)             64272 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            标志： NOW PIE
+ 0x000000006ffffffe (VERNEED)            0x80e8
+ 0x000000006fffffff (VERNEEDNUM)         5
+ 0x000000006ffffff0 (VERSYM)             0x7d2e
+ 0x000000006ffffff9 (RELACOUNT)          2158
+ 0x0000000000000000 (NULL)               0x0
+RC: 0
+COMMAND: ldd build-tsan/km3-rt-controller
+	linux-vdso.so.1 (0x00007ffe64f01000)
+	libtsan.so.2 => /lib/x86_64-linux-gnu/libtsan.so.2 (0x00007176e1783000)
+	libprotobuf.so.23 => /lib/x86_64-linux-gnu/libprotobuf.so.23 (0x00007176e14c0000)
+	libzmq.so.5 => /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/m37-deps/zmq-prefix/lib/libzmq.so.5 (0x00007176e13a2000)
+	libcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007176e0f5e000)
+	libsodium.so.23 => /lib/x86_64-linux-gnu/libsodium.so.23 (0x00007176e0f07000)
+	libpmp4010_velocity.so.1 => /home/zakiu/km3-worktrees/ts5009-lift/build-tsan/libpmp4010_velocity.so.1 (0x00007176e0eff000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007176e0cd3000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007176e0bec000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007176e0bcc000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007176e09a3000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007176e0987000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007176e4a7b000)
+	libbsd.so.0 => /lib/x86_64-linux-gnu/libbsd.so.0 (0x00007176e096d000)
+	libmd.so.0 => /lib/x86_64-linux-gnu/libmd.so.0 (0x00007176e0960000)
+RC: 0

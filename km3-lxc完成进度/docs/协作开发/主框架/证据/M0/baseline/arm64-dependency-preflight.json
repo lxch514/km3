@@ -1,0 +1,13 @@
+{
+  "label": "arm64-dependency-preflight",
+  "command": [
+    "python3",
+    "-c",
+    "import subprocess,pathlib,json; names=[\"libzmq3-dev:arm64\",\"libsodium-dev:arm64\",\"libssl-dev:arm64\",\"libprotobuf-dev:arm64\",\"protobuf-compiler\",\"g++-aarch64-linux-gnu\"]; r=subprocess.run([\"dpkg-query\",\"-W\",\"-f=${binary:Package} ${Status} ${Version}\\n\",*names],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT); print(r.stdout); roots=[pathlib.Path(\"/usr/aarch64-linux-gnu/lib\"),pathlib.Path(\"/usr/lib/aarch64-linux-gnu\")]; patterns=[\"libzmq.so*\",\"libsodium.so*\",\"libssl.so*\",\"libcrypto.so*\",\"libprotobuf.so*\"]; print(json.dumps({str(root):{pat:[str(p) for p in root.glob(pat)] for pat in patterns} for root in roots},indent=2)); print(\"dpkg_query_exit_code\",r.returncode)"
+  ],
+  "display": "python3 -c 'import subprocess,pathlib,json; names=[\"libzmq3-dev:arm64\",\"libsodium-dev:arm64\",\"libssl-dev:arm64\",\"libprotobuf-dev:arm64\",\"protobuf-compiler\",\"g++-aarch64-linux-gnu\"]; r=subprocess.run([\"dpkg-query\",\"-W\",\"-f=${binary:Package} ${Status} ${Version}\\n\",*names],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT); print(r.stdout); roots=[pathlib.Path(\"/usr/aarch64-linux-gnu/lib\"),pathlib.Path(\"/usr/lib/aarch64-linux-gnu\")]; patterns=[\"libzmq.so*\",\"libsodium.so*\",\"libssl.so*\",\"libcrypto.so*\",\"libprotobuf.so*\"]; print(json.dumps({str(root):{pat:[str(p) for p in root.glob(pat)] for pat in patterns} for root in roots},indent=2)); print(\"dpkg_query_exit_code\",r.returncode)'",
+  "cwd": "/home/zakiu/km3",
+  "start_utc": "2026-11-06T02:55:40.746369+00:00",
+  "duration_seconds": 0.047,
+  "exit_code": 0
+}

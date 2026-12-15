@@ -1,0 +1,8 @@
+{
+  "step": "17-tsan-symbols",
+  "command": "bash -c 'nm -D build-tsan/m37-deps/zmq-prefix/lib/libzmq.so.5.2.4 | grep -E '\"'\"'__tsan_(read|write|atomic)'\"'\"' '",
+  "environment": {},
+  "rc": 0,
+  "stdout": "17-tsan-symbols.stdout",
+  "stderr": "17-tsan-symbols.stderr"
+}

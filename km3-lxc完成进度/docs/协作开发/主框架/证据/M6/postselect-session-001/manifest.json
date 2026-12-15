@@ -1,0 +1,78 @@
+{
+  "created_utc": "2026-11-08T10:29:37.815546+00:00",
+  "frozen_root": "/tmp/km3-postselect-nav-1lsbbbql",
+  "outputs": {
+    "app-debug.apk": {
+      "path": "/tmp/km3-postselect-nav-1lsbbbql/artifacts/app-debug.apk",
+      "sha256": "63a89647ad58ac7203a059237228882f1f4a9fb264bf3c3880a8d59f6fd48cda",
+      "bytes": 20065121,
+      "built_from": "/tmp/km3-postselect-nav-1lsbbbql/android/app/build/outputs/apk/debug/app-debug.apk"
+    },
+    "app-debug-androidTest.apk": {
+      "path": "/tmp/km3-postselect-nav-1lsbbbql/artifacts/app-debug-androidTest.apk",
+      "sha256": "844c38e047f468a8e84e0f7cd4ef91089e32283d7a98e9f962e563a13db252e4",
+      "bytes": 1075835,
+      "built_from": "/tmp/km3-postselect-nav-1lsbbbql/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
+    }
+  },
+  "frozen_input_count": 77,
+  "frozen_input_changes_after_build": [],
+  "workspace_input_drift_after_freeze": [],
+  "input_manifest_sha256": "423224431ad8fd7dbfff88a88ffd6993864f28faad02a70482ac1c75072303ec",
+  "jvm": {
+    "suites": [
+      {
+        "name": "com.km3.console.data.LocalStoreTest",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.km3.console.data.RepositoryTest",
+        "tests": "6",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.km3.console.data.SessionRestoreTest",
+        "tests": "16",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.km3.console.link.ServerLinkTest",
+        "tests": "7",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.km3.console.modules.ConsoleModuleTest",
+        "tests": "5",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.km3.console.ui.UiPolicyTest",
+        "tests": "7",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      }
+    ],
+    "totals": {
+      "tests": 44,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "instrumentation": "compiled/packaged only; not executed; ADB/install prohibited"
+  },
+  "build_receipt": "/home/zakiu/km3/docs/协作开发/主框架/证据/M6/postselect-session-001/build-001.command.json",
+  "build_network_policy": "--offline",
+  "scope": "debug app + public test APK only; no installation or device action; former release candidates untouched"
+}

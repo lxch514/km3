@@ -1,0 +1,102 @@
+{
+  "dev.robot.klnzz.com": {
+    "argv": [
+      "curl",
+      "--silent",
+      "--show-error",
+      "--tlsv1.2",
+      "--tls-max",
+      "1.2",
+      "--resolve",
+      "dev.robot.klnzz.com:443:47.102.210.95",
+      "--output",
+      "/dev/null",
+      "--write-out",
+      "%{http_code} ssl_verify=%{ssl_verify_result}",
+      "https://dev.robot.klnzz.com/"
+    ],
+    "rc": 0,
+    "stdout": "200 ssl_verify=0",
+    "stderr": ""
+  },
+  "staging.robot.klnzz.com": {
+    "argv": [
+      "curl",
+      "--silent",
+      "--show-error",
+      "--tlsv1.2",
+      "--tls-max",
+      "1.2",
+      "--resolve",
+      "staging.robot.klnzz.com:443:47.102.210.95",
+      "--output",
+      "/dev/null",
+      "--write-out",
+      "%{http_code} ssl_verify=%{ssl_verify_result}",
+      "https://staging.robot.klnzz.com/"
+    ],
+    "rc": 0,
+    "stdout": "200 ssl_verify=0",
+    "stderr": ""
+  },
+  "prod.robot.klnzz.com": {
+    "argv": [
+      "curl",
+      "--silent",
+      "--show-error",
+      "--tlsv1.2",
+      "--tls-max",
+      "1.2",
+      "--resolve",
+      "prod.robot.klnzz.com:443:47.102.210.95",
+      "--output",
+      "/dev/null",
+      "--write-out",
+      "%{http_code} ssl_verify=%{ssl_verify_result}",
+      "https://prod.robot.klnzz.com/"
+    ],
+    "rc": 0,
+    "stdout": "200 ssl_verify=0",
+    "stderr": ""
+  },
+  "admin.robot.klnzz.com": {
+    "argv": [
+      "curl",
+      "--silent",
+      "--show-error",
+      "--tlsv1.2",
+      "--tls-max",
+      "1.2",
+      "--resolve",
+      "admin.robot.klnzz.com:443:47.102.210.95",
+      "--output",
+      "/dev/null",
+      "--write-out",
+      "%{http_code} ssl_verify=%{ssl_verify_result}",
+      "https://admin.robot.klnzz.com/"
+    ],
+    "rc": 0,
+    "stdout": "302 ssl_verify=0",
+    "stderr": ""
+  },
+  "km3.robot.klnzz.com": {
+    "argv": [
+      "curl",
+      "--silent",
+      "--show-error",
+      "--tlsv1.2",
+      "--tls-max",
+      "1.2",
+      "--resolve",
+      "km3.robot.klnzz.com:443:47.102.210.95",
+      "--output",
+      "/dev/null",
+      "--write-out",
+      "%{http_code} ssl_verify=%{ssl_verify_result}",
+      "https://km3.robot.klnzz.com/"
+    ],
+    "rc": 0,
+    "stdout": "426 ssl_verify=0",
+    "stderr": ""
+  }
+}

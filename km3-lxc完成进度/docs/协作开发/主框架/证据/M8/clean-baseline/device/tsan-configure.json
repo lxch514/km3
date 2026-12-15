@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "cmake",
+    "-S",
+    "device",
+    "-B",
+    "build-tsan",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DKM3_SANITIZER=thread",
+    "-DKM3_BUILD_TESTS=ON",
+    "-DKM3_ENABLE_PROTO=ON",
+    "-DKM3_DRV_MODEL=pmp4010",
+    "-DCMAKE_BUILD_RPATH=/tmp/km3-m2-libzmq-4.3.4-tsan-r-build/lib"
+  ],
+  "cwd": "/tmp/km3-clean-20261110T010916Z",
+  "env_overrides": {},
+  "rc": 0,
+  "start": 1794273227.109865,
+  "end": 1794273229.427106,
+  "duration": 2.3172409534454346
+}

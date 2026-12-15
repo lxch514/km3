@@ -1,0 +1,45 @@
+{
+  "actual_copied_rt_status": "device_id: \"p3g-test-1\" mode: \"mock\" boot_id: \"24000000-0000-0000-0000-000000000001\" sample_seq: 74 sample_mono_us: 2593130990198 received_mono_us: 2593130990198 schema_version: 2 capabilities { protocol_version: \"1.0\" dictionary_version: 1 targets { target_id: \"lift.b1\" kind: \"lift\" supported_commands: CMD_SET_LIFT supported_commands: CMD_STOP ranges { parameter: \"position\" min_value: \"-10\" max_value: \"10\" unit: \"deg\" } feedback: \"feedback_reached\" available: true reason: \"hardware\" position_units: \"deg\" } } targets { target_id: \"lift.b1\" boot_id: \"24000000-0000-0000-0000-000000000001\" sample_seq: 115 sample_mono_us: 2593130986874 received_mono_us: 2593130986874 validity: VALIDITY_VALID max_age_ms: 100 error_code: \"EOK\" manufacturer_error: \"0\" measured { key: \"enabled\" value: \"false\" } measured { key: \"position_deg\" value: \"0.000000\" } measured { key: \"temperature_c\" value: \"25.000000\" } measured { key: \"voltage_v\" value: \"48.000000\" } valid_fields: \"measured.temperature_c\" valid_fields: \"measured.voltage_v\" valid_fields: \"measured.position_deg\" valid_fields: \"measured.enabled\" clock_domain: \"device_monotonic\" timestamp_source: TS_HOST_RECEIVE } validity: VALIDITY_VALID max_age_ms: 3000 clock_domain: \"device_monotonic\" estop_state_known: true estop_clear_supported: true estop_clear_blockers: \"lift.b1:no_stop_predicate\"",
+  "before_core_mono_us": 2593129982130,
+  "deadline_mono_us": 2593132446532,
+  "deadline_overrun_us": 0,
+  "elapsed_us": 1061110,
+  "expected_target_boot": "24000000-0000-0000-0000-000000000001",
+  "gate_mono_us": 2593131007642,
+  "local_readiness": [
+    {
+      "expected_max_age_ms": 100,
+      "instance": 1,
+      "max_age_ms": 100,
+      "network_ready": true,
+      "ready": true,
+      "received_mono_us": 2593130996857,
+      "runtime_id": "lift.b1",
+      "sample_mono_us": 2593130996857,
+      "sample_seq": 116,
+      "validity": 1
+    }
+  ],
+  "max_poll_us": 962,
+  "network_wait_start_mono_us": 2593129996649,
+  "observation_clock": "main thread after actual Poll/Drain; not kernel receive or Core Tick/Accept time",
+  "poll_count": 38384,
+  "received_frames": [
+    {
+      "frame_sequence": 1,
+      "framed": true,
+      "has_status": true,
+      "index": 0,
+      "message": "type: STATUS_REPORT id: \"4977f0c2-7212-4d47-908f-29a90491b712\" ts_us: 1794968766943982 seq_num: 1 status { device_id: \"p3g-test-1\" mode: \"mock\" uptime_s: 1 boot_id: \"24000000-0000-0000-0000-000000000001\" sample_seq: 73 sample_mono_us: 2593130977035 received_mono_us: 2593130977035 schema_version: 2 capabilities { protocol_version: \"1.0\" dictionary_version: 1 targets { target_id: \"lift.b1\" kind: \"lift\" supported_commands: CMD_SET_LIFT supported_commands: CMD_STOP ranges { parameter: \"position\" min_value: \"-10\" max_value: \"10\" unit: \"deg\" } feedback: \"feedback_reached\" available: true reason: \"hardware\" position_units: \"deg\" } } targets { target_id: \"lift.b1\" boot_id: \"24000000-0000-0000-0000-000000000001\" sample_seq: 113 sample_mono_us: 2593130976876 received_mono_us: 2593130976876 validity: VALIDITY_VALID max_age_ms: 100 error_code: \"EOK\" manufacturer_error: \"0\" measured { key: \"enabled\" value: \"false\" } measured { key: \"position_deg\" value: \"0.000000\" } measured { key: \"temperature_c\" value: \"25.000000\" } measured { key: \"voltage_v\" value: \"48.000000\" } valid_fields: \"measured.temperature_c\" valid_fields: \"measured.voltage_v\" valid_fields: \"measured.position_deg\" valid_fields: \"measured.enabled\" clock_domain: \"device_monotonic\" timestamp_source: TS_HOST_RECEIVE } validity: VALIDITY_VALID max_age_ms: 3000 clock_domain: \"device_monotonic\" estop_state_known: true estop_clear_supported: true estop_clear_blockers: \"lift.b1:no_stop_predicate\" }",
+      "message_type": 512,
+      "observed_after_poll_mono_us": 2593131007515
+    }
+  ],
+  "remaining_at_network_start_us": 2449883,
+  "result": "ready",
+  "return_bound": "Poll/Drain and evidence IO are nonpreemptible; absolute budget checked before each Poll and success",
+  "selected_network_index": 0,
+  "selected_status": "device_id: \"p3g-test-1\" mode: \"mock\" uptime_s: 1 boot_id: \"24000000-0000-0000-0000-000000000001\" sample_seq: 73 sample_mono_us: 2593130977035 received_mono_us: 2593130977035 schema_version: 2 capabilities { protocol_version: \"1.0\" dictionary_version: 1 targets { target_id: \"lift.b1\" kind: \"lift\" supported_commands: CMD_SET_LIFT supported_commands: CMD_STOP ranges { parameter: \"position\" min_value: \"-10\" max_value: \"10\" unit: \"deg\" } feedback: \"feedback_reached\" available: true reason: \"hardware\" position_units: \"deg\" } } targets { target_id: \"lift.b1\" boot_id: \"24000000-0000-0000-0000-000000000001\" sample_seq: 113 sample_mono_us: 2593130976876 received_mono_us: 2593130976876 validity: VALIDITY_VALID max_age_ms: 100 error_code: \"EOK\" manufacturer_error: \"0\" measured { key: \"enabled\" value: \"false\" } measured { key: \"position_deg\" value: \"0.000000\" } measured { key: \"temperature_c\" value: \"25.000000\" } measured { key: \"voltage_v\" value: \"48.000000\" } valid_fields: \"measured.temperature_c\" valid_fields: \"measured.voltage_v\" valid_fields: \"measured.position_deg\" valid_fields: \"measured.enabled\" clock_domain: \"device_monotonic\" timestamp_source: TS_HOST_RECEIVE } validity: VALIDITY_VALID max_age_ms: 3000 clock_domain: \"device_monotonic\" estop_state_known: true estop_clear_supported: true estop_clear_blockers: \"lift.b1:no_stop_predicate\"",
+  "staged": true,
+  "start_mono_us": 2593129946532
+}

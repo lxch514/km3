@@ -1,0 +1,281 @@
+{
+  "checks": [
+    {
+      "name": "outer_rc0_diagnostic_not_acceptance",
+      "passed": true
+    },
+    {
+      "name": "actual_expected_static_IP_in_callbacks",
+      "passed": true
+    },
+    {
+      "name": "one_bound_TCP_failed",
+      "passed": true
+    },
+    {
+      "name": "no_control_payload_or_keys",
+      "passed": true
+    },
+    {
+      "name": "request_socket_thread_released",
+      "passed": true
+    },
+    {
+      "name": "no_unresolved_remote_completion",
+      "passed": true
+    },
+    {
+      "name": "properties_exact_apply_restore_order",
+      "passed": true
+    },
+    {
+      "name": "restore_confirmed_no_mutation_uncertainty",
+      "passed": true
+    },
+    {
+      "name": "network_semantic_restore",
+      "passed": true
+    },
+    {
+      "name": "original_TEST_restored",
+      "passed": true
+    },
+    {
+      "name": "all_actual_commands_returned_zero",
+      "passed": true
+    },
+    {
+      "name": "exact_mutation_counts",
+      "passed": true
+    },
+    {
+      "name": "broadcast_package_action_no_extras",
+      "passed": true
+    },
+    {
+      "name": "release_before_restore",
+      "passed": true
+    },
+    {
+      "name": "board_before_after_present",
+      "passed": true
+    },
+    {
+      "name": "board_config_DHCP_services_unchanged",
+      "passed": true
+    },
+    {
+      "name": "board_counter_observation",
+      "passed": true
+    },
+    {
+      "name": "both_once_markers_preserved",
+      "passed": true
+    },
+    {
+      "name": "sourcehash_matches_approved",
+      "passed": true
+    }
+  ],
+  "passed": 19,
+  "failed": 0,
+  "actual_command_receipts_reviewed": 350,
+  "active_action_receipts": [
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "install",
+        "-r",
+        "-t",
+        "/tmp/km3-mainframework-release-artifacts/m5-g30-static-link-001/app-debug-androidTest.apk"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "am",
+        "instrument",
+        "-w",
+        "-r",
+        "-e",
+        "class",
+        "com.km3.console.acceptance.StaticEthernetLinkProbeTest#staticEthernetLinkProbe",
+        "-e",
+        "km3_static_link_probe",
+        "1",
+        "-e",
+        "expected_uid",
+        "10140",
+        "-e",
+        "expected_app_id_sha256",
+        "b5fda5758c9e9dc2362f990ed213ad6deaecd6563028953a760bce211e2bd194",
+        "-e",
+        "expected_build",
+        "qti/lahaina/lahaina:14/UKQ1.230924.001/eng.sdroid.20260403.002005:user/test-keys",
+        "-e",
+        "expected_interface",
+        "eth0",
+        "-e",
+        "expected_static_address",
+        "192.168.10.2",
+        "-e",
+        "expected_prefix24",
+        "24",
+        "-e",
+        "board_host",
+        "192.168.10.1",
+        "-e",
+        "board_port",
+        "8888",
+        "-e",
+        "wait_ms",
+        "25000",
+        "com.km3.console.test/androidx.test.runner.AndroidJUnitRunner"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "install",
+        "-r",
+        "-t",
+        "/tmp/km3-mainframework-release-artifacts/m5-g30-device-bound-testfix-001/app-debug-androidTest.apk"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "setprop",
+        "persist.rc_service.is_eth_static_address",
+        "192.168.10.2"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "setprop",
+        "persist.rc_service.is_eth_static_open",
+        "1"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "am",
+        "broadcast",
+        "-p",
+        "com.skydroid.rcservice",
+        "-a",
+        "com.skydroid.rcservice.update_eth"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "setprop",
+        "persist.rc_service.is_eth_static_open",
+        "''"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "setprop",
+        "persist.rc_service.is_eth_static_address",
+        "''"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/home/zakiu/Android/Sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.199:1234",
+        "shell",
+        "am",
+        "broadcast",
+        "-p",
+        "com.skydroid.rcservice",
+        "-a",
+        "com.skydroid.rcservice.update_eth"
+      ],
+      "rc": 0
+    }
+  ],
+  "eth1_counter_deltas": {
+    "/sys/class/net/eth1/statistics/rx_packets": 13,
+    "/sys/class/net/eth1/statistics/rx_bytes": 4088,
+    "/sys/class/net/eth1/statistics/rx_errors": 0,
+    "/sys/class/net/eth1/statistics/rx_dropped": 0,
+    "/sys/class/net/eth1/statistics/tx_packets": 0,
+    "/sys/class/net/eth1/statistics/tx_bytes": 0,
+    "/sys/class/net/eth1/statistics/tx_errors": 0,
+    "/sys/class/net/eth1/statistics/tx_dropped": 0
+  },
+  "conclusion": "STATIC IP and boundEthernetNetwork proven; TCPfailed, exactcause not captured; packet counter rise cannot identify source/protocol or prove bidirectionalpath; visible strings, DHCP, oldtest restored. M5/M6 incomplete. No new remote actions by rootreview."
+}

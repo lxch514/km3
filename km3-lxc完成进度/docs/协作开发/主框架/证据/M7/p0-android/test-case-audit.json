@@ -1,0 +1,109 @@
+{
+  "baseline_test_methods": 136,
+  "current_test_methods": 159,
+  "missing": [],
+  "new": [
+    [
+      "com/km3/console/data/OfflineEmergencyTest.kt",
+      "activeLogoutStaysDisconnectedOnRestartWithoutErasingRememberedSelection"
+    ],
+    [
+      "com/km3/console/data/OfflineEmergencyTest.kt",
+      "noSessionStartupConnectsBeforeSuspendedServerBootstrapAndAllowsOnlyStop"
+    ],
+    [
+      "com/km3/console/data/OfflineEmergencyTest.kt",
+      "running401And4001KeepDirectAndStopWhileRevokingOrdinarySession"
+    ],
+    [
+      "com/km3/console/data/OfflineEmergencyTest.kt",
+      "sessionRevocationWhileSigningStillSendsSameDeviceStopButOrdinaryStaysDenied"
+    ],
+    [
+      "com/km3/console/data/OfflineEmergencyTest.kt",
+      "unreachableServerAndFailedLoginSettingsNeverTearDownDirectOrSelection"
+    ],
+    [
+      "com/km3/console/data/OfflineGrantTest.kt",
+      "automaticRecoveryEmptyGrantListKeepsExistingDirectSnapshotAndStop"
+    ],
+    [
+      "com/km3/console/data/OfflineGrantTest.kt",
+      "coldBootMissingDeviceInLiveServerListKeepsLocalDirectStatusAndStop"
+    ],
+    [
+      "com/km3/console/data/OfflineGrantTest.kt",
+      "grantRemovedDuringSigningIsRecheckedBeforeOrdinaryDispatch"
+    ],
+    [
+      "com/km3/console/data/OfflineGrantTest.kt",
+      "refreshRemovedServerGrantKeepsDirectAndStatusButDeniesPreviouslyValidOrdinaryControl"
+    ],
+    [
+      "com/km3/console/data/SessionRecoveryTest.kt",
+      "logoutDuringUncooperativeRecoveryCannotPublishLateRoleOrReopenDirect"
+    ],
+    [
+      "com/km3/console/data/SessionRecoveryTest.kt",
+      "networkFailureAfterLiveSessionWithdrawsOrdinaryRoleUntilRevalidated"
+    ],
+    [
+      "com/km3/console/data/SessionRecoveryTest.kt",
+      "revokedCandidateStopsRecoveryAndBackoffIsSingleAndCapped"
+    ],
+    [
+      "com/km3/console/data/SessionRecoveryTest.kt",
+      "unreachableCandidateRestoresSessionAndRelayWithoutRestartOrLogin"
+    ],
+    [
+      "com/km3/console/diagnostics/EmergencyStopTraceTest.kt",
+      "boundedMemoryEvictsOldCorrelationAndMissingMeasurementRemainsExplicit"
+    ],
+    [
+      "com/km3/console/diagnostics/EmergencyStopTraceTest.kt",
+      "fixedPublicSinkIsOneLinePerAttemptAndFailuresNeverEscapeOrExposeRawFields"
+    ],
+    [
+      "com/km3/console/diagnostics/EmergencyStopTraceTest.kt",
+      "measuredDurationStartsAtClickAndFailedWriteHasNoZeroSuccess"
+    ],
+    [
+      "com/km3/console/link/DeviceLinkTest.kt",
+      "emergencyLatencyEndsOnlyAfterActualStreamFlushAndRecordsFailuresSeparately"
+    ],
+    [
+      "com/km3/console/link/ServerLinkTest.kt",
+      "httpTransportAnd503FailuresWithdrawLiveAuthorizationWithoutErasingCandidateTicket"
+    ],
+    [
+      "com/km3/console/router/EmergencyRerouteTest.kt",
+      "allUnavailableFailsVisiblyAndDeadlineStopsFurtherRetry"
+    ],
+    [
+      "com/km3/console/router/EmergencyRerouteTest.kt",
+      "inflightSwitchRetriesIdenticalSignedObjectAndAcceptsOnlyAttemptedChannels"
+    ],
+    [
+      "com/km3/console/router/EmergencyRerouteTest.kt",
+      "repeatedAcceptedAcksAcrossBothAttemptedChannelsPreserveOneReceiptAndNoRedundantUnknown"
+    ],
+    [
+      "com/km3/console/router/EmergencyRerouteTest.kt",
+      "signingEpochChangeAndImmediatelyBeforeDispatchUseCurrentChannelSameEnvelope"
+    ],
+    [
+      "com/km3/console/router/EmergencyRerouteTest.kt",
+      "uncertainWriteRetryIsBoundedAndOrdinaryCommandNeverRetries"
+    ]
+  ],
+  "full002_runtime_cases": 166,
+  "full003_missing_from_full002": [],
+  "xml": {
+    "tests": 167,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "instrumented_fixture_cases": 5,
+  "instrumentation_executed": false
+}

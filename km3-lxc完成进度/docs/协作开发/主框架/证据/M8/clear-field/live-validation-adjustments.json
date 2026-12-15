@@ -1,0 +1,47 @@
+{
+  "observed_before_epoch": 1794286026.5380335,
+  "adjustments": [
+    {
+      "gate": "live-07-post-deploy-board and live-08-scheduler-readback",
+      "ssh_rc": 1,
+      "assertion": "raw routes exactly equal stripped snapshot",
+      "readback": "live-09 confirmed all route line bytes identical; only trailing newline differs",
+      "correction": "live-board-proof compares .strip() route outputs; live-10 rc0",
+      "no_mutation_repeat": true
+    },
+    {
+      "gate": "live-28-round1-board follow-on host assertion",
+      "ssh_rc": 0,
+      "host_outer_rc": 1,
+      "assertion": "durable running reasons must be empty",
+      "readback": "disk state running with original signed_estop; PersistSignedClear deliberately preserves original reasons until in-memory ConfirmSignedClear",
+      "correction": "authoritative current RT report must be known/unlatched/mock/current reasons empty; live-29 rc0",
+      "no_mutation_repeat": true
+    },
+    {
+      "gate": "live-18-g30-install-once",
+      "rc": 1,
+      "code": "INSTALL_COMPLETION_UNKNOWN_NO_RETRY",
+      "actual_stdout": "not retained by frozen helper; do not claim exact stdout text",
+      "correction": "live-19 independently verified exact candidate APK/cert; live-20 proved absent process and one main launch restored PUBLIC/A-FRESH/PRESENT",
+      "no_reinstall": true
+    },
+    {
+      "gate": "live-31-round1-exact-card",
+      "rc": 1,
+      "code": "UI_CLASS_BLOCKED",
+      "cause_measured": "live-32 and34 password0/sensitive0/foreignfalse/ordinary output_percent EditText1",
+      "pending": "root reviewed dedicated read-only receipt inspector",
+      "resolved": "reviewed dedicated RAM-only receipt inspector rc0 on both exact UUID cards; frozen action helper unchanged"
+    },
+    {
+      "gate": "live-52-root-go-disarm",
+      "rc": 1,
+      "code": "rollback deadline margin insufficient",
+      "original_new_writer_600s_guard_unchanged": true,
+      "no_automatic_retry": true,
+      "root_reviewed_correction": "separate completed_cancel.py exact9fc050... and independent11tests rc0; completed-only cancellation budget>=120s, all lock/identity/typedtimer/callback/jobs gates retained",
+      "actual_single_corrective_execution": "live-55-completed-cancel-root-go rc0 before_remaining_us251008884; final live56 ownedunits/jobs/timers absent and markers disarmedtrue/armedfalse/firedfalse/writerfalse"
+    }
+  ]
+}

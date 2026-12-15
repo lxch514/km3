@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 调试构建的视频联调入口。 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <!-- 仅放开发送端：调试包允许 adb 直接拉起视频页；不进桌面，桌面只留主控制台一个图标。 -->
+        <activity
+            android:name=".video.VideoActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="true"
+            android:screenOrientation="landscape"
+            tools:replace="android:exported" />
+    </application>
+</manifest>
